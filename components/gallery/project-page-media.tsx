@@ -3,13 +3,15 @@
 import Image from "next/image"
 import { useCallback, useRef, useState } from "react"
 import { CaretLeft, CaretRight } from "@phosphor-icons/react"
+import { projectImages } from "@/lib/gallery-helpers"
 import { ZoomOverlay } from "./zoom-overlay"
 
 export function ProjectPageMedia({ title, images }: { title: string; images: readonly string[] }) {
+  const safeImages = projectImages(images)
   const [index, setIndex] = useState(0)
   const [zoom, setZoom] = useState<number | null>(null)
   const touchStart = useRef({ x: 0, y: 0 })
-  const count = images.length
+  const count = safeImages.length
 
   const go = useCallback(
     (direction: number) => {
@@ -65,8 +67,8 @@ export function ProjectPageMedia({ title, images }: { title: string; images: rea
           aria-label={`Open image ${index + 1} of ${count}`}
         >
           <Image
-            key={images[index]}
-            src={images[index]}
+            key={safeImages[index]}
+            src={safeImages[index]}
             alt={`${title} — image ${index + 1} of ${count}`}
             fill
             priority
@@ -101,7 +103,7 @@ export function ProjectPageMedia({ title, images }: { title: string; images: rea
 
       {count > 1 && (
         <div className="gallery-case-dots" role="tablist" aria-label="Choose project image">
-          {images.map((src, dotIndex) => (
+          {safeImages.map((src, dotIndex) => (
             <button
               key={src}
               type="button"
@@ -117,7 +119,7 @@ export function ProjectPageMedia({ title, images }: { title: string; images: rea
       )}
 
       <div className="gallery-case-stack">
-        {images.map((src, imageIndex) => (
+        {safeImages.map((src, imageIndex) => (
           <button
             key={src}
             type="button"
@@ -138,7 +140,7 @@ export function ProjectPageMedia({ title, images }: { title: string; images: rea
 
       {zoom !== null && (
         <ZoomOverlay
-          images={[...images]}
+          images={[...safeImages]}
           startIndex={zoom}
           onClose={closeZoom}
           title={title}

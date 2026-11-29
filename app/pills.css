@@ -35,6 +35,33 @@
   --pill-muted: #b9b9b2;
 }
 
+/* Hub-scoped controls inherit that hub's colour on hover/focus. */
+[data-hub="print"] {
+  --hub-accent: var(--hub-print-primary);
+  --pill-border-hover: var(--hub-print-primary);
+  --pill-hover-text: var(--hub-print-primary);
+}
+[data-hub="doc"] {
+  --hub-accent: var(--hub-doc-primary);
+  --pill-border-hover: var(--hub-doc-primary);
+  --pill-hover-text: var(--hub-doc-primary);
+}
+[data-hub="design"] {
+  --hub-accent: var(--hub-design-primary);
+  --pill-border-hover: var(--hub-design-primary);
+  --pill-hover-text: var(--hub-design-primary);
+}
+[data-hub="eservice"] {
+  --hub-accent: var(--hub-eservice-primary);
+  --pill-border-hover: var(--hub-eservice-primary);
+  --pill-hover-text: var(--hub-eservice-primary);
+}
+[data-hub="tech"] {
+  --hub-accent: var(--hub-tech-primary);
+  --pill-border-hover: var(--hub-tech-primary);
+  --pill-hover-text: var(--hub-tech-primary);
+}
+
 /* --------------------------------------------------------------------------
    1. Shape
    -------------------------------------------------------------------------- */
@@ -93,6 +120,7 @@
   color: var(--pill-text) !important;
   box-shadow: none !important;
   text-shadow: none !important;
+  transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
 }
 
 /* Static labels keep their hub colour; only controls are neutralised. */
@@ -176,7 +204,7 @@
 .abh-pill:hover {
   background: var(--pill-bg-hover) !important;
   border-color: var(--pill-border-hover) !important;
-  color: var(--pill-text) !important;
+  color: var(--pill-hover-text, var(--pill-text)) !important;
   box-shadow: none !important;
 }
 
@@ -231,6 +259,12 @@
   color: var(--brand-whatsapp) !important;
 }
 
+/* Inside a hub, even the shared site CTA takes that hub's colour. */
+[data-hub] :is(.abh-site-cta, .abh-site-cta-primary, .abh-site-cta-secondary, .abh-btn-primary, .abh-btn-cta, .abh-line-cta):is(:hover, :focus-visible) {
+  border-color: var(--hub-accent) !important;
+  color: var(--hub-accent) !important;
+}
+
 /* Keyboard focus stays obvious even though the pill is flat. */
 .abh-site-cta:focus-visible,
 .abh-site-cta-primary:focus-visible,
@@ -249,33 +283,15 @@
 }
 
 /* --------------------------------------------------------------------------
-   4. White case-study sheet: pills stay light even in dark theme
+   4. Pills never grow an animated text underline
    -------------------------------------------------------------------------- */
 
-.gallery-case-sheet,
-.gallery-case-menu-panel {
-  --pill-bg: #ffffff;
-  --pill-bg-hover: #f4f4f1;
-  --pill-border: #d8d8d3;
-  --pill-border-hover: #1b1b1b;
-  --pill-text: #1b1b1b;
-  --pill-muted: #5f5f5b;
-}
-
-/* --------------------------------------------------------------------------
-   5. Gallery detail: hide global floating chrome for the clean sheet
-   -------------------------------------------------------------------------- */
-
-body:has(.gallery-case-canvas) .abh-fixed-scroll-cue,
-body:has(.gallery-case-canvas) .abh-floating-search {
+:is([data-pill], [class*="rounded-full"], .abh-site-cta, .abh-site-cta-primary,
+  .abh-site-cta-secondary, .abh-btn-primary, .abh-btn-cta, .abh-line-cta,
+  .abh-navbar-quote-cta, .abh-service-request-cta, .abh-wa-btn, .abh-map-action,
+  .abh-mission-cta, .abh-identity-btn, .abh-pill-action, .cv-secondary-button)
+  .abh-action-underline::after {
   display: none !important;
-}
-
-/* Keep media/card surfaces at the site's container radius. */
-.gallery-case-media img,
-.gallery-case-media .gallery-case-frame,
-.gallery-case-sheet .abh-card {
-  border-radius: 14px;
 }
 
 }

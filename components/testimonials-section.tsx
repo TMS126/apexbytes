@@ -6,6 +6,7 @@ import { useTheme } from "next-themes"
 import { HUB_COLORS, HUB_NAMES, HubKey, BIZ } from "@/lib/brand"
 import { HubId } from "@/lib/data"
 import { ScrollBounce } from "@/components/scroll-bounce"
+import { ReviewModal } from "@/components/review-modal"
 
 interface Review {
   name: string
@@ -124,15 +125,16 @@ export function TestimonialsSection({
           })}
         </div>
 
-        <div className="mt-8 flex justify-center">
+        <div className="mt-8 flex flex-col items-center justify-center gap-2 sm:flex-row sm:gap-3">
+          <ReviewModal />
           <a
             href={`https://wa.me/${BIZ.whatsappPhoneE164.replace("+", "")}?text=${encodeURIComponent("Hi ApexBytesHub! I'd like to share my experience with you.")}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="group inline-flex items-center gap-2.5 rounded-full border border-border bg-card px-5 py-2.5 text-[0.88rem] font-medium text-muted-foreground transition-colors duration-200 hover:border-brand-whatsapp hover:text-brand-whatsapp active:scale-95"
+            className="abh-wa-btn inline-flex min-h-11 items-center justify-center gap-2 px-5 py-2.5 text-sm font-medium"
           >
-            <WhatsappLogo size={16} weight="fill" className="text-muted-foreground transition-colors group-hover:text-brand-whatsapp" aria-hidden="true" />
-            Share your experience on WhatsApp
+            <WhatsappLogo size={17} weight="fill" aria-hidden="true" />
+            Share on WhatsApp
           </a>
         </div>
       </div>

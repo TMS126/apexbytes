@@ -46,7 +46,7 @@ export function downloadBusinessVCard() {
     `EMAIL;TYPE=WORK:${BIZ.email}`,
     `ADR;TYPE=WORK:;;5878 Mpumalanga Section;Kgotsong;Bothaville;9660;South Africa`,
     // FIX: was the stale v0-apexbytes-hub-website.vercel.app domain.
-    `URL:https://apexbytes.vercel.app/`,
+    `URL:https://www.apexbytes.co.za/`,
     `NOTE:ApexBytesHub — Print\\, Design\\, Docs\\, Tech & E-Services in Kgotsong\\, Bothaville.`,
   ])
 }

@@ -23,7 +23,7 @@ export function ServiceDetailPage({ service }: { service: SelectedService }) {
   )
 
   return (
-    <main id="main-content" className="min-h-screen bg-background pb-24">
+    <main id="main-content" data-hub={service.hubId} className="min-h-screen bg-background pb-24">
       <header className="abh-editorial-hero abh-service-detail-hero">
         <Link href={`/services/${service.hubId}`} aria-label={`Back to ${hub.title}`} className="mb-8 inline-flex items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-foreground">
           <span className="inline-flex size-10 items-center justify-center text-muted-foreground">
@@ -92,7 +92,7 @@ export function ServiceDetailPage({ service }: { service: SelectedService }) {
               <Link
                 key={item.name}
                 href={serviceRouteFor(service.hubId, service.sectionTitle, item.name)}
-                className="group inline-flex items-center rounded-[14px] px-3 py-1.5 text-sm text-muted-foreground transition-colors duration-150 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--line-rule)]/50"
+                data-pill className="group inline-flex items-center rounded-full px-3.5 py-2 text-sm text-muted-foreground transition-colors duration-150 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--line-rule)]/50"
               >
                 <span>{item.name}</span>
                 <span className="ml-1.5 text-xs opacity-0 transition-opacity group-hover:opacity-100" style={{ color: accent }}>↗</span>
@@ -114,8 +114,9 @@ export function ServiceDetailPage({ service }: { service: SelectedService }) {
               <Link
                 key={hubId}
                 href={hubRouteFor(hubId)}
+                data-hover-border
                 aria-current={hubSelected ? "page" : undefined}
-                className={cn("group flex min-h-12 items-center gap-3 rounded-[14px] px-3 py-3 text-sm text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--line-rule)]/50", hubSelected && "bg-muted font-semibold text-foreground")}
+                data-hub={hubId} className={cn("abh-hub-link group flex min-h-12 items-center gap-3 rounded-[14px] px-3 py-3 text-sm text-muted-foreground transition-colors hover:border-[var(--hub-accent)] hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--line-rule)]/50", hubSelected && "bg-muted font-semibold text-foreground")}
               >
                 <HubIcon id={hubId} size={20} color={hubSelected ? accent : undefined} />
                 <span>{HUBS[hubId].title}</span>

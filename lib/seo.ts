@@ -7,8 +7,7 @@
 
 import type { Metadata } from "next"
 import { BIZ } from "@/lib/brand"
-
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://apexbytes.vercel.app"
+import { SITE_URL } from "@/lib/site"
 
 interface PageMetadataOptions {
   /** Page name without the brand suffix, e.g. "About Us". */
@@ -18,15 +17,18 @@ interface PageMetadataOptions {
   path: string
   /** Optional dedicated social image; defaults to the site OG generator. */
   image?: string
+  /** Optional keywords for a specific page. */
+  keywords?: string[]
 }
 
-export function pageMetadata({ title, description, path, image = "/api/og" }: PageMetadataOptions): Metadata {
+export function pageMetadata({ title, description, path, image = "/api/og", keywords }: PageMetadataOptions): Metadata {
   const fullTitle = `${title} — ${BIZ.name}`
   const url = `${SITE_URL}${path}`
 
   return {
     title: fullTitle,
     description,
+    keywords,
     alternates: { canonical: url },
     openGraph: {
       type: "website",

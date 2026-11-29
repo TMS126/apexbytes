@@ -15,11 +15,9 @@ import { BIZ, waChatLink } from "@/lib/brand"
 import { PageNoticeBell } from "@/components/page-notice-bell"
 import { hubSlugToId, resolveServiceRoute, serviceRouteFor, hubRouteFor } from "@/components/services-page/lib"
 import { pageMetadata } from "@/lib/seo"
+import { SITE_URL } from "@/lib/site"
 
 export const dynamic = "force-dynamic"
-
-// Same SITE_URL fallback pattern used everywhere else in the codebase.
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://apexbytes.vercel.app"
 
 type RouteParams = Promise<{ slug?: string[] }>
 type SearchParams = Promise<{ [key: string]: string | string[] | undefined }>

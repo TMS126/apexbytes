@@ -319,6 +319,7 @@ export function ServiceDetailModal({ svc, onClose }: { svc: SelectedService | nu
       <div
         ref={containerRef}
         tabIndex={-1}
+        data-hub={svc.hubId}
         role="dialog"
         aria-modal="true"
               aria-label={naturalLabel}

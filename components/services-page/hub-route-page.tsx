@@ -11,7 +11,7 @@ export function ServiceHubRoutePage({ hubId }: { hubId: HubId }) {
   const accent = HUB_COLORS[hubId as HubKey].accentLight
 
   return (
-    <main id="main-content" className="min-h-screen bg-background pb-24">
+    <main id="main-content" data-hub={hubId} className="min-h-screen bg-background pb-24">
       <header className="abh-editorial-hero">
         <Link href="/services" aria-label="Back to all services" className="mb-8 inline-flex items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-foreground">
           <span className="inline-flex size-10 items-center justify-center rounded-full bg-secondary text-xs font-medium text-muted-foreground transition-colors hover:bg-card hover:text-foreground">All</span>
@@ -29,7 +29,7 @@ export function ServiceHubRoutePage({ hubId }: { hubId: HubId }) {
       <div className="mx-auto flex max-w-[1248px] flex-col gap-14 px-4 md:px-8">
         <p className="text-center text-sm text-muted-foreground">{hub.sections.length} service categories · {hub.turnaround}</p>
         {hub.sections.map((section, sectionIndex) => (
-          <details key={section.title} open={sectionIndex === 0} className="group overflow-hidden rounded-[14px] border border-border/60 bg-card/40 transition-colors">
+          <details key={section.title} open={sectionIndex === 0} data-hover-border className="group overflow-hidden rounded-[14px] border border-border/60 bg-card/40 transition-colors">
             <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-5 transition-colors hover:bg-card/70 group-open:hover:bg-transparent [&::-webkit-details-marker]:hidden md:px-6">
               <span className="min-w-0">
                 <span id={`section-${sectionIndex}`} className="block font-heading text-2xl font-medium tracking-tight text-foreground md:text-3xl">{section.title}</span>
@@ -48,7 +48,8 @@ export function ServiceHubRoutePage({ hubId }: { hubId: HubId }) {
                 <li key={item.name}>
                   <Link
                     href={serviceRouteFor(hubId, section.title, item.name)}
-                    className="group flex h-full min-h-48 flex-col rounded-[14px] border border-border/50 bg-card/60 p-5 transition-[background-color,border-color] duration-200 hover:border-foreground/20 hover:bg-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                    data-hover-border
+                    className="abh-service-card group flex h-full min-h-48 flex-col rounded-[14px] border border-border/50 bg-card/60 p-5 transition-[background-color,border-color] duration-200 hover:border-[var(--hub-accent)] hover:bg-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                   >
                     <div className="mb-6 flex items-start justify-between gap-4">
                       <span className="text-xs font-medium uppercase tracking-[0.14em] text-muted-foreground">{String(itemIndex + 1).padStart(2, "0")}</span>
@@ -56,7 +57,7 @@ export function ServiceHubRoutePage({ hubId }: { hubId: HubId }) {
                     </div>
                     <h3 className="font-heading text-xl font-medium leading-snug tracking-tight text-foreground md:text-2xl">{item.name}</h3>
                     <p className="mt-3 flex-1 text-base leading-relaxed text-muted-foreground">{item.description || "View service details and what to bring."}</p>
-                    <span className="mt-5 inline-flex items-center gap-2 text-base font-medium text-foreground">
+                    <span className="mt-5 inline-flex items-center gap-2 text-base font-medium text-foreground transition-colors duration-150 group-hover:text-[var(--hub-accent)]">
                       View service
                       <ArrowUpRight size={15} className="transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
                     </span>

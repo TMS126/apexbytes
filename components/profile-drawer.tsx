@@ -30,7 +30,7 @@ function downloadPersonalVCard() {
     "EMAIL;TYPE=PERSONAL:teggyb.meje@gmail.com",
     "ADR;TYPE=HOME:;;5878 Mpumalanga Section;Kgotsong;Bothaville;9660;South Africa",
     // FIX: was the stale v0-apexbytes-hub-website.vercel.app domain.
-    "URL:https://apexbytes.vercel.app/",
+    "URL:https://www.apexbytes.co.za/",
     "NOTE:Founder of ApexBytesHub — contact directly for personal enquiries.",
   ])
 }

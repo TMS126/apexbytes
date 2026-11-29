@@ -1,9 +1,11 @@
 import Link from "next/link"
 import { notFound } from "next/navigation"
+import { Footer } from "@/components/footer"
+import { Navbar } from "@/components/navbar"
 import { ProjectActionsMenu } from "@/components/gallery/project-actions-menu"
 import { ProjectPageMedia } from "@/components/gallery/project-page-media"
 import { PROJECTS } from "@/lib/data"
-import { CLIENT_TYPE_LABEL, buildInquireHref, hubLabelFor } from "@/lib/gallery-helpers"
+import { CLIENT_TYPE_LABEL, buildInquireHref, hubLabelFor, projectImages } from "@/lib/gallery-helpers"
 import { pageMetadata } from "@/lib/seo"
 
 type Props = { params: Promise<{ slug: string }> }
@@ -17,6 +19,7 @@ export async function generateMetadata({ params }: Props) {
         description: project.shortDesc,
         path: `/gallery/${project.id}`,
         image: project.image,
+        keywords: [project.title, project.tag, "ApexBytesHub portfolio", "Bothaville design and print"],
       })
     : {}
 }
@@ -32,53 +35,52 @@ export default async function ProjectPage({ params }: Props) {
   const clientType = project.clientType
     ? CLIENT_TYPE_LABEL[project.clientType]
     : "Project"
+  const images = projectImages(project.images)
 
   return (
-    <div className="gallery-case-canvas">
-      <main id="main-content" className="gallery-case-shell">
-        <article className="gallery-case-sheet">
-          <header className="gallery-case-topbar">
-            <Link href="/" className="gallery-case-brand">
-              ApexBytesHub
-            </Link>
+    <div className="gallery-case-page" data-hub={project.hub}>
+      <Navbar />
+      <main id="main-content" className="gallery-case-page-main">
+        <section className="gallery-case-hero" aria-labelledby="project-title">
+          <div className="gallery-case-container">
+            <div className="gallery-case-topbar">
+              <Link href="/gallery" className="gallery-case-back">
+                <span aria-hidden="true">←</span> All projects
+              </Link>
+              <ProjectActionsMenu
+                projectId={project.id}
+                title={project.title}
+                hubLabel={hubLabelFor(project.hub)}
+                inquireHref={buildInquireHref(project)}
+                siblings={siblings}
+              />
+            </div>
 
-            <nav className="gallery-case-nav" aria-label="Case study navigation">
-              <Link href="/gallery">Gallery</Link>
-              <Link href="/services">Services</Link>
-              <Link href="/contact">Contact</Link>
-            </nav>
+            <div className="gallery-case-intro">
+              <p className="gallery-case-eyebrow">
+                {project.tag} · {clientType}
+              </p>
+              <h1 id="project-title" className="gallery-case-title">{project.title}</h1>
+              <p className="gallery-case-subtitle">{project.shortDesc}</p>
+            </div>
+          </div>
+        </section>
 
-            <Link href="/gallery" className="gallery-case-back">
-              <span aria-hidden="true">←</span> Back to gallery
-            </Link>
+        <section className="gallery-case-content" aria-label="Project details">
+          <div className="gallery-case-container gallery-case-grid">
+            <div className="gallery-case-media">
+              <ProjectPageMedia title={project.title} images={images} />
+            </div>
 
-            <ProjectActionsMenu
-              projectId={project.id}
-              title={project.title}
-              hubLabel={hubLabelFor(project.hub)}
-              inquireHref={buildInquireHref(project)}
-              siblings={siblings}
-            />
-          </header>
-
-          <div className="gallery-case-grid">
             <div className="gallery-case-main">
-              <div className="gallery-case-intro">
-                <p className="gallery-case-eyebrow">
-                  {project.tag} · {clientType}
-                </p>
-                <h1 className="gallery-case-title">{project.title}</h1>
-                <p className="gallery-case-subtitle">{project.shortDesc}</p>
-              </div>
-
               <div className="gallery-case-body">
-                <section className="gallery-case-section">
-                  <h2>About the project:</h2>
+                <section className="gallery-case-section" aria-labelledby="project-about">
+                  <h2 id="project-about">About the project:</h2>
                   <p>{project.clientGoal}</p>
                 </section>
 
-                <section className="gallery-case-section">
-                  <h2>What we did:</h2>
+                <section className="gallery-case-section" aria-labelledby="project-work">
+                  <h2 id="project-work">What we did:</h2>
                   <ul>
                     {project.whatWeDid.map((item) => (
                       <li key={item}>{item}</li>
@@ -86,13 +88,13 @@ export default async function ProjectPage({ params }: Props) {
                   </ul>
                 </section>
 
-                <section className="gallery-case-section">
-                  <h2>Tools and format:</h2>
+                <section className="gallery-case-section" aria-labelledby="project-tools">
+                  <h2 id="project-tools">Tools and format:</h2>
                   <p>{project.tools.join(" · ")}</p>
                 </section>
 
-                <section className="gallery-case-section">
-                  <h2>Project outcome:</h2>
+                <section className="gallery-case-section" aria-labelledby="project-outcome">
+                  <h2 id="project-outcome">Project outcome:</h2>
                   <p>{project.result}</p>
                 </section>
 
@@ -105,13 +107,10 @@ export default async function ProjectPage({ params }: Props) {
                 </Link>
               </div>
             </div>
-
-            <div className="gallery-case-media">
-              <ProjectPageMedia title={project.title} images={project.images} />
-            </div>
           </div>
-        </article>
+        </section>
       </main>
+      <Footer />
     </div>
   )
 }
