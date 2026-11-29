@@ -81,10 +81,9 @@ export function AboutStory({
         </ScrollBounce>
 
         <div className="grid md:grid-cols-2 gap-8 md:gap-12 items-stretch">
-          {/* Card minimization: kept — repeated value siblings. */}
-          <ul className="flex flex-col gap-4 h-full" aria-label="Our values">
+          <ul className="flex h-full flex-col divide-y divide-border/60" aria-label="Our values">
             {ABOUT_VALUES.map((item, index) => (
-              <li key={index} className="group abh-card abh-card-rule flex min-w-0 flex-1 flex-row items-center gap-4 p-5 text-left">
+              <li key={index} className="group flex min-w-0 flex-1 flex-row items-center gap-4 py-5 text-left first:pt-0 last:pb-0">
                 <div className="abh-icon-chip flex h-10 w-10 shrink-0 items-center justify-center bg-background text-muted-foreground transition-colors group-hover:text-[var(--about-accent)]" style={{ ["--about-accent" as string]: blueColor }} aria-hidden="true">
                   {renderIcon(item.iconName, "w-7 h-7")}
                 </div>
