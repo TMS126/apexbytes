@@ -48,7 +48,7 @@ export function SavedQuotesPanel({
                     <p className="text-[0.62rem] font-medium text-muted-foreground">{t.count} item{t.count === 1 ? "" : "s"} · R{t.total}</p>
                   </div>
                   <div className="flex items-center gap-1.5 shrink-0">
-                    <button onClick={() => onLoad(q)} className="abh-press rounded-[14px] px-2.5 py-1 text-[0.65rem] font-medium" style={{ backgroundColor: fabColor, color: fabTextColor }}>Load</button>
+                    <button onClick={() => onLoad(q)} className="abh-press rounded-full px-2.5 py-1 text-[0.65rem] font-medium" style={{ backgroundColor: fabColor, color: fabTextColor }}>Load</button>
                     <button onClick={() => onDelete(q.id)} aria-label={`Delete saved quote ${q.name}`} className="abh-press w-6 h-6 rounded-full flex items-center justify-center text-muted-foreground hover:text-red-500 transition-colors"><Trash size={12} weight="bold" aria-hidden="true" /></button>
                   </div>
                 </div>
