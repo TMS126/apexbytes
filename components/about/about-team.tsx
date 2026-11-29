@@ -40,10 +40,10 @@ export function AboutTeam({ blueColor }: { blueColor: string }) {
           </div>
         </ScrollBounce>
 
-        <ul className="flex flex-col divide-y divide-border/60" aria-label="Team members">
-          {TEAM.map((member, index) => {
-            const card = (
-                <li key={member.initials} className="flex items-center gap-4 py-5 text-left first:pt-0 last:pb-0">
+        <ScrollBounce>
+          <ul className="flex flex-col divide-y divide-border/60" aria-label="Team members">
+            {TEAM.map((member) => (
+              <li key={member.initials} className="flex items-center gap-4 py-5 text-left first:pt-0 last:pb-0">
                 <div className="abh-icon-chip flex h-14 w-14 items-center justify-center bg-background font-medium text-lg shrink-0" style={{ color: blueColor }} aria-hidden="true">
                   {member.initials}
                 </div>
@@ -53,10 +53,9 @@ export function AboutTeam({ blueColor }: { blueColor: string }) {
                   <p className="abh-body text-sm mt-2 leading-relaxed">{member.note}</p>
                 </div>
               </li>
-            )
-            return index === 0 ? card : <ScrollBounce key={member.initials} delay={index * 0.1}>{card}</ScrollBounce>
-          })}
-        </ul>
+            ))}
+          </ul>
+        </ScrollBounce>
       </div>
     </section>
   )
