@@ -74,7 +74,7 @@ export function ProjectsPopover({
     >
       <button
         onClick={handleToggleClick}
-        className={`text-sm font-medium px-3 py-1 rounded-[14px] transition-opacity duration-200 bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300 hover:scale-105 ${open ? "opacity-0 pointer-events-none" : ""}`}
+        className={`text-sm font-medium px-3 py-1 rounded-full transition-opacity duration-200 bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300 hover:scale-105 ${open ? "opacity-0 pointer-events-none" : ""}`}
         aria-expanded={open}
       >
         {projects.length} {projects.length === 1 ? "project" : "projects"}
