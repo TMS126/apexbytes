@@ -1,10 +1,9 @@
-import { ProjectPageMedia } from "@/components/gallery/project-page-media"
 import Link from "next/link"
 import { notFound } from "next/navigation"
-import { Navbar } from "@/components/navbar"
-import { Footer } from "@/components/footer"
+import { ProjectActionsMenu } from "@/components/gallery/project-actions-menu"
+import { ProjectPageMedia } from "@/components/gallery/project-page-media"
 import { PROJECTS } from "@/lib/data"
-import { CLIENT_TYPE_LABEL, buildInquireHref } from "@/lib/gallery-helpers"
+import { CLIENT_TYPE_LABEL, buildInquireHref, hubLabelFor } from "@/lib/gallery-helpers"
 import { pageMetadata } from "@/lib/seo"
 
 type Props = { params: Promise<{ slug: string }> }
@@ -12,20 +11,107 @@ type Props = { params: Promise<{ slug: string }> }
 export async function generateMetadata({ params }: Props) {
   const { slug } = await params
   const project = PROJECTS.find((item) => item.id === slug)
-  return project ? pageMetadata({ title: project.title, description: project.shortDesc, path: `/gallery/${project.id}`, image: project.image }) : {}
+  return project
+    ? pageMetadata({
+        title: project.title,
+        description: project.shortDesc,
+        path: `/gallery/${project.id}`,
+        image: project.image,
+      })
+    : {}
 }
 
 export default async function ProjectPage({ params }: Props) {
   const { slug } = await params
   const project = PROJECTS.find((item) => item.id === slug)
   if (!project) notFound()
-  const siblings = PROJECTS.filter((item) => item.hub === project.hub && item.id !== project.id)
-  return <div className="min-h-screen bg-background"><Navbar /><main id="main-content" className="mx-auto max-w-6xl px-5 pb-24 pt-[calc(var(--nav-h)+2rem)] md:px-8">
-    <Link href="/gallery" className="text-sm font-semibold text-muted-foreground hover:text-foreground">← Back to portfolio</Link>
-    <header className="mt-8 max-w-3xl"><p className="abh-eyebrow">{project.tag} · {CLIENT_TYPE_LABEL[project.clientType]}</p><h1 className="abh-page-title mt-3">{project.title}</h1><p className="mt-4 text-lg text-muted-foreground">{project.shortDesc}</p></header>
-    <ProjectPageMedia id={project.id} title={project.title} images={project.images} />
-    <div className="mt-12 grid gap-10 md:grid-cols-2"><section><h2 className="text-2xl font-semibold">About the project</h2><p className="mt-3 leading-relaxed text-muted-foreground">{project.clientGoal}</p></section><section><h2 className="text-2xl font-semibold">What we did</h2><ul className="mt-3 list-disc space-y-2 pl-5 text-muted-foreground">{project.whatWeDid.map((item) => <li key={item}>{item}</li>)}</ul></section><section><h2 className="text-2xl font-semibold">Tools and format</h2><p className="mt-3 text-muted-foreground">{project.tools.join(" · ")}</p></section><section><h2 className="text-2xl font-semibold">Project outcome</h2><p className="mt-3 leading-relaxed text-muted-foreground">{project.result}</p></section></div>
-    <Link href={buildInquireHref(project)} className="abh-btn-primary mt-10 inline-flex rounded-full px-6 py-3 font-semibold">Enquire about a similar project</Link>
-    {siblings.length > 0 && <section className="mt-16"><h2 className="text-2xl font-semibold">More from {project.tag}</h2><div className="mt-5 flex flex-wrap gap-4">{siblings.map((item) => <Link key={item.id} href={`/gallery/${item.id}`} className="underline underline-offset-4">{item.title}</Link>)}</div></section>}
-  </main><Footer /></div>
+
+  const siblings = PROJECTS.filter(
+    (item) => item.hub === project.hub && item.id !== project.id,
+  ).map((item) => ({ id: item.id, title: item.title }))
+  const clientType = project.clientType
+    ? CLIENT_TYPE_LABEL[project.clientType]
+    : "Project"
+
+  return (
+    <div className="gallery-case-canvas">
+      <main id="main-content" className="gallery-case-shell">
+        <article className="gallery-case-sheet">
+          <header className="gallery-case-topbar">
+            <Link href="/" className="gallery-case-brand">
+              ApexBytesHub
+            </Link>
+
+            <nav className="gallery-case-nav" aria-label="Case study navigation">
+              <Link href="/gallery">Gallery</Link>
+              <Link href="/services">Services</Link>
+              <Link href="/contact">Contact</Link>
+            </nav>
+
+            <Link href="/gallery" className="gallery-case-back">
+              <span aria-hidden="true">←</span> Back to gallery
+            </Link>
+
+            <ProjectActionsMenu
+              projectId={project.id}
+              title={project.title}
+              hubLabel={hubLabelFor(project.hub)}
+              inquireHref={buildInquireHref(project)}
+              siblings={siblings}
+            />
+          </header>
+
+          <div className="gallery-case-grid">
+            <div className="gallery-case-main">
+              <div className="gallery-case-intro">
+                <p className="gallery-case-eyebrow">
+                  {project.tag} · {clientType}
+                </p>
+                <h1 className="gallery-case-title">{project.title}</h1>
+                <p className="gallery-case-subtitle">{project.shortDesc}</p>
+              </div>
+
+              <div className="gallery-case-body">
+                <section className="gallery-case-section">
+                  <h2>About the project:</h2>
+                  <p>{project.clientGoal}</p>
+                </section>
+
+                <section className="gallery-case-section">
+                  <h2>What we did:</h2>
+                  <ul>
+                    {project.whatWeDid.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                </section>
+
+                <section className="gallery-case-section">
+                  <h2>Tools and format:</h2>
+                  <p>{project.tools.join(" · ")}</p>
+                </section>
+
+                <section className="gallery-case-section">
+                  <h2>Project outcome:</h2>
+                  <p>{project.result}</p>
+                </section>
+
+                <Link
+                  href={buildInquireHref(project)}
+                  className="gallery-case-cta"
+                  data-pill
+                >
+                  Enquire about a similar project
+                </Link>
+              </div>
+            </div>
+
+            <div className="gallery-case-media">
+              <ProjectPageMedia title={project.title} images={project.images} />
+            </div>
+          </div>
+        </article>
+      </main>
+    </div>
+  )
 }

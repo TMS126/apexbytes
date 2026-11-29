@@ -79,7 +79,7 @@ export function ServiceHubRoutePage({ hubId }: { hubId: HubId }) {
                 <Link
                   key={otherHubId}
                   href={hubRouteFor(otherHubId)}
-                  className="group inline-flex min-h-11 items-center gap-2 rounded-[14px] border border-border/70 bg-card px-4 py-2.5 text-sm font-medium text-foreground transition-colors hover:border-[var(--hub-link-accent)] hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  className="group inline-flex min-h-11 items-center gap-2 rounded-full border border-border/70 bg-card px-4 py-2.5 text-sm font-medium text-foreground transition-colors hover:border-[var(--hub-link-accent)] hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                   style={{ ["--hub-link-accent" as string]: HUB_COLORS[otherHubId as HubKey].accentLight }}
                 >
                   <span className="text-muted-foreground transition-colors group-hover:text-[var(--hub-link-accent)]" aria-hidden="true"><HubIcon id={otherHubId} size={18} weight="regular" /></span>

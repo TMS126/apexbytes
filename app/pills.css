@@ -1,0 +1,281 @@
+@layer base {
+/* ==========================================================================
+   Canonical ApexBytesHub pill system
+   --------------------------------------------------------------------------
+   The reference pill is a light, fully-rounded capsule with a hairline border,
+   dark text and no elevation. It replaces the old 14px "button" radius and the
+   filled blue/orange button pills across the site.
+
+   Rules:
+   - Interactive pills are always 9999px, never 14px.
+   - Images, cards and other containers keep their 14px radius.
+   - Hub / brand colour is a hover and focus accent, not the resting fill.
+   - Pills are flat: no drop shadow, no inset highlight.
+   ========================================================================== */
+
+:root {
+  --pill-bg: #ffffff;
+  --pill-bg-hover: #f5f5f2;
+  --pill-border: #d8d8d3;
+  --pill-border-hover: #1b1b1b;
+  --pill-text: #1b1b1b;
+  --pill-muted: #5f5f5b;
+  --pill-radius: 9999px;
+  --pill-height: 2.5rem;
+  --pill-pad-x: 1rem;
+  --pill-font-size: 0.875rem;
+}
+
+.dark {
+  --pill-bg: #191c21;
+  --pill-bg-hover: #23272e;
+  --pill-border: #3b4048;
+  --pill-border-hover: #f1f1ec;
+  --pill-text: #f1f1ec;
+  --pill-muted: #b9b9b2;
+}
+
+/* --------------------------------------------------------------------------
+   1. Shape
+   -------------------------------------------------------------------------- */
+
+/* Known action classes are capsules, regardless of any older 14px rule. */
+.abh-site-cta,
+.abh-site-cta-primary,
+.abh-site-cta-secondary,
+.abh-navbar-quote-cta,
+.abh-service-request-cta,
+.abh-btn-primary,
+.abh-btn-cta,
+.abh-line-cta,
+.abh-wa-btn,
+.abh-identity-btn,
+.abh-mission-cta,
+.abh-map-action,
+.abh-pill-action,
+.cv-secondary-button,
+[data-pill] {
+  border-radius: var(--pill-radius) !important;
+}
+
+/* Buttons with no radius utility default to a capsule, not a square. */
+:is(button, [role="button"]):not([class*="rounded"]):not(:has(img)):not(.abh-card):not([data-card]) {
+  border-radius: var(--pill-radius);
+}
+
+/* Icon-only controls read as circles, never as 14px squares. */
+:is(button, [role="button"]):has(> svg:only-child) {
+  border-radius: var(--pill-radius) !important;
+}
+
+/* --------------------------------------------------------------------------
+   2. Resting surface
+   -------------------------------------------------------------------------- */
+
+:is(button, a, [role="button"]):is([class*="rounded-full"], [data-pill]):not(:has(img)):not(:has(video)):not([class*="aspect-"]):not([class*="bg-black/"]):not(.abh-close-chip):not([aria-label^="Close"]):not([data-no-pill]):not(.abh-site-cta):not(.abh-site-cta-primary):not(.abh-site-cta-secondary):not(.abh-btn-primary):not(.abh-btn-cta):not(.abh-line-cta):not(.abh-navbar-quote-cta):not(.abh-service-request-cta):not(.abh-wa-btn):not(.abh-map-action):not(.abh-mission-cta):not(.abh-identity-btn),
+.abh-site-cta,
+.abh-site-cta-primary,
+.abh-site-cta-secondary,
+.abh-navbar-quote-cta,
+.abh-service-request-cta,
+.abh-btn-primary,
+.abh-btn-cta,
+.abh-line-cta,
+.abh-wa-btn,
+.abh-identity-btn,
+.abh-mission-cta,
+.abh-map-action,
+.abh-pill-action,
+.cv-secondary-button {
+  border: 1px solid var(--pill-border) !important;
+  background: var(--pill-bg) !important;
+  background-image: none !important;
+  color: var(--pill-text) !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+}
+
+/* Static labels keep their hub colour; only controls are neutralised. */
+.abh-pill {
+  border: 1px solid var(--pill-border) !important;
+  background: var(--pill-bg) !important;
+  color: var(--pill-text) !important;
+  box-shadow: none !important;
+}
+
+/* Compact reference sizing for the shared action classes. */
+.abh-site-cta,
+.abh-site-cta-primary,
+.abh-site-cta-secondary {
+  min-height: 2.5rem !important;
+  padding: 0.55rem 1rem !important;
+  font-size: 0.875rem !important;
+  font-weight: 500 !important;
+}
+
+.abh-navbar-quote-cta {
+  min-height: 2.25rem !important;
+  padding: 0.4rem 0.9rem !important;
+  font-size: 0.8rem !important;
+  font-weight: 500 !important;
+}
+
+.abh-service-request-cta {
+  min-height: 2.5rem !important;
+  padding: 0.55rem 1rem !important;
+  font-size: 0.85rem !important;
+  font-weight: 500 !important;
+}
+
+.abh-btn-primary,
+.abh-btn-cta,
+.abh-line-cta,
+.abh-wa-btn,
+.abh-identity-btn,
+.abh-mission-cta {
+  min-height: 2.25rem !important;
+  padding: 0.45rem 0.9rem !important;
+  font-size: 0.82rem !important;
+  font-weight: 500 !important;
+}
+
+/* --------------------------------------------------------------------------
+   3. Hover / focus: the only place colour is allowed
+   -------------------------------------------------------------------------- */
+
+:is(button, a, [role="button"]):is([class*="rounded-full"], [data-pill]):not(:has(img)):not(:has(video)):not([class*="aspect-"]):not([class*="bg-black/"]):not(.abh-close-chip):not([aria-label^="Close"]):not([data-no-pill]):not(.abh-site-cta):not(.abh-site-cta-primary):not(.abh-site-cta-secondary):not(.abh-btn-primary):not(.abh-btn-cta):not(.abh-line-cta):not(.abh-navbar-quote-cta):not(.abh-service-request-cta):not(.abh-wa-btn):not(.abh-map-action):not(.abh-mission-cta):not(.abh-identity-btn):hover,
+:is(button, a, [role="button"]):is([class*="rounded-full"], [data-pill]):not(:has(img)):not(:has(video)):not([class*="aspect-"]):not([class*="bg-black/"]):not(.abh-close-chip):not([aria-label^="Close"]):not([data-no-pill]):not(.abh-site-cta):not(.abh-site-cta-primary):not(.abh-site-cta-secondary):not(.abh-btn-primary):not(.abh-btn-cta):not(.abh-line-cta):not(.abh-navbar-quote-cta):not(.abh-service-request-cta):not(.abh-wa-btn):not(.abh-map-action):not(.abh-mission-cta):not(.abh-identity-btn):focus-visible,
+.abh-site-cta:hover,
+.abh-site-cta:focus-visible,
+.abh-site-cta-primary:hover,
+.abh-site-cta-primary:focus-visible,
+.abh-site-cta-secondary:hover,
+.abh-site-cta-secondary:focus-visible,
+.abh-navbar-quote-cta:hover,
+.abh-navbar-quote-cta:focus-visible,
+.abh-service-request-cta:hover,
+.abh-service-request-cta:focus-visible,
+.abh-btn-primary:hover,
+.abh-btn-primary:focus-visible,
+.abh-btn-cta:hover,
+.abh-btn-cta:focus-visible,
+.abh-line-cta:hover,
+.abh-line-cta:focus-visible,
+.abh-wa-btn:hover,
+.abh-wa-btn:focus-visible,
+.abh-identity-btn:hover,
+.abh-identity-btn:focus-visible,
+.abh-mission-cta:hover,
+.abh-mission-cta:focus-visible,
+.abh-map-action:hover,
+.abh-map-action:focus-visible,
+.abh-pill-action:hover,
+.abh-pill-action:focus-visible,
+.cv-secondary-button:hover,
+.cv-secondary-button:focus-visible,
+.abh-pill:hover {
+  background: var(--pill-bg-hover) !important;
+  border-color: var(--pill-border-hover) !important;
+  color: var(--pill-text) !important;
+  box-shadow: none !important;
+}
+
+/* Brand-accent hovers where the action needs to keep its identity. */
+.abh-site-cta:hover,
+.abh-site-cta:focus-visible,
+.abh-btn-primary:hover,
+.abh-btn-primary:focus-visible,
+.abh-btn-cta:hover,
+.abh-btn-cta:focus-visible,
+.abh-line-cta:hover,
+.abh-line-cta:focus-visible {
+  border-color: var(--brand-blue) !important;
+  color: var(--brand-blue) !important;
+}
+.dark .abh-site-cta:hover,
+.dark .abh-site-cta:focus-visible,
+.dark .abh-btn-primary:hover,
+.dark .abh-btn-primary:focus-visible,
+.dark .abh-btn-cta:hover,
+.dark .abh-btn-cta:focus-visible,
+.dark .abh-line-cta:hover,
+.dark .abh-line-cta:focus-visible {
+  border-color: var(--brand-orange) !important;
+  color: var(--brand-orange) !important;
+}
+
+.abh-navbar-quote-cta:hover,
+.abh-navbar-quote-cta:focus-visible,
+.abh-mission-cta:hover,
+.abh-mission-cta:focus-visible {
+  border-color: var(--brand-orange) !important;
+  color: var(--brand-orange-text) !important;
+}
+
+.abh-service-request-cta:hover,
+.abh-service-request-cta:focus-visible,
+.abh-map-action:hover,
+.abh-map-action:focus-visible {
+  border-color: var(--hub-accent, var(--brand-blue)) !important;
+  color: var(--hub-accent, var(--brand-blue)) !important;
+}
+
+.abh-wa-btn:hover,
+.abh-wa-btn:focus-visible {
+  border-color: var(--brand-whatsapp) !important;
+  color: var(--brand-whatsapp-accessible-dark) !important;
+}
+.dark .abh-wa-btn:hover,
+.dark .abh-wa-btn:focus-visible {
+  border-color: var(--brand-whatsapp) !important;
+  color: var(--brand-whatsapp) !important;
+}
+
+/* Keyboard focus stays obvious even though the pill is flat. */
+.abh-site-cta:focus-visible,
+.abh-site-cta-primary:focus-visible,
+.abh-site-cta-secondary:focus-visible,
+.abh-navbar-quote-cta:focus-visible,
+.abh-service-request-cta:focus-visible,
+.abh-btn-primary:focus-visible,
+.abh-btn-cta:focus-visible,
+.abh-line-cta:focus-visible,
+.abh-wa-btn:focus-visible,
+.abh-map-action:focus-visible,
+.abh-pill-action:focus-visible,
+[data-pill]:focus-visible {
+  outline: 2px solid var(--pill-border-hover) !important;
+  outline-offset: 2px !important;
+}
+
+/* --------------------------------------------------------------------------
+   4. White case-study sheet: pills stay light even in dark theme
+   -------------------------------------------------------------------------- */
+
+.gallery-case-sheet,
+.gallery-case-menu-panel {
+  --pill-bg: #ffffff;
+  --pill-bg-hover: #f4f4f1;
+  --pill-border: #d8d8d3;
+  --pill-border-hover: #1b1b1b;
+  --pill-text: #1b1b1b;
+  --pill-muted: #5f5f5b;
+}
+
+/* --------------------------------------------------------------------------
+   5. Gallery detail: hide global floating chrome for the clean sheet
+   -------------------------------------------------------------------------- */
+
+body:has(.gallery-case-canvas) .abh-fixed-scroll-cue,
+body:has(.gallery-case-canvas) .abh-floating-search {
+  display: none !important;
+}
+
+/* Keep media/card surfaces at the site's container radius. */
+.gallery-case-media img,
+.gallery-case-media .gallery-case-frame,
+.gallery-case-sheet .abh-card {
+  border-radius: 14px;
+}
+
+}

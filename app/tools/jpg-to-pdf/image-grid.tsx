@@ -91,7 +91,7 @@ function GridItem({
         type="button"
         onClick={() => onRemove(img.id)}
         aria-label={`Remove ${img.file.name}`}
-        className="absolute top-2 right-2 w-7 h-7 rounded-full bg-black/50 text-white flex items-center justify-center hover:bg-red-500/80 transition-colors"
+        className="abh-close-chip absolute top-2 right-2 w-7 h-7 rounded-full bg-black/50 text-white flex items-center justify-center transition-colors"
       >
         <X size={14} weight="bold" aria-hidden="true" />
       </button>

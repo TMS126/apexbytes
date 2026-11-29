@@ -141,7 +141,8 @@ function ContactPageInner() {
               <button
                 key={q.id}
                 onClick={() => scrollToSection(q.id)}
-                className="rounded-[14px] border border-border px-4 py-1.5 text-sm font-medium text-muted-foreground transition-colors duration-150 hover:border-brand-blue hover:text-brand-blue dark:hover:text-brand-light-blue dark:hover:border-brand-light-blue active:scale-95"
+                data-pill
+                className="rounded-full border border-border px-4 py-1.5 text-sm font-medium text-muted-foreground transition-colors duration-150 hover:border-brand-blue hover:text-brand-blue dark:hover:text-brand-light-blue dark:hover:border-brand-light-blue active:scale-95"
               >
                 {q.label}
               </button>

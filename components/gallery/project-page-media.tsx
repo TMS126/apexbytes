@@ -1,35 +1,149 @@
 "use client"
 
 import Image from "next/image"
-import { useCallback, useEffect, useState } from "react"
-import { LikeButton, ShareButton } from "./like-share-buttons"
+import { useCallback, useRef, useState } from "react"
+import { CaretLeft, CaretRight } from "@phosphor-icons/react"
 import { ZoomOverlay } from "./zoom-overlay"
 
-const LIKES_STORAGE_KEY = "apexbytes-gallery-likes"
-
-export function ProjectPageMedia({ id, title, images }: { id: string; title: string; images: readonly string[] }) {
-  const [liked, setLiked] = useState(false)
+export function ProjectPageMedia({ title, images }: { title: string; images: readonly string[] }) {
+  const [index, setIndex] = useState(0)
   const [zoom, setZoom] = useState<number | null>(null)
-  useEffect(() => {
-    try {
-      const ids: string[] = JSON.parse(localStorage.getItem(LIKES_STORAGE_KEY) || "[]")
-      const frame = requestAnimationFrame(() => setLiked(ids.includes(id)))
-      return () => cancelAnimationFrame(frame)
-    } catch { return }
-  }, [id])
-  const toggleLike = () => {
-    try {
-      const ids = new Set<string>(JSON.parse(localStorage.getItem(LIKES_STORAGE_KEY) || "[]"))
-      if (ids.has(id)) ids.delete(id); else ids.add(id)
-      localStorage.setItem(LIKES_STORAGE_KEY, JSON.stringify([...ids]))
-      setLiked(ids.has(id))
-    } catch { setLiked((current) => !current) }
-  }
+  const touchStart = useRef({ x: 0, y: 0 })
+  const count = images.length
+
+  const go = useCallback(
+    (direction: number) => {
+      if (count < 2) return
+      setIndex((current) => Math.min(count - 1, Math.max(0, current + direction)))
+    },
+    [count],
+  )
+
   const closeZoom = useCallback(() => setZoom(null), [])
-  const url = typeof window === "undefined" ? `/gallery/${id}` : `${window.location.origin}/gallery/${id}`
-  return <>
-    <div className="mt-5 flex gap-2"><LikeButton liked={liked} onToggle={toggleLike} /><ShareButton url={url} title={title} /></div>
-    <div className="mt-5 grid gap-4 sm:grid-cols-2">{images.map((src, index) => <button type="button" key={src} onClick={() => setZoom(index)} aria-label={`View ${title}, image ${index + 1}`} className="relative aspect-[4/3] overflow-hidden rounded-[14px] bg-muted"><Image src={src} alt="" fill sizes="(max-width: 640px) 100vw, 50vw" className="object-contain" /></button>)}</div>
-    {zoom !== null && <ZoomOverlay images={[...images]} startIndex={zoom} onClose={closeZoom} title={title} />}
-  </>
+
+  if (count === 0) return null
+
+  const onTouchStart = (event: React.TouchEvent) => {
+    touchStart.current = {
+      x: event.touches[0].clientX,
+      y: event.touches[0].clientY,
+    }
+  }
+
+  const onTouchEnd = (event: React.TouchEvent) => {
+    const dx = event.changedTouches[0].clientX - touchStart.current.x
+    const dy = Math.abs(event.changedTouches[0].clientY - touchStart.current.y)
+    if (Math.abs(dx) < 40 || dy > Math.abs(dx)) return
+    go(dx < 0 ? 1 : -1)
+  }
+
+  return (
+    <>
+      <div
+        className="gallery-case-carousel"
+        role="region"
+        aria-roledescription="carousel"
+        aria-label={`${title} project images`}
+        tabIndex={0}
+        onKeyDown={(event) => {
+          if (event.key === "ArrowLeft") {
+            event.preventDefault()
+            go(-1)
+          }
+          if (event.key === "ArrowRight") {
+            event.preventDefault()
+            go(1)
+          }
+        }}
+        onTouchStart={onTouchStart}
+        onTouchEnd={onTouchEnd}
+      >
+        <button
+          type="button"
+          className="gallery-case-frame"
+          onClick={() => setZoom(index)}
+          aria-label={`Open image ${index + 1} of ${count}`}
+        >
+          <Image
+            key={images[index]}
+            src={images[index]}
+            alt={`${title} — image ${index + 1} of ${count}`}
+            fill
+            priority
+            sizes="(max-width: 899px) 92vw, 1px"
+            className="object-cover"
+          />
+        </button>
+
+        {count > 1 && (
+          <>
+            <button
+              type="button"
+              className="gallery-case-arrow gallery-case-arrow-prev"
+              onClick={() => go(-1)}
+              disabled={index === 0}
+              aria-label="Previous image"
+            >
+              <CaretLeft size={17} weight="bold" aria-hidden="true" />
+            </button>
+            <button
+              type="button"
+              className="gallery-case-arrow gallery-case-arrow-next"
+              onClick={() => go(1)}
+              disabled={index === count - 1}
+              aria-label="Next image"
+            >
+              <CaretRight size={17} weight="bold" aria-hidden="true" />
+            </button>
+          </>
+        )}
+      </div>
+
+      {count > 1 && (
+        <div className="gallery-case-dots" role="tablist" aria-label="Choose project image">
+          {images.map((src, dotIndex) => (
+            <button
+              key={src}
+              type="button"
+              role="tab"
+              className="gallery-case-dot"
+              aria-label={`Go to image ${dotIndex + 1}`}
+              aria-current={dotIndex === index}
+              aria-selected={dotIndex === index}
+              onClick={() => setIndex(dotIndex)}
+            />
+          ))}
+        </div>
+      )}
+
+      <div className="gallery-case-stack">
+        {images.map((src, imageIndex) => (
+          <button
+            key={src}
+            type="button"
+            className="gallery-case-frame"
+            onClick={() => setZoom(imageIndex)}
+            aria-label={`Open image ${imageIndex + 1} of ${count}`}
+          >
+            <Image
+              src={src}
+              alt={`${title} — image ${imageIndex + 1} of ${count}`}
+              fill
+              sizes="(min-width: 900px) 46vw, 1px"
+              className="object-cover"
+            />
+          </button>
+        ))}
+      </div>
+
+      {zoom !== null && (
+        <ZoomOverlay
+          images={[...images]}
+          startIndex={zoom}
+          onClose={closeZoom}
+          title={title}
+        />
+      )}
+    </>
+  )
 }
