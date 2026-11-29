@@ -29,7 +29,7 @@ export function LocalBusinessJsonLd({ nonce }: { nonce?: string }) {
         parentOrganization: { '@id': organizationId },
         address: {
           '@type': 'PostalAddress',
-          streetAddress: BIZ.address,
+          streetAddress: BIZ.streetAddress,
           addressLocality: 'Bothaville',
           addressRegion: 'Free State',
           postalCode: '9660',
@@ -40,8 +40,9 @@ export function LocalBusinessJsonLd({ nonce }: { nonce?: string }) {
           latitude: BIZ.lat,
           longitude: BIZ.lng,
         },
-        hasMap: BIZ.mapsUrl,
+        hasMap: BIZ.mapCoordinatesUrl,
         areaServed: [
+          { '@type': 'Place', name: BIZ.serviceArea },
           { '@type': 'Place', name: 'Kgotsong' },
           { '@type': 'Place', name: 'Mpumalanga Section' },
           { '@type': 'Place', name: 'Bothaville' },

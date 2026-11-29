@@ -82,7 +82,11 @@ function MapZoomControls() {
 
 export function LocationMap() {
   return (
-    <div className="relative min-h-[360px] w-full overflow-hidden bg-zinc-100 dark:bg-zinc-900">
+    <div
+      className="relative min-h-[360px] w-full overflow-hidden bg-zinc-100 dark:bg-zinc-900"
+      role="region"
+      aria-label={`Interactive map showing ${BIZ.name} at ${BIZ.address}`}
+    >
       <MapContainer
         center={center}
         zoom={15}

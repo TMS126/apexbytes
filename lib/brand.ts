@@ -274,11 +274,16 @@ export const BIZ = {
   whatsappPhone: "075 333 8260",
   whatsappPhoneE164: "+27753338260",
   email: "apexbytesza@gmail.com",
-  address: "Mpumalanga Section, Kgotsong, Bothaville",
-  addressFull: "5878 Mpumalanga Section, Kgotsong, Bothaville, Free State, 9660",
-  lat: -27.3790123,
-  lng: 26.6599691,
+  // Verified Google Business Profile location. Keep the street line separate
+  // from the locality so PostalAddress structured data stays accurate.
+  streetAddress: "Sitla Street, Mpumalanga Section",
+  address: "Sitla Street, Mpumalanga Section, Bothaville",
+  addressFull: "Sitla Street, Mpumalanga Section, Bothaville, 9660, South Africa",
+  serviceArea: "Kgotsong, Bothaville, 9660, South Africa",
+  lat: -27.3789982,
+  lng: 26.6599688,
   mapsUrl: "https://maps.app.goo.gl/v25Le9SfmCBfTh616?g_st=ac",
+  mapCoordinatesUrl: "https://www.google.com/maps/search/?api=1&query=-27.3789982,26.6599688",
   // Direct "write a review" destination for the verified Google Business
   // Profile. The g/ feature ID is the stable Maps place identifier.
   googleReviewUrl: "https://g.page/r/CVVs3_phvYjJEAE/review",
@@ -456,7 +461,7 @@ export const CONTACT_LINKS = [
   { title: "WhatsApp Us", value: BIZ.whatsappPhone, href: WA.contact, dot: BRAND.whatsapp },
   { title: "Call Us", value: BIZ.callPhone, href: `tel:${BIZ.callPhoneE164}`, dot: BRAND.blue },
   { title: "Email Us", value: BIZ.email, href: `mailto:${BIZ.email}`, dot: BRAND.orange },
-  { title: "Visit Us", value: BIZ.addressFull, href: BIZ.mapsUrl, dotLight: BRAND.blueDark, dotDark: BRAND.lightBlue },
+  { title: "Visit Us", value: BIZ.addressFull, href: BIZ.mapCoordinatesUrl, dotLight: BRAND.blueDark, dotDark: BRAND.lightBlue },
 ] as const
 
 // ============================================================

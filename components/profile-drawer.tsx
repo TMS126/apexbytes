@@ -28,7 +28,7 @@ function downloadPersonalVCard() {
     `TEL;TYPE=CELL:${BIZ.callPhoneE164}`,
     `TEL;TYPE=CELL:${BIZ.whatsappPhoneE164}`,
     "EMAIL;TYPE=PERSONAL:teggyb.meje@gmail.com",
-    "ADR;TYPE=HOME:;;5878 Mpumalanga Section;Kgotsong;Bothaville;9660;South Africa",
+    `ADR;TYPE=HOME:;;${BIZ.streetAddress.replace(/,/g, "\\,")};Bothaville;Free State;9660;South Africa`,
     // FIX: was the stale v0-apexbytes-hub-website.vercel.app domain.
     "URL:https://www.apexbytes.co.za/",
     "NOTE:Founder of ApexBytesHub — contact directly for personal enquiries.",
@@ -155,7 +155,7 @@ export function ProfileDrawer({ open, onClose }: ProfileDrawerProps) {
 
             <div className="px-7 pb-8 pt-6 flex flex-col items-center text-center">
               <p className="text-[0.65rem] font-medium uppercase tracking-widest text-muted-foreground dark:text-muted-foreground mb-5">
-                {BIZ.address.replace(/^5878\s*/, "")}
+                {BIZ.address}
               </p>
 
               <p className="text-sm font-medium text-zinc-600 dark:text-muted-foreground leading-relaxed mb-8 text-center">
