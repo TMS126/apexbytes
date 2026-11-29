@@ -14,7 +14,7 @@ export type IntakePdfInput = {
   serviceLabel: string
   hubTitle: string
   fields: Field[]
-  /** RGB 0-255 used for the header band. */
+  /** RGB 0-255 used for the header band and field box accents. */
   accent: [number, number, number]
 }
 
@@ -42,6 +42,43 @@ function valueText(field: Field, values: Record<string, string>): string {
   return displayFieldValue(raw)
 }
 
+/** A row of fields as the printed layout will lay them out: one full-width
+ *  field, or two short fields side by side — mirroring the boxed, two-up
+ *  layout of a typical printed intake form. Never pairs across a section
+ *  change or a multiline field. */
+type Row = { kind: "full"; field: Field } | { kind: "pair"; left: Field; right: Field }
+
+function buildRows(fields: Field[]): Row[] {
+  const rows: Row[] = []
+  let pending: Field | null = null
+  let lastSection: string | undefined
+  const flushPending = () => {
+    if (pending) {
+      rows.push({ kind: "full", field: pending })
+      pending = null
+    }
+  }
+  fields.forEach((field) => {
+    if (field.section !== undefined && field.section !== lastSection) {
+      flushPending()
+      lastSection = field.section
+    }
+    if (field.multiline) {
+      flushPending()
+      rows.push({ kind: "full", field })
+      return
+    }
+    if (pending) {
+      rows.push({ kind: "pair", left: pending, right: field })
+      pending = null
+    } else {
+      pending = field
+    }
+  })
+  flushPending()
+  return rows
+}
+
 async function render(input: IntakePdfInput, fillable: boolean): Promise<Blob> {
   const { jsPDF } = await import("jspdf")
   const pdf = new jsPDF({ unit: "mm", format: "a4" })
@@ -54,60 +91,95 @@ async function render(input: IntakePdfInput, fillable: boolean): Promise<Blob> {
   const pageWidth = 210
   const left = 18
   const fieldWidth = pageWidth - left * 2
+  const gap = 8
+  const halfWidth = (fieldWidth - gap) / 2
+  const accent = input.accent
   let y = 0
   let lastSection = ""
 
   const drawHeader = () => {
-    pdf.setFillColor(input.accent[0], input.accent[1], input.accent[2])
-    pdf.rect(0, 0, pageWidth, 26, "F")
+    pdf.setFillColor(accent[0], accent[1], accent[2])
+    pdf.rect(0, 0, pageWidth, 32, "F")
     pdf.setTextColor(255, 255, 255)
-    pdf.setFont("helvetica", "bold")
-    pdf.setFontSize(16)
-    pdf.text(pdfSafe(`${BIZ.name} - Service Intake`), left, 12)
     pdf.setFont("helvetica", "normal")
-    pdf.setFontSize(9.5)
-    pdf.text(pdfSafe(`Service: ${input.serviceLabel}  |  ${input.hubTitle}`), left, 19.5)
+    pdf.setFontSize(8)
+    pdf.text(pdfSafe(`${BIZ.name.toUpperCase()}  -  ${input.hubTitle.toUpperCase()}`), left, 9)
+    pdf.setFont("helvetica", "bold")
+    pdf.setFontSize(15)
+    pdf.text(pdfSafe(input.serviceLabel), left, 18)
+    pdf.setFont("helvetica", "normal")
+    pdf.setFontSize(8.5)
+    pdf.text(pdfSafe("Please print clearly in BLOCK LETTERS."), left, 26)
+    const contactLine = pdfSafe(`WhatsApp ${BIZ.whatsappPhone}  /  Call ${BIZ.callPhone}`)
+    pdf.text(contactLine, pageWidth - left - pdf.getTextWidth(contactLine), 26)
     pdf.setTextColor(30, 41, 59)
-    y = 36
+    y = 42
     lastSection = ""
   }
+
+  const drawFooterStrip = () => {
+    const footerY = 290
+    pdf.setDrawColor(accent[0], accent[1], accent[2])
+    pdf.setLineWidth(0.3)
+    pdf.line(left, footerY - 4, pageWidth - left, footerY - 4)
+    pdf.setFont("helvetica", "normal")
+    pdf.setFontSize(7.5)
+    pdf.setTextColor(100, 110, 125)
+    pdf.text(pdfSafe(`${BIZ.name} - ${BIZ.tagline}`), left, footerY)
+    const right = pdfSafe(input.serviceLabel)
+    pdf.text(right, pageWidth - left - pdf.getTextWidth(right), footerY)
+    pdf.setTextColor(30, 41, 59)
+  }
+
   const ensureSpace = (height: number) => {
-    if (y + height > 280) {
+    if (y + height > 272) {
       pdf.addPage()
-      y = 18
+      pdf.setFillColor(accent[0], accent[1], accent[2])
+      pdf.rect(0, 0, pageWidth, 5, "F")
+      pdf.setFont("helvetica", "italic")
+      pdf.setFontSize(8)
+      pdf.setTextColor(100, 110, 125)
+      pdf.text(pdfSafe(`${input.serviceLabel} - continued`), left, 14)
+      pdf.setTextColor(30, 41, 59)
+      y = 22
       lastSection = ""
     }
   }
 
   drawHeader()
 
-  input.fields.forEach((field, index) => {
-    if (field.section && field.section !== lastSection) {
+  const drawSectionHeading = (section?: string) => {
+    if (section && section !== lastSection) {
       ensureSpace(14)
       pdf.setFont("helvetica", "bold")
       pdf.setFontSize(10)
-      pdf.setTextColor(input.accent[0], input.accent[1], input.accent[2])
-      pdf.text(pdfSafe(field.section), left, y)
+      pdf.setTextColor(accent[0], accent[1], accent[2])
+      pdf.text(pdfSafe(section), left, y)
       pdf.setTextColor(30, 41, 59)
       y += 6
-      lastSection = field.section
+      lastSection = section
     }
+  }
 
-    const height = field.multiline ? 18 : 9
-    ensureSpace(height + 10)
-    pdf.setFont("helvetica", "normal")
-    pdf.setFontSize(8.5)
+  let fieldIndex = 0
+  const drawFieldBox = (x: number, boxTop: number, width: number, height: number, field: Field) => {
+    const index = fieldIndex++
+    pdf.setFont("helvetica", "bold")
+    pdf.setFontSize(7.3)
     pdf.setTextColor(70, 80, 95)
-    pdf.text(pdfSafe(`${field.label}${field.required ? " *" : ""}`), left, y)
-    y += 2
+    pdf.text(pdfSafe(`${field.label.toUpperCase()}${field.required ? " *" : ""}`), x, boxTop)
+    const boxY = boxTop + 2
+    pdf.setDrawColor(190, 198, 208)
+    pdf.setLineWidth(0.25)
+    pdf.rect(x, boxY, width, height)
 
     const text = pdfSafe(valueText(field, input.values))
     if (TextField && form.addField) {
       const formField = new TextField()
       formField.fieldName = `intake_${index}_${field.id}`
-      formField.x = left
-      formField.y = y
-      formField.width = fieldWidth
+      formField.x = x
+      formField.y = boxY
+      formField.width = width
       formField.height = height
       formField.fontName = "helvetica"
       formField.fontSize = 9
@@ -117,22 +189,65 @@ async function render(input: IntakePdfInput, fillable: boolean): Promise<Blob> {
       formField.defaultValue = text
       form.addField(formField)
     } else {
-      pdf.setDrawColor(190, 198, 208)
-      pdf.rect(left, y, fieldWidth, height)
       pdf.setTextColor(20, 30, 45)
       pdf.setFontSize(9)
-      const lines = pdf.splitTextToSize(text || " ", fieldWidth - 4) as string[]
-      pdf.text(lines.slice(0, field.multiline ? 4 : 1), left + 2, y + 5.5)
+      const lines = pdf.splitTextToSize(text || " ", width - 4) as string[]
+      pdf.text(lines.slice(0, field.multiline ? 4 : 1), x + 2, boxY + 5.5)
     }
     pdf.setTextColor(30, 41, 59)
-    y += height + 6
+  }
+
+  const rows = buildRows(input.fields)
+  rows.forEach((row) => {
+    if (row.kind === "full") {
+      drawSectionHeading(row.field.section)
+      const height = row.field.multiline ? 20 : 10
+      ensureSpace(height + 12)
+      drawFieldBox(left, y, fieldWidth, height, row.field)
+      y += height + 12
+    } else {
+      drawSectionHeading(row.left.section)
+      const height = 10
+      ensureSpace(height + 12)
+      drawFieldBox(left, y, halfWidth, height, row.left)
+      drawFieldBox(left + halfWidth + gap, y, halfWidth, height, row.right)
+      y += height + 12
+    }
   })
 
-  ensureSpace(8)
+  // Generic sign-off, printed on every form regardless of what the service's
+  // own field schema includes — matches the authorisation/signature block on
+  // a typical printed intake form.
+  ensureSpace(34)
+  pdf.setFillColor(246, 248, 250)
+  pdf.rect(left, y, fieldWidth, 16, "F")
   pdf.setFont("helvetica", "italic")
   pdf.setFontSize(8)
-  pdf.setTextColor(90, 100, 115)
-  pdf.text("Please review the completed fields before sending this form to ApexBytesHub.", left, y)
+  pdf.setTextColor(70, 80, 95)
+  const declaration = pdf.splitTextToSize(
+    "Client declaration: I confirm that the information provided on this form is accurate and that I am requesting this service from ApexBytesHub.",
+    fieldWidth - 8
+  ) as string[]
+  pdf.text(declaration, left + 4, y + 6)
+  pdf.setTextColor(30, 41, 59)
+  y += 22
+  pdf.setFont("helvetica", "bold")
+  pdf.setFontSize(7.3)
+  pdf.setTextColor(70, 80, 95)
+  pdf.text("CLIENT SIGNATURE", left, y)
+  pdf.text("DATE", left + halfWidth + gap, y)
+  pdf.setTextColor(30, 41, 59)
+  pdf.setDrawColor(190, 198, 208)
+  pdf.setLineWidth(0.25)
+  pdf.rect(left, y + 2, halfWidth, 10)
+  pdf.rect(left + halfWidth + gap, y + 2, halfWidth, 10)
+
+  const pageCount = pdf.getNumberOfPages()
+  for (let page = 1; page <= pageCount; page++) {
+    pdf.setPage(page)
+    drawFooterStrip()
+  }
+
   return pdf.output("blob")
 }
 
@@ -147,4 +262,4 @@ export async function buildIntakePdf(input: IntakePdfInput): Promise<IntakePdfRe
     console.error("Fillable PDF failed, building a printable PDF instead", error)
     return { blob: await render(input, false), fillable: false }
   }
-}
+                              }
