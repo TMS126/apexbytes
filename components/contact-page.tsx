@@ -161,7 +161,7 @@ function ContactPageInner() {
               <div className="abh-card p-6">
                 <div className="text-center mb-5">
                   <h2 className="abh-section-heading mb-1">Get In Touch</h2>
-                  <p className="abh-body">WhatsApp, call, email or visit us in {BIZ.location}.</p>
+                  <p className="abh-body">WhatsApp, call, email or visit us at {BIZ.address}.</p>
                 </div>
 
                 <div className="flex w-full flex-wrap items-stretch justify-center gap-2 sm:gap-3">

@@ -7,7 +7,7 @@ import { pageMetadata } from "@/lib/seo"
 
 export const metadata = pageMetadata({
   title: "Contact Us",
-  description: "WhatsApp, call, email or visit us in Kgotsong. We're here to help.",
+  description: "WhatsApp, call, email or visit ApexBytesHub at Sitla Street, Mpumalanga Section, Bothaville. We're here to help.",
   path: "/contact",
 })
 
