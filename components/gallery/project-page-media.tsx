@@ -131,6 +131,8 @@ export function ProjectPageMedia({ title, images }: { title: string; images: rea
               src={src}
               alt={`${title} — image ${imageIndex + 1} of ${count}`}
               fill
+              loading={imageIndex === 0 ? "eager" : "lazy"}
+              fetchPriority={imageIndex === 0 ? "high" : "auto"}
               sizes="(min-width: 900px) 46vw, 1px"
               className="object-cover"
             />
