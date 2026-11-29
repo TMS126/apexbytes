@@ -35,12 +35,14 @@ export function DesktopHubCard({ hubId, hub, hubHasBulk, hubHasNotice, onClick }
       type="button"
       onClick={onClick}
       aria-label={`Open ${hub.title}`}
+      data-hub={hubId}
+      data-hover-border
       style={{
         ["--hub-fill" as string]: HUB_COLORS[hubId].primary,
         ["--hub-on" as string]: HUB_ON_COLOR[hubId],
       }}
       className={cn(
-        "group relative flex h-full min-h-[280px] w-full flex-col justify-end overflow-hidden rounded-[14px] border-2 border-[color-mix(in_srgb,var(--hub-fill)_48%,var(--border))] p-6 text-left",
+        "abh-hub-card group relative flex h-full min-h-[280px] w-full flex-col justify-end overflow-hidden rounded-[14px] border-2 border-[color-mix(in_srgb,var(--hub-fill)_48%,var(--border))] p-6 text-left",
         "bg-card text-foreground transition-[border-color,transform] duration-200 motion-reduce:transition-none",
         "hover:border-[var(--hub-fill)]",
         "focus-visible:border-[var(--hub-fill)]",

@@ -2,6 +2,13 @@ import { ProjectData } from "@/lib/data"
 
 export type HubId = "print" | "doc" | "design" | "eservice" | "tech"
 
+export const MAX_PROJECT_IMAGES = 3
+
+/** Project pages show a focused set of at most three images. */
+export function projectImages(images: readonly string[]): readonly string[] {
+  return images.slice(0, MAX_PROJECT_IMAGES)
+}
+
 export const ROW_ORDER: { id: HubId; label: string; short: string }[] = [
   { id: "print",    label: "Print Hub",     short: "Print" },
   { id: "design",   label: "Design Hub",    short: "Design" },

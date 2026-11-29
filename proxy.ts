@@ -1,5 +1,6 @@
 // proxy.ts
 import { NextRequest, NextResponse } from "next/server"
+import { SITE_URL } from "@/lib/site"
 
 // This broad, in-memory guard is intentionally only a lightweight backstop.
 // The upload route has its own durable Redis-backed rate limit.
@@ -27,6 +28,8 @@ export function createContentSecurityPolicy(nonce: string) {
 
 export function proxy(request: NextRequest) {
   const pathname = request.nextUrl.pathname
+  const host = (request.headers.get("host") ?? "").split(":")[0].toLowerCase()
+  const isVercelHost = host.endsWith(".vercel.app")
   const isMaintenancePath = pathname === "/maintenance" || pathname === "/maintenance/"
   const isMaintenanceMode = process.env.MAINTENANCE_MODE === "true"
 
@@ -69,6 +72,12 @@ export function proxy(request: NextRequest) {
   response.headers.set("Referrer-Policy", "strict-origin-when-cross-origin")
   response.headers.set("Permissions-Policy", "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()")
   response.headers.set("Strict-Transport-Security", "max-age=63072000; includeSubDomains; preload")
+  // The production domain is the only indexable host. Preview and legacy
+  // *.vercel.app aliases must not compete with it in search results.
+  if (isVercelHost) {
+    response.headers.set("X-Robots-Tag", "noindex, nofollow")
+    response.headers.set("Link", `<${SITE_URL}${pathname}>; rel="canonical"`)
+  }
   return response
 }
 

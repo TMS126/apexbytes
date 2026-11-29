@@ -2,10 +2,9 @@
 /* eslint-disable @next/next/no-img-element -- ImageResponse requires a plain img element. */
 import { ImageResponse } from 'next/og'
 import { BIZ, OG_COLORS } from '@/lib/brand'
+import { SITE_URL } from '@/lib/site'
 
 export const runtime = 'nodejs'
-
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://apexbytes.vercel.app'
 
 export async function GET() {
   return new ImageResponse(

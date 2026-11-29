@@ -3,8 +3,9 @@
 "use client"
 
 import { useState } from "react"
-import { Paperclip, CheckCircle, WarningCircle, ShieldCheck, X, ArrowClockwise } from "@phosphor-icons/react"
+import { Paperclip, CheckCircle, ShieldCheck, X, ArrowClockwise } from "@phosphor-icons/react"
 import { BRAND } from "@/lib/brand"
+import { ErrorAlert } from "@/components/ui/error-alert"
 
 type UploadPhase = "idle" | "uploading" | "done" | "error"
 
@@ -105,10 +106,7 @@ export function UploadStatus({
   if (phase === "error") {
     return (
       <div className="space-y-2">
-        <div className="flex items-start gap-2 w-full px-4 py-3 rounded-[14px] text-base font-medium bg-red-50 dark:bg-red-950/30 text-red-600 dark:text-red-400">
-          <WarningCircle size={17} weight="fill" aria-hidden="true" className="shrink-0 mt-0.5" />
-          <span className="leading-snug font-medium">{uploadErr}</span>
-        </div>
+        <ErrorAlert>{uploadErr}</ErrorAlert>
         <button
           type="button"
           onClick={onRetry}

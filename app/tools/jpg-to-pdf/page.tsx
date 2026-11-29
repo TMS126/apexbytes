@@ -4,7 +4,7 @@
 import { useRef, useState } from "react"
 import { useMounted } from "@/hooks/use-mounted"
 import { useTheme } from "next-themes"
-import { UploadSimple, FilePdf, WarningCircle, Download, Plus } from "@phosphor-icons/react"
+import { UploadSimple, FilePdf, Download, Plus } from "@phosphor-icons/react"
 import { THEME_HEX, HEX } from "@/lib/brand"
 import { ensureAccessible } from "@/lib/color"
 import { ScrollBounce } from "@/components/scroll-bounce"
@@ -21,6 +21,7 @@ import { ResultsPanel } from "./results-panel"
 import { HistoryPanel } from "./history-panel"
 import { ACCEPT_ATTRIBUTE, PAGE_TIPS, WHATSAPP_MAGIC_PHRASES } from "./constants"
 import { ToolBackLink } from "@/components/tools/tool-back-link"
+import { ErrorAlert } from "@/components/ui/error-alert"
 import { ToolHelpAccordion } from "@/components/tools/tool-help-accordion"
 
 const JPG_TO_PDF_HELP = [
@@ -270,15 +271,12 @@ accept={ACCEPT_ATTRIBUTE}
 
                 {/* Error State */}
                 {t.errors.length > 0 && (
-                  <div role="alert" className="flex items-center gap-3 rounded-lg bg-red-50 dark:bg-red-950/20 px-4 py-3 mb-8 border border-red-200 dark:border-red-900/30">
-                    <WarningCircle weight="fill" size={18} className="text-red-600 dark:text-red-400 shrink-0" aria-hidden="true" />
-                    <div>
-                      <p className="text-sm font-medium text-red-900 dark:text-red-200">
-                        {t.errors.length} issue{t.errors.length > 1 ? "s" : ""} found
-                      </p>
-                      <p className="text-xs text-red-800 dark:text-red-300">Check thumbnails for details</p>
-                    </div>
-                  </div>
+                  <ErrorAlert className="mb-8">
+                    <p className="font-medium">
+                      {t.errors.length} issue{t.errors.length > 1 ? "s" : ""} found
+                    </p>
+                    <p className="mt-0.5 text-xs opacity-90">Check thumbnails for details</p>
+                  </ErrorAlert>
                 )}
 
                 {/* Reconvert Banner */}

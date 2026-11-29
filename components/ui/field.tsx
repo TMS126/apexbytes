@@ -6,6 +6,7 @@ import { cva, type VariantProps } from 'class-variance-authority'
 import { cn } from '@/lib/utils'
 import { Label } from '@/components/ui/label'
 import { Separator } from '@/components/ui/separator'
+import { ErrorAlert } from '@/components/ui/error-alert'
 
 function FieldSet({ className, ...props }: React.ComponentProps<'fieldset'>) {
   return (
@@ -219,14 +220,14 @@ function FieldError({
   }
 
   return (
-    <div
-      role="alert"
+    <ErrorAlert
       data-slot="field-error"
-      className={cn('text-destructive text-sm font-normal', className)}
+      variant="compact"
+      className={cn('mt-1.5', className)}
       {...props}
     >
       {content}
-    </div>
+    </ErrorAlert>
   )
 }
 

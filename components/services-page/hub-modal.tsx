@@ -99,6 +99,7 @@ export function HubModal({ hubId, onClose, onSelectService, onSwitchHub }: {
       <motion.div
         ref={containerRef}
         tabIndex={-1}
+        data-hub={hubId}
         role="dialog"
         aria-modal="true"
         aria-label={hub.title}

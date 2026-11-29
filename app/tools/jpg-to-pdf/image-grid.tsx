@@ -99,7 +99,7 @@ function GridItem({
       {/* ─── ERROR OVERLAY ───────────────────────────────────────────── */}
       {err && (
         <div
-          className="absolute inset-0 bg-red-600/70 flex flex-col items-center justify-center gap-2 px-3 text-center pointer-events-none"
+          className="abh-error-alert abh-error-alert--overlay absolute inset-0 flex-col justify-center gap-2 rounded-none border-0 px-3 text-center pointer-events-none"
           role="alert"
         >
           <WarningCircle weight="fill" className="w-6 h-6 text-white shrink-0" aria-hidden="true" />

@@ -9,6 +9,7 @@ import { Footer } from "@/components/footer"
 import { waChatLink } from "@/lib/brand"
 import { ToolBackLink } from "@/components/tools/tool-back-link"
 import { ToolHelpAccordion } from "@/components/tools/tool-help-accordion"
+import { ErrorAlert } from "@/components/ui/error-alert"
 import { DatePicker, formatPickerValue, todayValue } from "./date-picker"
 import { CvPaper, EMPTY_CV, PROVINCES, dateRange, newEducation, newReferee, newRole, splitLines } from "./cv-paper"
 import type { CvData, CvEducation, CvReferee, CvRole } from "./cv-paper"
@@ -88,7 +89,7 @@ const PRIMARY_STYLE = { backgroundColor: "var(--brand-orange)", color: "var(--on
 
 function ErrorText({ error }: { error?: string }) {
   if (!error) return null
-  return <span role="alert" className="mt-1.5 block text-xs font-medium text-red-600 dark:text-red-300">{error}</span>
+  return <ErrorAlert variant="compact" className="mt-1.5">{error}</ErrorAlert>
 }
 
 function TextField({ id, label, value, onChange, placeholder, hint, type = "text", required = false, multiline = false, span2 = false, inputMode }: {
@@ -641,7 +642,7 @@ export function CvTool() {
           <ToolBackLink />
           <div className="mb-7"><h1 className="abh-page-title mt-2">CV Writer</h1></div>
           <Stepper step={step} />
-          {notice && <p className="mt-4 text-sm font-medium text-red-600 dark:text-red-400" role="alert">{notice}</p>}
+          {notice && <ErrorAlert className="mx-auto mt-4 max-w-xl">{notice}</ErrorAlert>}
         </div>
 
         <div className="cv-editor mx-auto grid max-w-[1240px] gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(420px,.9fr)] lg:items-start">

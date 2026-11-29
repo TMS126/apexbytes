@@ -6,6 +6,7 @@ import { CaretUpDown, Check } from "@phosphor-icons/react"
 import { cn } from "@/lib/utils"
 import { Command, CommandInput, CommandItem, CommandList } from "@/components/ui/command"
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
+import { ErrorAlert } from "@/components/ui/error-alert"
 
 const MAX_RESULTS = 80
 
@@ -163,7 +164,7 @@ export function SearchableSelect({
         </PopoverContent>
       </Popover>
       {hint ? <p className="cv-field-help">{hint}</p> : null}
-      {error ? <p className="cv-field-error-text">{error}</p> : null}
+      {error ? <ErrorAlert variant="compact" className="mt-1.5">{error}</ErrorAlert> : null}
     </div>
   )
 }

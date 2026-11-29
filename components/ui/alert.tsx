@@ -10,7 +10,7 @@ const alertVariants = cva(
       variant: {
         default: 'bg-card text-card-foreground',
         destructive:
-          'text-destructive bg-card [&>svg]:text-current *:data-[slot=alert-description]:text-destructive/90',
+          'abh-error-alert text-destructive [&>svg]:text-current *:data-[slot=alert-description]:text-current/90',
       },
     },
     defaultVariants: {
@@ -27,6 +27,7 @@ function Alert({
   return (
     <div
       data-slot="alert"
+      data-hover-border={variant === 'destructive' ? true : undefined}
       role="alert"
       className={cn(alertVariants({ variant }), className)}
       {...props}

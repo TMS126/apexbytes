@@ -279,7 +279,12 @@ export const BIZ = {
   lat: -27.3790123,
   lng: 26.6599691,
   mapsUrl: "https://maps.app.goo.gl/v25Le9SfmCBfTh616?g_st=ac",
+  // Direct "write a review" destination for the verified Google Business
+  // Profile. The g/ feature ID is the stable Maps place identifier.
+  googleReviewUrl: "https://search.google.com/local/writereview?placeid=g%2F11y20b8vpf&hl=en",
+  googleMapsCid: "14522065226974587989",
   facebookUrl: "https://www.facebook.com/ApexBytesHub/",
+  instagramUrl: "https://www.instagram.com/apexbytesza/",
   founder: "Theji Meje",
   // Self-updating copyright year (computed at build time).
   year: String(new Date().getFullYear()),

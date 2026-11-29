@@ -3,7 +3,7 @@
 
 import { Fragment, useEffect, useMemo, useState } from "react"
 import type { CSSProperties, FormEvent } from "react"
-import { PaperPlaneTilt, FileArrowUp, CheckCircle, DownloadSimple } from "@phosphor-icons/react"
+import { PaperPlaneTilt, CheckCircle, DownloadSimple } from "@phosphor-icons/react"
 import { Navbar } from "@/components/navbar"
 import { Footer } from "@/components/footer"
 import { BIZ, HUB_HEX_COLORS, HUB_ON_COLOR, waChatLink } from "@/lib/brand"
@@ -11,6 +11,7 @@ import { HUBS } from "@/lib/data"
 import { HUB_ORDER } from "@/components/quote-calculator/lib"
 import { ToolBackLink } from "@/components/tools/tool-back-link"
 import { ToolHelpAccordion } from "@/components/tools/tool-help-accordion"
+import { ErrorAlert } from "@/components/ui/error-alert"
 import { DatePicker, formatPickerValue, todayValue } from "./date-picker"
 import { SERVICE_OPTIONS, buildIntakeFields, displayFieldValue, visibleFields, type Field } from "./intake-fields"
 import { buildIntakePdf } from "./intake-pdf"
@@ -18,9 +19,9 @@ import { buildIntakePdf } from "./intake-pdf"
 const INTAKE_HELP = [
   { question: "Why do I choose a service first?", answer: "Choosing a service lets us show only the questions needed for that request, keeping the form shorter and easier to complete." },
   { question: "Which fields are required?", answer: "Required fields are marked with an asterisk. We will highlight anything missing or incorrect before you can review your request." },
-  { question: "Can I review the details before sending them?", answer: "Yes. After reviewing your request, you can download or share a fillable PDF, or send the details to ApexBytesHub on WhatsApp." },
+  { question: "Can I review the details before sending them?", answer: "Yes. After reviewing your request, you can download a fillable PDF or send the details to ApexBytesHub on WhatsApp." },
   { question: "My phone does not let me edit the PDF. Why?", answer: "Some built-in phone PDF viewers cannot edit form fields. Open the PDF in Adobe Acrobat Reader or Google Drive to edit it, or send your details on WhatsApp instead." },
-  { question: "Is my information sent automatically?", answer: "No. You choose whether to download, share, or send your completed details. The form does not send anything without your action." },
+  { question: "Is my information sent automatically?", answer: "No. You choose whether to download or send your completed details. The form does not send anything without your action." },
 ]
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
@@ -77,7 +78,7 @@ function InputField({ field, value, error, theme, onChange }: { field: Field; va
   const labelText = `${field.label}${field.required ? " *" : ""}`
   const validClass = value.trim() && !error ? "intake-control-valid" : ""
   const invalid = error ? true : undefined
-  const errorNode = error ? <p className="mt-1 text-xs font-medium text-red-600 dark:text-red-300" role="alert">{error}</p> : null
+  const errorNode = error ? <ErrorAlert variant="compact" className="mt-1">{error}</ErrorAlert> : null
   const helpNode = field.help ? <p className="intake-field-help">{field.help}</p> : null
   const controlBase = "intake-control w-full px-1 py-2 text-left text-sm text-foreground focus-visible:outline-none"
 
@@ -183,7 +184,7 @@ export function IntakeTool() {
   const [values, setValues] = useState<Record<string, string>>({})
   const [attempted, setAttempted] = useState(false)
   const [submitted, setSubmitted] = useState(false)
-  const [busy, setBusy] = useState<"download" | "share" | null>(null)
+  const [busy, setBusy] = useState<"download" | null>(null)
   const [notice, setNotice] = useState<Notice | null>(null)
   const [fallbackUrl, setFallbackUrl] = useState<string | null>(null)
 
@@ -288,41 +289,6 @@ export function IntakeTool() {
     }
   }
 
-  const sharePdf = async () => {
-    if (!selected || busy) return
-    setBusy("share")
-    setNotice(null)
-    try {
-      const { blob } = await makePdf()
-      const file = new File([blob], pdfName, { type: "application/pdf" })
-      let canShareFiles = false
-      try {
-        canShareFiles = typeof navigator.share === "function" && (typeof navigator.canShare !== "function" || navigator.canShare({ files: [file] }))
-      } catch {
-        // Some browsers expose canShare but reject file checks.
-      }
-      if (canShareFiles) {
-        try {
-          await navigator.share({ title: `${BIZ.name} service intake`, text: `Service intake for ${selected.label}`, files: [file] })
-          return
-        } catch (error) {
-          if (error instanceof DOMException && error.name === "AbortError") return
-          // Fall back to a download if the share sheet cannot be opened.
-        }
-      }
-      saveBlob(blob, pdfName)
-      setFallbackUrl(URL.createObjectURL(blob))
-      setNotice({ tone: "info", text: canShareFiles
-        ? "The share sheet could not open, so the PDF was downloaded instead."
-        : "Sharing files is not supported in this browser, so the PDF was downloaded instead." })
-    } catch (error) {
-      console.error(error)
-      setNotice({ tone: "error", text: "The PDF could not be shared. Please try “Download fillable PDF” or WhatsApp." })
-    } finally {
-      setBusy(null)
-    }
-  }
-
   const whatsappHref = selected
     ? waChatLink(
         selected.label,
@@ -410,14 +376,16 @@ export function IntakeTool() {
           )}
         </div>
 
-        {notice && (
-          <p className={`mx-auto mt-4 max-w-3xl text-sm font-medium ${notice.tone === "error" ? "text-red-600 dark:text-red-300" : "text-foreground"}`} role={notice.tone === "error" ? "alert" : "status"}>
+        {notice && (notice.tone === "error" ? (
+          <ErrorAlert className="mx-auto mt-4 max-w-3xl">{notice.text}</ErrorAlert>
+        ) : (
+          <p className="mx-auto mt-4 max-w-3xl text-sm font-medium text-foreground" role="status">
             {notice.text}{" "}
-            {notice.tone === "info" && fallbackUrl && (
+            {fallbackUrl && (
               <a href={fallbackUrl} target="_blank" rel="noopener noreferrer" className="font-semibold underline">Open PDF</a>
             )}
           </p>
-        )}
+        ))}
 
         {submitted && selected && (
           <section id="intake-review" className="abh-card mt-8 p-5 text-center md:p-8" aria-live="polite">
@@ -430,18 +398,14 @@ export function IntakeTool() {
                 </div>
               ))}
             </dl>
-            <div className="mt-7 grid grid-cols-[1.25fr_0.75fr_1fr] gap-2 sm:flex sm:flex-wrap sm:justify-center sm:gap-3">
-              <button type="button" data-no-lift onClick={() => void downloadPdf()} disabled={busy !== null} style={solidStyle} className={`${solidButton} min-h-14 flex-col gap-1 px-2 py-2 text-[0.7rem] leading-tight sm:min-h-11 sm:flex-row sm:gap-2 sm:px-4 sm:py-2.5 sm:text-sm`} aria-label="Download fillable PDF">
-                <DownloadSimple size={16} className="shrink-0 sm:size-[18px]" aria-hidden="true" />
-                <span className="text-center"><span className="sm:hidden">{busy === "download" ? "Preparing…" : "Download"}</span><span className="hidden sm:inline">{busy === "download" ? "Preparing PDF…" : "Download fillable PDF"}</span></span>
+            <div className="mt-7 grid grid-cols-2 items-stretch gap-2 sm:flex sm:flex-wrap sm:justify-center sm:gap-3">
+              <button type="button" data-no-lift onClick={() => void downloadPdf()} disabled={busy !== null} className="abh-site-cta inline-flex min-h-11 w-full min-w-0 items-center justify-center gap-1.5 px-2 py-2 text-center text-[0.78rem] font-medium leading-tight disabled:opacity-60 sm:w-auto sm:gap-2 sm:px-4 sm:py-2.5 sm:text-sm" aria-label="Download fillable PDF">
+                <DownloadSimple size={16} className="shrink-0 sm:size-[17px]" aria-hidden="true" />
+                <span className="text-center">{busy === "download" ? "Preparing…" : <><span className="sm:hidden">Download PDF</span><span className="hidden sm:inline">Download fillable PDF</span></>}</span>
               </button>
-              <button type="button" data-no-lift onClick={() => void sharePdf()} disabled={busy !== null} className="inline-flex min-h-14 min-w-0 flex-col items-center justify-center gap-1 rounded-full bg-muted px-2 py-2 text-[0.7rem] font-semibold leading-tight text-foreground disabled:opacity-60 sm:min-h-11 sm:flex-row sm:gap-2 sm:px-4 sm:py-2.5 sm:text-sm" aria-label="Share PDF">
-                <FileArrowUp size={16} className="shrink-0 sm:size-[18px]" aria-hidden="true" />
-                <span className="text-center"><span className="sm:hidden">{busy === "share" ? "Preparing…" : "Share"}</span><span className="hidden sm:inline">{busy === "share" ? "Preparing PDF…" : "Share PDF"}</span></span>
-              </button>
-              <a href={whatsappHref} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-14 min-w-0 flex-col items-center justify-center gap-1 rounded-full bg-[var(--brand-whatsapp)] px-2 py-2 text-[0.7rem] font-semibold leading-tight text-[var(--on-whatsapp)] sm:min-h-11 sm:flex-row sm:gap-2 sm:px-4 sm:py-2.5 sm:text-sm" aria-label="Send details on WhatsApp">
-                <PaperPlaneTilt size={16} className="shrink-0 sm:size-[18px]" aria-hidden="true" />
-                <span className="text-center"><span className="sm:hidden">WhatsApp</span><span className="hidden sm:inline">Send details on WhatsApp</span></span>
+              <a href={whatsappHref} target="_blank" rel="noopener noreferrer" className="abh-wa-btn inline-flex min-h-11 w-full min-w-0 items-center justify-center gap-1.5 px-2 py-2 text-center text-[0.78rem] font-medium leading-tight sm:w-auto sm:gap-2 sm:px-4 sm:py-2.5 sm:text-sm" aria-label="Send details to ApexBytesHub on WhatsApp">
+                <PaperPlaneTilt size={16} className="shrink-0 sm:size-[17px]" aria-hidden="true" />
+                <span className="text-center">Send to ApexBytesHub</span>
               </a>
             </div>
             <p className="mt-4 text-sm text-muted-foreground">The PDF has editable fields. If your phone viewer cannot edit them, open it in Adobe Acrobat Reader or Google Drive before sending it to ApexBytesHub.</p>
