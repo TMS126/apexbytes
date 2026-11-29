@@ -63,7 +63,7 @@ function FooterContent() {
                 const isActive = pathname === page.path || pathname.startsWith(`${page.path}/`)
 
                 return (
-                  <li key={page.path}>
+                  <li key={page.label}>
                     <Link
                       href={page.path}
                       aria-current={isActive ? "page" : undefined}
