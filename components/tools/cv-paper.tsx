@@ -267,9 +267,12 @@ function Traditional({ data }: { data: CvData }) {
       {details.length > 0 && (
         <Block centered>
           <SectionTitle centered>Personal details</SectionTitle>
-          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "4px 16px" }}>
+                    <div style={{ display: "grid", gridTemplateColumns: "1fr", gap: 8 }}>
             {details.map((row) => (
-              <div key={row.label}><span style={{ color: MUTED }}>{row.label}: </span><span style={{ fontWeight: 600 }}>{row.value}</span></div>
+              <div key={row.label}>
+                <div style={{ color: MUTED, fontSize: 9 }}>{row.label}</div>
+                <div style={{ fontWeight: 600 }}>{row.value}</div>
+              </div>
             ))}
           </div>
         </Block>
