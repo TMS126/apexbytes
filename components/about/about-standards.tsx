@@ -19,13 +19,11 @@ export function AboutStandards({ neutralColor }: { neutralColor: string }) {
           </div>
         </ScrollBounce>
 
-        <ul className="grid grid-cols-1 sm:grid-cols-3 gap-5" aria-label="Standards">
+        <ul className="grid grid-cols-1 gap-6 sm:grid-cols-3" aria-label="Standards">
           {ABOUT_STANDARDS.map((item, index) => {
             return (
               <ScrollBounce key={item.id} delay={index * 0.1}>
-                <li
-                  className="group abh-card abh-card-rule flex h-full flex-col rounded-[14px] p-6"
-                >
+                <li className="group flex h-full flex-col border-t border-border/70 pt-5">
                   <div
                     className="abh-icon-chip mb-5 flex h-11 w-11 shrink-0 items-center justify-center bg-background text-muted-foreground transition-colors group-hover:text-[var(--about-accent)]"
                     style={{ ["--about-accent" as string]: neutralColor }}

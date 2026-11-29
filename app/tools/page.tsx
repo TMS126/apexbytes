@@ -6,6 +6,7 @@ import { Navbar } from "@/components/navbar"
 import { Footer } from "@/components/footer"
 import { BIZ, WA } from "@/lib/brand"
 import { CtaBar } from "@/components/strip-section"
+import { EditorialScrollCue } from "@/components/editorial-scroll-cue"
 import { ScrollBounce } from "@/components/scroll-bounce"
 import { pageMetadata } from "@/lib/seo"
 
@@ -36,6 +37,7 @@ export default function ToolsPage() {
             Free, browser-based tools from {BIZ.name} — no sign-up, nothing leaves your device unless you choose to send it.
           </p>
           <div className="abh-divider mx-auto" />
+          <EditorialScrollCue />
         </div>
       </section>
 

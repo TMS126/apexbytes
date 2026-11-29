@@ -2,6 +2,7 @@ import Link from "next/link"
 import { notFound } from "next/navigation"
 import { Footer } from "@/components/footer"
 import { Navbar } from "@/components/navbar"
+import { BackPill } from "@/components/back-pill"
 import { ProjectActionsMenu } from "@/components/gallery/project-actions-menu"
 import { ProjectPageMedia } from "@/components/gallery/project-page-media"
 import { PROJECTS } from "@/lib/data"
@@ -44,9 +45,7 @@ export default async function ProjectPage({ params }: Props) {
         <section className="gallery-case-hero" aria-labelledby="project-title">
           <div className="gallery-case-container">
             <div className="gallery-case-topbar">
-              <Link href="/gallery" className="gallery-case-back">
-                <span aria-hidden="true">←</span> All projects
-              </Link>
+              <BackPill href="/gallery" label="All projects" ariaLabel="Back to all gallery projects" />
               <ProjectActionsMenu
                 projectId={project.id}
                 title={project.title}

@@ -222,6 +222,12 @@ export function PageNoticeBell({ page, className }: { page: NoticePage; classNam
     }
   }
 
+  const dismissAll = () => {
+    setDismissedIds(new Set(notices.map((notice) => notice.id)))
+    setOpen(false)
+    setUnread(false)
+  }
+
   const toggle = () => {
     const nextOpen = !open
     setOpen(nextOpen)
@@ -269,9 +275,19 @@ export function PageNoticeBell({ page, className }: { page: NoticePage; classNam
               className="fixed right-3 top-[calc(var(--nav-h,74px)+4.1rem)] z-[9999] max-h-[calc(100dvh-var(--nav-h,74px)-5.5rem)] w-[min(26rem,calc(100vw-1.5rem))] overflow-y-auto overscroll-contain rounded-[14px] border border-border/80 bg-background p-4 shadow-xl outline-none md:right-5"
             >
               <div className="mb-4 flex items-start justify-between gap-3">
-                <div>
+                <div className="min-w-0 flex-1">
                   <h2 id={titleId} className="text-lg font-semibold text-foreground">{PAGE_LABEL[page]} notices</h2>
-                  <p className="mt-0.5 text-base text-muted-foreground">{visibleNotices.length} update{visibleNotices.length === 1 ? "" : "s"} remaining</p>
+                  <div className="mt-0.5 flex items-center justify-between gap-3">
+                    <p className="text-base text-muted-foreground">{visibleNotices.length} update{visibleNotices.length === 1 ? "" : "s"} remaining</p>
+                    <button
+                      type="button"
+                      onClick={dismissAll}
+                      aria-label="Dismiss all notifications"
+                      className="shrink-0 text-sm font-medium text-foreground underline underline-offset-4 transition-colors hover:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                    >
+                      Dismiss all
+                    </button>
+                  </div>
                 </div>
                 <button
                   type="button"
