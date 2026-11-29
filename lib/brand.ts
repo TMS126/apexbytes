@@ -274,15 +274,14 @@ export const BIZ = {
   whatsappPhone: "075 333 8260",
   whatsappPhoneE164: "+27753338260",
   email: "apexbytesza@gmail.com",
-  address: "5878 Mpumalanga Section, Kgotsong, Bothaville",
+  address: "Mpumalanga Section, Kgotsong, Bothaville",
   addressFull: "5878 Mpumalanga Section, Kgotsong, Bothaville, Free State, 9660",
   lat: -27.3790123,
   lng: 26.6599691,
   mapsUrl: "https://maps.app.goo.gl/v25Le9SfmCBfTh616?g_st=ac",
   // Direct "write a review" destination for the verified Google Business
   // Profile. The g/ feature ID is the stable Maps place identifier.
-  googleReviewUrl: "https://search.google.com/local/writereview?placeid=g%2F11y20b8vpf&hl=en",
-  googleMapsCid: "14522065226974587989",
+  googleReviewUrl: "https://g.page/r/CVVs3_phvYjJEAE/review",
   facebookUrl: "https://www.facebook.com/ApexBytesHub/",
   instagramUrl: "https://www.instagram.com/apexbytesza/",
   founder: "Theji Meje",
