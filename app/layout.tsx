@@ -14,6 +14,8 @@ import { SiteScrollDownCue } from '@/components/site-scroll-down-cue'
 import { headers } from 'next/headers'
 import './globals.css'
 import './no-borders.css'
+import './pills.css'
+import './gallery-case.css'
 
 // The middleware generates a per-request CSP nonce and forwards it to Next.js.
 // Request-time rendering is required so inline bootstrap/flight scripts receive that nonce.
@@ -87,7 +89,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
         <ThemeProvider nonce={nonce} attribute="class" defaultTheme="light" enableSystem disableTransitionOnChange={false}>
           <InstanceGuardProvider><div id="site-shell">{children}</div></InstanceGuardProvider>
           <SiteScrollDownCue />
-          <div className="pointer-events-none fixed right-3 z-[9992] md:right-5" style={{ bottom: "calc(env(safe-area-inset-bottom, 0px) + 14rem)" }}>
+          <div className="abh-floating-search pointer-events-none fixed right-3 z-[9992] md:right-5" style={{ bottom: "calc(env(safe-area-inset-bottom, 0px) + 14rem)" }}>
             <FloatingSearchWidget />
           </div>
           {/* WhatsApp FAB intentionally disabled until we bring it back. */}

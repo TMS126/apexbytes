@@ -38,7 +38,7 @@
    ============================================================ */
 @layer base {
   /* 1. No borders anywhere. Only exceptions: loading spinner and explicit UI rules. */
-  :root:root:root *:not(.animate-spin):not([data-hover-border]):not(input):not(textarea):not(select):not([role="combobox"]),
+  :root:root:root *:not(.animate-spin):not([data-hover-border]):not(input):not(textarea):not(select):not([role="combobox"]):not(button[class*="rounded-full"]):not(a[class*="rounded-full"]):not([role="button"][class*="rounded-full"]):not([data-pill]):not(.gallery-case-cta):not(.gallery-case-menu-btn):not(.gallery-case-arrow):not(.gallery-case-frame):not(:is(.abh-site-cta, .abh-btn-primary, .abh-btn-cta, .abh-line-cta, .abh-wa-btn, .abh-navbar-quote-cta, .abh-service-request-cta, .abh-map-action, .abh-pill-action, .cv-secondary-button, .abh-identity-btn, .abh-mission-cta)),
   :root:root:root *:not(.animate-spin):not([data-hover-border])::before,
   :root:root:root *:not(.animate-spin):not([data-hover-border])::after {
     border: 0 none transparent !important;
@@ -68,9 +68,8 @@
     box-shadow: 0 2px 0 -1px var(--line-rule) !important;
   }
 
-  :root:root:root :where(span, div, button, a):not(.abh-service-request-cta):not(.abh-bulk-label):not(.abh-close-chip):not(.abh-fixed-scroll-cue):not([aria-label^="Close"]):has(> svg:only-child) {
+  :root:root:root :where(span, div, button, a):not(.abh-service-request-cta):not(.abh-bulk-label):not(.abh-close-chip):not(.abh-fixed-scroll-cue):not(.gallery-case-menu-btn):not(.gallery-case-arrow):not(.gallery-case-dot):not([data-pill]):not(button[class*="rounded-full"]):not(a[class*="rounded-full"]):not([aria-label^="Close"]):not(:is(.abh-site-cta, .abh-btn-primary, .abh-btn-cta, .abh-line-cta, .abh-wa-btn, .abh-navbar-quote-cta, .abh-map-action, .abh-pill-action, .cv-secondary-button, .abh-identity-btn, .abh-mission-cta)):has(> svg:only-child) {
     border: 0 !important;
-    border-radius: 0 !important;
     background: transparent !important;
     box-shadow: none !important;
   }

@@ -333,7 +333,7 @@ export function IntakeTool() {
       )
     : "#"
 
-  const solidButton = "inline-flex min-h-11 min-w-0 items-center justify-center gap-2 py-2.5 text-sm font-semibold disabled:opacity-60"
+  const solidButton = "inline-flex min-h-11 min-w-0 items-center justify-center gap-2 rounded-full py-2.5 text-sm font-semibold disabled:opacity-60"
   const solidStyle: CSSProperties = { backgroundColor: theme.accent, color: theme.onAccent }
 
   return (
@@ -435,11 +435,11 @@ export function IntakeTool() {
                 <DownloadSimple size={16} className="shrink-0 sm:size-[18px]" aria-hidden="true" />
                 <span className="text-center"><span className="sm:hidden">{busy === "download" ? "Preparing…" : "Download"}</span><span className="hidden sm:inline">{busy === "download" ? "Preparing PDF…" : "Download fillable PDF"}</span></span>
               </button>
-              <button type="button" data-no-lift onClick={() => void sharePdf()} disabled={busy !== null} className="inline-flex min-h-14 min-w-0 flex-col items-center justify-center gap-1 rounded-[14px] bg-muted px-2 py-2 text-[0.7rem] font-semibold leading-tight text-foreground disabled:opacity-60 sm:min-h-11 sm:flex-row sm:gap-2 sm:px-4 sm:py-2.5 sm:text-sm" aria-label="Share PDF">
+              <button type="button" data-no-lift onClick={() => void sharePdf()} disabled={busy !== null} className="inline-flex min-h-14 min-w-0 flex-col items-center justify-center gap-1 rounded-full bg-muted px-2 py-2 text-[0.7rem] font-semibold leading-tight text-foreground disabled:opacity-60 sm:min-h-11 sm:flex-row sm:gap-2 sm:px-4 sm:py-2.5 sm:text-sm" aria-label="Share PDF">
                 <FileArrowUp size={16} className="shrink-0 sm:size-[18px]" aria-hidden="true" />
                 <span className="text-center"><span className="sm:hidden">{busy === "share" ? "Preparing…" : "Share"}</span><span className="hidden sm:inline">{busy === "share" ? "Preparing PDF…" : "Share PDF"}</span></span>
               </button>
-              <a href={whatsappHref} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-14 min-w-0 flex-col items-center justify-center gap-1 rounded-[14px] bg-[var(--brand-whatsapp)] px-2 py-2 text-[0.7rem] font-semibold leading-tight text-[var(--on-whatsapp)] sm:min-h-11 sm:flex-row sm:gap-2 sm:px-4 sm:py-2.5 sm:text-sm" aria-label="Send details on WhatsApp">
+              <a href={whatsappHref} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-14 min-w-0 flex-col items-center justify-center gap-1 rounded-full bg-[var(--brand-whatsapp)] px-2 py-2 text-[0.7rem] font-semibold leading-tight text-[var(--on-whatsapp)] sm:min-h-11 sm:flex-row sm:gap-2 sm:px-4 sm:py-2.5 sm:text-sm" aria-label="Send details on WhatsApp">
                 <PaperPlaneTilt size={16} className="shrink-0 sm:size-[18px]" aria-hidden="true" />
                 <span className="text-center"><span className="sm:hidden">WhatsApp</span><span className="hidden sm:inline">Send details on WhatsApp</span></span>
               </a>

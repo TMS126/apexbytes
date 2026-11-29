@@ -83,7 +83,7 @@ function useFieldError(id: string) {
   return attempted ? errors[id] : undefined
 }
 
-const PRIMARY_BUTTON = "min-h-12 flex-1 rounded-[14px] px-5 font-semibold disabled:opacity-45"
+const PRIMARY_BUTTON = "min-h-12 flex-1 rounded-full px-5 font-semibold disabled:opacity-45"
 const PRIMARY_STYLE = { backgroundColor: "var(--brand-orange)", color: "var(--on-brand-orange)" }
 
 function ErrorText({ error }: { error?: string }) {
@@ -777,7 +777,7 @@ export function CvTool() {
                           {data.referees.map((item, index) => (
                             <RefereeEditor key={item.id} item={item} index={index} onChange={(patch) => updateReferee(item.id, patch)} onRemove={() => set("referees", data.referees.filter((entry) => entry.id !== item.id))} />
                           ))}
-                          <button type="button" onClick={() => set("referees", [...data.referees, newReferee(takeId())])} className="flex w-full items-center justify-center gap-2 rounded-[14px] border border-dashed border-[var(--brand-orange)] py-3 text-sm font-semibold text-[var(--brand-orange)]">
+                          <button type="button" onClick={() => set("referees", [...data.referees, newReferee(takeId())])} className="flex w-full items-center justify-center gap-2 rounded-full border border-dashed border-[var(--brand-orange)] py-3 text-sm font-semibold text-[var(--brand-orange)]">
                             <Plus size={16} weight="bold" aria-hidden="true" />
                             <span>Add a referee</span>
                           </button>
@@ -797,7 +797,7 @@ export function CvTool() {
               <div className="mt-5 flex gap-3">
                 <button type="button" onClick={back} disabled={stepIndex === 0} className={`${PRIMARY_BUTTON} cv-secondary-button`}><span>Back</span></button>
                 {step === "preview" ? (
-                  <a href={whatsappHref} target="_blank" rel="noopener noreferrer" style={PRIMARY_STYLE} className="inline-flex min-h-12 flex-1 items-center justify-center gap-2 rounded-[14px] px-5 font-semibold">
+                  <a href={whatsappHref} target="_blank" rel="noopener noreferrer" style={PRIMARY_STYLE} className="inline-flex min-h-12 flex-1 items-center justify-center gap-2 rounded-full px-5 font-semibold">
                     <WhatsappLogo size={18} aria-hidden="true" />
                     <span>Send to ApexBytesHub</span>
                   </a>

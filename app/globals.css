@@ -249,7 +249,7 @@ textarea::placeholder { color: var(--muted-foreground); opacity: 1; }
 
 img, video, svg, canvas { max-width: 100%; display: block; }
 input, button, textarea, select { font: inherit; max-width: 100%; }
-  button, [role="button"] { border: 0 !important; border-radius: 14px; }
+  button, [role="button"] { border: 0 !important; }
   .abh-pill-action { border-radius: 9999px !important; }
   .abh-circle-button { border: 1px solid var(--border) !important; border-radius: 9999px !important; }
 
@@ -936,18 +936,18 @@ button, a, [role="button"] {
   -webkit-tap-highlight-color: transparent;
 }
 
-:root:root .abh-close-chip:not(.abh-maintenance-close-chip),
-:root:root button[aria-label^="Close"]:not(.abh-maintenance-close-chip):not(.abh-close-backdrop) {
+:root:root .abh-close-chip,
+:root:root button[aria-label^="Close"]:not(.abh-close-backdrop) {
   border: 0 !important;
   border-radius: 9999px !important;
   background: rgba(127, 127, 127, 0.2) !important;
   box-shadow: none !important;
   transition: background-color 140ms ease, color 140ms ease, transform 140ms ease;
 }
-:root:root .abh-close-chip:not(.abh-maintenance-close-chip):hover,
-:root:root .abh-close-chip:not(.abh-maintenance-close-chip):focus-visible,
-:root:root button[aria-label^="Close"]:not(.abh-maintenance-close-chip):not(.abh-close-backdrop):hover,
-:root:root button[aria-label^="Close"]:not(.abh-maintenance-close-chip):not(.abh-close-backdrop):focus-visible {
+:root:root .abh-close-chip:hover,
+:root:root .abh-close-chip:focus-visible,
+:root:root button[aria-label^="Close"]:not(.abh-close-backdrop):hover,
+:root:root button[aria-label^="Close"]:not(.abh-close-backdrop):focus-visible {
   color: #fff !important;
   background: #dc2626 !important;
   border-radius: 9999px !important;
@@ -1122,7 +1122,7 @@ button, a, [role="button"] {
 
   .abh-scroll-cue {
     border: 0 !important;
-    border-radius: 0 !important;
+    border-radius: 9999px !important;
     background: transparent !important;
     box-shadow: none !important;
   }
@@ -1543,10 +1543,10 @@ button, a, [role="button"] {
 .abh-chip-strip::-webkit-scrollbar-thumb { background: color-mix(in srgb, var(--foreground) 28%, transparent); border-radius: 9999px; }
 .abh-chip-strip::-webkit-scrollbar-thumb:hover { background: var(--line-rule); }
 
-/* Every button starts as a restrained 14px control; interaction styles may
-   deliberately turn it into a pill when the control is hovered or pressed. */
-button:not(.abh-site-cta):not(:hover):not(:focus-visible):not(:active),
-[role="button"]:not(.abh-site-cta):not(:hover):not(:focus-visible):not(:active) {
+/* Non-pill controls keep the 14px container radius. Anything explicitly
+   rounded-full (or a known pill action) keeps its capsule shape. */
+button:not(.abh-site-cta):not([class*="rounded-full"]):not([data-pill]):not(.gallery-case-menu-btn):not(.gallery-case-arrow):not(.gallery-case-cta):not(:has(img)),
+[role="button"]:not(.abh-site-cta):not([class*="rounded-full"]):not([data-pill]):not(.gallery-case-menu-btn):not(.gallery-case-arrow):not(.gallery-case-cta):not(:has(img)) {
   border-radius: 14px !important;
 }
 
@@ -1728,7 +1728,6 @@ button:not(.abh-site-cta),
 .abh-line-cta,
 .abh-wa-btn {
   border: 0 !important;
-  border-radius: var(--ui-radius-sm) !important;
   transition: box-shadow 180ms ease, background-color 180ms ease, color 180ms ease;
 }
 button:active:not(:disabled),

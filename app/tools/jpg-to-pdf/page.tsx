@@ -291,10 +291,8 @@ accept={ACCEPT_ATTRIBUTE}
                     onClick={t.requestConvert}
                     disabled={t.isConverting || t.selectedCount === 0}
                     aria-busy={t.isConverting}
-                    className="inline-flex items-center justify-center gap-2 rounded-[14px] font-semibold py-3.5 px-12 text-white transition-all active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed"
-                    style={{ 
-                      backgroundColor: accentColor,
-                    }}
+                    data-pill
+                    className="inline-flex items-center justify-center gap-2 rounded-full font-semibold py-3.5 px-12 text-white transition-all active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed"
                   >
                     <Download size={20} weight="bold" />
                     <span className="abh-action-underline">{t.isConverting ? `Converting… ${t.progress}%` : "Download PDF"}</span>
