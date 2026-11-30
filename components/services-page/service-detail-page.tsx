@@ -1,23 +1,25 @@
 "use client"
 
-import { useState } from "react"
 import Link from "next/link"
-import { ArrowLeft, ArrowUpRight, Clock } from "@phosphor-icons/react"
+import { ArrowLeft, ArrowUpRight, ClipboardText, Clock, ReadCvLogo, Star } from "@phosphor-icons/react"
 import { useTheme } from "next-themes"
 import { HUB_COLORS, HubKey } from "@/lib/brand"
 import { HUBS, sortItemsByPrice } from "@/lib/data"
 import { cn } from "@/lib/utils"
+import { usePersistentDialog } from "@/hooks/use-persistent-dialog"
+import { ReviewModal } from "@/components/review-modal"
 import { HubIcon } from "./shared"
 import { getTurnaround, serviceRouteFor, hubRouteFor, HUB_ORDER, type SelectedService } from "./lib"
 import { ServiceDetailModal } from "./service-detail-modal"
 
 export function ServiceDetailPage({ service }: { service: SelectedService }) {
-  const [requestOpen, setRequestOpen] = useState(false)
+  const [requestOpen, setRequestOpen] = usePersistentDialog(`service-request:${service.hubId}:${service.sectionTitle}:${service.name}`)
   const { resolvedTheme } = useTheme()
   const hub = HUBS[service.hubId]
   const colors = HUB_COLORS[service.hubId as HubKey]
   const accent = resolvedTheme === "dark" ? colors.accentDark : colors.accentLight
   const turnaround = service.turnaround ?? getTurnaround(service.sectionTitle, service.name)
+  const intakeHref = `/tools/intake-form?service=${encodeURIComponent(`${service.hubId}|${service.sectionTitle}|${service.name}`)}`
   const relatedServices = sortItemsByPrice(
     hub.sections.find((section) => section.title === service.sectionTitle)?.items.filter((item) => item.name !== service.name) ?? [],
   )
@@ -50,6 +52,16 @@ export function ServiceDetailPage({ service }: { service: SelectedService }) {
           Request this service
           <ArrowUpRight size={16} aria-hidden="true" />
         </button>
+        <Link
+          href={intakeHref}
+          className="abh-site-cta-secondary inline-flex min-h-11 items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+        >
+          <ClipboardText size={16} aria-hidden="true" />
+          Start intake form
+        </Link>
+        <p className="w-full text-center text-xs text-muted-foreground">
+          The intake form is already set to {service.name}.
+        </p>
       </div>
 
       <div id="service-details" className="mx-auto grid max-w-[1080px] scroll-mt-24 gap-5 px-4 md:grid-cols-2 md:px-8">
@@ -80,6 +92,49 @@ export function ServiceDetailPage({ service }: { service: SelectedService }) {
           ) : null}
         </section>
       </div>
+
+      {service.sectionTitle === "CV Services" && (
+        <section className="mx-auto mt-6 max-w-[1080px] px-4 md:px-8" aria-labelledby="cv-writer-heading">
+          <div className="flex flex-col gap-4 rounded-[14px] border border-border bg-card p-5 sm:flex-row sm:items-center sm:justify-between md:p-6">
+            <div className="flex items-start gap-3">
+              <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-background text-muted-foreground" aria-hidden="true">
+                <ReadCvLogo size={20} />
+              </span>
+              <div>
+                <p className="abh-eyebrow">Free self-service option</p>
+                <h2 id="cv-writer-heading" className="mt-1 font-heading text-xl font-medium tracking-tight text-foreground">Write your CV online</h2>
+                <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
+                  Build a clean CV with the CV Writer, then bring it in if you want a final check before sending it out.
+                </p>
+              </div>
+            </div>
+            <Link href="/tools/cv-writing" className="abh-site-cta-secondary inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold">
+              Open CV Writer
+              <ArrowUpRight size={15} aria-hidden="true" />
+            </Link>
+          </div>
+        </section>
+      )}
+
+      <section className="mx-auto mt-8 max-w-[1080px] border-t border-[var(--line-rule)] px-4 pt-6 md:px-8" aria-labelledby="service-review-heading">
+        <div className="flex flex-col items-start justify-between gap-3 sm:flex-row sm:items-center">
+          <div>
+            <p className="abh-eyebrow">Your experience</p>
+            <h2 id="service-review-heading" className="mt-1 font-heading text-xl font-medium tracking-tight text-foreground">
+              Already used this service?
+            </h2>
+            <p className="mt-1 text-sm text-muted-foreground">Help the next client know what to expect.</p>
+          </div>
+          <ReviewModal
+            trigger={(
+              <button type="button" className="abh-site-cta-secondary inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold">
+                <Star size={16} weight="fill" aria-hidden="true" />
+                Leave a review
+              </button>
+            )}
+          />
+        </div>
+      </section>
 
       {relatedServices.length > 0 && (
         <section className="mx-auto mt-10 max-w-[1080px] border-t border-[var(--line-rule)] px-4 pt-7 md:px-8" aria-labelledby="related-services-heading">

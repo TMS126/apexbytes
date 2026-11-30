@@ -6,6 +6,7 @@ import Image from "next/image"
 import { X, Sparkle } from "@phosphor-icons/react"
 import { BRAND } from "@/lib/brand"
 import { useFocusTrap } from "@/components/services-page/shared"
+import { usePersistentDialog } from "@/hooks/use-persistent-dialog"
 
 interface TheNakedTradersZARevealProps {
   accentColor?: string
@@ -16,8 +17,11 @@ export function TheNakedTradersZAReveal({
   accentColor = BRAND.blue,
   accentOrange = BRAND.orangeDark,
 }: TheNakedTradersZARevealProps) {
-  const [modalOpen, setModalOpen] = useState(false)
+  const [modalOpen, setModalOpen] = usePersistentDialog("naked-traderz")
   const [animateIn, setAnimateIn] = useState(false)
+  const [thumbnailHovered, setThumbnailHovered] = useState(false)
+  const [thumbnailPinned, setThumbnailPinned] = useState(false)
+  const thumbnailOpen = thumbnailHovered || thumbnailPinned
 
   const triggerRef = useRef<HTMLButtonElement>(null)
   const closeBtnRef = useRef<HTMLButtonElement>(null)
@@ -26,17 +30,13 @@ export function TheNakedTradersZAReveal({
 
   const openModal = useCallback(() => {
     setModalOpen(true)
-    window.history.pushState({ nakedTraderzModal: true }, "")
-  }, [])
+  }, [setModalOpen])
 
-  const closeModal = useCallback((viaPopState = false) => {
+  const closeModal = useCallback(() => {
     setAnimateIn(false)
     setModalOpen(false)
     triggerRef.current?.focus({ preventScroll: true })
-    if (!viaPopState && window.history.state?.nakedTraderzModal) {
-      window.history.back()
-    }
-  }, [])
+  }, [setModalOpen])
 
   useEffect(() => {
     if (!modalOpen) return
@@ -49,41 +49,95 @@ export function TheNakedTradersZAReveal({
     function handleKey(e: KeyboardEvent) {
       if (e.key === "Escape") closeModal()
     }
-    function handlePopState() {
-      closeModal(true)
-    }
     document.addEventListener("keydown", handleKey)
-    window.addEventListener("popstate", handlePopState)
     document.body.style.overflow = "hidden"
     closeBtnRef.current?.focus()
     return () => {
       document.removeEventListener("keydown", handleKey)
-      window.removeEventListener("popstate", handlePopState)
       document.body.style.overflow = ""
     }
   }, [modalOpen, closeModal])
 
   return (
-    <span className="relative inline-block">
+    <span
+      className="relative inline-block"
+      onMouseEnter={() => setThumbnailHovered(true)}
+      onMouseLeave={() => setThumbnailHovered(false)}
+      onFocus={() => setThumbnailHovered(true)}
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setThumbnailHovered(false)
+      }}
+    >
       <button
         ref={triggerRef}
         type="button"
-        onClick={openModal}
-        aria-haspopup="dialog"
-        aria-expanded={modalOpen}
-        aria-label="The Naked Traders ZA — view the original logo"
+        onClick={() => {
+          if (thumbnailPinned) {
+            setThumbnailPinned(false)
+            setThumbnailHovered(false)
+          } else {
+            setThumbnailPinned(true)
+          }
+        }}
+        aria-expanded={thumbnailOpen}
+        aria-controls="nt-thumb-preview"
+        aria-label="The Naked Traders ZA — show the original logo thumbnail"
         className="underline decoration-dotted decoration-1 underline-offset-2 font-medium outline-none rounded-sm focus-visible:ring-2"
         style={{ color: "var(--link-foreground)", textDecorationColor: "var(--link-foreground)" }}
       >
         The Naked Traders ZA
       </button>
 
+      {thumbnailOpen && (
+        <span
+          id="nt-thumb-preview"
+          className="absolute left-1/2 top-full z-[70] mt-2 block w-[min(15rem,calc(100vw-2rem))] -translate-x-1/2 rounded-[14px] border border-border bg-background p-2 text-left shadow-xl"
+        >
+          <span className="relative block aspect-square overflow-hidden rounded-[10px] bg-black">
+            <Image
+              src="/nto.webp"
+              alt="The Naked Traders ZA original logo thumbnail"
+              fill
+              sizes="240px"
+              className="object-contain p-3"
+            />
+          </span>
+          <span className="mt-2 flex items-center justify-between gap-2 px-1 pb-1">
+            <span className="min-w-0">
+              <span className="block truncate text-xs font-semibold text-foreground">Original logo</span>
+              <span className="block text-[0.68rem] text-muted-foreground">1st ever design</span>
+            </span>
+            <span className="flex shrink-0 items-center gap-1">
+              <button
+                type="button"
+                onClick={openModal}
+                aria-haspopup="dialog"
+                className="rounded-full px-2.5 py-1.5 text-[0.7rem] font-semibold text-foreground transition-colors hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2"
+              >
+                View full
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setThumbnailPinned(false)
+                  setThumbnailHovered(false)
+                }}
+                aria-label="Close logo thumbnail"
+                className="abh-close-chip flex size-7 items-center justify-center rounded-full"
+              >
+                <X size={12} weight="bold" aria-hidden="true" />
+              </button>
+            </span>
+          </span>
+        </span>
+      )}
+
       {modalOpen && (
         <div role="dialog" aria-modal="true" aria-labelledby="nt-modal-title" className="fixed inset-0 z-[10000] flex items-center justify-center p-4">
           <div
             className="absolute inset-0 bg-black/20 transition-opacity duration-500 ease-out"
             style={{ opacity: animateIn ? 1 : 0 }}
-            onClick={() => closeModal()}
+            onClick={closeModal}
             aria-hidden="true"
           />
           <div
@@ -97,13 +151,13 @@ export function TheNakedTradersZAReveal({
           >
             <div className="mb-3 flex items-center justify-end">
               <button
-              ref={closeBtnRef}
-              type="button"
-              onClick={() => closeModal()}
-              aria-label="Close logo preview"
-              className="flex size-9 items-center justify-center rounded-full bg-muted text-muted-foreground transition-colors hover:bg-muted/80 hover:text-foreground outline-none focus-visible:ring-2"
-              style={{ ["--tw-ring-color" as string]: accentColor }}
-            >
+                ref={closeBtnRef}
+                type="button"
+                onClick={closeModal}
+                aria-label="Close logo preview"
+                className="abh-close-chip flex size-9 items-center justify-center rounded-full bg-muted text-muted-foreground transition-colors hover:bg-muted/80 hover:text-foreground outline-none focus-visible:ring-2"
+                style={{ ["--tw-ring-color" as string]: accentColor }}
+              >
                 <X size={16} weight="regular" aria-hidden="true" />
               </button>
             </div>
@@ -124,4 +178,4 @@ export function TheNakedTradersZAReveal({
       )}
     </span>
   )
-} 
+}

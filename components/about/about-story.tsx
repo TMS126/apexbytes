@@ -42,8 +42,8 @@ export function AboutStory({
         {/* Card minimization: kept — a media unit (photo + caption) that
             needs a solid surface against the image, not a plain info box. */}
         <ScrollBounce delay={0.18}>
-          <div className="max-w-[720px] mx-auto mb-14 overflow-hidden rounded-[14px]">
-            <div className="relative aspect-[16/9]">
+          <div className="relative max-w-[720px] mx-auto mb-14 rounded-[14px]">
+            <div className="relative aspect-[16/9] overflow-hidden rounded-t-[14px]">
               <Image
                 src="/storefront.webp"
                 alt={`${BIZ.name} storefront in Kgotsong, Bothaville`}
@@ -57,7 +57,7 @@ export function AboutStory({
                 aria-hidden="true"
               />
             </div>
-            <div className="bg-card px-6 py-3 sm:px-7 sm:py-8 md:p-8 -mt-px">
+            <div className="bg-card px-6 py-3 sm:px-7 sm:py-8 md:p-8 -mt-px rounded-b-[14px]">
               <h3 className="abh-card-heading text-xl mb-3">How It Started</h3>
               <p className="abh-body text-base leading-relaxed">
                 There was no ApexBytesHub yet — just a phone, WhatsApp, and a status update. A friend spotted a
@@ -81,10 +81,9 @@ export function AboutStory({
         </ScrollBounce>
 
         <div className="grid md:grid-cols-2 gap-8 md:gap-12 items-stretch">
-          {/* Card minimization: kept — repeated value siblings. */}
-          <ul className="flex flex-col gap-4 h-full" aria-label="Our values">
+          <ul className="flex h-full flex-col divide-y divide-border/60" aria-label="Our values">
             {ABOUT_VALUES.map((item, index) => (
-              <li key={index} className="group abh-card abh-card-rule flex min-w-0 flex-1 flex-row items-center gap-4 p-5 text-left">
+              <li key={index} className="group flex min-w-0 flex-1 flex-row items-center gap-4 py-5 text-left first:pt-0 last:pb-0">
                 <div className="abh-icon-chip flex h-10 w-10 shrink-0 items-center justify-center bg-background text-muted-foreground transition-colors group-hover:text-[var(--about-accent)]" style={{ ["--about-accent" as string]: blueColor }} aria-hidden="true">
                   {renderIcon(item.iconName, "w-7 h-7")}
                 </div>

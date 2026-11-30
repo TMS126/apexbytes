@@ -42,22 +42,6 @@
   margin-bottom: 2rem;
 }
 
-.gallery-case-back {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  color: var(--muted-foreground);
-  font-size: 0.82rem;
-  font-weight: 500;
-  text-decoration: none;
-  transition: color 160ms ease;
-}
-
-.gallery-case-back:hover,
-.gallery-case-back:focus-visible {
-  color: var(--hub-accent, var(--brand-blue));
-}
-
 .gallery-case-actions {
   position: relative;
   flex: none;
@@ -269,6 +253,7 @@
   min-height: 2.65rem;
   align-items: center;
   justify-content: center;
+  gap: 0.45rem;
   margin-top: 0.2rem;
   padding: 0.7rem 1.1rem !important;
   border-radius: 9999px !important;
@@ -282,6 +267,21 @@
 .gallery-case-cta:hover,
 .gallery-case-cta:focus-visible {
   transform: none;
+}
+
+.gallery-case-review {
+  display: grid;
+  gap: 0.55rem;
+  margin-top: 0.35rem;
+  justify-items: center;
+  text-align: center;
+}
+
+.gallery-case-review p {
+  margin: 0;
+  color: var(--muted-foreground);
+  font-size: 0.82rem;
+  line-height: 1.5;
 }
 
 /* --------------------------------------------------------------------------
@@ -418,6 +418,10 @@
     width: auto;
     align-self: start;
     justify-self: start;
+  }
+
+  .gallery-case-review .gallery-case-cta {
+    justify-self: center;
   }
 }
 

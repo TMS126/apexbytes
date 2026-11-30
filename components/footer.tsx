@@ -4,7 +4,7 @@ import { usePathname } from "next/navigation"
 import { useTheme } from "next-themes"
 import Image from "next/image"
 import Link from "next/link"
-import { WhatsappLogo, EnvelopeSimple, FacebookLogo, Phone } from "@phosphor-icons/react"
+import { WhatsappLogo, EnvelopeSimple, FacebookLogo, Phone, Star } from "@phosphor-icons/react"
 import { BIZ, WA, FOOTER_NAV } from "@/lib/brand"
 import { ScrollBounce } from "@/components/scroll-bounce"
 import { FaqAccordion } from "@/components/footer/faq-accordion"
@@ -49,6 +49,15 @@ function FooterContent() {
             <p className="text-base leading-relaxed text-zinc-600 dark:text-muted-foreground max-w-xs">
 {BIZ.hubCount} hubs and {BIZ.serviceCount} services, all in one friendly place.
             </p>
+            <a
+              href={BIZ.googleReviewUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex w-fit items-center gap-2 text-sm font-medium text-zinc-600 transition-colors hover:text-brand-blue dark:text-zinc-300"
+            >
+              <Star size={15} weight="fill" className="text-[var(--brand-orange)]" aria-hidden="true" />
+              Leave a Google review
+            </a>
           </div>
 
           <nav aria-label="Footer navigation">
