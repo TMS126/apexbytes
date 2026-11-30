@@ -199,6 +199,16 @@ export function IntakeTool() {
     }
   }, [fallbackUrl])
 
+  useEffect(() => {
+    const frame = requestAnimationFrame(() => {
+      const requested = new URLSearchParams(window.location.search).get("service")
+      if (!requested) return
+      if (!SERVICE_OPTIONS.some((option) => option.value === requested)) return
+      setValues({ service: requested })
+    })
+    return () => cancelAnimationFrame(frame)
+  }, [])
+
   const theme: Theme = selected
     ? { accent: `var(--hub-${selected.hubId}-primary)`, onAccent: HUB_ON_COLOR[selected.hubId] }
     : { accent: "var(--brand-orange)", onAccent: "var(--on-brand-orange)" }

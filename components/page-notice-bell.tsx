@@ -53,6 +53,11 @@ const PAGE_LABEL: Record<NoticePage, string> = {
   pricing: "Pricing",
 }
 
+// Survives client-side route changes in this tab, but not a full page refresh.
+// That is deliberate: a dismissed bell should stay gone when someone browses
+// away and back, yet a refresh starts the page clean.
+const dismissedByPage = new Map<NoticePage, Set<string>>()
+
 // ─── PER-PAGE NOTICE CONTENT ───────────────────────────────────────────────
 const PAGE_NOTICES: Record<Exclude<NoticePage, "home">, HomeNotice[]> = {
   services: [
@@ -153,7 +158,7 @@ export function PageNoticeBell({ page, className }: { page: NoticePage; classNam
   const [open, setOpen] = useState(false)
   const mounted = useMounted()
   const [unread, setUnread] = useState(true)
-  const [dismissedIds, setDismissedIds] = useState<Set<string>>(() => new Set())
+  const [dismissedIds, setDismissedIds] = useState<Set<string>>(() => new Set(dismissedByPage.get(page) ?? []))
   const buttonRef = useRef<HTMLButtonElement>(null)
   const panelRef = useRef<HTMLDivElement>(null)
   const titleId = useId()
@@ -216,6 +221,7 @@ export function PageNoticeBell({ page, className }: { page: NoticePage; classNam
     const next = new Set(dismissedIds)
     next.add(id)
     setDismissedIds(next)
+    dismissedByPage.set(page, next)
     if (next.size >= notices.length) {
       setOpen(false)
       setUnread(false)
@@ -223,7 +229,9 @@ export function PageNoticeBell({ page, className }: { page: NoticePage; classNam
   }
 
   const dismissAll = () => {
-    setDismissedIds(new Set(notices.map((notice) => notice.id)))
+    const next = new Set(notices.map((notice) => notice.id))
+    setDismissedIds(next)
+    dismissedByPage.set(page, next)
     setOpen(false)
     setUnread(false)
   }

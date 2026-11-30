@@ -159,8 +159,11 @@ a:focus-visible .abh-action-underline::after,
 .abh-reference-search:focus-within { border-bottom-color: var(--abh-search-ink); }
 .abh-expanding-search-shell {
   border: 0;
-  border-radius: 14px;
+  border-radius: 9999px;
   background: var(--input);
+}
+.abh-expanding-search-shell:focus-within {
+  box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--foreground) 22%, transparent);
 }
 .abh-expanding-search-shell .abh-search-input,
 .abh-expanding-search-shell .abh-search-input:focus,

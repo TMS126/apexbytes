@@ -4,6 +4,7 @@
 import { Quotes, Star, UserCircle } from "@phosphor-icons/react"
 import { SAMPLE_REVIEWS } from "@/components/testimonials-section"
 import { ScrollBounce } from "@/components/scroll-bounce"
+import { ReviewModal } from "@/components/review-modal"
 
 function CompactTestimonials() {
   return (
@@ -47,6 +48,18 @@ export function AboutTestimonials() {
           </div>
         </ScrollBounce>
         <CompactTestimonials />
+        <ScrollBounce delay={0.15}>
+          <div className="mt-8 flex justify-center">
+            <ReviewModal
+              trigger={(
+                <button type="button" className="abh-site-cta-secondary inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold">
+                  <Star size={16} weight="fill" aria-hidden="true" />
+                  Leave a review
+                </button>
+              )}
+            />
+          </div>
+        </ScrollBounce>
       </div>
     </section>
   )

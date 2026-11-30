@@ -1,17 +1,21 @@
 "use client"
 
 import Image from "next/image"
-import { useCallback, useRef, useState } from "react"
+import { useCallback, useEffect, useRef, useState } from "react"
+import { usePathname } from "next/navigation"
 import { CaretLeft, CaretRight } from "@phosphor-icons/react"
 import { projectImages } from "@/lib/gallery-helpers"
 import { ZoomOverlay } from "./zoom-overlay"
 
 export function ProjectPageMedia({ title, images }: { title: string; images: readonly string[] }) {
+  const pathname = usePathname()
   const safeImages = projectImages(images)
   const [index, setIndex] = useState(0)
   const [zoom, setZoom] = useState<number | null>(null)
+  const [storageReady, setStorageReady] = useState(false)
   const touchStart = useRef({ x: 0, y: 0 })
   const count = safeImages.length
+  const storageKey = `abh:gallery-zoom:${pathname}`
 
   const go = useCallback(
     (direction: number) => {
@@ -22,6 +26,40 @@ export function ProjectPageMedia({ title, images }: { title: string; images: rea
   )
 
   const closeZoom = useCallback(() => setZoom(null), [])
+
+  // A full refresh reopens the viewer on the same image. An ordinary
+  // client-side revisit does not, and closing the viewer clears the saved spot.
+  useEffect(() => {
+    let restored: number | null = null
+    try {
+      const navigation = performance.getEntriesByType("navigation")[0] as PerformanceNavigationTiming | undefined
+      if (navigation?.type === "reload") {
+        const raw = window.sessionStorage.getItem(storageKey)
+        const parsed = raw === null ? Number.NaN : Number.parseInt(raw, 10)
+        if (Number.isInteger(parsed) && parsed >= 0 && parsed < count) restored = parsed
+      }
+    } catch {
+      restored = null
+    }
+    const frame = requestAnimationFrame(() => {
+      if (restored !== null) {
+        setIndex(restored)
+        setZoom(restored)
+      }
+      setStorageReady(true)
+    })
+    return () => cancelAnimationFrame(frame)
+  }, [storageKey, count])
+
+  useEffect(() => {
+    if (!storageReady) return
+    try {
+      if (zoom !== null) window.sessionStorage.setItem(storageKey, String(zoom))
+      else window.sessionStorage.removeItem(storageKey)
+    } catch {
+      // Storage can be unavailable in private modes; the viewer still works.
+    }
+  }, [zoom, storageKey, storageReady])
 
   if (count === 0) return null
 
@@ -145,6 +183,7 @@ export function ProjectPageMedia({ title, images }: { title: string; images: rea
           images={[...safeImages]}
           startIndex={zoom}
           onClose={closeZoom}
+          onIndexChange={setZoom}
           title={title}
         />
       )}

@@ -42,8 +42,8 @@ export function AboutStory({
         {/* Card minimization: kept — a media unit (photo + caption) that
             needs a solid surface against the image, not a plain info box. */}
         <ScrollBounce delay={0.18}>
-          <div className="max-w-[720px] mx-auto mb-14 overflow-hidden rounded-[14px]">
-            <div className="relative aspect-[16/9]">
+          <div className="relative max-w-[720px] mx-auto mb-14 rounded-[14px]">
+            <div className="relative aspect-[16/9] overflow-hidden rounded-t-[14px]">
               <Image
                 src="/storefront.webp"
                 alt={`${BIZ.name} storefront in Kgotsong, Bothaville`}
@@ -57,7 +57,7 @@ export function AboutStory({
                 aria-hidden="true"
               />
             </div>
-            <div className="bg-card px-6 py-3 sm:px-7 sm:py-8 md:p-8 -mt-px">
+            <div className="bg-card px-6 py-3 sm:px-7 sm:py-8 md:p-8 -mt-px rounded-b-[14px]">
               <h3 className="abh-card-heading text-xl mb-3">How It Started</h3>
               <p className="abh-body text-base leading-relaxed">
                 There was no ApexBytesHub yet — just a phone, WhatsApp, and a status update. A friend spotted a
