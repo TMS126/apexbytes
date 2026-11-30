@@ -288,7 +288,7 @@ onClick={isOpen ? handleClose : handleOpen}
               {query && (
                 <button
                   onClick={() => setQuery("")}
-                  className="abh-press abh-search-clear flex size-8 shrink-0 items-center justify-center rounded-[14px] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
+                  className="abh-press abh-search-clear flex size-8 shrink-0 items-center justify-center rounded-full transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
                   aria-label="Clear search"
                 >
                   <Broom size={15} weight="regular" aria-hidden="true" />

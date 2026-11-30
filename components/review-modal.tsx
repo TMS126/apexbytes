@@ -2,11 +2,13 @@
 "use client"
 
 import { useId, useState } from "react"
-import type { FormEvent } from "react"
+import type { FormEvent, ReactElement } from "react"
 import { CheckCircle, GoogleLogo, Star, X } from "@phosphor-icons/react"
+import { usePathname } from "next/navigation"
 import { BIZ } from "@/lib/brand"
 import { cn } from "@/lib/utils"
 import { ErrorAlert } from "@/components/ui/error-alert"
+import { usePersistentDialog } from "@/hooks/use-persistent-dialog"
 import {
   Dialog,
   DialogClose,
@@ -25,8 +27,9 @@ const MIN_REVIEW = 10
  * visitor to the real Google Business Profile review form. Google does not
  * allow pre-filled review text, so the copy step is the honest bridge.
  */
-export function ReviewModal() {
-  const [open, setOpen] = useState(false)
+export function ReviewModal({ trigger }: { trigger?: ReactElement }) {
+  const pathname = usePathname()
+  const [open, setOpen] = usePersistentDialog(`review:${pathname}`)
   const [rating, setRating] = useState(0)
   const [name, setName] = useState("")
   const [comment, setComment] = useState("")
@@ -87,10 +90,12 @@ export function ReviewModal() {
   return (
     <Dialog open={open} onOpenChange={handleOpenChange}>
       <DialogTrigger asChild>
-        <button type="button" className="abh-site-cta inline-flex min-h-11 items-center justify-center gap-2 px-5 py-2.5 text-sm font-medium">
-          <Star size={17} weight="fill" aria-hidden="true" />
-          Leave a review
-        </button>
+        {trigger ?? (
+          <button type="button" className="abh-site-cta inline-flex min-h-11 items-center justify-center gap-2 px-5 py-2.5 text-sm font-medium">
+            <Star size={17} weight="fill" aria-hidden="true" />
+            Leave a review
+          </button>
+        )}
       </DialogTrigger>
 
       <DialogContent

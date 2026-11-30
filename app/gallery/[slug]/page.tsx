@@ -5,6 +5,8 @@ import { Navbar } from "@/components/navbar"
 import { BackPill } from "@/components/back-pill"
 import { ProjectActionsMenu } from "@/components/gallery/project-actions-menu"
 import { ProjectPageMedia } from "@/components/gallery/project-page-media"
+import { ReviewModal } from "@/components/review-modal"
+import { Star } from "@phosphor-icons/react/dist/ssr"
 import { PROJECTS } from "@/lib/data"
 import { CLIENT_TYPE_LABEL, buildInquireHref, hubLabelFor, projectImages } from "@/lib/gallery-helpers"
 import { pageMetadata } from "@/lib/seo"
@@ -104,6 +106,17 @@ export default async function ProjectPage({ params }: Props) {
                 >
                   Enquire about a similar project
                 </Link>
+                <div className="gallery-case-review">
+                  <p>Worked with us on a project like this?</p>
+                  <ReviewModal
+                    trigger={(
+                      <button type="button" className="gallery-case-cta" data-pill>
+                        <Star size={15} weight="fill" aria-hidden="true" />
+                        Leave a review
+                      </button>
+                    )}
+                  />
+                </div>
               </div>
             </div>
           </div>

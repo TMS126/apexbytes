@@ -17,11 +17,12 @@ function useIsMobile() {
   return isMobile
 }
 
-export function ZoomOverlay({ images, startIndex, onClose, title }: {
+export function ZoomOverlay({ images, startIndex, onClose, title, onIndexChange }: {
   images: string[]
   startIndex: number
   onClose: () => void
   title: string
+  onIndexChange?: (index: number) => void
 }) {
   const [idx, setIdx]   = useState(startIndex)
   const isMobile        = useIsMobile()
@@ -37,6 +38,10 @@ export function ZoomOverlay({ images, startIndex, onClose, title }: {
     document.addEventListener("keydown", fn)
     return () => document.removeEventListener("keydown", fn)
   }, [onClose, images.length])
+
+  useEffect(() => {
+    onIndexChange?.(idx)
+  }, [idx, onIndexChange])
 
   const onTouchStart = (e: React.TouchEvent) => {
     touchStartX.current = e.touches[0].clientX

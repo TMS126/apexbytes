@@ -5,9 +5,11 @@ import { EditorialScrollCue } from "@/components/editorial-scroll-cue"
 import { useState, useEffect, useRef, Suspense } from "react"
 import { useMounted } from "@/hooks/use-mounted"
 import dynamic from "next/dynamic"
+import Image from "next/image"
+import Link from "next/link"
 import { useSearchParams } from "next/navigation"
 import { useTheme } from "next-themes"
-import { DownloadSimple, AddressBook, Clock, Sparkle, WhatsappLogo, FacebookLogo, Phone, EnvelopeSimple, Copy, Check } from "@phosphor-icons/react"
+import { DownloadSimple, AddressBook, Clock, Sparkle, WhatsappLogo, FacebookLogo, Phone, EnvelopeSimple, Copy, Check, ClipboardText, ReadCvLogo, Star, X } from "@phosphor-icons/react"
 import { BRAND, BIZ, CONTACT_LINKS, waChatLink } from "@/lib/brand"
 import { cn } from "@/lib/utils"
 import { ScrollBounce } from "@/components/scroll-bounce"
@@ -15,6 +17,7 @@ import { FORM_HUB_KEYS, CONTACT_GREY, downloadBusinessVCard } from "@/lib/contac
 import { FAQAccordion } from "@/components/contact/faq-accordion"
 import { HubSelect } from "@/components/contact/hub-select"
 import { FieldErrorTooltip } from "@/components/contact/field-error-tooltip"
+import { ReviewModal } from "@/components/review-modal"
 import { withStatusPrefix } from "@/lib/sa-time"
 
 const CONTACT_ICONS: Record<string, React.ElementType> = {
@@ -56,7 +59,10 @@ function ContactPageInner() {
   const [submitStatus, setSubmitStatus] = useState<string | null>(null)
   const [prefilled, setPrefilled] = useState(false)
   const [copiedTitle, setCopiedTitle] = useState<string | null>(null)
+  const [cardPreviewPinned, setCardPreviewPinned] = useState(false)
+  const [cardPreviewHovered, setCardPreviewHovered] = useState(false)
   const formCardRef = useRef<HTMLDivElement>(null)
+  const cardPreviewOpen = cardPreviewPinned || cardPreviewHovered
 
   useEffect(() => {
     const serviceParam = searchParams.get("service")
@@ -151,6 +157,35 @@ function ContactPageInner() {
         </div>
       </ScrollBounce>
 
+      <ScrollBounce delay={0.06}>
+        <section className="px-4 md:px-8 pb-10" aria-labelledby="contact-quick-start">
+          <div className="max-w-[980px] mx-auto flex flex-col gap-4 border-y border-border/70 py-5 md:flex-row md:items-center md:justify-between">
+            <div className="flex items-start gap-3">
+              <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-muted text-muted-foreground" aria-hidden="true">
+                <ClipboardText size={20} />
+              </span>
+              <div>
+                <p className="abh-eyebrow">Before you message</p>
+                <h2 id="contact-quick-start" className="mt-1 font-heading text-xl font-medium tracking-tight text-foreground">Send the right details first.</h2>
+                <p className="mt-1 max-w-xl text-sm leading-relaxed text-muted-foreground">
+                  Use the exact service intake form or build your CV online. It saves a back-and-forth and helps us quote accurately.
+                </p>
+              </div>
+            </div>
+            <div className="flex flex-wrap gap-2 md:justify-end">
+              <Link href="/tools/intake-form" className="abh-site-cta-secondary inline-flex min-h-10 items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold">
+                <ClipboardText size={15} aria-hidden="true" />
+                Service intake
+              </Link>
+              <Link href="/tools/cv-writing" className="abh-site-cta-secondary inline-flex min-h-10 items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold">
+                <ReadCvLogo size={15} aria-hidden="true" />
+                CV Writer
+              </Link>
+            </div>
+          </div>
+        </section>
+      </ScrollBounce>
+
       <section className="px-4 md:px-8 pb-16">
         <div className="max-w-[980px] mx-auto grid md:grid-cols-2 gap-10 items-stretch">
           <div className="flex flex-col gap-6">
@@ -214,18 +249,73 @@ function ContactPageInner() {
                   We usually reply within 15–30 minutes during business hours
                 </p>
 
-                <div className="mt-4 pt-4 border-t border-zinc-100 dark:border-zinc-800 flex items-center justify-between gap-4">
-                  <div className="flex items-center gap-3 min-w-0">
-                    <AddressBook size={20} weight="regular" aria-hidden="true" style={{ color: greyColor }} />
-                    <div className="min-w-0">
-                      <p className="text-lg font-normal text-zinc-800 dark:text-zinc-200">Save Our Contact</p>
-                      <p className="abh-muted truncate">Add {BIZ.name} to your phone</p>
+                <div
+                  className="mt-4 border-t border-zinc-100 pt-4 dark:border-zinc-800"
+                  onMouseEnter={() => setCardPreviewHovered(true)}
+                  onMouseLeave={() => setCardPreviewHovered(false)}
+                  onBlur={(event) => {
+                    if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setCardPreviewHovered(false)
+                  }}
+                >
+                  <div className="flex items-center justify-between gap-4">
+                    <div className="flex items-center gap-3 min-w-0">
+                      <AddressBook size={20} weight="regular" aria-hidden="true" style={{ color: greyColor }} />
+                      <div className="min-w-0">
+                        <button
+                          type="button"
+                          onClick={() => setCardPreviewPinned((current) => !current)}
+                          onFocus={() => setCardPreviewHovered(true)}
+                          aria-expanded={cardPreviewOpen}
+                          aria-controls="contact-card-preview"
+                          className="text-left text-lg font-normal text-zinc-800 transition-colors hover:text-foreground dark:text-zinc-200"
+                        >
+                          Save Our Contact
+                        </button>
+                        <p className="abh-muted truncate">Add {BIZ.name} to your phone</p>
+                      </div>
                     </div>
+                    {!cardPreviewOpen && (
+                      <button onClick={handleVCard} aria-label={vcardDone ? "Contact saved" : "Download contact card"} className="abh-btn-primary shrink-0 px-4 py-2.5 font-medium">
+                        <DownloadSimple size={16} weight="bold" aria-hidden="true" />
+                        <span className="abh-action-underline">{vcardDone ? "Saved!" : "Download"}</span>
+                      </button>
+                    )}
                   </div>
-                  <button onClick={handleVCard} aria-label={vcardDone ? "Contact saved" : "Download contact card"} className="abh-btn-primary shrink-0 px-4 py-2.5 font-medium">
-                    <DownloadSimple size={16} weight="bold" aria-hidden="true" />
-                    <span className="abh-action-underline">{vcardDone ? "Saved!" : "Download"}</span>
-                  </button>
+
+                  {cardPreviewOpen && (
+                    <div id="contact-card-preview" className="mt-4 rounded-[14px] border border-border bg-background/60 p-3">
+                      <div className="relative overflow-hidden rounded-[10px]">
+                        <Image
+                          src="/abbc.webp"
+                          alt="ApexBytesHub business card, front and back"
+                          width={1280}
+                          height={960}
+                          sizes="(max-width: 768px) 90vw, 420px"
+                          className="h-auto w-full"
+                        />
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setCardPreviewPinned(false)
+                            setCardPreviewHovered(false)
+                          }}
+                          aria-label="Close contact card preview"
+                          className="abh-close-chip absolute right-2 top-2 flex size-8 items-center justify-center rounded-full bg-background/90 text-foreground"
+                        >
+                          <X size={14} weight="bold" aria-hidden="true" />
+                        </button>
+                      </div>
+                      <div className="mt-3 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+                        <p className="text-xs leading-relaxed text-muted-foreground">
+                          Front and back of our card. The vCard saves the current phone, email and address to your contacts.
+                        </p>
+                        <button onClick={handleVCard} aria-label={vcardDone ? "Contact saved" : "Download contact card"} className="abh-btn-primary shrink-0 px-4 py-2.5 font-medium">
+                          <DownloadSimple size={16} weight="bold" aria-hidden="true" />
+                          <span className="abh-action-underline">{vcardDone ? "Saved!" : "Download contact"}</span>
+                        </button>
+                      </div>
+                    </div>
+                  )}
                 </div>
               </div>
             </ScrollBounce>
@@ -314,6 +404,30 @@ function ContactPageInner() {
       <div id="contact-faq" style={SCROLL_MARGIN}>
         <FAQAccordion />
       </div>
+
+      <section className="px-4 pb-16 pt-10 md:px-8" aria-labelledby="contact-review-heading">
+        <div className="abh-card mx-auto flex max-w-[980px] flex-col items-center gap-3 rounded-[14px] p-6 text-center md:p-8">
+          <div className="flex items-center gap-1 text-[var(--brand-orange)]" aria-hidden="true">
+            {Array.from({ length: 5 }).map((_, index) => (
+              <Star key={index} size={17} weight="fill" />
+            ))}
+          </div>
+          <h2 id="contact-review-heading" className="font-heading text-2xl font-medium tracking-tight text-foreground">
+            Worked with us?
+          </h2>
+          <p className="max-w-xl text-sm leading-relaxed text-muted-foreground">
+            A short review helps the next person in Bothaville and Kgotsong know what to expect. Write it here, then post it to our Google Business Profile.
+          </p>
+          <ReviewModal
+            trigger={
+              <button type="button" className="abh-site-cta mt-1 inline-flex min-h-11 items-center justify-center gap-2 px-5 py-2.5 text-sm font-medium">
+                <Star size={17} weight="fill" aria-hidden="true" />
+                Leave a review
+              </button>
+            }
+          />
+        </div>
+      </section>
 
       <div className="md:hidden fixed bottom-0 inset-x-0 z-[9985] px-4 pb-4 pt-2 bg-gradient-to-t from-background via-background to-transparent">
         <a href={waChatLink()} target="_blank" rel="noopener noreferrer" className="abh-wa-btn w-full py-3.5 shadow-lg">
