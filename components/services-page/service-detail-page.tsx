@@ -5,7 +5,6 @@ import { ArrowLeft, ArrowUpRight, ClipboardText, Clock, ReadCvLogo, Star } from 
 import { useTheme } from "next-themes"
 import { HUB_COLORS, HubKey } from "@/lib/brand"
 import { HUBS, sortItemsByPrice } from "@/lib/data"
-import { cn } from "@/lib/utils"
 import { usePersistentDialog } from "@/hooks/use-persistent-dialog"
 import { ReviewModal } from "@/components/review-modal"
 import { HubIcon } from "./shared"

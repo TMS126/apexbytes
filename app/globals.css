@@ -2259,3 +2259,8 @@ textarea:focus, textarea:focus-visible, select:focus, select:focus-visible {
 .abh-hub-card:focus-visible {
   border-color: var(--hub-fill, var(--hub-accent)) !important;
 }
+
+button:not(:disabled):not([data-no-lift]):not(.abh-underline-button):not(.abh-close-chip):not(.gallery-case-frame):not([aria-label^="Close"]).abh-hub-card:hover {
+  transform: translateY(-2px) !important;
+  box-shadow: var(--shadow-card-lift) !important;
+}

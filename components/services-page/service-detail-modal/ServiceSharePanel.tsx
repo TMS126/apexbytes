@@ -66,7 +66,7 @@ export function ServiceSharePanel({ serviceName, price, shareUrl }: ServiceShare
         aria-label="Share this service"
         aria-haspopup="dialog"
         aria-expanded={open}
-        aria-controls="service-share-panel"
+        aria-controls={open ? "service-share-panel" : undefined}
         title="Share this service"
         className="flex size-9 items-center justify-center rounded-full bg-secondary text-foreground transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
       >
