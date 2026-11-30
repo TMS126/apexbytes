@@ -33,12 +33,10 @@ export function AboutMission() {
 
         <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
           <Link href="/services" className="abh-site-cta group/mission-cta relative inline-flex h-12 w-full items-center justify-center rounded-full px-7 text-base font-medium focus-visible:outline-none sm:w-[184px]">
-            See All Services
-            <span aria-hidden="true" className="absolute inset-x-7 bottom-1 h-0.5 origin-left scale-x-0 bg-current transition-transform duration-250 ease-out group-hover/mission-cta:scale-x-100 group-focus-visible/mission-cta:scale-x-100" />
+          See All Services
           </Link>
           <Link href="/contact" className="abh-site-cta group/mission-cta relative inline-flex h-12 w-full items-center justify-center rounded-full px-7 text-base font-medium focus-visible:outline-none sm:w-[184px]">
-            Get in Touch
-            <span aria-hidden="true" className="absolute inset-x-7 bottom-1 h-0.5 origin-left scale-x-0 bg-current transition-transform duration-250 ease-out group-hover/mission-cta:scale-x-100 group-focus-visible/mission-cta:scale-x-100" />
+          Get in Touch
           </Link>
         </div>
       </ScrollBounce>

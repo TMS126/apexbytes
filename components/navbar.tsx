@@ -7,7 +7,7 @@ import { useRouter, usePathname } from "next/navigation"
 import Image from "next/image"
 import Link from "next/link"
 import { Sun, Moon, CaretDown, Calculator, FilePdf, FileText, ClipboardText } from "@phosphor-icons/react"
-import { NAV_ITEMS, HUB_NAMES } from "@/lib/brand"
+import { NAV_ITEMS, HUB_NAMES, HUB_COLORS } from "@/lib/brand"
 import { HUB_ORDER, hubRouteFor, serviceRouteFor } from "@/components/services-page/lib"
 import { HUBS } from "@/lib/data"
 import { HubIcon } from "@/components/services-page/shared"
@@ -204,7 +204,7 @@ export function Navbar() {
                     {submenu && <CaretDown size={12} weight="bold" aria-hidden="true" className={cn("transition-transform", activeSubmenu === item.id && "rotate-180")} />}
                     {submenu && activeSubmenu === item.id && (
                       <div
-                        className={cn("abh-navbar-submenu absolute left-1/2 top-full z-50 mt-3 -translate-x-1/2 p-5 shadow-xl", item.id === "services" ? "grid w-[min(1120px,calc(100vw-3rem))] grid-cols-5 gap-5" : "flex w-max flex-row items-center gap-6")}
+                        className={cn("abh-navbar-submenu absolute left-1/2 top-full z-50 mt-3 -translate-x-1/2 p-5 shadow-xl", item.id === "services" ? "grid w-[min(1120px,calc(100vw-3rem))] grid-cols-5 gap-5" : "flex w-[min(280px,calc(100vw-3rem))] flex-col gap-1")}
                         onMouseEnter={() => openSubmenu(item.id as "services" | "tools")}
                         onMouseLeave={closeSubmenuSoon}
                       >
@@ -212,13 +212,24 @@ export function Navbar() {
                           const hub = HUBS[hubId]
                           return (
                             <div key={hubId} className="min-w-0">
-                              <Link href={hubRouteFor(hubId)} className="abh-link-underline mb-3 inline-flex items-center gap-2 text-sm font-semibold text-foreground">
+                              <Link
+                                href={hubRouteFor(hubId)}
+                                aria-current={pathname === hubRouteFor(hubId) || pathname.startsWith(`${hubRouteFor(hubId)}/`) ? "page" : undefined}
+                                style={{ ["--link-underline-color" as string]: theme === "dark" ? HUB_COLORS[hubId].accentDark : HUB_COLORS[hubId].accentLight }}
+                                className="abh-link-underline mb-3 inline-flex items-center gap-2 text-sm font-semibold text-foreground"
+                              >
                                 <HubIcon id={hubId} size={20} weight="regular" />
                                 {HUB_NAMES[hubId]}
                               </Link>
                               <div className="space-y-1">
                                 {hub.sections.flatMap((section) => section.items.map((service) => ({ ...service, sectionTitle: section.title }))).slice(0, 5).map((service) => (
-                                  <Link key={`${service.sectionTitle}-${service.name}`} href={serviceRouteFor(hubId, service.sectionTitle, service.name)} className="abh-link-underline block w-fit py-1 text-sm text-muted-foreground hover:text-foreground">
+                                  <Link
+                                    key={`${service.sectionTitle}-${service.name}`}
+                                    href={serviceRouteFor(hubId, service.sectionTitle, service.name)}
+                                    aria-current={pathname === serviceRouteFor(hubId, service.sectionTitle, service.name) ? "page" : undefined}
+                                    style={{ ["--link-underline-color" as string]: theme === "dark" ? HUB_COLORS[hubId].accentDark : HUB_COLORS[hubId].accentLight }}
+                                    className="abh-link-underline block w-fit py-1 text-sm text-muted-foreground hover:font-semibold hover:text-foreground"
+                                  >
                                     {service.name}
                                   </Link>
                                 ))}
@@ -229,8 +240,13 @@ export function Navbar() {
                           const selected = pathname === subitem.path || pathname.startsWith(`${subitem.path}/`)
                           const ToolIcon = subitem.Icon
                           return (
-                          <Link key={subitem.path} href={subitem.path} aria-current={selected ? "page" : undefined} className={cn("abh-link-underline flex w-fit items-center gap-3 px-1 py-2.5 text-sm text-muted-foreground transition-colors hover:text-foreground", selected && "font-semibold text-foreground")}>
-                            <ToolIcon size={20} weight="regular" aria-hidden="true" />
+                          <Link
+                            key={subitem.path}
+                            href={subitem.path}
+                            aria-current={selected ? "page" : undefined}
+                            className={cn("abh-link-underline flex w-fit items-center gap-2 py-1 text-sm text-muted-foreground transition-colors hover:font-semibold hover:text-foreground", selected && "font-semibold text-foreground")}
+                          >
+                            <ToolIcon size={16} weight="regular" aria-hidden="true" />
                             <span>{subitem.label}</span>
                           </Link>
                           )
@@ -289,6 +305,7 @@ export function Navbar() {
                 pathname={pathname}
                 navigate={navigate}
                 neutralColor={neutralColor}
+                theme={theme}
                 triggerRef={menuToggleRef}
                 ctaPulse={ctaPulse}
               />

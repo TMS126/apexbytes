@@ -8,7 +8,7 @@ import { AnimatePresence } from "framer-motion"
 import { CaretLeft, CaretDown } from "@phosphor-icons/react"
 import { useTheme } from "next-themes"
 import { cn } from "@/lib/utils"
-import { HUB_COLORS, HubKey } from "@/lib/brand"
+import { HUB_COLORS, HUB_ON_COLOR, HubKey } from "@/lib/brand"
 import { HUBS, HubId, sortItemsByPrice } from "@/lib/data"
 import { ScrollBounce } from "@/components/scroll-bounce"
 import { HubIcon } from "./shared"
@@ -186,6 +186,9 @@ export function ServicesPage({ showServiceDetail = true }: { showServiceDetail?:
               Explore our ecosystem. Tap a hub to view all available services and instant pricing.
             </p>
             <div className="abh-divider mx-auto" />
+            <div id="abh-inline-search" className="absolute bottom-[4.75rem] left-1/2 z-10 w-full max-w-[300px] -translate-x-1/2 px-1">
+              <InlineSearchBar onSelect={handleSelectService} />
+            </div>
             <EditorialScrollCue />
           </div>
         </ScrollBounce>
@@ -202,12 +205,6 @@ export function ServicesPage({ showServiceDetail = true }: { showServiceDetail?:
     </div>
   </div>
           </details>
-        </ScrollBounce>
-
-        <ScrollBounce delay={0.14} className="relative z-40 w-full mb-12 flex justify-center">
-          <div id="abh-inline-search" className="w-full flex justify-center">
-            <InlineSearchBar onSelect={handleSelectService} />
-          </div>
         </ScrollBounce>
 
         {/* MOBILE — all cards landscape, single column */}
@@ -310,6 +307,7 @@ export function ServicesPage({ showServiceDetail = true }: { showServiceDetail?:
                       item={item}
                       accent={desktopHubAccent}
                       hasBulk={itemHasBulk(desktopActiveHub, desktopActiveSectionData.title, item.name)}
+                      onAccent={HUB_ON_COLOR[desktopActiveHub]}
                       onClick={() =>
                         handleSelectService({
                           name: item.name,

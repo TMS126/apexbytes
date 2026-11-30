@@ -91,7 +91,7 @@ export function ReviewModal({ trigger }: { trigger?: ReactElement }) {
     <Dialog open={open} onOpenChange={handleOpenChange}>
       <DialogTrigger asChild>
         {trigger ?? (
-          <button type="button" className="abh-site-cta inline-flex min-h-11 items-center justify-center gap-2 px-5 py-2.5 text-sm font-medium">
+          <button type="button" className="abh-site-cta inline-flex h-12 w-[190px] shrink-0 items-center justify-center gap-2 px-5 text-sm font-medium">
             <Star size={17} weight="fill" aria-hidden="true" />
             Leave a review
           </button>

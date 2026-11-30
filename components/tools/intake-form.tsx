@@ -313,7 +313,7 @@ export function IntakeTool() {
   const solidStyle: CSSProperties = { backgroundColor: theme.accent, color: theme.onAccent }
 
   return (
-    <ToolShell title="Tell us what you need">
+    <ToolShell title="Service Intake Form">
       <div style={wrapperStyle}>
         <div className="intake-document mx-auto max-w-5xl p-5 text-left md:p-8">
           <div className="intake-document-header" style={tint}>
@@ -325,8 +325,9 @@ export function IntakeTool() {
           </div>
           <div className="intake-document-title-row">
             <div>
-              <h2 className="intake-document-title">{selected ? `${selected.label} Intake Form` : "Client Service Intake Form"}</h2>
-              <p className="intake-document-note">Please complete the form clearly. Fields marked * are required.</p>
+                <p className="intake-form-label">Intake Form</p>
+                <h2 className="intake-document-title">{selected ? selected.label : "Choose a service"}</h2>
+                <p className="intake-document-note">Share the details we need to prepare this service request. Required fields are marked *.</p>
             </div>
             <label htmlFor="service" className="intake-service-picker">
               <span>Service *</span>
@@ -350,9 +351,7 @@ export function IntakeTool() {
                 <p className="intake-prep-copy">{selected.description}</p>
               </div>
               {selected.requirements.length > 0 && (
-                <ul className="intake-prep-list">
-                  {selected.requirements.map((item) => <li key={item}>{item}</li>)}
-                </ul>
+                <p className="intake-prep-items" aria-label="Items to prepare">{selected.requirements.join(" · ")}</p>
               )}
             </div>
           )}
@@ -398,17 +397,34 @@ export function IntakeTool() {
         ))}
 
         {submitted && selected && (
-          <section id="intake-review" className="abh-card mt-8 p-5 text-center md:p-8" aria-live="polite">
-            <h2 className="text-2xl font-semibold" style={{ color: theme.accent }}>{selected.label}</h2>
-            <dl className="mt-6 grid gap-4 text-center sm:grid-cols-2">
-              {fields.map((field) => (
-                <div key={field.id}>
-                  <dt className="text-xs font-bold uppercase tracking-wide text-muted-foreground">{field.label}</dt>
-                  <dd className="mt-1 whitespace-pre-line break-words text-sm text-foreground">{fieldDisplay(field, values) || "Not provided"}</dd>
-                </div>
-              ))}
-            </dl>
-            <div className="mt-7 grid grid-cols-2 items-stretch gap-2 sm:flex sm:flex-wrap sm:justify-center sm:gap-3">
+          <section id="intake-review" className="abh-card mt-8 overflow-hidden rounded-[18px] border border-border p-0 text-left shadow-[var(--shadow-card-lift)]" aria-live="polite">
+            <div className="flex items-start gap-4 border-b border-border/70 bg-secondary/45 p-5 md:p-7" style={{ borderTopColor: theme.accent }}>
+              <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-background text-foreground" style={{ color: theme.accent }} aria-hidden="true">
+                <CheckCircle size={22} weight="fill" />
+              </span>
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-[0.16em] text-muted-foreground">Final check</p>
+                <h2 className="mt-1 font-heading text-2xl font-semibold tracking-tight text-foreground md:text-3xl">Review your request</h2>
+                <p className="mt-1 text-sm leading-relaxed text-muted-foreground">Make sure everything looks right before you download or send it.</p>
+              </div>
+            </div>
+            <div className="grid gap-3 p-5 sm:grid-cols-2 md:gap-4 md:p-7">
+              <div className="rounded-[14px] border border-border/70 bg-background p-4 sm:col-span-2">
+                <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">Selected service</p>
+                <p className="mt-1 font-heading text-xl font-semibold" style={{ color: theme.accent }}>{selected.label}</p>
+                <p className="mt-1 text-sm text-muted-foreground">{HUBS[selected.hubId].title} · {selected.sectionTitle}</p>
+              </div>
+              <dl className="contents">
+                {fields.map((field) => (
+                  <div key={field.id} className="min-w-0 rounded-[14px] border border-border/70 bg-background p-4">
+                    <dt className="text-[0.68rem] font-semibold uppercase tracking-[0.12em] text-muted-foreground">{field.label}</dt>
+                    <dd className="mt-1 whitespace-pre-line break-words text-sm leading-relaxed text-foreground">{fieldDisplay(field, values) || "Not provided"}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+            <div className="border-t border-border/70 bg-secondary/25 p-5 md:p-7">
+            <div className="grid grid-cols-2 items-stretch gap-2 sm:flex sm:flex-wrap sm:justify-center sm:gap-3">
               <button type="button" data-no-lift onClick={() => void downloadPdf()} disabled={busy !== null} className="abh-site-cta inline-flex min-h-11 w-full min-w-0 items-center justify-center gap-1.5 px-2 py-2 text-center text-[0.78rem] font-medium leading-tight disabled:opacity-60 sm:w-auto sm:gap-2 sm:px-4 sm:py-2.5 sm:text-sm" aria-label="Download fillable PDF">
                 <DownloadSimple size={16} className="shrink-0 sm:size-[17px]" aria-hidden="true" />
                 <span className="text-center">{busy === "download" ? "Preparing…" : <><span className="sm:hidden">Download PDF</span><span className="hidden sm:inline">Download fillable PDF</span></>}</span>
@@ -418,7 +434,8 @@ export function IntakeTool() {
                 <span className="text-center">Send to ApexBytesHub</span>
               </a>
             </div>
-            <p className="mt-4 text-sm text-muted-foreground">The PDF has editable fields. If your phone viewer cannot edit them, open it in Adobe Acrobat Reader or Google Drive before sending it to ApexBytesHub.</p>
+              <p className="mt-4 text-sm text-muted-foreground">The PDF has editable fields. If your phone viewer cannot edit them, open it in Adobe Acrobat Reader or Google Drive before sending it to ApexBytesHub.</p>
+            </div>
           </section>
         )}
       </div>

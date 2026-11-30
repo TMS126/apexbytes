@@ -7,9 +7,6 @@ import { cn } from "@/lib/utils"
 import { BRAND } from "@/lib/brand"
 
 export function ShareButton({ url, title }: { url: string; title: string }) {
-  const { resolvedTheme } = useTheme()
-  const isDark = resolvedTheme === "dark"
-  const blueColor = isDark ? BRAND.lightBlue : BRAND.blue
   const [shared, setShared] = useState(false)
 const timeoutRef = useRef<ReturnType<typeof setTimeout> | undefined>(undefined)
   
@@ -40,10 +37,10 @@ const timeoutRef = useRef<ReturnType<typeof setTimeout> | undefined>(undefined)
     <button
       onClick={handleShare}
       aria-label="Share this project"
-      className="w-9 h-9 rounded-full flex items-center justify-center shrink-0 transition-colors hover:opacity-80"
-      style={{ backgroundColor: `color-mix(in srgb, ${blueColor} 8%, transparent)`, color: blueColor }}
+      className="flex size-9 shrink-0 items-center justify-center rounded-full text-foreground transition-colors hover:bg-muted"
+      style={{ backgroundColor: "color-mix(in srgb, var(--foreground) 8%, transparent)" }}
     >
-      {shared ? <Check size={16} weight="bold" className="text-green-500" /> : canNativeShare ? <ShareNetwork size={16} weight="bold" /> : <LinkSimple size={16} weight="bold" />}
+      {shared ? <Check size={16} weight="bold" className="text-current" /> : canNativeShare ? <ShareNetwork size={16} weight="bold" /> : <LinkSimple size={16} weight="bold" />}
     </button>
   )
 }

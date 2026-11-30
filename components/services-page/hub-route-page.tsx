@@ -1,7 +1,8 @@
 import Link from "next/link"
 import { EditorialScrollCue } from "@/components/editorial-scroll-cue"
 import { ArrowLeft, ArrowUpRight, CaretDown } from "@phosphor-icons/react/dist/ssr"
-import { HUB_COLORS, HubKey } from "@/lib/brand"
+import { HUB_COLORS, HUB_ON_COLOR, HubKey } from "@/lib/brand"
+import { itemHasBulk } from "@/components/quote-calculator/lib"
 import { HUBS, HubId, sortItemsByPrice } from "@/lib/data"
 import { HubIcon } from "./shared"
 import { HUB_ORDER, hubRouteFor, serviceRouteFor } from "./lib"
@@ -13,10 +14,12 @@ export function ServiceHubRoutePage({ hubId }: { hubId: HubId }) {
   return (
     <main id="main-content" data-hub={hubId} className="min-h-screen bg-background pb-24">
       <header className="abh-editorial-hero">
-        <Link href="/services" aria-label="Back to all services" className="mb-8 inline-flex items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-foreground">
-          <span className="inline-flex size-10 items-center justify-center rounded-full bg-secondary text-xs font-medium text-muted-foreground transition-colors hover:bg-card hover:text-foreground">All</span>
-          <ArrowLeft size={15} aria-hidden="true" />
-        </Link>
+        <div className="mb-8 flex justify-center">
+          <Link href="/services" aria-label="Back to all service hubs" className="inline-flex min-h-10 items-center gap-2 rounded-full border border-border bg-card/70 px-4 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+            <ArrowLeft size={15} aria-hidden="true" />
+            Back to hubs
+          </Link>
+        </div>
         <span className="mb-5 inline-flex items-center text-muted-foreground" title={`${hub.title} icon`} aria-label={hub.title}>
           <HubIcon id={hubId} size={34} color={accent} weight="fill" />
         </span>
@@ -36,7 +39,7 @@ export function ServiceHubRoutePage({ hubId }: { hubId: HubId }) {
                 {section.desc && <span className="mt-2 block max-w-2xl text-sm leading-relaxed text-muted-foreground">{section.desc}</span>}
               </span>
               <span className="flex shrink-0 items-center gap-3 text-sm text-muted-foreground">
-                <span className="hidden sm:inline">{section.items.length} services</span>
+                <span className="hidden sm:inline group-open:hidden">{section.items.length} services</span>
                 <CaretDown size={18} className="transition-transform duration-200 group-open:rotate-180" aria-hidden="true" />
               </span>
             </summary>
@@ -49,13 +52,18 @@ export function ServiceHubRoutePage({ hubId }: { hubId: HubId }) {
                   <Link
                     href={serviceRouteFor(hubId, section.title, item.name)}
                     data-hover-border
-                    className="abh-service-card group flex h-full min-h-48 flex-col rounded-[14px] border border-border/50 bg-card/60 p-5 transition-[background-color,border-color] duration-200 hover:border-[var(--hub-accent)] hover:bg-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                    className="abh-service-card group flex h-full min-h-48 flex-col rounded-[14px] border border-border/50 bg-card/60 p-5 transition-[background-color,border-color,box-shadow,transform] duration-200 hover:-translate-y-0.5 hover:border-[var(--hub-accent)] hover:bg-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                   >
                     <div className="mb-6 flex items-start justify-between gap-4">
-                      <span className="text-xs font-medium uppercase tracking-[0.14em] text-muted-foreground">{String(itemIndex + 1).padStart(2, "0")}</span>
+                      <span className="abh-service-index text-xs font-semibold uppercase tracking-[0.14em]">{String(itemIndex + 1).padStart(2, "0")}</span>
                       <span className="text-base font-medium" style={{ color: accent }}>{item.price}</span>
                     </div>
-                    <h3 className="font-heading text-xl font-medium leading-snug tracking-tight text-foreground md:text-2xl">{item.name}</h3>
+                    <h3 className="flex flex-wrap items-center gap-2 font-heading text-xl font-medium leading-snug tracking-tight text-foreground md:text-2xl">
+                      {item.name}
+                      {itemHasBulk(hubId, section.title, item.name) && (
+                        <span className="inline-flex h-[19px] shrink-0 items-center rounded-[16px] px-2 text-[0.58rem] font-semibold uppercase tracking-wide" style={{ backgroundColor: accent, color: HUB_ON_COLOR[hubId] }}>Bulk</span>
+                      )}
+                    </h3>
                     <p className="mt-3 flex-1 text-base leading-relaxed text-muted-foreground">{item.description || "View service details and what to bring."}</p>
                     <span className="mt-5 inline-flex items-center gap-2 text-base font-medium text-foreground transition-colors duration-150 group-hover:text-[var(--hub-accent)]">
                       View service
@@ -80,10 +88,10 @@ export function ServiceHubRoutePage({ hubId }: { hubId: HubId }) {
                 <Link
                   key={otherHubId}
                   href={hubRouteFor(otherHubId)}
-                  className="group inline-flex min-h-11 items-center gap-2 rounded-full border border-border/70 bg-card px-4 py-2.5 text-sm font-medium text-foreground transition-colors hover:border-[var(--hub-link-accent)] hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                  style={{ ["--hub-link-accent" as string]: HUB_COLORS[otherHubId as HubKey].accentLight }}
+                  className="group inline-flex min-h-10 items-center gap-2 rounded-full px-4 py-2 text-sm font-medium transition-opacity hover:opacity-75 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  style={{ color: HUB_COLORS[otherHubId as HubKey].primary }}
                 >
-                  <span className="text-muted-foreground transition-colors group-hover:text-[var(--hub-link-accent)]" aria-hidden="true"><HubIcon id={otherHubId} size={18} weight="regular" /></span>
+                  <span className="text-current" aria-hidden="true"><HubIcon id={otherHubId} size={18} weight="regular" /></span>
                   {otherHub.title}
                 </Link>
               )

@@ -2,15 +2,15 @@
 "use client"
 
 import { useState, useEffect, useRef, type ChangeEvent, type TouchEvent } from "react"
-import { X, ShareNetwork, Clock, Lightbulb, WarningCircle } from "@phosphor-icons/react"
+import { X, Clock, Lightbulb, WarningCircle } from "@phosphor-icons/react"
 import { useTheme } from "next-themes"
 import { cn } from "@/lib/utils"
-import { HUB_COLORS, HubKey, BIZ, BRAND, waLink } from "@/lib/brand"
+import { HUB_COLORS, HUB_ON_COLOR, HubKey, BIZ, BRAND, waLink } from "@/lib/brand"
 import { HUBS } from "@/lib/data"
 import { useFocusTrap, HubIcon } from "../shared"
 import {
   SelectedService, naturalServiceLabel, formatAcceptHint,
-  HUB_ACCEPT, MAX_UPLOAD_MB, ALLOWED_UPLOAD_MIME_TYPES, trackEvent,
+  HUB_ACCEPT, MAX_UPLOAD_MB, ALLOWED_UPLOAD_MIME_TYPES, trackEvent, serviceRouteFor,
 } from "../lib"
 import { getCartQtyForItem, getEffectiveRate, getBulkHint, parsePrice, itemHasBulk } from "@/components/quote-calculator/lib"
 import { UploadButton, UploadStatus } from "./UploadControl"
@@ -19,6 +19,7 @@ import { BulkHint } from "./BulkHint"
 import { TipsModal } from "./TipsModal"
 import { TurnstileWidget } from "./TurnstileWidget"
 import { getServiceTips } from "./fallback-tips"
+import { ServiceSharePanel } from "./ServiceSharePanel"
 
 // ── Layout constants ──
 const HEADER_GRID = "grid grid-cols-[36px_1fr_36px] gap-2"
@@ -76,7 +77,6 @@ export function ServiceDetailModal({ svc, onClose }: { svc: SelectedService | nu
   const [uploadErr, setUploadErr] = useState<string | null>(null)
   const [previewUrl, setPreviewUrl] = useState<string | null>(null)
 
-  const [shareCopied, setShareCopied] = useState(false)
   const [tipsCopied, setTipsCopied] = useState(false)
   const [quoteQty, setQuoteQty] = useState(0)
 
@@ -229,27 +229,9 @@ export function ServiceDetailModal({ svc, onClose }: { svc: SelectedService | nu
   const isBulkDiscount = effRate < baseUnitPrice
   const bulkHint = getBulkHint(itemId, svc.name, effectiveQty, effRate, baseUnitPrice)
 
-  const handleShare = async () => {
-    const shareText = `${naturalLabel} — ${svc.price} at ${BIZ.name}`
-    const shareUrl = typeof window !== "undefined"
-      ? `${window.location.origin}/services?${new URLSearchParams({
-          hub: svc.hubId,
-          section: svc.sectionTitle,
-          service: svc.name,
-        }).toString()}`
-      : ""
-    if (typeof navigator !== "undefined" && navigator.share) {
-      try {
-        await navigator.share({ title: `${naturalLabel} — ${BIZ.name}`, text: shareText, url: shareUrl })
-      } catch {}
-      return
-    }
-    if (typeof navigator !== "undefined" && navigator.clipboard) {
-      await navigator.clipboard.writeText(`${shareText}\n${shareUrl}`)
-      setShareCopied(true)
-      setTimeout(() => setShareCopied(false), 2000)
-    }
-  }
+  const shareUrl = typeof window !== "undefined"
+    ? new URL(serviceRouteFor(svc.hubId, svc.sectionTitle, svc.name), window.location.origin).toString()
+    : ""
 
   const handleCopyTips = async () => {
     if (!tips.length) return
@@ -326,26 +308,12 @@ export function ServiceDetailModal({ svc, onClose }: { svc: SelectedService | nu
         className="relative flex w-full max-w-lg flex-col overflow-hidden rounded-[14px] border border-border bg-[var(--surface-modal)] outline-none animate-in fade-in duration-150 md:max-w-2xl md:max-h-[86vh]"
         style={{ boxShadow: "var(--shadow-modal)" }}
       >
-        {hasBulk && (
-          <div className="absolute top-0 left-0 w-[104px] h-[104px] overflow-hidden pointer-events-none z-10" aria-hidden="true">
-            <span
-              className="abh-bulk-label absolute block text-center text-[0.66rem] font-medium uppercase"
-              style={{
-top: "28px", left: "-34px", width: "150px", transform: "rotate(-45deg)",
-                    padding: "6px 0",
-                    boxShadow: "var(--shadow-soft)",
-              }}
-            >
-              Bulk
-            </span>
-          </div>
-        )}
 
         {/* ══════════════════ TOP-RIGHT ICON STACK ══════════════════ */}
         <div
           className={cn(
             "absolute right-5 z-20 flex flex-col items-center gap-1.5",
-            hasBulk ? "top-28" : "top-5"
+            "top-5"
           )}
         >
           <button
@@ -361,29 +329,7 @@ top: "28px", left: "-34px", width: "150px", transform: "rotate(-45deg)",
             <Lightbulb size={18} weight="fill" aria-hidden="true" />
           </button>
 
-          <div className="relative">
-            <button
-              type="button"
-              onClick={handleShare}
-              aria-label="Share this service"
-              title="Share this service"
-              className={cn(
-                "w-9 h-9 rounded-full flex items-center justify-center bg-zinc-100 dark:bg-zinc-800 text-muted-foreground dark:text-muted-foreground hover:text-zinc-800 dark:hover:text-zinc-200 transition-colors duration-150 active:scale-95",
-                ICON_BTN_FOCUS
-              )}
-            >
-              <ShareNetwork size={16} weight="bold" aria-hidden="true" />
-            </button>
-            {shareCopied && (
-              <span
-                role="status"
-                aria-live="polite"
-                className="absolute top-1/2 -translate-y-1/2 right-11 whitespace-nowrap text-[0.74rem] font-medium uppercase tracking-widest text-white bg-zinc-900 dark:bg-zinc-50 dark:text-zinc-900 px-2.5 py-1 rounded-full shadow-lg animate-in fade-in zoom-in-95 duration-150"
-              >
-                Copied!
-              </span>
-            )}
-          </div>
+          <ServiceSharePanel serviceName={naturalLabel} price={svc.price} shareUrl={shareUrl} />
 
           <button
             type="button"
@@ -408,7 +354,10 @@ top: "28px", left: "-34px", width: "150px", transform: "rotate(-45deg)",
                 <HubIcon id={svc.hubId} size={11} color={accent} />
                 <span className="text-[0.72rem] font-medium uppercase tracking-widest" style={{ color: accent }}>{hubTitle}</span>
               </div>
-              <h3 className="abh-card-heading text-[1.28rem] leading-tight">{naturalLabel}</h3>
+              <div className="flex flex-wrap items-center justify-center gap-2">
+                <h3 className="abh-card-heading text-[1.28rem] leading-tight">{naturalLabel}</h3>
+                {hasBulk && <span className="inline-flex h-[19px] shrink-0 items-center rounded-[16px] px-2 text-[0.58rem] font-semibold uppercase tracking-wide" style={{ backgroundColor: accent, color: HUB_ON_COLOR[svc.hubId] }}>Bulk</span>}
+              </div>
             </div>
             <div aria-hidden="true" />
           </div>

@@ -31,10 +31,9 @@ html[data-scroll-locked] body { overflow: hidden; }
   transform-origin: center;
   transition: transform 220ms ease-out;
 }
-.abh-link-underline:hover::after,
-.abh-link-underline:focus-visible::after,
 .abh-link-underline[aria-current="page"]::after { transform: translateX(-50%) scaleX(1); }
-.dark .abh-link-underline::after { background: var(--line-rule); }
+.abh-link-underline::after,
+.dark .abh-link-underline::after { background: var(--link-underline-color, var(--line-rule)); }
 @media (prefers-reduced-motion: reduce) {
   .abh-link-underline::after { transition: none; }
 }
@@ -60,12 +59,6 @@ html[data-scroll-locked] body { overflow: hidden; }
   transition: transform 220ms ease-out;
   pointer-events: none;
 }
-.abh-action-underline:hover::after,
-.abh-action-underline:focus-visible::after,
-button:not(:disabled):hover .abh-action-underline::after,
-button:not(:disabled):focus-visible .abh-action-underline::after,
-a:hover .abh-action-underline::after,
-a:focus-visible .abh-action-underline::after,
 .abh-action-underline[data-active="true"]::after { transform: translateX(-50%) scaleX(1); }
 @media (prefers-reduced-motion: reduce) {
   .abh-action-underline::after { transition: none; }
@@ -80,8 +73,15 @@ a:focus-visible .abh-action-underline::after,
   backdrop-filter: none !important;
 }
 
+.abh-closing-chip {
+  background: color-mix(in srgb, #dc2626 12%, var(--card)) !important;
+  color: #b42318 !important;
+  opacity: .68;
+  transition: background-color 160ms ease, color 160ms ease, opacity 160ms ease;
+}
 .abh-closing-chip:hover,
-.abh-closing-chip:focus-visible { background: #dc2626 !important; color: #fff !important; }
+.abh-closing-chip:focus-visible { background: #dc2626 !important; color: #fff !important; opacity: 1; }
+.dark .abh-closing-chip { color: #ff9b9b !important; }
 
 /* The maintenance notice is bottom-fixed, so it must never reserve space
    above the page or push the fixed navbar down. Its dismiss control is a
@@ -130,8 +130,6 @@ a:focus-visible .abh-action-underline::after,
   transform-origin: center;
   transition: transform 220ms ease-out;
 }
-.abh-underline-button:hover::after,
-.abh-underline-button:focus-visible::after,
 .abh-underline-button[aria-current="page"]::after { transform: translateX(-50%) scaleX(1); }
 
 /* Floating search treatment: the field sits on a dark modal scrim, so it uses
@@ -147,23 +145,26 @@ a:focus-visible .abh-action-underline::after,
   min-height: 54px;
   align-items: center;
   gap: .75rem;
-  border: 0;
-  border-bottom: 1px solid var(--abh-search-rule);
-  border-radius: 0;
+  border: 1px solid var(--abh-search-rule);
+  border-radius: 9999px;
   background: transparent;
   color: var(--abh-search-ink);
-  padding: 0 .25rem;
+  padding: 0 .75rem;
   box-shadow: none;
-  transition: border-color 160ms ease;
+  transition: border-color 160ms ease, box-shadow 160ms ease;
 }
-.abh-reference-search:focus-within { border-bottom-color: var(--abh-search-ink); }
+.abh-reference-search:focus-within {
+  border-color: var(--abh-search-ink);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--abh-search-ink) 20%, transparent);
+}
 .abh-expanding-search-shell {
-  border: 0;
+  border: 1px solid var(--border);
   border-radius: 9999px;
-  background: var(--input);
+  background: transparent;
 }
 .abh-expanding-search-shell:focus-within {
-  box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--foreground) 22%, transparent);
+  border-color: var(--line-rule);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--line-rule) 25%, transparent);
 }
 .abh-expanding-search-shell .abh-search-input,
 .abh-expanding-search-shell .abh-search-input:focus,
@@ -183,7 +184,7 @@ a:focus-visible .abh-action-underline::after,
   border: 0 !important;
   border-radius: 0 !important;
   background: transparent !important;
-  font-size: 1.37rem !important;
+  font-size: 1rem !important;
   font-weight: 400;
   line-height: 1.5;
   outline: none !important;
@@ -249,6 +250,17 @@ textarea::placeholder { color: var(--muted-foreground); opacity: 1; }
 
 .services-page-icon { color: var(--neutral-icon-light); }
 .dark .services-page-icon { color: var(--neutral-icon-dark); }
+.abh-about-standard-icon { color: var(--brand-blue); }
+.dark .abh-about-standard-icon { color: var(--brand-orange); }
+.abh-about-standard-icon svg { color: currentColor; }
+.abh-hub-card:hover,
+.abh-hub-card:focus-visible,
+.abh-service-card:hover,
+.abh-service-card:focus-visible {
+  box-shadow: var(--shadow-card-lift) !important;
+}
+.abh-service-index { color: var(--brand-blue); }
+.dark .abh-service-index { color: var(--brand-orange); }
 
 img, video, svg, canvas { max-width: 100%; display: block; }
 input, button, textarea, select { font: inherit; max-width: 100%; }
@@ -1107,9 +1119,9 @@ button, a, [role="button"] {
   .dark .abh-site-cta-primary { background: var(--brand-orange); color: #171717; }
   .dark .abh-site-cta-primary:hover,
   .dark .abh-site-cta-primary:focus-visible { background: var(--brand-orange); color: #fff; }
-  .abh-site-cta-secondary { background: transparent; color: var(--foreground); box-shadow: inset 0 -2px 0 var(--line-rule); }
-  .abh-site-cta-secondary:hover,
-  .abh-site-cta-secondary:focus-visible { background: color-mix(in srgb, var(--line-rule) 10%, transparent); color: var(--foreground); }
+.abh-site-cta-secondary { background: transparent; color: var(--foreground); border: 1px solid var(--border) !important; box-shadow: none; }
+.abh-site-cta-secondary:hover,
+.abh-site-cta-secondary:focus-visible { background: var(--secondary); color: var(--foreground); border-color: color-mix(in srgb, var(--foreground) 24%, var(--border)) !important; }
   @media (prefers-reduced-motion: reduce) { .abh-site-cta { transition: none; } }
 
   .abh-editorial-hero.abh-service-detail-hero {
@@ -1119,9 +1131,13 @@ button, a, [role="button"] {
   }
 
 
-  body:has([role="dialog"]:not([aria-hidden="true"])) .abh-page-notice-bell {
-    display: none !important;
-  }
+body:has([role="dialog"]:not([aria-hidden="true"])) .abh-page-notice-bell {
+  display: none !important;
+}
+.abh-notice-trigger:hover,
+.abh-notice-trigger:focus-visible {
+  box-shadow: var(--shadow-card-lift) !important;
+}
 
   .abh-scroll-cue {
     border: 0 !important;
@@ -1376,16 +1392,20 @@ button, a, [role="button"] {
   .abh-quote-calculator { font-size: 1rem; }
 
   .abh-wa-btn {
-    @apply font-sans flex items-center justify-center gap-2 font-medium text-base transition-all duration-200 active:scale-95;
-    background: transparent;
-    color: var(--brand-whatsapp-accessible-dark);
-    border: 0;
-    border-radius: 14px;
-    box-shadow: none;
-    position: relative;
-    padding: .35rem 0 .45rem;
+  @apply font-sans flex items-center justify-center gap-2 font-medium text-base transition-all duration-200 active:scale-95;
+  background: var(--secondary);
+  color: var(--foreground);
+  border: 1px solid var(--border) !important;
+  border-radius: 9999px !important;
+  box-shadow: none;
+  position: relative;
+  padding: .625rem 1.25rem;
   }
-  .abh-wa-btn:hover, .abh-wa-btn:focus-visible, .abh-wa-btn:active { background: color-mix(in srgb, var(--brand-whatsapp) 12%, transparent); border-radius: 14px; }
+  .abh-wa-btn:hover, .abh-wa-btn:focus-visible, .abh-wa-btn:active {
+  background: var(--foreground);
+  color: var(--background);
+  border-color: var(--foreground) !important;
+  }
 
   .abh-btn-primary,
   .abh-btn-cta {
@@ -1866,12 +1886,13 @@ input:focus, textarea:focus, select:focus,
   outline: 3px solid var(--foreground);
   outline-offset: 3px;
 }
-.abh-mobile-nav {
+  .abh-mobile-nav {
   background: color-mix(in srgb, var(--background) 76%, transparent) !important;
   -webkit-backdrop-filter: blur(14px) saturate(135%);
   backdrop-filter: blur(14px) saturate(135%);
   box-shadow: 0 12px 36px -28px color-mix(in srgb, var(--foreground) 45%, transparent);
-}
+  isolation: isolate;
+  }
 .abh-bulk-label {
   background: var(--brand-blue) !important;
   color: #fff !important;
@@ -2047,13 +2068,15 @@ button:not(:disabled):not([data-no-lift]):not(.abh-underline-button):focus-visib
   justify-content: space-between;
   gap: 1rem;
   border-bottom: 2px solid var(--foreground);
-  padding-bottom: .8rem;
+  border-radius: 14px;
+  padding: 1rem 1.1rem .8rem;
 }
 .intake-brand-line { font-family: var(--font-manrope), sans-serif; font-size: .78rem; font-weight: 800; letter-spacing: .26em; line-height: 1.2; }
 .intake-brand-tagline { margin-top: .25rem; color: var(--muted-foreground); font-size: .62rem; font-weight: 700; letter-spacing: .12em; }
 .intake-contact-line { color: var(--muted-foreground); font-size: .7rem; text-align: right; }
 .intake-document-title-row { display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem; border-bottom: 1px solid var(--border); padding: 1.1rem 0 1rem; }
-.intake-document-title { font-family: var(--font-manrope), sans-serif; font-size: clamp(1.1rem, 2.5vw, 1.55rem); font-weight: 700; line-height: 1.2; }
+.intake-form-label { color: var(--foreground); font-family: var(--font-manrope), sans-serif; font-size: clamp(1.4rem, 2.8vw, 1.75rem); font-weight: 800; line-height: 1.1; letter-spacing: -.03em; }
+.intake-document-title { margin-top: .35rem; font-family: var(--font-manrope), sans-serif; font-size: clamp(1.15rem, 2.2vw, 1.45rem); font-weight: 700; line-height: 1.2; }
 .intake-document-note { margin-top: .35rem; color: var(--muted-foreground); font-size: .75rem; }
 .intake-service-picker { display: grid; min-width: min(100%, 18rem); gap: .35rem; color: var(--muted-foreground); font-size: .7rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; }
 .intake-service-picker select { min-height: 2.6rem; border: 1px solid var(--border) !important; border-radius: 0 !important; background: var(--background) !important; padding: .55rem .65rem; color: var(--foreground); font-size: .82rem; text-transform: none; letter-spacing: normal; }
@@ -2072,8 +2095,7 @@ button:not(:disabled):not([data-no-lift]):not(.abh-underline-button):focus-visib
 }
 .intake-prep-title { margin-bottom: .3rem; font-size: .7rem; font-weight: 800; letter-spacing: .09em; text-transform: uppercase; }
 .intake-prep-copy { color: var(--muted-foreground); font-size: .8rem; line-height: 1.55; }
-.intake-prep-list { display: grid; gap: .3rem; margin: 0; padding-left: 1.1rem; color: var(--muted-foreground); font-size: .78rem; line-height: 1.5; }
-.intake-prep-list li::marker { color: var(--brand-orange); }
+.intake-prep-items { margin: .35rem 0 0; color: var(--muted-foreground); font-size: .78rem; line-height: 1.5; text-wrap: pretty; }
 .intake-field-help { margin-top: .35rem; color: var(--muted-foreground); font-size: .72rem; line-height: 1.45; }
 @media (min-width: 768px) {
   .intake-prep { grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); }

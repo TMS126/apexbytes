@@ -127,7 +127,7 @@ function NoticeCard({ notice, onDismiss }: { notice: HomeNotice; onDismiss: (id:
           </h3>
           {notice.date && <p className="text-sm font-medium text-muted-foreground">{notice.date}</p>}
           {notice.closingDate && <span className="abh-closing-chip mt-1 inline-flex w-fit rounded-full bg-muted px-2 py-0.5 text-xs font-semibold text-muted-foreground transition-colors">Closes {notice.closingDate}</span>}
-          <p className="text-base leading-relaxed text-foreground/90">{notice.body}</p>
+          <p className="text-sm leading-relaxed text-foreground/90">{notice.body}</p>
           {notice.sourceUrl && notice.sourceLabel && (
             <a
               href={notice.sourceUrl}
@@ -264,7 +264,7 @@ export function PageNoticeBell({ page, className }: { page: NoticePage; classNam
           aria-expanded={open}
           aria-controls={open ? panelId : undefined}
           aria-label={`Open ${PAGE_LABEL[page]} notifications (${visibleNotices.length})`}
-          className="flex size-11 items-center justify-center text-foreground transition-colors hover:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          className="abh-notice-trigger flex size-11 items-center justify-center rounded-full text-foreground transition-[color,box-shadow] hover:text-muted-foreground hover:shadow-[var(--shadow-card-lift)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
           <AnnouncementIconChip unread={unread} />
         </button>
@@ -285,17 +285,7 @@ export function PageNoticeBell({ page, className }: { page: NoticePage; classNam
               <div className="mb-4 flex items-start justify-between gap-3">
                 <div className="min-w-0 flex-1">
                   <h2 id={titleId} className="text-lg font-semibold text-foreground">{PAGE_LABEL[page]} notices</h2>
-                  <div className="mt-0.5 flex items-center justify-between gap-3">
-                    <p className="text-base text-muted-foreground">{visibleNotices.length} update{visibleNotices.length === 1 ? "" : "s"} remaining</p>
-                    <button
-                      type="button"
-                      onClick={dismissAll}
-                      aria-label="Dismiss all notifications"
-                      className="shrink-0 text-sm font-medium text-foreground underline underline-offset-4 transition-colors hover:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                    >
-                      Dismiss all
-                    </button>
-                  </div>
+                  <p className="mt-0.5 text-sm text-muted-foreground">{visibleNotices.length} update{visibleNotices.length === 1 ? "" : "s"} remaining</p>
                 </div>
                 <button
                   type="button"
@@ -315,6 +305,16 @@ export function PageNoticeBell({ page, className }: { page: NoticePage; classNam
                     </div>
                   </section>
                 ))}
+              </div>
+              <div className="mt-4 flex justify-end border-t border-border/70 pt-3">
+                <button
+                  type="button"
+                  onClick={dismissAll}
+                  aria-label="Dismiss all notifications"
+                  className="rounded-full px-3 py-1.5 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                >
+                  Dismiss all
+                </button>
               </div>
             </motion.div>
           )}

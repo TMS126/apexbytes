@@ -5,6 +5,7 @@ import { useTheme } from "next-themes"
 import Image from "next/image"
 import Link from "next/link"
 import { WhatsappLogo, EnvelopeSimple, FacebookLogo, Phone, Star } from "@phosphor-icons/react"
+import { QRCodeSVG } from "qrcode.react"
 import { BIZ, WA, FOOTER_NAV } from "@/lib/brand"
 import { ScrollBounce } from "@/components/scroll-bounce"
 import { FaqAccordion } from "@/components/footer/faq-accordion"
@@ -28,7 +29,7 @@ function FooterContent() {
       <div className="mx-4 md:mx-8">
       <div className="mx-auto max-w-[1280px] rounded-[14px] bg-[var(--footer-bg)] px-6 py-10 md:px-10">
       <ScrollBounce>
-        <div className="grid grid-cols-1 gap-12 md:grid-cols-3 md:gap-16">
+        <div className="grid grid-cols-1 gap-12 md:grid-cols-[1fr_auto_1fr] md:gap-12">
           <div className="flex flex-col gap-6">
             <div className="flex items-center gap-2 select-none">
               <div
@@ -60,9 +61,9 @@ function FooterContent() {
             </a>
           </div>
 
-          <nav aria-label="Footer navigation">
-            <h3 className="text-[0.84rem] font-medium uppercase tracking-widest mb-8 text-muted-foreground">Quick Links</h3>
-            <ul className="flex flex-col gap-4">
+          <nav className="flex flex-col items-center text-center" aria-label="Footer navigation">
+            <h3 className="mb-5 text-[0.84rem] font-medium uppercase tracking-widest text-muted-foreground">Quick Links</h3>
+            <ul className="flex flex-col items-center gap-3">
               {FOOTER_NAV.map((page) => {
                 const isActive = pathname === page.path || pathname.startsWith(`${page.path}/`)
 
@@ -85,14 +86,18 @@ function FooterContent() {
             </ul>
           </nav>
 
-          <div className="flex flex-col items-end text-right">
+          <div className="flex flex-col items-center text-center md:items-end md:text-right">
             <h3 className="mb-5 text-[0.84rem] font-medium uppercase tracking-widest text-muted-foreground">Connect With us:</h3>
-            <div className="flex items-center justify-end gap-4">
-              <a href={WA.general} target="_blank" rel="noopener noreferrer" aria-label={`Contact ${BIZ.name} on WhatsApp`} title="WhatsApp" className="abh-footer-icon-link hover:!text-[#25D366]"><WhatsappLogo weight="regular" size={25} /></a>
-              <a href={`mailto:${BIZ.email}`} aria-label={`Email ${BIZ.name}`} title="Email" className="abh-footer-icon-link hover:!text-brand-blue"><EnvelopeSimple weight="regular" size={25} /></a>
-              <a href={BIZ.facebookUrl} target="_blank" rel="noopener noreferrer" aria-label="Visit ApexBytesHub on Facebook" title="Facebook" className="abh-footer-icon-link hover:!text-[#1877F2]"><FacebookLogo weight="regular" size={25} /></a>
-              <a href={`tel:${BIZ.callPhoneE164}`} aria-label={`Call ${BIZ.name}`} title="Phone" className="abh-footer-icon-link hover:!text-brand-blue"><Phone weight="regular" size={25} /></a>
+            <div className="flex items-center justify-center gap-4 md:justify-end">
+              <a href={WA.general} target="_blank" rel="noopener noreferrer" aria-label={`Contact ${BIZ.name} on WhatsApp`} title="WhatsApp" className="abh-footer-icon-link"><WhatsappLogo weight="regular" size={25} /></a>
+              <a href={`mailto:${BIZ.email}`} aria-label={`Email ${BIZ.name}`} title="Email" className="abh-footer-icon-link"><EnvelopeSimple weight="regular" size={25} /></a>
+              <a href={BIZ.facebookUrl} target="_blank" rel="noopener noreferrer" aria-label="Visit ApexbytesHub on Facebook" title="Facebook" className="abh-footer-icon-link"><FacebookLogo weight="regular" size={25} /></a>
+              <a href={`tel:${BIZ.callPhoneE164}`} aria-label={`Call ${BIZ.name}`} title="Phone" className="abh-footer-icon-link"><Phone weight="regular" size={25} /></a>
             </div>
+            <a href={WA.general} target="_blank" rel="noopener noreferrer" aria-label={`Scan the QR code to message ${BIZ.name} on WhatsApp`} className="mt-6 inline-flex flex-col items-center gap-2 rounded-[14px] border border-border/70 bg-background/70 p-3 text-xs text-muted-foreground transition-colors hover:text-foreground">
+              <QRCodeSVG value={WA.general} size={88} level="H" title={`WhatsApp QR code for ${BIZ.name}`} bgColor="#ffffff" fgColor="#151515" />
+              <span>Scan to WhatsApp</span>
+            </a>
           </div>
         </div>
       </ScrollBounce>

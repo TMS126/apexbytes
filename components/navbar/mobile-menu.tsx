@@ -162,7 +162,7 @@ export function MobileMenu({ menuOpen, setMenuOpen, pathname }: MobileMenuProps)
               aria-current={selected ? "page" : undefined}
               tabIndex={menuOpen && servicesOpen && expandedHub === hubId ? 0 : -1}
               className={cn(
-                "group flex min-h-12 items-center gap-3 rounded-xl px-3 py-2 text-[0.98rem] text-foreground transition-[background-color,color,transform] duration-180 ease-out hover:bg-muted hover:text-brand-blue focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring active:scale-[0.985] motion-reduce:transition-none",
+                "group flex min-h-12 items-center gap-3 rounded-xl px-3 py-2 text-[0.98rem] text-foreground transition-[background-color,color,transform] duration-180 hover:font-semibold ease-out hover:bg-muted hover:text-brand-blue focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring active:scale-[0.985] motion-reduce:transition-none",
                 selected && "bg-muted font-semibold text-brand-blue"
               )}
             >
@@ -279,7 +279,7 @@ export function MobileMenu({ menuOpen, setMenuOpen, pathname }: MobileMenuProps)
                         {TOOL_LINKS.map((tool) => {
                           const selected = pathname === tool.path
                           const ToolIcon = tool.Icon
-                          return <Link key={tool.id} href={tool.path} onClick={close} aria-current={selected ? "page" : undefined} tabIndex={menuOpen && toolsOpen ? 0 : -1} className={cn("group flex min-h-12 items-center gap-3 rounded-xl px-3 py-2 text-base text-foreground transition-[background-color,color,transform] duration-160 hover:bg-muted hover:text-brand-blue focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring active:scale-[0.985] motion-reduce:transition-none", selected && "bg-muted font-semibold text-brand-blue")}><ToolIcon size={21} weight="regular" className="shrink-0 text-brand-blue" aria-hidden="true" /><span className="min-w-0 flex-1 truncate">{tool.label}</span><CaretRight size={17} className="shrink-0 text-muted-foreground transition-transform duration-150 group-hover:translate-x-0.5" aria-hidden="true" /></Link>
+                          return <Link key={tool.id} href={tool.path} onClick={close} aria-current={selected ? "page" : undefined} tabIndex={menuOpen && toolsOpen ? 0 : -1} className={cn("group flex min-h-12 items-center gap-3 rounded-xl px-3 py-2 text-[0.98rem] text-foreground transition-[background-color,color,transform] duration-160 hover:font-semibold hover:bg-muted hover:text-brand-blue focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring active:scale-[0.985] motion-reduce:transition-none", selected && "bg-muted font-semibold text-brand-blue")}><ToolIcon size={21} weight="regular" className="shrink-0 text-brand-blue" aria-hidden="true" /><span className="min-w-0 flex-1 truncate">{tool.label}</span><CaretRight size={17} className="shrink-0 text-muted-foreground transition-transform duration-150 group-hover:translate-x-0.5" aria-hidden="true" /></Link>
                         })}
                       </div>
                     </div>

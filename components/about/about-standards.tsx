@@ -5,7 +5,7 @@ import { ABOUT_STANDARDS } from "@/lib/brand"
 import { ScrollBounce } from "@/components/scroll-bounce"
 import { renderIcon } from "@/components/about/about-icons"
 
-export function AboutStandards({ neutralColor }: { neutralColor: string }) {
+export function AboutStandards() {
   return (
     <section className="py-14 md:py-16 px-4 md:px-8 bg-zinc-50/60 dark:bg-zinc-900/20 border-t border-zinc-100 dark:border-zinc-800/60" aria-labelledby="standards-title">
       <div className="max-w-[980px] mx-auto">
@@ -25,8 +25,7 @@ export function AboutStandards({ neutralColor }: { neutralColor: string }) {
               <ScrollBounce key={item.id} delay={index * 0.1}>
                 <li className="group flex h-full flex-col border-t border-border/70 pt-5">
                   <div
-                    className="abh-icon-chip mb-5 flex h-11 w-11 shrink-0 items-center justify-center bg-background text-muted-foreground transition-colors group-hover:text-[var(--about-accent)]"
-                    style={{ ["--about-accent" as string]: neutralColor }}
+                    className="abh-icon-chip abh-about-standard-icon mb-5 flex h-11 w-11 shrink-0 items-center justify-center bg-background transition-colors"
                     aria-hidden="true"
                   >
                     {renderIcon(item.iconName, "w-5 h-5")}

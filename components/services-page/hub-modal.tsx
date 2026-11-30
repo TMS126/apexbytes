@@ -7,7 +7,7 @@ import { AnimatePresence, motion } from "framer-motion"
 import { Info, ArrowSquareOut, CaretDown } from "@phosphor-icons/react"
 import { X as XIcon } from "@phosphor-icons/react"
 import { useTheme } from "next-themes"
-import { HUB_COLORS, HubKey } from "@/lib/brand"
+import { HUB_COLORS, HUB_ON_COLOR, HubKey } from "@/lib/brand"
 import { HUBS, HubId, HUB_DISCLAIMERS, sortItemsByPrice } from "@/lib/data"
 import { HubIcon, useFocusTrap } from "./shared"
 import { getTurnaround, HUB_ORDER, SelectedService } from "./lib"
@@ -211,8 +211,8 @@ export function HubModal({ hubId, onClose, onSelectService, onSwitchHub }: {
                       className="flex min-w-0 flex-1 items-center gap-2 rounded-[10px] px-2 py-1.5 text-left text-[1.02rem] font-medium text-zinc-700 dark:text-zinc-200"
                     >
                       {itemHasBulk(hubId, activeSection.title, item.name) && (
-                        <span className="shrink-0 text-[0.58rem] font-medium uppercase tracking-wide text-muted-foreground">
-                          Bulk ·
+                        <span className="inline-flex h-[19px] shrink-0 items-center rounded-[16px] px-2 text-[0.58rem] font-semibold uppercase tracking-wide" style={{ backgroundColor: accent, color: HUB_ON_COLOR[hubId] }}>
+                          Bulk
                         </span>
                       )}
                       <span className="truncate">{item.name}</span>

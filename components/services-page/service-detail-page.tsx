@@ -12,6 +12,21 @@ import { HubIcon } from "./shared"
 import { getTurnaround, serviceRouteFor, hubRouteFor, HUB_ORDER, type SelectedService } from "./lib"
 import { ServiceDetailModal } from "./service-detail-modal"
 
+function getHowItWorks(service: SelectedService) {
+  switch (service.hubId) {
+    case "print":
+      return `For ${service.name}, send the file or bring the original. We confirm the format, quantity and finish, then produce and check the order before handover.`
+    case "doc":
+      return `For ${service.name}, we review your source documents and details with you, prepare the requested document, then check names, dates and formatting before you receive it.`
+    case "design":
+      return `For ${service.name}, we confirm your brief, audience, size and visual direction first. We prepare a draft for your feedback, then polish and deliver the approved design.`
+    case "eservice":
+      return `For ${service.name}, we check the required documents and portal steps together, complete the requested submission with your approval, then share any reference number or next steps.`
+    case "tech":
+      return `For ${service.name}, we first confirm the device issue and agree on the work and price. After the repair or setup, we test the result with you before handover.`
+  }
+}
+
 export function ServiceDetailPage({ service }: { service: SelectedService }) {
   const [requestOpen, setRequestOpen] = usePersistentDialog(`service-request:${service.hubId}:${service.sectionTitle}:${service.name}`)
   const { resolvedTheme } = useTheme()
@@ -81,7 +96,7 @@ export function ServiceDetailPage({ service }: { service: SelectedService }) {
         <section className="abh-service-info-card abh-card-rule p-6 md:p-8" aria-labelledby="service-overview">
           <p className="abh-eyebrow mb-3">Service overview</p>
           <h2 id="service-overview" className="font-heading text-2xl font-medium tracking-tight text-foreground">How it works</h2>
-          <p className="mt-6 text-sm leading-relaxed text-muted-foreground">We&apos;ll walk through {service.name.toLowerCase()} with you and confirm the details before getting started.</p>
+          <p className="mt-6 text-sm leading-relaxed text-muted-foreground">{getHowItWorks(service)}</p>
           {service.tips?.length ? (
             <div className="mt-6 border-t border-border/60 pt-5">
               <h3 className="text-sm font-medium text-foreground">Helpful tips</h3>
@@ -171,9 +186,10 @@ export function ServiceDetailPage({ service }: { service: SelectedService }) {
                 href={hubRouteFor(hubId)}
                 data-hover-border
                 aria-current={hubSelected ? "page" : undefined}
-                data-hub={hubId} className={cn("abh-hub-link group flex min-h-12 items-center gap-3 rounded-[14px] px-3 py-3 text-sm text-muted-foreground transition-colors hover:border-[var(--hub-accent)] hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--line-rule)]/50", hubSelected && "bg-muted font-semibold text-foreground")}
+                data-hub={hubId} className="abh-hub-link group flex min-h-10 items-center gap-3 rounded-full px-3 py-2 text-sm font-medium transition-opacity hover:opacity-75 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                style={{ color: (resolvedTheme === "dark" ? HUB_COLORS[hubId as HubKey].accentDark : HUB_COLORS[hubId as HubKey].accentLight) }}
               >
-                <HubIcon id={hubId} size={20} color={hubSelected ? accent : undefined} />
+                <HubIcon id={hubId} size={20} color="currentColor" />
                 <span>{HUBS[hubId].title}</span>
                 <ArrowUpRight size={14} className="ml-auto opacity-0 transition-opacity group-hover:opacity-100" aria-hidden="true" />
               </Link>

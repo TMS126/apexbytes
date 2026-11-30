@@ -131,7 +131,7 @@ export function TestimonialsSection({
             href={`https://wa.me/${BIZ.whatsappPhoneE164.replace("+", "")}?text=${encodeURIComponent("Hi ApexBytesHub! I'd like to share my experience with you.")}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="abh-wa-btn inline-flex min-h-11 items-center justify-center gap-2 px-5 py-2.5 text-sm font-medium"
+            className="abh-wa-btn inline-flex h-12 w-[190px] shrink-0 items-center justify-center gap-2 px-5 text-sm font-medium"
           >
             <WhatsappLogo size={17} weight="fill" aria-hidden="true" />
             Share on WhatsApp

@@ -69,38 +69,39 @@ export function SectionCard({
 // LEVEL 2 — SERVICE CARD (desktop drill-down)
 // ============================================================
 export function ServiceCard({
-  item, accent, hasBulk = false, onClick,
+  item, accent, hasBulk = false, onAccent = "var(--on-brand-blue)", onClick,
 }: {
   item: { name: string; price: string; description?: string }
   accent: string
   hasBulk?: boolean
+  onAccent?: string
   onClick: () => void
 }) {
   return (
     <button
       type="button"
       onClick={onClick}
-      style={{ ["--card-accent" as string]: accent }}
-      className="group/svccard min-h-[184px] flex flex-col overflow-hidden rounded-[14px] border border-border bg-card p-5 text-left transition-[background-color,color] duration-200 hover:bg-[var(--card-accent)] hover:text-[var(--on-brand-blue)] active:scale-[0.98]"
+      style={{ ["--card-accent" as string]: accent, ["--hub-on" as string]: onAccent }}
+      className="group/svccard min-h-[184px] flex flex-col overflow-hidden rounded-[14px] border border-border bg-card p-5 text-left transition-[background-color,color,box-shadow,transform] duration-200 hover:bg-[var(--card-accent)] hover:text-[var(--hub-on)] hover:-translate-y-0.5 hover:shadow-[var(--shadow-card-lift)] active:scale-[0.98]"
     >
-      <div className="relative mb-3 min-h-[2.6rem]">
-        <span className="flex min-w-0 items-start gap-2 pr-14 text-[0.98rem] font-medium leading-snug text-foreground transition-colors group-hover/svccard:text-[var(--on-brand-blue)]">
+      <div className="mb-3 flex min-h-[2.6rem] items-start gap-2">
+        <span className="flex min-w-0 flex-1 items-start gap-2 text-[0.98rem] font-medium leading-snug text-foreground transition-colors group-hover/svccard:text-[var(--hub-on)]">
           <ServiceIcon name={item.name} size={19} />
           <span className="break-words">{item.name}</span>
         </span>
         {hasBulk && (
-          <span className="absolute right-0 top-0 rounded-full bg-slate-600 px-2 py-1 text-[0.58rem] font-medium leading-none tracking-wide text-slate-50">
+          <span className="inline-flex h-[19px] shrink-0 items-center rounded-[16px] px-2 text-[0.58rem] font-semibold uppercase leading-none tracking-wide" style={{ backgroundColor: accent, color: onAccent }}>
             Bulk
           </span>
         )}
       </div>
 
-      <p className="mb-5 flex-1 text-[0.9rem] leading-relaxed text-muted-foreground transition-colors group-hover/svccard:text-[var(--on-brand-blue)]/80">
+      <p className="mb-5 flex-1 text-[0.9rem] leading-relaxed text-muted-foreground transition-colors group-hover/svccard:text-[var(--hub-on)]/85">
         {item.description || "Tap to view full pricing and details."}
       </p>
 
       <span
-        className="inline-flex items-center gap-1 text-[0.78rem] font-medium text-[var(--card-accent)] transition-colors duration-200 group-hover/svccard:text-[var(--on-brand-blue)]"
+        className="inline-flex items-center gap-1 text-[0.78rem] font-medium text-[var(--card-accent)] transition-colors duration-200 group-hover/svccard:text-[var(--hub-on)]"
       >
         View details
         <ArrowRight
