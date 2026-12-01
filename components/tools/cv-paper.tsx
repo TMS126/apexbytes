@@ -25,6 +25,7 @@ export type CvEducation = {
   endDate: string
   current: boolean
   notes: string
+  subjects: string[]
 }
 export type CvReferee = { id: number; name: string; position: string; phone: string; email: string }
 export type CvLanguage = { name: string; level: string }
@@ -58,7 +59,7 @@ export type CvData = {
 }
 
 export const newRole = (id: number): CvRole => ({ id, title: "", company: "", employmentType: "", startDate: "", endDate: "", current: false, responsibilities: "" })
-export const newEducation = (id: number): CvEducation => ({ id, level: "school", institutionType: "", province: "", country: "", type: "", qualification: "", institution: "", startDate: "", endDate: "", current: false, notes: "" })
+export const newEducation = (id: number): CvEducation => ({ id, level: "school", institutionType: "", province: "", country: "", type: "", qualification: "", institution: "", startDate: "", endDate: "", current: false, notes: "", subjects: [] })
 export const newReferee = (id: number): CvReferee => ({ id, name: "", position: "", phone: "", email: "" })
 
 export const EMPTY_CV: CvData = {
@@ -181,20 +182,29 @@ function Education({ data, centered }: { data: CvData; centered: boolean }) {
   return (
     <Block centered={centered}>
       <SectionTitle centered={centered}>Education</SectionTitle>
-      {items.map((item) => (
-        <div key={item.id} style={{ marginBottom: 8 }}>
-          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: 10 }}>
-            <div style={{ fontWeight: 700, fontSize: 11.5 }}>{item.qualification || item.type}</div>
-            <div style={{ color: TEAL, fontSize: 9.5, fontWeight: 600, whiteSpace: "nowrap" }}>{dateRange(item.startDate, item.endDate, item.current, "Studying")}</div>
+      {items.map((item) => {
+        const subjects = item.subjects ?? []
+        return (
+          <div key={item.id} style={{ marginBottom: 8 }}>
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: 10 }}>
+              <div style={{ fontWeight: 700, fontSize: 11.5 }}>{item.qualification || item.type}</div>
+              <div style={{ color: TEAL, fontSize: 9.5, fontWeight: 600, whiteSpace: "nowrap" }}>{dateRange(item.startDate, item.endDate, item.current, "Studying")}</div>
+            </div>
+            <div style={{ color: MUTED }}>{[item.institution, item.qualification ? item.type : ""].filter(Boolean).join(" • ")}</div>
+            {subjects.length > 0 && (
+              <div style={{ display: "flex", flexWrap: "wrap", justifyContent: centered ? "center" : "flex-start", gap: 4, marginTop: 4 }}>
+                {subjects.map((subject) => (
+                  <span key={subject} style={{ background: MINT, color: TEAL, borderRadius: 999, padding: "1px 8px", fontSize: 8.5, fontWeight: 600 }}>{subject}</span>
+                ))}
+              </div>
+            )}
+            {item.notes.trim() && <div style={{ marginTop: 2 }}>{item.notes.trim()}</div>}
           </div>
-          <div style={{ color: MUTED }}>{[item.institution, item.qualification ? item.type : ""].filter(Boolean).join(" • ")}</div>
-          {item.notes.trim() && <div style={{ marginTop: 2 }}>{item.notes.trim()}</div>}
-        </div>
-      ))}
+        )
+      })}
     </Block>
   )
 }
-
 function Certifications({ data, centered }: { data: CvData; centered: boolean }) {
   if (data.certifications.length === 0) return null
   return (
@@ -229,7 +239,22 @@ function References({ data, centered }: { data: CvData; centered: boolean }) {
 function PhotoCircle({ src, size }: { src: string; size: number }) {
   return <Image unoptimized src={src} alt="Profile photo" width={size} height={size} style={{ width: size, height: size, objectFit: "cover", borderRadius: "50%" }} />
 }
+const LEVEL_BADGE: Record<string, { background: string; color: string; border?: string }> = {
+  "Home language": { background: TEAL, color: "#FFFFFF" },
+  Fluent: { background: "#2E7D76", color: "#FFFFFF" },
+  Good: { background: MINT, color: TEAL },
+  Basic: { background: "#FFFFFF", color: MUTED, border: `1px solid ${RULE}` },
+}
 
+function LanguagePill({ item, block = false }: { item: CvLanguage; block?: boolean }) {
+  const badge = LEVEL_BADGE[item.level]
+  return (
+    <span style={{ display: block ? "flex" : "inline-flex", justifyContent: "space-between", alignItems: "center", gap: 8, border: `1px solid ${RULE}`, background: "#FFFFFF", borderRadius: 999, padding: badge ? "2px 3px 2px 10px" : "2px 10px", fontSize: 9.5, fontWeight: 600, color: INK }}>
+      <span>{item.name}</span>
+      {badge && <span style={{ background: badge.background, color: badge.color, border: badge.border, borderRadius: 999, padding: "1px 8px", fontSize: 8.5, fontWeight: 700, whiteSpace: "nowrap" }}>{item.level}</span>}
+    </span>
+  )
+}
 function Traditional({ data }: { data: CvData }) {
   const contact = contactItems(data)
   const details = personalDetails(data)
@@ -262,7 +287,9 @@ function Traditional({ data }: { data: CvData }) {
       {data.languages.length > 0 && (
         <Block centered>
           <SectionTitle centered>Languages</SectionTitle>
-          <div style={{ textAlign: "center" }}>{data.languages.map((item) => (item.level ? `${item.name} — ${item.level}` : item.name)).join("   •   ")}</div>
+          <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "center", gap: 5 }}>
+            {data.languages.map((item) => <LanguagePill key={item.name} item={item} />)}
+          </div>        
         </Block>
       )}
       {details.length > 0 && (
@@ -312,8 +339,9 @@ function ModernSidebar({ data }: { data: CvData }) {
       {data.languages.length > 0 && (
         <div style={{ marginTop: 16 }}>
           <SectionTitle>Languages</SectionTitle>
-          {data.languages.map((item) => (
-            <div key={item.name} style={{ marginBottom: 4 }}>
+          <div style={{ display: "grid", gap: 5 }}>
+            {data.languages.map((item) => <LanguagePill key={item.name} item={item} block />)}
+          </div>
               <span style={{ fontWeight: 600 }}>{item.name}</span>
               {item.level && <span style={{ color: MUTED }}> — {item.level}</span>}
             </div>
@@ -341,7 +369,6 @@ function ModernMain({ data }: { data: CvData }) {
   )
 }
 
-// components/tools/cv-paper.tsx
 const PAGE_W = 620
 const PAGE_H = Math.round((PAGE_W * 297) / 210) // A4 ratio
 
