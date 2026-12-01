@@ -1,50 +1,48 @@
+// components/gallery/like-share-buttons.tsx
 "use client"
 
-import { useEffect, useRef, useState } from "react"
-import { Check, ShareNetwork, LinkSimple, Heart } from "@phosphor-icons/react"
+// ── Imports ────────────────────────────────────────────────────────────────
+import { useState } from "react"
+import { ShareNetwork, Heart } from "@phosphor-icons/react"
 import { useTheme } from "next-themes"
 import { cn } from "@/lib/utils"
 import { BRAND } from "@/lib/brand"
+import { ShareSheet } from "@/components/share/share-sheet"
 
-export function ShareButton({ url, title }: { url: string; title: string }) {
-  const [shared, setShared] = useState(false)
-const timeoutRef = useRef<ReturnType<typeof setTimeout> | undefined>(undefined)
-  
-  useEffect(() => () => clearTimeout(timeoutRef.current), [])
-
-  const handleShare = async (e: React.MouseEvent) => {
-    e.stopPropagation()
-    if (typeof navigator !== "undefined" && navigator.share) {
-      try {
-        await navigator.share({ title, text: `Check out "${title}" from ApexBytesHub`, url })
-        return
-      } catch {
-        // fall through to clipboard
-      }
-    }
-    try {
-      await navigator.clipboard.writeText(url)
-      setShared(true)
-      timeoutRef.current = setTimeout(() => setShared(false), 1500)
-    } catch {
-      // fail silently
-    }
-  }
-
-  const canNativeShare = typeof navigator !== "undefined" && !!navigator.share
+// ── Share button ───────────────────────────────────────────────────────────
+// Always opens the branded ApexBytesHub share sheet — never a bare clipboard
+// copy or a direct OS share call.
+export function ShareButton({ url, title, text }: { url: string; title: string; text?: string }) {
+  const [open, setOpen] = useState(false)
 
   return (
-    <button
-      onClick={handleShare}
-      aria-label="Share this project"
-      className="flex size-9 shrink-0 items-center justify-center rounded-full text-foreground transition-colors hover:bg-muted"
-      style={{ backgroundColor: "color-mix(in srgb, var(--foreground) 8%, transparent)" }}
-    >
-      {shared ? <Check size={16} weight="bold" className="text-current" /> : canNativeShare ? <ShareNetwork size={16} weight="bold" /> : <LinkSimple size={16} weight="bold" />}
-    </button>
+    <>
+      <button
+        type="button"
+        onClick={(event) => {
+          event.stopPropagation()
+          setOpen(true)
+        }}
+        aria-label="Share this project"
+        aria-haspopup="dialog"
+        className="flex size-9 shrink-0 items-center justify-center rounded-full text-foreground transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        style={{ backgroundColor: "color-mix(in srgb, var(--foreground) 8%, transparent)" }}
+      >
+        <ShareNetwork size={16} weight="bold" aria-hidden="true" />
+      </button>
+      <ShareSheet
+        open={open}
+        onClose={() => setOpen(false)}
+        url={url}
+        title={title}
+        subtitle="Project"
+        text={text ?? `Check out "${title}" from ApexBytesHub`}
+      />
+    </>
   )
 }
 
+// ── Like button ────────────────────────────────────────────────────────────
 export function LikeButton({ liked, onToggle, context = "header" }: {
   liked: boolean
   onToggle: (e: React.MouseEvent) => void
@@ -53,14 +51,16 @@ export function LikeButton({ liked, onToggle, context = "header" }: {
   const { resolvedTheme } = useTheme()
   const isDark = resolvedTheme === "dark"
   const blueColor = isDark ? BRAND.lightBlue : BRAND.blue
+
   return (
     <button
+      type="button"
       onClick={onToggle}
       aria-label={liked ? "Unlike this project" : "Like this project"}
       aria-pressed={liked}
       className={cn(
-        "w-9 h-9 rounded-full flex items-center justify-center shrink-0 transition-all active:scale-90 hover:opacity-80",
-        context === "card" && "bg-black/40 hover:bg-black/60 "
+        "w-9 h-9 rounded-full flex items-center justify-center shrink-0 transition-[transform,opacity,background-color] active:scale-90 hover:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+        context === "card" && "bg-black/40 hover:bg-black/60"
       )}
       style={context === "header" ? { backgroundColor: `color-mix(in srgb, ${blueColor} 8%, transparent)`, color: blueColor } : undefined}
     >
@@ -68,6 +68,7 @@ export function LikeButton({ liked, onToggle, context = "header" }: {
         key={liked ? "liked" : "unliked"}
         size={16}
         weight={liked ? "fill" : "regular"}
+        aria-hidden="true"
         className={cn(
           "animate-in zoom-in-50 duration-300",
           liked ? "text-red-600 dark:text-red-400" : context === "card" ? "text-white" : ""
@@ -75,4 +76,4 @@ export function LikeButton({ liked, onToggle, context = "header" }: {
       />
     </button>
   )
-}
+} 
