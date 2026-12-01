@@ -16,6 +16,7 @@ import { headers } from 'next/headers'
 import './globals.css'
 import './no-borders.css'
 import './pills.css'
+import './card-link-underline.css'
 import './gallery-case.css'
 
 // The middleware generates a per-request CSP nonce and forwards it to Next.js.
