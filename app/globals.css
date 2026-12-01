@@ -189,6 +189,12 @@ html[data-scroll-locked] body { overflow: hidden; }
   line-height: 1.5;
   outline: none !important;
   box-shadow: none !important;
+  /* AUDIT FIX: without this, some Android/Samsung Internet builds still
+     paint their own native input box (a faint inset border/fill) even
+     after every border/background above is reset — appearance: none is
+     the only way to fully remove that OS-level chrome. */
+  -webkit-appearance: none;
+  appearance: none;
 }
 .abh-reference-search input { color: var(--abh-search-ink); caret-color: var(--abh-search-ink); }
 .abh-search-input { color: var(--muted-foreground); }
@@ -2264,3 +2270,4 @@ button:not(:disabled):not([data-no-lift]):not(.abh-underline-button):not(.abh-cl
   transform: translateY(-2px) !important;
   box-shadow: var(--shadow-card-lift) !important;
 }
+ 
