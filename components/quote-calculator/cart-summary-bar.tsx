@@ -3,9 +3,10 @@
 
 /* ============================================================
    CART SUMMARY BAR — sticky undo toast, view/save/clear controls,
-   and the horizontally-scrolling item chip strip
+   and the item list (chip strip, or the aligned grid when embedded)
    ============================================================ */
 
+// ── Imports ────────────────────────────────────────────────────────────────
 import { AnimatePresence, motion } from "framer-motion"
 import { ArrowCounterClockwise, FloppyDisk, Trash } from "@phosphor-icons/react"
 import { HubId } from "@/lib/data"
@@ -13,7 +14,9 @@ import { cn } from "@/lib/utils"
 import { CartItem, getDisplayName } from "./lib"
 import { CartItemChip } from "./cart-item-chip"
 import { CartItemCard } from "./cart-item-card"
+import { QUOTE_GRID_COLS } from "./quote-grid"
 
+// ── Types ──────────────────────────────────────────────────────────────────
 interface UndoStack {
   kind: "remove" | "clear" | "saved"
   item?: CartItem
@@ -46,6 +49,7 @@ interface CartSummaryBarProps {
   handlePressEnd: (id: string) => void
 }
 
+// ── Cart summary bar ───────────────────────────────────────────────────────
 export function CartSummaryBar({
   embedded = false, fabColor, fabTextColor, itemCount, total, cart,
   showSaveForm, setShowSaveForm, saveNameDraft, setSaveNameDraft, confirmSaveQuote, clearCart,
@@ -54,17 +58,19 @@ export function CartSummaryBar({
 }: CartSummaryBarProps) {
   return (
     <>
+      {/* ── Undo toast ── */}
       {undoStack && (
         <div className="sticky top-0 z-20 border-b border-border bg-card p-3">
           <div className="flex items-center justify-between gap-3 rounded-[14px] border border-border bg-foreground p-2.5 text-background animate-in fade-in slide-in-from-top-1 duration-200">
-            <span className="text-[0.7rem] font-medium truncate">
+            <span className="truncate text-[0.7rem] font-medium">
               {undoStack.kind === "remove" && undoStack.item
                 ? `${getDisplayName(undoStack.item.sectionTitle, undoStack.item.name)} removed`
                 : undoStack.kind === "clear" ? "Quote cleared" : `${undoStack.quote?.name ?? "Saved quote"} deleted`}
             </span>
             <button
+              type="button"
               onClick={undoRemove}
-              className="abh-press shrink-0 flex items-center gap-1.5 text-[0.65rem] font-medium uppercase tracking-wider px-2.5 py-1 rounded-full bg-white/15 dark:bg-black/10 hover:bg-white/25 dark:hover:bg-black/20 transition-colors"
+              className="abh-press flex shrink-0 items-center gap-1.5 rounded-full bg-white/15 px-2.5 py-1 text-[0.65rem] font-medium uppercase tracking-wider transition-colors hover:bg-white/25 dark:bg-black/10 dark:hover:bg-black/20"
             >
               <ArrowCounterClockwise size={12} weight="bold" aria-hidden="true" /> Undo
             </button>
@@ -72,6 +78,7 @@ export function CartSummaryBar({
         </div>
       )}
 
+      {/* ── Empty state ── */}
       {embedded && cart.length === 0 && (
         <div className="rounded-[14px] bg-card p-5 text-center text-sm text-muted-foreground" role="status">
           Your quote is empty. Choose a service below to add it here.
@@ -79,34 +86,36 @@ export function CartSummaryBar({
       )}
 
       {cart.length > 0 && (
-        <div
-          className={cn("z-10 bg-card", embedded ? "md:sticky md:top-0 md:rounded-none md:shadow-none" : "sticky top-0")}
-        >
-          <div className="p-4 space-y-2.5 md:p-5">
+        <div className={cn("z-10 bg-card", embedded ? "md:sticky md:top-0 md:rounded-none md:shadow-none" : "sticky top-0")}>
+          <div className="space-y-2.5 p-4 md:p-5">
+            {/* ── Title + save/clear ── */}
             <div className="flex items-center justify-between gap-2">
               <span className="text-sm font-semibold uppercase tracking-widest text-muted-foreground">
                 Your Quote · {itemCount} item{itemCount === 1 ? "" : "s"} · R{total}
               </span>
-              <div className="flex items-center gap-1 p-1 rounded-full bg-zinc-100/80 dark:bg-white/5 shrink-0">
+              <div className="flex shrink-0 items-center gap-1 rounded-full bg-zinc-100/80 p-1 dark:bg-white/5">
                 <button
+                  type="button"
                   onClick={() => setShowSaveForm(v => !v)}
                   aria-label="Save quote"
                   title="Save quote"
-                  className="abh-press abh-icon-chip w-7 h-7 rounded-full flex items-center justify-center text-muted-foreground dark:text-zinc-300 hover:text-zinc-800 dark:hover:text-zinc-100 hover:bg-white dark:hover:bg-white/10 transition-colors"
+                  className="abh-press abh-icon-chip flex h-7 w-7 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-white hover:text-zinc-800 dark:text-zinc-300 dark:hover:bg-white/10 dark:hover:text-zinc-100"
                 >
                   <FloppyDisk size={14} weight="bold" aria-hidden="true" />
                 </button>
                 <button
+                  type="button"
                   onClick={clearCart}
                   aria-label="Clear quote"
                   title="Clear quote"
-                  className="abh-press abh-icon-chip w-7 h-7 rounded-full flex items-center justify-center text-muted-foreground dark:text-zinc-300 hover:text-red-500 hover:bg-white dark:hover:bg-white/10 transition-colors"
+                  className="abh-press abh-icon-chip flex h-7 w-7 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-white hover:text-red-500 dark:text-zinc-300 dark:hover:bg-white/10"
                 >
                   <Trash size={14} weight="bold" aria-hidden="true" />
                 </button>
               </div>
             </div>
 
+            {/* ── Save form ── */}
             {showSaveForm && (
               <div className="flex items-center gap-2 rounded-[14px] border border-border bg-muted/45 p-2 animate-in fade-in slide-in-from-top-1 duration-150">
                 <label htmlFor="save-quote-name" className="sr-only">Name this quote (optional)</label>
@@ -120,8 +129,9 @@ export function CartSummaryBar({
                   className="min-w-0 flex-1 rounded-[14px] border border-border bg-card px-2.5 py-1.5 text-xs font-medium text-foreground outline-none focus:border-[var(--card-rule)] focus:ring-2 focus:ring-[var(--card-rule)]/20"
                 />
                 <button
+                  type="button"
                   onClick={confirmSaveQuote}
-                  className="abh-press shrink-0 px-3 py-1.5 rounded-[8px] text-xs font-medium"
+                  className="abh-press shrink-0 rounded-[8px] px-3 py-1.5 text-xs font-medium"
                   style={{ backgroundColor: fabColor, color: fabTextColor }}
                 >
                   Save
@@ -129,28 +139,43 @@ export function CartSummaryBar({
               </div>
             )}
 
+            {/* ── Column header (same template as every item row) ── */}
             {embedded && (
-              <div className="hidden grid-cols-[minmax(0,2.2fr)_minmax(6rem,1fr)_minmax(8rem,1fr)_minmax(6rem,.8fr)] items-center gap-4 rounded-[10px] bg-muted/70 px-4 py-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground md:grid">
-                <span>Service</span><span>Unit</span><span>Qty</span><span className="text-right">Total</span>
+              <div
+                aria-hidden="true"
+                className={cn("hidden items-center gap-x-4 rounded-[10px] bg-muted/70 px-4 py-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground md:grid", QUOTE_GRID_COLS)}
+              >
+                <span />
+                <span>Service</span>
+                <span>Unit</span>
+                <span>Qty</span>
+                <span className="text-right">Total</span>
+                <span />
               </div>
             )}
+
+            {/* ── Items ── */}
             <div
               role="list"
               aria-label="Items in your quote"
               className={cn(
                 "gap-2.5 pb-1",
-                embedded ? "grid grid-cols-1 gap-0 overflow-visible" : "abh-chip-strip flex overflow-x-auto overscroll-x-contain snap-x snap-mandatory"
+                embedded ? "grid grid-cols-1 gap-0 overflow-visible" : "abh-chip-strip flex snap-x snap-mandatory overflow-x-auto overscroll-x-contain"
               )}
               style={{ WebkitOverflowScrolling: "touch" }}
             >
-              <AnimatePresence initial={false} mode="popLayout">
+              {/* AUDIT FIX (overlap): "popLayout" pulls a removed row out of flow
+                  while it fades, and `layout` + scale made neighbouring rows
+                  slide over each other. The embedded grid now uses plain fades
+                  in normal flow; only the chip strip keeps the layout animation. */}
+              <AnimatePresence initial={false} mode={embedded ? "sync" : "popLayout"}>
                 {cart.map(item => (
                   <motion.div
                     key={item.id}
-                    layout
-                    initial={{ opacity: 0, scale: 0.85 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    exit={{ opacity: 0, scale: 0.85 }}
+                    layout={!embedded}
+                    initial={embedded ? { opacity: 0 } : { opacity: 0, scale: 0.85 }}
+                    animate={embedded ? { opacity: 1 } : { opacity: 1, scale: 1 }}
+                    exit={embedded ? { opacity: 0 } : { opacity: 0, scale: 0.85 }}
                     transition={{ duration: 0.18 }}
                     className={embedded ? "w-full" : "shrink-0 snap-start"}
                   >
@@ -188,4 +213,4 @@ export function CartSummaryBar({
       )}
     </>
   )
-}
+                   } 
