@@ -15,6 +15,9 @@ import {
   SCHOOL_QUALIFICATIONS,
   SCHOOL_QUALIFICATION_TYPES,
   TERTIARY_QUALIFICATION_TYPES,
+  schoolGrade,
+  subjectGroupsForGrade,
+  subjectsForGrade
 } from "@/lib/data/cv-options"
 import { institutionsFor, programmesFor } from "@/lib/data/tertiary"
 import type { TertiaryType } from "@/lib/data/tertiary"
@@ -33,6 +36,16 @@ export function EducationEditor({ item, index, canRemove, region, onChange, onRe
   const programmeOptions = sa && item.level === "tertiary" ? programmesFor(item.institution) : []
   const countryInstitutions = sa ? [] : institutionsForCountry(item.country)
 
+  const grade = sa && item.level === "school" ? schoolGrade(item.type, item.qualification) : null
+  const subjectGroups = subjectGroupsForGrade(grade)
+  const selectedSubjects = item.subjects ?? []
+  const changeSchool = (patch: Partial<CvEducation>) => {
+    const next = { ...item, ...patch }
+    const allowed = subjectsForGrade(schoolGrade(next.type, next.qualification))
+    onChange({ ...patch, subjects: selectedSubjects.filter((subject) => allowed.includes(subject)) })
+  }
+  const toggleSubject = (subject: string) =>
+    onChange({ subjects: selectedSubjects.includes(subject) ? selectedSubjects.filter((entry) => entry !== subject) : [...selectedSubjects, subject] })
   return (
     <div className="cv-role-panel">
       <div className="mb-4 flex items-center justify-between">
@@ -44,7 +57,7 @@ export function EducationEditor({ item, index, canRemove, region, onChange, onRe
           id={`${key}-level`}
           label="What are you adding?"
           value={item.level}
-          onChange={(value) => onChange({ level: value as CvEducation["level"], institution: "", institutionType: "", qualification: "", type: "" })}
+          onChange={(value) => onChange({ level: value as CvEducation["level"], institution: "", institutionType: "", qualification: "", type: "", subjects: [] })} 
           options={EDUCATION_LEVELS}
           allowEmpty={false}
           required
@@ -84,8 +97,8 @@ export function EducationEditor({ item, index, canRemove, region, onChange, onRe
               searchPlaceholder="Type a school name…"
               hint={schoolData.error ?? (item.province ? "The list is the DBE 2023 school masterlist. If your school is missing or renamed, type its name." : "Choose a province to see its schools, or type your school name.")}
             />
-            <SelectField id={`${key}-type`} label="Qualification type" value={item.type} onChange={(value) => onChange({ type: value })} options={SCHOOL_QUALIFICATION_TYPES} />
-            <SelectField id={`${key}-qualification`} label="Qualification or grade" value={item.qualification} onChange={(value) => onChange({ qualification: value })} options={SCHOOL_QUALIFICATIONS} required />
+            <SelectField id={`${key}-type`} label="Qualification type" value={item.type} onChange={(value) => changeSchool({ type: value })} options={SCHOOL_QUALIFICATION_TYPES} />
+            <SelectField id={`${key}-qualification`} label="Qualification or grade" value={item.qualification} onChange={(value) => changeSchool({ qualification: value })} options={SCHOOL_QUALIFICATIONS} required />
           </>
         )}
 
@@ -183,7 +196,35 @@ export function EducationEditor({ item, index, canRemove, region, onChange, onRe
         <DateField id={`${key}-startDate`} label="Start date" value={item.startDate} onChange={(value) => onChange({ startDate: value })} hint="Optional" initialView={item.endDate || undefined} />
         <DateField id={`${key}-endDate`} label="Completion date" value={item.endDate} onChange={(value) => onChange({ endDate: value })} min={item.startDate || undefined} disabled={item.current} initialView={item.startDate || undefined} />
         <CheckField span2 label="I am still studying here" checked={item.current} onChange={(checked) => onChange({ current: checked, endDate: checked ? "" : item.endDate })} />
-        <TextField span2 multiline id={`${key}-notes`} label="Subjects or highlights" value={item.notes} onChange={(value) => onChange({ notes: value })} placeholder="Optional: main subjects, distinctions or achievements" />
+        {subjectGroups.length > 0 && (
+          <div className="sm:col-span-2 text-left text-sm font-medium text-foreground">
+            <div className="mb-2">Subjects you took (Grade {grade})</div>
+            {subjectGroups.map((group) => (
+              <div key={group.label} className="mb-3">
+                {subjectGroups.length > 1 && <div className="mb-1.5 text-xs font-normal text-muted-foreground">{group.label}</div>}
+                <div className="flex flex-wrap gap-2">
+                  {group.subjects.map((subject) => {
+                    const on = selectedSubjects.includes(subject)
+                    return (
+                      <button
+                        key={subject}
+                        type="button"
+                        aria-pressed={on}
+                        onClick={() => toggleSubject(subject)}
+                        className={`rounded-full px-3 py-1.5 text-sm font-medium ${on ? "" : "bg-muted text-foreground"}`}
+                        style={on ? { backgroundColor: "var(--brand-orange)", color: "var(--on-brand-orange)" } : undefined}
+                      >
+                        {subject}
+                      </button>
+                    )
+                  })}
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+        <TextField span2 multiline id={`${key}-notes`} label="Subjects or highlights" 
+         value={item.notes} onChange={(value) => onChange({ notes: value })} placeholder="Optional: main subjects, distinctions or achievements" />
       </div>
     </div>
   )
