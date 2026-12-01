@@ -289,7 +289,7 @@ function Traditional({ data }: { data: CvData }) {
           <SectionTitle centered>Languages</SectionTitle>
           <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "center", gap: 5 }}>
             {data.languages.map((item) => <LanguagePill key={item.name} item={item} />)}
-          </div>        
+          </div>
         </Block>
       )}
       {details.length > 0 && (
@@ -336,18 +336,19 @@ function ModernSidebar({ data }: { data: CvData }) {
           {data.skills.map((skill) => <Bullet key={skill}>{skill}</Bullet>)}
         </div>
       )}
+      // components/tools/cv-paper.tsx (inside Traditional)
       {data.languages.length > 0 && (
-        <div style={{ marginTop: 16 }}>
-          <SectionTitle>Languages</SectionTitle>
-          <div style={{ display: "grid", gap: 5 }}>
-            {data.languages.map((item) => <LanguagePill key={item.name} item={item} block />)}
+        <Block centered>
+          <SectionTitle centered>Languages</SectionTitle>
+          <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "center", gap: 5 }}>
+            {data.languages.map((item) => <LanguagePill key={item.name} item={item} />)}
           </div>
+        </Block>
+      )}
               <span style={{ fontWeight: 600 }}>{item.name}</span>
               {item.level && <span style={{ color: MUTED }}> — {item.level}</span>}
             </div>
           ))}
-        </div>
-      )}
     </div>
   )
 }
