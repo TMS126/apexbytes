@@ -110,6 +110,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
           <div className="abh-floating-search pointer-events-none fixed right-3 z-[9992] md:right-5" style={{ bottom: "calc(env(safe-area-inset-bottom, 0px) + 14rem)" }}>
             <FloatingSearchWidget />
           </div>
+          <QuoteCartBridge />
           {/* WhatsApp FAB intentionally disabled until we bring it back. */}
         </ThemeProvider>
 
