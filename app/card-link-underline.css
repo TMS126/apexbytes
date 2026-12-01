@@ -1,0 +1,40 @@
+/* app/card-link-underline.css */
+
+/* ── Card link underline ─────────────────────────────────────────────────
+   Centre-out underline for "Explore" / "View service" / "View details" text
+   inside cards. Wrap ONLY the words in <span class="abh-card-link">; it
+   animates when the surrounding card (any <a> or <button>) is hovered or
+   keyboard-focused. Colour follows the text (currentColor), so it stays
+   readable when a card fills with its hub colour. Set --link-underline-color
+   on the span to override. */
+.abh-card-link {
+  position: relative;
+  display: inline-block;
+  text-decoration: none;
+}
+
+.abh-card-link::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -0.2rem;
+  width: 100%;
+  height: 2px;
+  border-radius: 9999px;
+  background: var(--link-underline-color, currentColor);
+  transform: translateX(-50%) scaleX(0);
+  transform-origin: center;
+  transition: transform 220ms ease-out;
+  pointer-events: none;
+}
+
+/* ── Trigger states ── */
+:is(a, button):is(:hover, :focus-visible) .abh-card-link::after,
+.abh-card-link:hover::after {
+  transform: translateX(-50%) scaleX(1);
+}
+
+/* ── Reduced motion ── */
+@media (prefers-reduced-motion: reduce) {
+  .abh-card-link::after { transition: none; }
+}
