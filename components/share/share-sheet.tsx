@@ -1,0 +1,194 @@
+// components/share/share-sheet.tsx
+"use client"
+
+// ── Imports ────────────────────────────────────────────────────────────────
+import { useEffect, useId, useMemo, useRef, useState, useSyncExternalStore } from "react"
+import { createPortal } from "react-dom"
+import { Check, Copy, EnvelopeSimple, FacebookLogo, ShareNetwork, WhatsappLogo, X } from "@phosphor-icons/react"
+import { useFocusTrap } from "@/components/services-page/shared"
+
+// ── Types ──────────────────────────────────────────────────────────────────
+export interface ShareSheetProps {
+  open: boolean
+  onClose: () => void
+  url: string
+  title: string
+  subtitle?: string
+  text?: string
+}
+
+// ── Client-only helpers (no hydration mismatch) ────────────────────────────
+const subscribe = () => () => {}
+const useIsClient = () => useSyncExternalStore(subscribe, () => true, () => false)
+const useCanNativeShare = () =>
+  useSyncExternalStore(subscribe, () => typeof navigator.share === "function", () => false)
+
+// ── Branded share sheet ────────────────────────────────────────────────────
+// One share UI for the whole site: gallery cards, gallery viewer, project
+// menu and service modal. Portaled to <body> above every modal (z-11500) so
+// ScrollBounce stacking contexts and the gallery viewer can never cover it.
+export function ShareSheet({ open, onClose, url, title, subtitle, text }: ShareSheetProps) {
+  const mounted = useIsClient()
+  const canNativeShare = useCanNativeShare()
+  const [status, setStatus] = useState<"" | "copied" | "failed">("")
+  const panelRef = useRef<HTMLDivElement>(null)
+  const inputRef = useRef<HTMLInputElement>(null)
+  const timerRef = useRef<ReturnType<typeof setTimeout> | undefined>(undefined)
+  const titleId = useId()
+
+  const href = useMemo(() => {
+    if (typeof window === "undefined") return url
+    try {
+      return new URL(url, window.location.origin).toString()
+    } catch {
+      return url
+    }
+  }, [url])
+  const message = text ?? `Check out "${title}" from ApexBytesHub`
+
+  // ── Focus trap, Escape, scroll lock ──
+  useFocusTrap(open && mounted, panelRef)
+
+  useEffect(() => {
+    if (!open) return
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return
+      // Capture + stop so an underlying viewer/modal doesn't close too.
+      event.stopPropagation()
+      onClose()
+    }
+    document.addEventListener("keydown", onKey, true)
+    return () => document.removeEventListener("keydown", onKey, true)
+  }, [open, onClose])
+
+  useEffect(() => {
+    if (!open) return
+    const root = document.documentElement
+    const alreadyLocked = root.hasAttribute("data-scroll-locked")
+    if (!alreadyLocked) root.setAttribute("data-scroll-locked", "")
+    return () => {
+      if (!alreadyLocked) root.removeAttribute("data-scroll-locked")
+    }
+  }, [open])
+
+  useEffect(() => () => clearTimeout(timerRef.current), [])
+
+  // ── Actions ──
+  const flash = (next: "copied" | "failed") => {
+    setStatus(next)
+    clearTimeout(timerRef.current)
+    timerRef.current = setTimeout(() => setStatus(""), 2000)
+  }
+
+  const copyLink = async () => {
+    try {
+      await navigator.clipboard.writeText(href)
+      flash("copied")
+    } catch {
+      inputRef.current?.select()
+      flash("failed")
+    }
+  }
+
+  const nativeShare = async () => {
+    try {
+      await navigator.share({ title: `${title} | ApexBytesHub`, text: message, url: href })
+      onClose()
+    } catch {
+      // Dismissed native sheet — keep ours open.
+    }
+  }
+
+  if (!open || !mounted) return null
+
+  const whatsappHref = `https://wa.me/?text=${encodeURIComponent(`${message}\n${href}`)}`
+  const facebookHref = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(href)}`
+  const emailHref = `mailto:?subject=${encodeURIComponent(`${title} | ApexBytesHub`)}&body=${encodeURIComponent(`${message}\n\n${href}`)}`
+  const rowClass = "inline-flex h-11 items-center justify-center gap-2 rounded-full px-4 text-sm font-semibold"
+
+  return createPortal(
+    // Stops clicks/keys from reaching React ancestors (gallery cards open on click).
+    <div
+      className="fixed inset-0 z-[11500] flex items-end justify-center sm:items-center"
+      onClick={(event) => event.stopPropagation()}
+      onKeyDown={(event) => event.stopPropagation()}
+    >
+      {/* ── Backdrop ── */}
+      <button
+        type="button"
+        tabIndex={-1}
+        aria-label="Close share panel"
+        onClick={onClose}
+        className="absolute inset-0 cursor-default bg-black/50 animate-in fade-in duration-150"
+      />
+
+      {/* ── Panel ── */}
+      <div
+        ref={panelRef}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby={titleId}
+        tabIndex={-1}
+        className="relative w-full max-w-md rounded-t-[14px] bg-popover p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] text-popover-foreground shadow-[var(--shadow-card-lift)] animate-in slide-in-from-bottom-4 duration-200 sm:rounded-[14px] sm:zoom-in-95 motion-reduce:animate-none"
+      >
+        <div className="flex items-start justify-between gap-3">
+          <div className="min-w-0">
+            <p className="text-[0.68rem] font-semibold uppercase tracking-[0.16em] text-muted-foreground">ApexBytesHub · Share</p>
+            <h2 id={titleId} className="mt-1 truncate text-base font-semibold">{title}</h2>
+            {subtitle && <p className="text-xs text-muted-foreground">{subtitle}</p>}
+          </div>
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Close share panel"
+            className="flex size-9 shrink-0 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          >
+            <X size={16} aria-hidden="true" />
+          </button>
+        </div>
+
+        {/* ── Link preview (tap to select) ── */}
+        <input
+          ref={inputRef}
+          readOnly
+          value={href}
+          aria-label="Link to share"
+          onFocus={(event) => event.currentTarget.select()}
+          className="mt-4 h-10 w-full truncate rounded-full bg-muted px-4 text-xs text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        />
+
+        {/* ── Channels ── */}
+        <div className="mt-3 grid grid-cols-2 gap-2">
+          <a href={whatsappHref} target="_blank" rel="noopener noreferrer" onClick={onClose} className={`abh-wa-btn col-span-2 ${rowClass}`}>
+            <WhatsappLogo size={18} weight="fill" aria-hidden="true" />
+            Share on WhatsApp
+          </a>
+          <a href={facebookHref} target="_blank" rel="noopener noreferrer" onClick={onClose} className={`abh-site-cta-secondary ${rowClass}`}>
+            <FacebookLogo size={17} weight="fill" aria-hidden="true" />
+            Facebook
+          </a>
+          <a href={emailHref} onClick={onClose} className={`abh-site-cta-secondary ${rowClass}`}>
+            <EnvelopeSimple size={17} aria-hidden="true" />
+            Email
+          </a>
+          <button type="button" onClick={() => void copyLink()} className={`abh-site-cta-secondary ${canNativeShare ? "" : "col-span-2"} ${rowClass}`}>
+            {status === "copied" ? <Check size={16} weight="bold" aria-hidden="true" /> : <Copy size={16} aria-hidden="true" />}
+            {status === "copied" ? "Copied" : "Copy link"}
+          </button>
+          {canNativeShare && (
+            <button type="button" onClick={() => void nativeShare()} className={`abh-site-cta-secondary ${rowClass}`}>
+              <ShareNetwork size={16} aria-hidden="true" />
+              More
+            </button>
+          )}
+        </div>
+
+        <p role="status" aria-live="polite" className="mt-3 min-h-4 text-center text-xs text-muted-foreground">
+          {status === "copied" && "Link copied to your clipboard."}
+          {status === "failed" && "Couldn’t copy automatically — the link is selected above."}
+        </p>
+      </div>
+    </div>,
+    document.body
+  )
+}
