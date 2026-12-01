@@ -341,13 +341,15 @@ function ModernMain({ data }: { data: CvData }) {
   )
 }
 
-export function CvPaper({ data }: { data: CvData }) {
+// components/tools/cv-paper.tsx
+const PAGE_W = 620
+const PAGE_H = Math.round((PAGE_W * 297) / 210) // A4 ratio
+
+function CvSheet({ data, minHeight }: { data: CvData; minHeight?: number }) {
   const modern = data.style === "modern"
   const base: CSSProperties = {
-    width: "100%",
-    maxWidth: 620,
-    margin: "0 auto",
-    aspectRatio: "210 / 297",
+    width: PAGE_W,
+    minHeight,
     boxSizing: "border-box",
     background: "#FFFFFF",
     color: INK,
@@ -356,7 +358,6 @@ export function CvPaper({ data }: { data: CvData }) {
     lineHeight: 1.5,
     overflowWrap: "anywhere",
     textAlign: "left",
-    boxShadow: "0 18px 42px -24px rgba(15,23,42,.6)",
   }
   if (modern) {
     return (
@@ -369,6 +370,63 @@ export function CvPaper({ data }: { data: CvData }) {
   return (
     <div style={base}>
       <Traditional data={data} />
+    </div>
+  )
+}
+
+export function CvPaper({ data }: { data: CvData }) {
+  const wrapRef = useRef<HTMLDivElement>(null)
+  const measureRef = useRef<HTMLDivElement>(null)
+  const [scale, setScale] = useState(1)
+  const [pages, setPages] = useState(1)
+
+  useLayoutEffect(() => {
+    const wrap = wrapRef.current
+    const measure = measureRef.current
+    if (!wrap || !measure) return
+    const update = () => {
+      if (wrap.clientWidth > 0) setScale(Math.min(1, wrap.clientWidth / PAGE_W))
+      setPages(Math.max(1, Math.ceil((measure.offsetHeight - 1) / PAGE_H)))
+    }
+    update()
+    const observer = new ResizeObserver(update)
+    observer.observe(wrap)
+    observer.observe(measure)
+    return () => observer.disconnect()
+  }, [])
+
+  return (
+    <div ref={wrapRef} style={{ width: "100%", maxWidth: PAGE_W, margin: "0 auto" }}>
+      <div
+        ref={measureRef}
+        aria-hidden
+        style={{ position: "fixed", top: 0, left: -99999, width: PAGE_W, visibility: "hidden", pointerEvents: "none" }}
+      >
+        <CvSheet data={data} />
+      </div>
+      <div style={{ display: "grid", gap: 14 }}>
+        {Array.from({ length: pages }, (_, index) => (
+          <div key={index}>
+            <div
+              style={{
+                width: PAGE_W * scale,
+                height: PAGE_H * scale,
+                margin: "0 auto",
+                overflow: "hidden",
+                background: "#FFFFFF",
+                boxShadow: "0 18px 42px -24px rgba(15,23,42,.6)",
+              }}
+            >
+              <div style={{ width: PAGE_W, height: PAGE_H, overflow: "hidden", transform: `scale(${scale})`, transformOrigin: "top left" }}>
+                <div style={{ marginTop: -index * PAGE_H }}>
+                  <CvSheet data={data} minHeight={pages * PAGE_H} />
+                </div>
+              </div>
+            </div>
+            {pages > 1 && <div style={{ textAlign: "center", fontSize: 11, marginTop: 6, opacity: 0.7 }}>Page {index + 1} of {pages}</div>}
+          </div>
+        ))}
+      </div>
     </div>
   )
 }
