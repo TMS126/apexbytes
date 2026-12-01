@@ -28,6 +28,7 @@ import {
   Moon,
 } from "@phosphor-icons/react"
 import type { Icon } from "@phosphor-icons/react"
+import { NavQuoteCta } from "@/components/navbar/quote-cta"
 import { NAV_ITEMS, HUB_NAMES } from "@/lib/brand"
 import { HUBS, type HubId } from "@/lib/data"
 import { HUB_ORDER, hubRouteFor, serviceRouteFor } from "@/components/services-page/lib"
@@ -199,9 +200,7 @@ export function MobileMenu({ menuOpen, setMenuOpen, pathname }: MobileMenuProps)
             <button type="button" onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")} tabIndex={menuOpen ? 0 : -1} aria-label={resolvedTheme === "dark" ? "Switch to light mode" : "Switch to dark mode"} className="flex size-10 items-center justify-center rounded-[10px] text-foreground transition-colors hover:bg-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring active:scale-[0.94] motion-reduce:transition-none">
               {resolvedTheme === "dark" ? <Sun size={19} weight="regular" aria-hidden="true" /> : <Moon size={19} weight="regular" aria-hidden="true" />}
             </button>
-            <Link href="/tools/quote" onClick={close} tabIndex={menuOpen ? 0 : -1} className="abh-navbar-quote-cta rounded-full px-4 py-2 text-sm font-semibold shadow-[var(--ui-shadow-popup)] transition-[transform,box-shadow] duration-160 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring active:scale-[0.97] motion-reduce:transition-none">
-              Get a quote
-            </Link>
+              <NavQuoteCta pathname={pathname} />
             <button type="button" onClick={close} tabIndex={menuOpen ? 0 : -1} aria-label="Close menu" className="flex size-11 items-center justify-center rounded-full text-foreground transition-[background-color,transform] duration-160 hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring active:scale-[0.94] motion-reduce:transition-none">
               <X size={28} weight="regular" aria-hidden="true" />
             </button>
