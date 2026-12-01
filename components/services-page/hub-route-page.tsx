@@ -2,7 +2,7 @@ import Link from "next/link"
 import { EditorialScrollCue } from "@/components/editorial-scroll-cue"
 import { ArrowLeft, ArrowUpRight, CaretDown } from "@phosphor-icons/react/dist/ssr"
 import { HUB_COLORS, HUB_ON_COLOR, HubKey } from "@/lib/brand"
-import { itemHasBulk } from "@/components/quote-calculator/lib"
+import { itemHasBulk, sectionHasBulk } from "@/components/quote-calculator/lib"
 import { HUBS, HubId, sortItemsByPrice } from "@/lib/data"
 import { HubIcon } from "./shared"
 import { HUB_ORDER, hubRouteFor, serviceRouteFor } from "./lib"
@@ -31,11 +31,16 @@ export function ServiceHubRoutePage({ hubId }: { hubId: HubId }) {
 
       <div className="mx-auto flex max-w-[1248px] flex-col gap-14 px-4 md:px-8">
         <p className="text-center text-sm text-muted-foreground">{hub.sections.length} service categories · {hub.turnaround}</p>
-        {hub.sections.map((section, sectionIndex) => (
+        {hub.sections.map((section, sectionIndex) => {
+          const hasSectionBulk = sectionHasBulk(hubId, section.title, section.items)
+          return (
           <details key={section.title} open={sectionIndex === 0} data-hover-border className="group overflow-hidden rounded-[14px] border border-border/60 bg-card/40 transition-colors">
             <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-5 transition-colors hover:bg-card/70 group-open:hover:bg-transparent [&::-webkit-details-marker]:hidden md:px-6">
               <span className="min-w-0">
-                <span id={`section-${sectionIndex}`} className="block font-heading text-2xl font-medium tracking-tight text-foreground md:text-3xl">{section.title}</span>
+                <span id={`section-${sectionIndex}`} className="inline-flex flex-wrap items-center gap-2 font-heading text-2xl font-medium tracking-tight text-foreground md:text-3xl">
+                  {section.title}
+                  {hasSectionBulk && <span className="rounded-full border border-border/70 px-2 py-0.5 text-[0.62rem] font-medium uppercase tracking-[0.12em] text-muted-foreground">Bulk deals</span>}
+                </span>
                 {section.desc && <span className="mt-2 block max-w-2xl text-sm leading-relaxed text-muted-foreground">{section.desc}</span>}
               </span>
               <span className="flex shrink-0 items-center gap-3 text-sm text-muted-foreground">
@@ -76,7 +81,8 @@ export function ServiceHubRoutePage({ hubId }: { hubId: HubId }) {
               </div>
             </div>
           </details>
-        ))}
+          )
+        })}
 
         <section className="mt-16 border-t border-border/60 pt-10" aria-labelledby="other-hubs-title">
           <p className="abh-eyebrow mb-3">Keep exploring</p>
@@ -103,3 +109,4 @@ export function ServiceHubRoutePage({ hubId }: { hubId: HubId }) {
     </main>
   )
 }
+ 
