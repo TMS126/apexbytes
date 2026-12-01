@@ -266,6 +266,7 @@ export default function PricingPage({ nonce }: { nonce?: string }) {
                             hubHasBulk={hubHasBulk(hubId)}
                             onSelect={() => selectHub(hubId)}
                             onHover={() => setHoveredHub(hubId)}
+                            onDownload={() => handleHubDownload(hubId)}
                           />
                         </ScrollBounce>
                       ))}
@@ -331,3 +332,4 @@ export default function PricingPage({ nonce }: { nonce?: string }) {
     </>
   )
       }
+ 
