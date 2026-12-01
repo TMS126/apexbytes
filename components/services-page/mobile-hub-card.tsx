@@ -59,7 +59,11 @@ export function MobileHubCard({
       data-hub={hubId}
       data-hover-border
       style={{ ["--hub-accent" as string]: accent, ["--hub-on" as string]: HUB_ON_COLOR[hubId] } as CSSProperties}
-      className="abh-hub-card group relative flex min-h-[170px] w-full flex-col overflow-hidden rounded-[14px] border border-border bg-card/60 p-5 text-left text-foreground transition-[background-color,border-color,box-shadow,transform,color] duration-200 active:scale-[0.98] transform-gpu hover:border-[var(--hub-accent)] hover:bg-[var(--hub-accent)] hover:text-[var(--hub-on)] hover:-translate-y-0.5 hover:shadow-[var(--shadow-card-lift)] sm:min-h-[184px] sm:p-6"
+      className="abh-hub-card group relative flex min-h-[170px] w-full flex-col overflow-hidden rounded-[14px] border border-border bg-card/60 p-5 text-left text-foreground transition-[background-color,border-color,box-shadow,transform,color] duration-200 active:scale-[0.98] transform-gpu hover:border-[var(--hub-accent)] hover:bg-[var(--hub-accent)] hover:text-[var(--hub-on)] hover:-translate-y-0.5 hover:shadow-[var(--shadow-card-lift)]
+focus-visible:border-[var(--hub-accent)] 
+      focus-visible:bg-[var(--hub-accent)] 
+      focus-visible:text-[var(--hub-on)] focus-visible:-translate-y-0.5 focus-visible:shadow-[var(--shadow-card-lift)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--hub-accent)]
+      sm:min-h-[184px] sm:p-6"
     >
       <div className="flex items-start justify-between mb-5">
         <Icon
