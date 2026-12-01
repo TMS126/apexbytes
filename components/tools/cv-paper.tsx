@@ -5,6 +5,7 @@ import Image from "next/image"
 import type { CSSProperties, ReactNode } from "react"
 import { formatPickerValue } from "./date-picker"
 import { SA_PROVINCES } from "@/lib/data/cv-options"
+import { useLayoutEffect, useRef, useState } from "react"
 
 export type CvStyle = "traditional" | "modern"
 export type CvRegion = "sa" | "intl"
