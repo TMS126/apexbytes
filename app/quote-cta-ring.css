@@ -1,0 +1,40 @@
+/* app/quote-cta-ring.css */
+
+/* ── Quote CTA hub-colour ring ───────────────────────────────────────────
+   Drawn on ::before so it never fights the CTA's !important background.
+   --quote-ring is a conic-gradient set by components/navbar/quote-cta.tsx. */
+.abh-quote-cta-ring {
+  position: relative;
+}
+
+.abh-quote-cta-ring[data-has-items]::before {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  padding: 3px;
+  border-radius: inherit;
+  background: var(--quote-ring);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* Keep the focus outline clear of the ring */
+.abh-quote-cta-ring[data-has-items]:focus-visible {
+  outline-offset: 6px;
+}
+
+/* ── Label flash on every add ── */
+@keyframes abh-quote-flash {
+  0%, 100% { opacity: 1; }
+  25%, 75% { opacity: 0.15; }
+  50%      { opacity: 1; }
+}
+.abh-quote-flash {
+  animation: abh-quote-flash 600ms ease-in-out 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .abh-quote-flash { animation: none; }
+}
