@@ -89,7 +89,7 @@ export function DesktopHubCard({ hubId, hub, hubHasBulk, hubHasNotice, onClick }
           {hub.desc}
         </p>
         <span className="inline-flex items-center gap-1 text-[0.82rem] font-medium">
-          <span className="abh-card-link">Explore</span>
+          <span className="abh-link-underline" style={{ ["--link-underline-color" as string]: "var(--hub-on)" }}>Explore</span>
           <ArrowUpRight
             size={14}
             weight="bold"
@@ -101,3 +101,4 @@ export function DesktopHubCard({ hubId, hub, hubHasBulk, hubHasNotice, onClick }
     </button>
   )
 } 
+ 
