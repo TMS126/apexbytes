@@ -32,6 +32,13 @@ html[data-scroll-locked] body { overflow: hidden; }
   transition: transform 220ms ease-out;
 }
 .abh-link-underline[aria-current="page"]::after { transform: translateX(-50%) scaleX(1); }
+/* AUDIT FIX: this class previously only revealed its underline for the
+   active page — hovering or focusing any other abh-link-underline did
+   nothing. Adding the missing trigger here fixes every existing usage
+   site-wide at once (nav links, service rows, hub-card "Explore", etc.),
+   not just the one that was reported. */
+.abh-link-underline:hover::after,
+.abh-link-underline:focus-visible::after { transform: translateX(-50%) scaleX(1); }
 .abh-link-underline::after,
 .dark .abh-link-underline::after { background: var(--link-underline-color, var(--line-rule)); }
 @media (prefers-reduced-motion: reduce) {
@@ -2270,4 +2277,5 @@ button:not(:disabled):not([data-no-lift]):not(.abh-underline-button):not(.abh-cl
   transform: translateY(-2px) !important;
   box-shadow: var(--shadow-card-lift) !important;
 }
+ 
  
