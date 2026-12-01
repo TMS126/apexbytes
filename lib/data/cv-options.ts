@@ -167,3 +167,30 @@ export const INTERNATIONAL_REGION_NOTES: Record<string, string> = {
   "Portugal": "Portuguese CVs may include a photo. Keep it concise and tailored.",
   "South Africa": "South African employers vary. Include an ID number, photo or personal details only when the employer asks for them.",
 }
+export function schoolGrade(type: string, qualification: string): number | null {
+  const read = (text: string): number | null => {
+    const match = text.match(/grade\s*(1[0-2]|8|9)\b/i)
+    if (match) return Number(match[1])
+    if (/matric|nsc|ieb|cambridge|senior certificate/i.test(text)) return 12
+    return null
+  }
+  return read(type) ?? read(qualification)
+}
+
+const CORE_GRADE_8_9 = ["Home Language", "First Additional Language", "Mathematics", "Natural Sciences", "Social Sciences", "Technology", "Economic and Management Sciences", "Life Orientation", "Creative Arts"]
+const CORE_GRADE_10_12 = ["Home Language", "First Additional Language", "Mathematics", "Mathematical Literacy", "Technical Mathematics", "Life Orientation"]
+const ELECTIVES_GRADE_10_12 = [
+  "Physical Sciences", "Life Sciences", "Technical Sciences", "Geography", "History", "Accounting", "Business Studies", "Economics",
+  "Computer Applications Technology", "Information Technology", "Engineering Graphics and Design", "Mechanical Technology", "Civil Technology",
+  "Electrical Technology", "Agricultural Sciences", "Tourism", "Consumer Studies", "Hospitality Studies", "Dramatic Arts", "Visual Arts", "Music", "Religion Studies",
+]
+
+export function subjectGroupsForGrade(grade: number | null): Array<{ label: string; subjects: string[] }> {
+  if (grade === 8 || grade === 9) return [{ label: "Subjects", subjects: CORE_GRADE_8_9 }]
+  if (grade && grade >= 10) return [{ label: "Core subjects", subjects: CORE_GRADE_10_12 }, { label: "Electives", subjects: ELECTIVES_GRADE_10_12 }]
+  return []
+}
+
+export function subjectsForGrade(grade: number | null): string[] {
+  return subjectGroupsForGrade(grade).flatMap((group) => group.subjects)
+    }
