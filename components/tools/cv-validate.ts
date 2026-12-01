@@ -95,6 +95,7 @@ export function buildCvMessage(data: CvData): string {
     add("Institution type", item.institutionType)
     lines.push(dateRange(item.startDate, item.endDate, item.current, "Studying"))
     add("Notes", item.notes)
+    add("Subjects", (item.subjects ?? []).join(", "))
   })
   add("\nSkills", data.skills.join(", "))
   add("Languages", data.languages.map((item) => `${item.name} (${item.level})`).join(", "))
