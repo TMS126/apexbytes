@@ -3,7 +3,7 @@
 
 // ── Imports ────────────────────────────────────────────────────────────────
 import type { CSSProperties } from 'react'
-import { SealPercent } from '@phosphor-icons/react'
+import { SealPercent, DownloadSimple } from '@phosphor-icons/react'
 import { HUBS, type HubId } from '@/lib/data'
 import { HubIcon } from '@/components/services-page/shared'
 import { hubTextColor } from './hub-shared'
@@ -17,6 +17,7 @@ interface HubCompactCardProps {
   hubHasBulk: boolean
   onSelect: () => void
   onHover: () => void
+  onDownload: () => void
 }
 
 // ── HubCompactCard — desktop selector (flat, no card chrome) ───────────────
@@ -31,6 +32,7 @@ export function HubCompactCard({
   hubHasBulk,
   onSelect,
   onHover,
+  onDownload,
 }: HubCompactCardProps) {
   const hub = HUBS[hubId]
   const hubColor = hubTextColor(hubId, isDark)
@@ -38,20 +40,20 @@ export function HubCompactCard({
   const lit = isSelected || isActive
 
   return (
-    <button
-      type="button"
-      onClick={onSelect}
-      onMouseEnter={onHover}
-      aria-pressed={isSelected}
-      data-hub={hubId}
-      style={{ ['--hub-primary' as string]: hubColor } as CSSProperties}
-      className={[
-        'group/hub relative flex h-full w-full flex-col items-start rounded-[14px] px-5 pt-6 pb-8 text-left',
-        'transition-colors duration-200 active:scale-[0.98] motion-reduce:transition-none',
-        'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--hub-primary)]',
-        lit ? 'bg-[color-mix(in_srgb,var(--hub-primary)_7%,transparent)]' : '',
-      ].join(' ')}
-    >
+    <div className="group/hub relative h-full w-full" style={{ ['--hub-primary' as string]: hubColor } as CSSProperties}>
+      <button
+        type="button"
+        onClick={onSelect}
+        onMouseEnter={onHover}
+        aria-pressed={isSelected}
+        data-hub={hubId}
+        className={[
+          'relative flex h-full w-full flex-col items-start rounded-[14px] px-5 pt-6 pb-8 text-left',
+          'transition-colors duration-200 active:scale-[0.98] motion-reduce:transition-none',
+          'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--hub-primary)]',
+          lit ? 'bg-[color-mix(in_srgb,var(--hub-primary)_7%,transparent)]' : '',
+        ].join(' ')}
+      >
       {/* ── Icon + title ── */}
       <span
         className="mb-2.5 flex items-center gap-2.5 text-muted-foreground transition-colors duration-200"
@@ -96,6 +98,20 @@ export function HubCompactCard({
           isSelected ? 'w-14' : 'w-0 group-hover/hub:w-14 group-focus-visible/hub:w-14',
         ].join(' ')}
       />
-    </button>
+      </button>
+
+      {/* AUDIT FIX: quick-download shortcut, revealed on hover/focus of the
+          card — a sibling button (not nested — buttons can't contain
+          buttons) sitting on top of the card's top-right corner. */}
+      <button
+        type="button"
+        onClick={(e) => { e.stopPropagation(); onDownload() }}
+        aria-label={`Download ${hub.title} pricing PDF`}
+        className="absolute right-3 top-3 flex size-8 items-center justify-center rounded-full text-muted-foreground opacity-0 transition-opacity duration-150 hover:bg-[color-mix(in_srgb,var(--hub-primary)_14%,transparent)] hover:text-[var(--hub-primary)] focus-visible:opacity-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--hub-primary)] group-hover/hub:opacity-100"
+      >
+        <DownloadSimple size={16} weight="bold" aria-hidden="true" />
+      </button>
+    </div>
   )
 }
+ 
