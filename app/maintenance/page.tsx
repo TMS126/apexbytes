@@ -247,8 +247,7 @@ export default async function MaintenancePage() {
 
       <div className="page">
         <div className="noise" />
-        <div className="glow" />
-        <div className="glow-green" />
+        
 
         <div className="content">
 
