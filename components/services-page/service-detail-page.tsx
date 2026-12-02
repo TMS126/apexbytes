@@ -1,3 +1,4 @@
+// components/services-page/service-detail-page.tsx
 "use client"
 
 import Link from "next/link"
@@ -11,7 +12,40 @@ import { HubIcon } from "./shared"
 import { getTurnaround, serviceRouteFor, hubRouteFor, HUB_ORDER, type SelectedService } from "./lib"
 import { ServiceDetailModal } from "./service-detail-modal"
 
+// Specific "how it works" copy per service category. Each line says what the
+// client sends or brings, what we do, and how it is checked before handover.
+// Falls back to a hub-level line if a category is ever added without an entry.
+const HOW_IT_WORKS: Record<string, (name: string) => string> = {
+  "print:Printing": (n) => `Send your file on WhatsApp or bring it on a flash drive. We check the page count and colour, print ${n} on A4, and you collect it while you wait.`,
+  "print:Copying": (n) => `Bring the original. We run ${n} on the spot, check every page is straight and complete, and hand back your original with the copies.`,
+  "print:Photo Printing": (n) => `Send your photos on WhatsApp or bring them on a flash drive. We choose the paper, print ${n}, and check the colour before handover.`,
+  "doc:Typing + Printing": (n) => `Hand us your notes or send them on WhatsApp. We type them up, send you a proof to check, fix any changes, then print for ${n}.`,
+  "doc:CV Services": (n) => `Tell us your work history, schooling and contact details. For ${n} we build the CV, you check it, and we correct it before you get the PDF and a printout.`,
+  "doc:Other Documents": (n) => `Tell us what ${n} must say. We draft it, you confirm the names, dates and details, and then we print it or send it to you.`,
+  "doc:Scanning": (n) => `Bring the paper originals. We scan them flat for ${n}, check every page is readable, and send the files by WhatsApp or email.`,
+  "doc:Laminating": (n) => `Bring the item. We seal it for ${n}, check there are no bubbles or creases, and hand it back flat.`,
+  "design:Logos": (n) => `Tell us your business name, colours and style. For ${n} we prepare draft ideas, you pick one and ask for changes, then we deliver the final files.`,
+  "design:Business Cards": (n) => `Send your details and any logo. We lay out ${n}, you approve the proof, then we send the print-ready file or print it for you.`,
+  "design:Flyers & Posters": (n) => `Give us the event or offer, the wording and the size. We design a draft for ${n}, you comment, and we finish a file ready to print or share.`,
+  "design:Social Media": (n) => `Share your message and your brand look. We design ${n}, you approve it, and we send it sized for the platform you post on.`,
+  "design:Invitations": (n) => `Send the occasion, date, venue and wording. We design ${n}, you check every detail, then we finalise it to send or print.`,
+  "design:Business Profile": (n) => `Tell us what your business does and who it serves. We write and lay out ${n}, you review it, and we deliver the final document.`,
+  "design:Revisions": (n) => `Send the design and tell us what to change. We make the edits for ${n} and send the updated version for you to approve.`,
+  "eservice:SASSA": (n) => `Tell us what you need from SASSA. For ${n} we go through your documents together, complete the online step with your approval, and give you the reference number.`,
+  "eservice:SARS": (n) => `Share your details and documents. For ${n} we go through what SARS asks for, submit with your approval, and give you the reference.`,
+  "eservice:Online Applications": (n) => `Bring your documents and tell us which application. We fill in ${n} with you, check every field, submit it, and share the reference or next step.`,
+  "eservice:Email Services": (n) => `Tell us what you need with your email. We do ${n} with you present, and confirm it works before you leave.`,
+  "eservice:Business Services": (n) => `Tell us what your business needs. For ${n} we confirm the documents and details, complete the steps with your approval, and hand over the result.`,
+  "eservice:Digital Setup": (n) => `Tell us what you want set up. We create and configure ${n} with you, then show you how to sign in and use it.`,
+  "tech:Software": (n) => `Tell us what must be installed or fixed. We agree the price for ${n} first, do the work, and test it with you.`,
+  "tech:Hardware": (n) => `Bring the device. We find the fault, quote before we start ${n}, repair or replace the part, and test it with you at handover.`,
+  "tech:Support": (n) => `Describe the problem in person or on WhatsApp. We find the cause, agree the work for ${n}, fix it, and confirm it works.`,
+  "tech:Windows & Office": (n) => `Bring the device. We confirm what must be kept, do ${n}, and test Windows or Office with you before handover.`,
+}
+
 function getHowItWorks(service: SelectedService) {
+  const specific = HOW_IT_WORKS[`${service.hubId}:${service.sectionTitle}`]
+  if (specific) return specific(service.name)
   switch (service.hubId) {
     case "print":
       return `For ${service.name}, send the file or bring the original. We confirm the format, quantity and finish, then produce and check the order before handover.`
@@ -200,4 +234,4 @@ export function ServiceDetailPage({ service }: { service: SelectedService }) {
       <ServiceDetailModal svc={requestOpen ? service : null} onClose={() => setRequestOpen(false)} />
     </main>
   )
-}
+                                                                                                                                             } 
