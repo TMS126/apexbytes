@@ -38,3 +38,12 @@
 @media (prefers-reduced-motion: reduce) {
   .abh-card-link::after { transition: none; }
 }
+
+/* ── No underline on hover ───────────────────────────────────────────────
+   Plain text links (nav, footer, submenus) show BOLD on hover, never an
+   underline. The underline now appears only for the selected page
+   (aria-current="page") and for keyboard focus. Loaded after globals.css,
+   so it overrides the older ".abh-link-underline:hover" rule. */
+.abh-link-underline:not([aria-current="page"]):hover::after {
+  transform: translateX(-50%) scaleX(0);
+}
