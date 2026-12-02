@@ -92,9 +92,7 @@ export function CtaBar({
       )}
       style={{ backgroundColor: "color-mix(in srgb, var(--brand-blue) 4%, transparent)" }}
     >
-      <div className="absolute top-0 right-0 w-64 h-64 bg-brand-blue rounded-full blur-[100px] opacity-10 -mr-32 -mt-32" aria-hidden="true" />
-      <div className="absolute bottom-0 left-0 w-56 h-56 bg-brand-blue rounded-full blur-[100px] opacity-[0.06] -ml-28 -mb-28" aria-hidden="true" />
-
+      
       <ScrollBounce className="max-w-[750px] mx-auto relative z-10">
         <span
           className="abh-eyebrow mb-6"
