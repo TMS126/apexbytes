@@ -11,7 +11,7 @@ const DARK = [2, 4, 6, 8, 10]
 const HOLD_MS = 8000 // time between image changes
 const FADE_MS = 2500 // crossfade length
 
-const src = (n: number) => `/herolite${n}.webp`
+const src = (n: number) => `/hri${n}.webp`
 
 function Stack({ ids, className }: { ids: number[]; className: string }) {
   // One state object so current/prev always change together (no setState inside an updater).
