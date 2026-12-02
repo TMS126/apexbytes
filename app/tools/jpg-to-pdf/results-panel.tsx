@@ -1,6 +1,7 @@
 // app/tools/jpg-to-pdf/results-panel.tsx
 "use client"
 
+// ── Imports ────────────────────────────────────────────────────────────────
 import { useState, useEffect } from "react"
 import { motion, AnimatePresence } from "framer-motion"
 import { CheckCircle, PaperPlaneTilt, DownloadSimple } from "@phosphor-icons/react"
@@ -8,13 +9,16 @@ import { SimpleDropdown } from "@/components/ui/simple-dropdown"
 import { formatBytes } from "./utils"
 import type { ConvertedFile } from "./types"
 
+// ── Results panel ──────────────────────────────────────────────────────────
 export function ResultsPanel({
-  convertedFiles, sendNotice, accentColor, onSend,
+  convertedFiles, sendNotice, accentColor, onSend, onDownload, onDownloadAll,
 }: {
   convertedFiles: ConvertedFile[]
   sendNotice: string | null
   accentColor: string
   onSend: (file: ConvertedFile) => void
+  onDownload: (file: ConvertedFile) => void
+  onDownloadAll: () => void
 }) {
   const [fileName, setFileName] = useState(convertedFiles[0]?.fileName || "")
   useEffect(() => {
@@ -24,6 +28,8 @@ export function ResultsPanel({
   }, [convertedFiles])
 
   const totalActualBytes = convertedFiles.reduce((sum, f) => sum + f.blob.size, 0)
+  const selectedFile = convertedFiles.find((f) => f.fileName === fileName) || convertedFiles[0]
+  const hasMany = convertedFiles.length > 1
 
   return (
     <AnimatePresence>
@@ -32,23 +38,17 @@ export function ResultsPanel({
           <div className="flex items-center justify-center gap-2 mb-1">
             <CheckCircle weight="fill" className="w-5 h-5 text-green-600 shrink-0" aria-hidden="true" />
             <span className="text-sm font-medium text-green-700 dark:text-green-300">
-              {convertedFiles.length} file{convertedFiles.length > 1 ? "s" : ""} converted
+              {convertedFiles.length} file{hasMany ? "s" : ""} converted
             </span>
           </div>
           {/* Real measured size of the actual output — not an estimate. */}
-          <p className="text-xs text-muted-foreground dark:text-muted-foreground mb-1">
-            Actual size: {formatBytes(totalActualBytes)}
-          </p>
+          <p className="text-xs text-muted-foreground mb-1">Actual size: {formatBytes(totalActualBytes)}</p>
           <div className="flex items-center justify-center gap-1.5 text-xs text-muted-foreground mb-6">
             <DownloadSimple size={13} weight="bold" aria-hidden="true" />
-            Saved to your device automatically
+            Download started — use the buttons below if your browser blocked it
           </div>
 
-          {/* Hub dropdown removed — one WhatsApp number means it never
-              routed anywhere different, it just relabeled the send
-              button. File picker (when there's more than one result)
-              is the only dropdown left. */}
-          {convertedFiles.length > 1 && (
+          {hasMany && (
             <div className="flex flex-wrap justify-center gap-2 mb-4">
               <SimpleDropdown label="File" value={fileName} accentColor={accentColor} onChange={setFileName}
                 options={convertedFiles.map((f) => ({ value: f.fileName, label: `${f.fileName} · ${formatBytes(f.blob.size)}` }))} />
@@ -58,8 +58,26 @@ export function ResultsPanel({
           <div className="grid grid-cols-2 gap-2.5 max-w-[380px] mx-auto">
             <button
               type="button"
-              onClick={() => onSend(convertedFiles.find((f) => f.fileName === fileName) || convertedFiles[0])}
-              className="col-span-2 flex items-center justify-center gap-2 rounded-[14px] py-3 px-4 text-sm font-medium text-white transition-transform active:scale-[0.98]"
+              onClick={() => onDownload(selectedFile)}
+              className={`${hasMany ? "" : "col-span-2 "}flex items-center justify-center gap-2 rounded-[14px] py-3 px-4 text-sm font-medium bg-muted text-foreground transition-transform active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring`}
+            >
+              <DownloadSimple weight="bold" className="w-4 h-4" aria-hidden="true" />
+              Download{hasMany ? " this file" : ""}
+            </button>
+            {hasMany && (
+              <button
+                type="button"
+                onClick={onDownloadAll}
+                className="flex items-center justify-center gap-2 rounded-[14px] py-3 px-4 text-sm font-medium bg-muted text-foreground transition-transform active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              >
+                <DownloadSimple weight="bold" className="w-4 h-4" aria-hidden="true" />
+                Download all
+              </button>
+            )}
+            <button
+              type="button"
+              onClick={() => onSend(selectedFile)}
+              className="col-span-2 flex items-center justify-center gap-2 rounded-[14px] py-3 px-4 text-sm font-medium text-white transition-transform active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               style={{ backgroundColor: accentColor }}
             >
               <PaperPlaneTilt weight="fill" className="w-4 h-4" aria-hidden="true" />
@@ -67,9 +85,9 @@ export function ResultsPanel({
             </button>
           </div>
 
-          {sendNotice && <p className="mt-4 text-sm font-medium text-muted-foreground dark:text-muted-foreground" aria-live="polite">{sendNotice}</p>}
+          {sendNotice && <p className="mt-4 text-sm font-medium text-muted-foreground" aria-live="polite">{sendNotice}</p>}
         </motion.div>
       )}
     </AnimatePresence>
   )
-            } 
+} 
