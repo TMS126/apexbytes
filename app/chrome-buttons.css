@@ -1,0 +1,85 @@
+/* app/chrome-buttons.css  (NEW FILE) */
+/* Loaded last. Lives in the same "base" layer as pills.css / no-borders.css so its
+   !important beats theirs; the 8x :root prefix beats their specificity. */
+
+:root {
+  --chrome-hover: color-mix(in srgb, var(--foreground) 9%, transparent);
+  --chrome-press: color-mix(in srgb, var(--foreground) 16%, transparent);
+  --chrome-ease: 160ms cubic-bezier(0.2, 0, 0, 1);
+
+  --nav-glass-tint: color-mix(in srgb, var(--background) 52%, transparent);
+  --nav-glass-edge: color-mix(in srgb, var(--foreground) 8%, transparent);
+  --nav-glass-shadow: color-mix(in srgb, var(--foreground) 30%, transparent);
+  --nav-glass-blur: 22px;
+
+  --hero-cta-shadow: 0 16px 30px -12px rgba(15, 63, 102, 0.42), 0 5px 12px -6px rgba(15, 63, 102, 0.24);
+}
+:root.dark {
+  --chrome-hover: color-mix(in srgb, var(--foreground) 13%, transparent);
+  --chrome-press: color-mix(in srgb, var(--foreground) 21%, transparent);
+  --nav-glass-tint: color-mix(in srgb, var(--background) 46%, transparent);
+  --hero-cta-shadow: 0 16px 30px -12px rgba(0, 0, 0, 0.7), 0 5px 12px -6px rgba(0, 0, 0, 0.5);
+}
+
+@layer base {
+  /* 1. Frosted-glass nav bar (desktop + mobile). Blur sits on ::before, NOT the
+     header: backdrop-filter on an ancestor would break the fixed backdrop and
+     mega-menu inside it. Hero images show through behind it. */
+  :root:root:root:root:root:root:root:root .abh-site-header {
+    background: transparent !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+    box-shadow: none !important;
+  }
+  :root:root:root:root:root:root:root:root .abh-site-header::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: var(--nav-glass-tint);
+    -webkit-backdrop-filter: blur(var(--nav-glass-blur)) saturate(170%);
+    backdrop-filter: blur(var(--nav-glass-blur)) saturate(170%);
+    box-shadow: 0 1px 0 var(--nav-glass-edge), 0 14px 32px -24px var(--nav-glass-shadow);
+    transition: background-color 300ms ease, box-shadow 300ms ease;
+  }
+  :root:root:root:root:root:root:root:root .abh-mobile-nav {
+    background: color-mix(in srgb, var(--background) 58%, transparent) !important;
+    -webkit-backdrop-filter: blur(var(--nav-glass-blur)) saturate(170%) !important;
+    backdrop-filter: blur(var(--nav-glass-blur)) saturate(170%) !important;
+  }
+
+  /* 2. Every button: no border on hover / focus / press. */
+  :root:root:root:root:root:root:root:root :is(button, [role="button"], a[class*="rounded-full"], a[data-pill], a.abh-site-cta, a.abh-site-cta-secondary):is(:hover, :focus-visible, :active) {
+    border-color: transparent !important;
+  }
+
+  /* 3. Chrome toolbar-button hover. Transparent at rest; hover = soft rounded
+     fill, text colour unchanged; press = one step darker; disabled = nothing.
+     Skipped: buttons with their own hover colour (CTAs, hover:bg-*), image
+     buttons, cards, underlined form dropdowns. */
+  :root:root:root:root:root:root:root:root :is(button, [role="button"]):not(:disabled):not([aria-disabled="true"]):not([aria-haspopup="listbox"]):not(:has(img)):not(:has(video)):not([class*="aspect-"]):not([class*="hover:bg-"]):not([data-no-chrome]):not([data-hub]):not(.abh-card):not([data-card]):not(.gallery-case-frame):not(.gallery-case-cta):not(.abh-close-chip):not(.abh-site-cta):not(.abh-site-cta-primary):not(.abh-site-cta-secondary):not(.abh-navbar-quote-cta):not(.abh-service-request-cta):not(.abh-btn-primary):not(.abh-btn-cta):not(.abh-line-cta):not(.abh-wa-btn):not(.abh-identity-btn):not(.abh-mission-cta):not(.abh-map-action):not(.abh-pill-action):not(.cv-secondary-button) {
+    transition: background-color var(--chrome-ease), color var(--chrome-ease);
+  }
+  :root:root:root:root:root:root:root:root :is(button, [role="button"]):not(:disabled):not([aria-disabled="true"]):not([aria-haspopup="listbox"]):not(:has(img)):not(:has(video)):not([class*="aspect-"]):not([class*="hover:bg-"]):not([data-no-chrome]):not([data-hub]):not(.abh-card):not([data-card]):not(.gallery-case-frame):not(.gallery-case-cta):not(.abh-close-chip):not(.abh-site-cta):not(.abh-site-cta-primary):not(.abh-site-cta-secondary):not(.abh-navbar-quote-cta):not(.abh-service-request-cta):not(.abh-btn-primary):not(.abh-btn-cta):not(.abh-line-cta):not(.abh-wa-btn):not(.abh-identity-btn):not(.abh-mission-cta):not(.abh-map-action):not(.abh-pill-action):not(.cv-secondary-button):hover {
+    background: var(--chrome-hover) !important;
+    box-shadow: none !important;
+  }
+  :root:root:root:root:root:root:root:root :is(button, [role="button"]):not(:disabled):not([aria-disabled="true"]):not([aria-haspopup="listbox"]):not(:has(img)):not(:has(video)):not([class*="aspect-"]):not([class*="hover:bg-"]):not([data-no-chrome]):not([data-hub]):not(.abh-card):not([data-card]):not(.gallery-case-frame):not(.gallery-case-cta):not(.abh-close-chip):not(.abh-site-cta):not(.abh-site-cta-primary):not(.abh-site-cta-secondary):not(.abh-navbar-quote-cta):not(.abh-service-request-cta):not(.abh-btn-primary):not(.abh-btn-cta):not(.abh-line-cta):not(.abh-wa-btn):not(.abh-identity-btn):not(.abh-mission-cta):not(.abh-map-action):not(.abh-pill-action):not(.cv-secondary-button):active {
+    background: var(--chrome-press) !important;
+    transform: none !important;
+  }
+
+  /* 4. Smooth drop shadow on the two hero buttons, on hover only. */
+  :root:root:root:root:root:root:root:root .abh-home-hero a.abh-site-cta {
+    transition: background-color 180ms ease, color 180ms ease, box-shadow 260ms cubic-bezier(0.2, 0, 0, 1);
+  }
+  :root:root:root:root:root:root:root:root .abh-home-hero a.abh-site-cta:hover,
+  :root:root:root:root:root:root:root:root .abh-home-hero a.abh-site-cta:focus-visible {
+    box-shadow: var(--hero-cta-shadow) !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --chrome-ease: 0ms; }
+}
