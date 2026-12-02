@@ -15,6 +15,7 @@ import { cn } from "@/lib/utils"
 import { useCalculatorOpen } from "@/hooks/use-calculator-open"
 import { useNavVisibility, useMobileMenu, useNavContrast } from "@/hooks/use-navbar"
 import { MobileMenu } from "@/components/navbar/mobile-menu"
+import { NavQuoteCta } from "@/components/navbar/quote-cta"
 import { DesktopMenu } from "@/components/navbar/desktop-menu"
 
 // Shared by both the logo icon's neutral color and the nav-controls'
@@ -335,8 +336,7 @@ export function Navbar() {
                 <button type="button" onClick={handleThemeToggle} className="flex size-9 items-center justify-center text-muted-foreground transition-colors hover:text-foreground" aria-label="Toggle theme">
                   {mounted && (theme === "dark" ? <Moon size={18} weight="fill" /> : <Sun size={18} weight="fill" />)}
                 </button>
-                <Link href="/tools/quote" aria-current={pathname === "/tools/quote" ? "page" : undefined} className="abh-navbar-quote-cta inline-flex items-center rounded-full px-5 py-2.5 text-sm font-bold transition-transform">Get a quote</Link>
-              </div>
+                <NavQuoteCta pathname={pathname} />              </div>
             </div>
           </div>
         </div>
