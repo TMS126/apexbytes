@@ -8,8 +8,8 @@ import Image from "next/image"
 const LIGHT = [1, 3, 5, 7, 9]
 const DARK = [2, 4, 6, 8, 10]
 
-const HOLD_MS = 6000 // time between image changes
-const FADE_MS = 2200 // crossfade length
+const HOLD_MS = 8000 // time between image changes
+const FADE_MS = 2500 // crossfade length
 
 const src = (n: number) => `/herolite${n}.webp`
 
