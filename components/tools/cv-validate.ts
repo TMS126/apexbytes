@@ -6,9 +6,9 @@ import type { StepId } from "./cv-steps"
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
-// Required: full name and phone; a role's title, employer and start date; an
-// education entry's level, institution and qualification; a referee's name
-// and phone (only when referees are listed). Everything else is optional.
+// Required: full name; at least one of phone or email; a role's job title; an
+// education entry's level, institution and qualification; a referee's name and
+// phone (only when referees are listed). Everything else is optional.
 export function validateStep(step: StepId, data: CvData): Record<string, string> {
   const errors: Record<string, string> = {}
   const required = (id: string, value: string) => {
@@ -17,9 +17,11 @@ export function validateStep(step: StepId, data: CvData): Record<string, string>
 
   if (step === "details") {
     required("fullName", data.fullName)
-    required("phone", data.phone)
-    if (data.phone.trim() && data.phone.replace(/\D/g, "").length < 9) errors.phone = "Enter a valid phone number."
-    if (data.email.trim() && !EMAIL_PATTERN.test(data.email.trim())) errors.email = "Enter a valid email address."
+    const hasPhone = data.phone.trim() !== ""
+    const hasEmail = data.email.trim() !== ""
+    if (!hasPhone && !hasEmail) errors.phone = "Add a phone number or an email address."
+    if (hasPhone && data.phone.replace(/\D/g, "").length < 9) errors.phone = "Enter a valid phone number."
+    if (hasEmail && !EMAIL_PATTERN.test(data.email.trim())) errors.email = "Enter a valid email address."
     if (data.region === "sa" && data.idNumber.trim() && !/^\d{13}$/.test(data.idNumber.replace(/\s/g, ""))) errors.idNumber = "A South African ID number has 13 digits."
   }
 
@@ -27,11 +29,8 @@ export function validateStep(step: StepId, data: CvData): Record<string, string>
     for (const role of data.roles) {
       const key = `role-${role.id}`
       required(`${key}-title`, role.title)
-      required(`${key}-company`, role.company)
-      required(`${key}-startDate`, role.startDate)
-      if (!role.current) {
-        required(`${key}-endDate`, role.endDate)
-        if (role.startDate && role.endDate && role.endDate < role.startDate) errors[`${key}-endDate`] = "End date cannot be before the start date."
+      if (!role.current && role.startDate && role.endDate && role.endDate < role.startDate) {
+        errors[`${key}-endDate`] = "End date cannot be before the start date."
       }
     }
   }
@@ -83,17 +82,21 @@ export function buildCvMessage(data: CvData): string {
   add("About me", data.profile)
   if (data.noExperience) lines.push("Work experience: none yet")
   else data.roles.forEach((role, index) => {
-    lines.push(`\nRole ${index + 1}: ${role.title} at ${role.company}${role.employmentType ? ` (${role.employmentType})` : ""}`)
-    lines.push(dateRange(role.startDate, role.endDate, role.current))
+    const employer = role.company.trim() ? ` at ${role.company.trim()}` : ""
+    lines.push(`\nRole ${index + 1}: ${role.title}${employer}${role.employmentType ? ` (${role.employmentType})` : ""}`)
+    const range = dateRange(role.startDate, role.endDate, role.current)
+    if (range) lines.push(range)
     splitLines(role.responsibilities).forEach((line) => lines.push(`- ${line}`))
   })
   data.education.forEach((item, index) => {
     const typeSuffix = item.level !== "school" && item.type && item.type !== item.qualification ? ` (${item.type})` : ""
-    lines.push(`\nEducation ${index + 1}: ${item.qualification}${typeSuffix} at ${item.institution}`)
+    const institution = item.institution.trim() ? ` at ${item.institution.trim()}` : ""
+    lines.push(`\nEducation ${index + 1}: ${item.qualification}${typeSuffix}${institution}`)
     add("Level", item.level === "school" ? "School" : item.level === "tertiary" ? "Tertiary" : "Other training")
     add(data.region === "sa" ? "Province" : "Country", data.region === "sa" ? item.province : item.country)
     add("Institution type", item.institutionType)
-    lines.push(dateRange(item.startDate, item.endDate, item.current, "Studying"))
+    const range = dateRange(item.startDate, item.endDate, item.current, "Studying")
+    if (range) lines.push(range)
     add("Notes", item.notes)
     add("Subjects", (item.subjects ?? []).join(", "))
   })
@@ -104,4 +107,4 @@ export function buildCvMessage(data: CvData): string {
   else data.referees.forEach((ref, index) => lines.push(`Referee ${index + 1}: ${ref.name}, ${ref.position}, ${ref.phone}${ref.email ? `, ${ref.email}` : ""}`))
   lines.push(`Photo: ${data.region === "sa" && data.photo ? "Included in the CV preview" : "Not included"}`)
   return lines.join("\n")
-}
+} 
