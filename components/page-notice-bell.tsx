@@ -55,7 +55,8 @@ const PAGE_LABEL: Record<NoticePage, string> = {
 
 // Survives client-side route changes in this tab, but not a full page refresh.
 // That is deliberate: a dismissed bell should stay gone when someone browses
-// away and back, yet a refresh starts the page clean.
+// away and back, yet a refresh starts the page clean. Dismissing never
+// navigates anywhere.
 const dismissedByPage = new Map<NoticePage, Set<string>>()
 
 // ─── PER-PAGE NOTICE CONTENT ───────────────────────────────────────────────
@@ -126,7 +127,17 @@ function NoticeCard({ notice, onDismiss }: { notice: HomeNotice; onDismiss: (id:
             {notice.header}
           </h3>
           {notice.date && <p className="text-sm font-medium text-muted-foreground">{notice.date}</p>}
-          {notice.closingDate && <span className="abh-closing-chip mt-1 inline-flex w-fit rounded-full bg-muted px-2 py-0.5 text-xs font-semibold text-muted-foreground transition-colors">Closes {notice.closingDate}</span>}
+          {/* Closing date: content-width pill that wraps safely for long dates.
+              Colours live in globals.css (.abh-closing-chip). tabIndex lets
+              keyboard users reach the same hover/focus state. */}
+          {notice.closingDate && (
+            <span
+              tabIndex={0}
+              className="abh-closing-chip mt-1 inline-flex w-fit max-w-full rounded-[16px] px-2.5 py-1 text-xs font-semibold leading-snug break-words focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            >
+              Closes {notice.closingDate}
+            </span>
+          )}
           <p className="text-sm leading-relaxed text-foreground/90">{notice.body}</p>
           {notice.sourceUrl && notice.sourceLabel && (
             <a
@@ -182,9 +193,6 @@ export function PageNoticeBell({ page, className }: { page: NoticePage; classNam
   }
 
   // ── Effects (all hooks stay above the early return below) ──
-  // Portal target only exists on the client; gating on `mounted` avoids a
-  // hydration mismatch from rendering a portal during server hydration.
-
   // Escape closes (focus returns to the bell); clicking outside closes
   // without stealing focus from wherever the person clicked.
   useEffect(() => {
@@ -323,4 +331,4 @@ export function PageNoticeBell({ page, className }: { page: NoticePage; classNam
       )}
     </>
   )
-      }
+      } 
