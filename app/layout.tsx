@@ -20,6 +20,7 @@ import './pills.css'
 import './quote-cta-ring.css'
 import './card-link-underline.css'
 import './gallery-case.css'
+import './chrome-buttons.css'
 
 // The middleware generates a per-request CSP nonce and forwards it to Next.js.
 // Request-time rendering is required so inline bootstrap/flight scripts receive that nonce.
