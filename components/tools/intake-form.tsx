@@ -318,8 +318,10 @@ export function IntakeTool() {
         <div className="intake-document mx-auto max-w-5xl p-5 text-left md:p-8">
           <div className="intake-document-header" style={tint}>
             <div>
-              <p className="intake-brand-line" style={selected ? { color: theme.accent } : undefined}>A P E X B Y T E S H U B</p>
-              <p className="intake-brand-tagline">DESIGN · PRINT · UPGRADE</p>
+              <p className="intake-brand-line uppercase" style={selected ? { color: theme.accent } : undefined}>
+                {selected ? HUBS[selected.hubId].title : "Service request"}
+              </p>
+              <p className="intake-brand-tagline">{selected ? selected.sectionTitle : "Pick a service below to begin"}</p>
             </div>
             <div className="intake-contact-line">WhatsApp &amp; enquiries: {BIZ.whatsappPhone}</div>
           </div>
@@ -441,4 +443,4 @@ export function IntakeTool() {
       </div>
     </ToolShell>
   )
-}
+    } 
