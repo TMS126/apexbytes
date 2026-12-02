@@ -301,12 +301,14 @@ accept={ACCEPT_ATTRIBUTE}
                 </div>
 
                 {/* Results Panel */}
-                <ResultsPanel
+                                <ResultsPanel
                   convertedFiles={t.convertedFiles}
                   sendNotice={t.sendNotice}
                   accentColor={accentColor}
                   onSend={t.handleSend}
-                  />
+                  onDownload={t.downloadFile}
+                  onDownloadAll={t.downloadAll}
+                />
 
                 {/* History Panel */}
                 <HistoryPanel history={t.history} onClear={t.clearRecents} />
