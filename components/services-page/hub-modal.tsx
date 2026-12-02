@@ -158,7 +158,7 @@ export function HubModal({ hubId, onClose, onSelectService, onSwitchHub }: {
                   >
                     <span className="text-[0.98rem] font-semibold tracking-tight" style={{ color: isOpen ? accent : undefined }}>
                       {section.title}
-                      {hasBulk && <span className="ml-2 rounded-full border border-border/70 px-2 py-0.5 text-[0.62rem] font-medium uppercase tracking-[0.12em] text-muted-foreground">Bulk deals</span>}
+                      {hasBulk && <span className="ml-2 inline-flex h-[19px] shrink-0 items-center rounded-[16px] px-2 align-middle text-[0.58rem] font-semibold uppercase tracking-wide" style={{ backgroundColor: accent, color: HUB_ON_COLOR[hubId] }}>Bulk deals</span>}
                     </span>
                     <CaretDown size={16} weight="bold" className={`shrink-0 text-muted-foreground transition-transform duration-200 ${isOpen ? "rotate-180" : ""}`} aria-hidden="true" />
                   </button>
@@ -336,4 +336,4 @@ export function HubModal({ hubId, onClose, onSelectService, onSwitchHub }: {
       )}
     </div>
   )
-      } 
+                          } 
