@@ -1,4 +1,4 @@
-// components/hero-backdrop.tsx  (NEW FILE)
+// components/hero-backdrop.tsx  (full file)
 "use client"
 
 import { useEffect, useState } from "react"
@@ -14,16 +14,13 @@ const FADE_MS = 2200 // crossfade length
 const src = (n: number) => `/Hero%20(${n}).webp`
 
 function Stack({ ids, className }: { ids: number[]; className: string }) {
-  const [current, setCurrent] = useState(0)
-  const [prev, setPrev] = useState<number | null>(null)
+  // One state object so current/prev always change together (no setState inside an updater).
+  const [pos, setPos] = useState<{ current: number; prev: number | null }>({ current: 0, prev: null })
 
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
     const id = window.setInterval(() => {
-      setCurrent((c) => {
-        setPrev(c)
-        return (c + 1) % ids.length
-      })
+      setPos((p) => ({ current: (p.current + 1) % ids.length, prev: p.current }))
     }, HOLD_MS)
     return () => window.clearInterval(id)
   }, [ids.length])
@@ -31,7 +28,7 @@ function Stack({ ids, className }: { ids: number[]; className: string }) {
   return (
     <div className={className}>
       {ids.map((n, i) => {
-        const visible = i === current || i === prev
+        const visible = i === pos.current || i === pos.prev
         return (
           <Image
             key={n}
@@ -40,7 +37,7 @@ function Stack({ ids, className }: { ids: number[]; className: string }) {
             fill
             priority={i === 0}
             sizes="100vw"
-            style={{ transitionDuration: `${FADE_MS}ms`, zIndex: i === current ? 2 : 1 }}
+            style={{ transitionDuration: `${FADE_MS}ms`, zIndex: i === pos.current ? 2 : 1 }}
             className={`object-cover object-center transition-opacity ease-in-out motion-reduce:transition-none ${visible ? "opacity-100" : "opacity-0"}`}
           />
         )
@@ -52,8 +49,8 @@ function Stack({ ids, className }: { ids: number[]; className: string }) {
 export function HeroBackdrop() {
   return (
     <>
-      <Stack ids={LIGHT} className="absolute inset-0 opacity-[0.14] dark:hidden" />
-      <Stack ids={DARK} className="absolute inset-0 hidden opacity-[0.07] dark:block" />
+      <Stack ids={LIGHT} className="absolute inset-0 opacity-[0.34] dark:hidden" />
+      <Stack ids={DARK} className="absolute inset-0 hidden opacity-[0.22] dark:block" />
     </>
   )
-}
+} 
