@@ -50,7 +50,7 @@ export function HeroBackdrop() {
   return (
     <>
       <Stack ids={LIGHT} className="absolute inset-0 opacity-[0.45] dark:hidden" />
-      <Stack ids={DARK} className="absolute inset-0 hidden opacity-[0.19] dark:block" />
+      <Stack ids={DARK} className="absolute inset-0 hidden opacity-[0.16] dark:block" />
     </>
   )
 } 
