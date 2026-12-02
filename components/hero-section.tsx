@@ -2,13 +2,13 @@
 "use client"
 
 import { useEffect, useState } from "react"
-import Image from "next/image"
 import Link from "next/link"
 import { ArrowDown, Cloud, CloudFog, CloudLightning, CloudMoon, CloudRain, CloudSun, Moon, Snowflake, Sun } from "@phosphor-icons/react"
 import { WEATHER_THEME } from "@/lib/brand"
 import { getBusinessStatus, type BusinessStatus } from "@/lib/sa-time"
 import { getWeatherSnapshot, type WeatherCategory } from "@/lib/weather"
 import { HomeServiceMarquee } from "@/components/home-service-marquee"
+import { HeroBackdrop } from "@/components/hero-backdrop"
 
 const HERO_SUBHEAD = "Friendly print, design and tech support in Bothaville."
 
@@ -65,18 +65,11 @@ export function HeroSection() {
           copy. Using Hero (1).webp only for now — Hero (2).webp looks like
           its dark-mode counterpart (same scene, navy/orange), worth
           swapping in per-theme later if wanted. */}
-      <div aria-hidden="true" className="absolute inset-0 z-0">
-        <Image
-          src="/Hero%20(1).webp"
-          alt=""
-          fill
-          priority
-          sizes="100vw"
-          className="object-cover object-center opacity-[0.14] dark:opacity-[0.07]"
-        />
-        <div className="absolute inset-0 bg-gradient-to-b from-[var(--background)]/10 via-[var(--background)]/55 to-[var(--background)]" />
-      </div>
-
+      
+<div aria-hidden="true" className="absolute inset-0 z-0">
+  <HeroBackdrop />
+  <div className="absolute inset-0 bg-gradient-to-b from-[var(--background)]/10 via-[var(--background)]/55 to-[var(--background)]" />
+</div>
       <div className="relative z-10 mx-auto flex w-full max-w-[1400px] flex-col items-center">
         <div className="flex max-w-[980px] flex-col items-center text-center">
           {showHolidayBanner && status && (
