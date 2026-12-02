@@ -92,11 +92,14 @@
     animation: none !important;
   }
 
-  /* ── 3. ALL buttons, no exceptions: same hover as the hero Quote / Services ─
-     No border on hover, the same smooth neutral drop shadow, and a soft fill
-     for buttons that have no hover colour of their own. Buttons that already
-     change colour on hover (CTAs, hover:bg-*) keep that colour. Only disabled
-     buttons stay inert. Applies to <button>, role="button" and link-buttons. */
+  /* app/chrome-buttons.css — inside @layer base { … }
+   REPLACE section 3 ("ALL buttons…") with this: */
+
+  /* ── 3. Every button hovers like the theme toggle ─────────────────────────
+     The toggle only shifts its colour (muted -> foreground): no fill, no
+     border, no shadow, no lift. Everything else follows, including the nav
+     Quote button (its colour change stays; its hub-colour ring is separate).
+     The pop-up shadow is kept for the two home hero buttons only (section 4). */
   :root:root:root:root:root:root:root:root :is(
     button, [role="button"],
     a.abh-site-cta, a.abh-site-cta-primary, a.abh-site-cta-secondary,
@@ -104,20 +107,30 @@
     a.abh-line-cta, a.abh-wa-btn, a.abh-identity-btn, a.abh-mission-cta, a.abh-map-action,
     a.abh-pill-action, a[data-pill], a[class*="rounded-full"]
   ):not(:disabled):not([aria-disabled="true"]) {
-    transition:
-      background-color var(--chrome-ease),
-      color var(--chrome-ease),
-      box-shadow 260ms cubic-bezier(0.2, 0, 0, 1);
+    transition: color var(--chrome-ease), background-color var(--chrome-ease);
 
     &:hover,
     &:focus-visible {
-      box-shadow: var(--btn-hover-shadow) !important;
-    }
-    &:not([aria-haspopup="listbox"]):is(:hover, :focus-visible, :active) {
-      border-color: transparent !important;
+      box-shadow: none !important;
+      transform: none !important; /* the nav Quote button used to lift 2px */
     }
   }
 
+  /* Muted-text buttons (icon buttons, ghost buttons) brighten to full foreground, exactly like the toggle. */
+  :root:root:root:root:root:root:root:root :is(button, [role="button"], a[class*="rounded-full"])[class*="text-muted-foreground"]:not([class*="hover:text-"]):not(:disabled):not([aria-disabled="true"]):hover {
+    color: var(--foreground) !important;
+  }
+/* app/chrome-buttons.css — inside @layer base { … }
+   ADD as the last block (after 3b): */
+
+  /* ── 4. The ONLY pop-up shadow on the site: the two home hero buttons ───── */
+  :root:root:root:root:root:root:root:root:root:root:root:root .abh-home-hero a.abh-site-cta {
+    transition: background-color 180ms ease, color 180ms ease, box-shadow 260ms cubic-bezier(0.2, 0, 0, 1);
+  }
+  :root:root:root:root:root:root:root:root:root:root:root:root .abh-home-hero a.abh-site-cta:hover,
+  :root:root:root:root:root:root:root:root:root:root:root:root .abh-home-hero a.abh-site-cta:focus-visible {
+    box-shadow: var(--btn-hover-shadow) !important;
+  }
   /* Soft fill (Services-style) for buttons with no hover colour of their own. */
   :root:root:root:root:root:root:root:root :is(button, [role="button"]):not(:disabled):not([aria-disabled="true"]):not([aria-haspopup="listbox"]):not([class*="hover:bg-"]):not(.abh-site-cta):not(.abh-site-cta-primary):not(.abh-site-cta-secondary):not(.abh-navbar-quote-cta):not(.abh-service-request-cta):not(.abh-btn-primary):not(.abh-btn-cta):not(.abh-line-cta):not(.abh-wa-btn):not(.abh-identity-btn):not(.abh-mission-cta):not(.abh-map-action):not(.abh-pill-action):not(.cv-secondary-button):not(:has(img)):not(:has(video)) {
     &:hover {
