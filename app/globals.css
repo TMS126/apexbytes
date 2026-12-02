@@ -80,15 +80,31 @@ html[data-scroll-locked] body { overflow: hidden; }
   backdrop-filter: none !important;
 }
 
+/* ── Closing-date pill ───────────────────────────────────────────────────
+   One red family. Resting: soft tint + AA text (no opacity, which lowers text
+   contrast). Hover/focus: solid red + white text, white-on-red is 5.7:1.
+   The dark hover rule is explicit so the dark text colour can never win. */
 .abh-closing-chip {
-  background: color-mix(in srgb, #dc2626 12%, var(--card)) !important;
-  color: #b42318 !important;
-  opacity: .68;
-  transition: background-color 160ms ease, color 160ms ease, opacity 160ms ease;
+  --closing-red: #c81e1e;
+  --closing-text: #b91c1c;
+  background: color-mix(in srgb, var(--closing-red) 10%, var(--card)) !important;
+  color: var(--closing-text) !important;
+  transition: background-color 160ms ease, color 160ms ease;
+}
+.dark .abh-closing-chip {
+  --closing-text: #ff9b9b;
+  background: color-mix(in srgb, #ef4444 16%, var(--card)) !important;
 }
 .abh-closing-chip:hover,
-.abh-closing-chip:focus-visible { background: #dc2626 !important; color: #fff !important; opacity: 1; }
-.dark .abh-closing-chip { color: #ff9b9b !important; }
+.abh-closing-chip:focus-visible,
+.dark .abh-closing-chip:hover,
+.dark .abh-closing-chip:focus-visible {
+  background: var(--closing-red) !important;
+  color: #ffffff !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .abh-closing-chip { transition: none; }
+}
 
 /* The maintenance notice is bottom-fixed, so it must never reserve space
    above the page or push the fixed navbar down. Its dismiss control is a
