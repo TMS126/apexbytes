@@ -187,7 +187,16 @@ export function FloatingSearchWidget() {
     document.addEventListener("keydown", fn)
     return () => document.removeEventListener("keydown", fn)
   }, [isOpen, handleClose])
-
+useEffect(() => {
+  if (!isOpen) return
+  const onPointerDown = (e: PointerEvent) => {
+    const t = e.target as Node
+    if (modalRef.current?.contains(t) || fabRef.current?.contains(t)) return
+    handleClose()
+  }
+  document.addEventListener("pointerdown", onPointerDown)
+  return () => document.removeEventListener("pointerdown", onPointerDown)
+}, [isOpen, handleClose])
   const results = useMemo((): SearchResult[] => {
     const q = query.trim().toLowerCase()
     if (!q) return []
