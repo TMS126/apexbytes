@@ -8,12 +8,12 @@ import type { HomeNotice } from "@/components/page-notice-bell"
 // both pages stay in step; re-verify every date against the linked source.
 export const OFFICIAL_NOTICES: HomeNotice[] = [
   {
-    id: "nsfas-tvet-november-allowances-2026-11-28",
-    variant: "success",
+    id: "nsfas-tvet-accommodation-mop-up-2026-12-04",
+    variant: "warning",
     Icon: Buildings,
-    header: "NSFAS TVET allowances: last payments by 30 November",
-    body: "NSFAS is paying November 2026 allowances to eligible TVET students from Saturday 28 November. Some payments may reflect later that weekend; the last are expected by 18:00 on Monday 30 November, depending on the bank. Outstanding 2026 mop-up accommodation payments to qualifying TVET providers are due by Friday 4 December.",
-    closingDate: "30 Nov 2026, 18:00; accommodation 4 Dec 2026",
+    header: "NSFAS TVET accommodation mop-up payments due 4 December",
+    body: "NSFAS says outstanding 2026 mop-up accommodation payments must reach all qualifying TVET accommodation providers by Friday, 4 December 2026. The NSFAS Board has asked providers not to evict students during the examination period, including students whose examinations extend beyond November.",
+    closingDate: "4 Dec 2026",
     sourceLabel: "Official NSFAS Board media statement, 27 November 2026",
     sourceUrl: "https://www.nsfas.org.za/content/media-releases/NSFAS_Board_Media_Statement_TVET_Payments_27_November_2026.pdf",
   },
@@ -55,16 +55,6 @@ export const OFFICIAL_NOTICES: HomeNotice[] = [
     body: "The official myNSFAS portal says all current NSFAS beneficiaries must create an account on the new platform. Use its Create profile option. No migration deadline is displayed.",
     sourceLabel: "Official myNSFAS portal",
     sourceUrl: "https://my.nsfas.org.za/",
-  },
-  {
-    id: "north-west-erecruitment-launch-2026-12-01",
-    variant: "info",
-    Icon: Buildings,
-    header: "North West e-recruitment launches 1 December",
-    body: "North West's provincial e-Recruitment platform is scheduled to go live on 1 December 2026, initially for the Office of the Premier and Department of Health. Check the official announcement for rollout details; no launch time or portal URL is specified.",
-    date: "Launch: 1 Dec 2026",
-    sourceLabel: "Official North West Provincial Government statement (gov.za), 25 November 2026",
-    sourceUrl: "https://www.gov.za/news/media-statements/north-west-provincial-governments-e-recruitment-platform-go-live-1-december",
   },
   {
     id: "sars-filing-season-2026",
