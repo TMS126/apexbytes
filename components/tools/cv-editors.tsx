@@ -17,11 +17,11 @@ export function RoleEditor({ role, index, canRemove, onChange, onRemove }: { rol
       </div>
       <div className="grid gap-5 sm:grid-cols-2">
         <TextField id={`${key}-title`} label="Job title" value={role.title} onChange={(value) => onChange({ title: value })} placeholder="Your job title" required />
-        <TextField id={`${key}-company`} label="Employer" value={role.company} onChange={(value) => onChange({ company: value })} placeholder="Company or organisation" required />
+        <TextField id={`${key}-company`} label="Employer" value={role.company} onChange={(value) => onChange({ company: value })} placeholder="Company or organisation" hint="Optional" />
         <SelectField id={`${key}-employmentType`} label="Employment type" value={role.employmentType} onChange={(value) => onChange({ employmentType: value })} options={EMPLOYMENT_TYPES} />
         <span className="hidden sm:block" />
-        <DateField id={`${key}-startDate`} label="Start date" value={role.startDate} onChange={(value) => onChange({ startDate: value })} required max={thisMonth} initialView={thisMonth} />
-        <DateField id={`${key}-endDate`} label="End date" value={role.endDate} onChange={(value) => onChange({ endDate: value })} required={!role.current} min={role.startDate || undefined} max={thisMonth} initialView={role.startDate || thisMonth} disabled={role.current} />
+        <DateField id={`${key}-startDate`} label="Start date" value={role.startDate} onChange={(value) => onChange({ startDate: value })} max={thisMonth} initialView={thisMonth} hint="Optional" />
+        <DateField id={`${key}-endDate`} label="End date" value={role.endDate} onChange={(value) => onChange({ endDate: value })} min={role.startDate || undefined} max={thisMonth} initialView={role.startDate || thisMonth} disabled={role.current} hint="Optional" />
         <CheckField span2 label="I currently work here" checked={role.current} onChange={(checked) => onChange({ current: checked, endDate: checked ? "" : role.endDate })} />
         <TextField span2 multiline id={`${key}-responsibilities`} label="Responsibilities and achievements" value={role.responsibilities} onChange={(value) => onChange({ responsibilities: value })} placeholder="Write one responsibility or achievement per line" hint="Start each line with an action word and use real numbers only if you can back them up." />
       </div>
@@ -45,4 +45,4 @@ export function RefereeEditor({ item, index, onChange, onRemove }: { item: CvRef
       </div>
     </div>
   )
-}
+} 
