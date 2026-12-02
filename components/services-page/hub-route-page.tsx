@@ -50,7 +50,7 @@ export function ServiceHubRoutePage({ hubId }: { hubId: HubId }) {
                 <span className="min-w-0">
                   <span id={`section-${sectionIndex}`} className="inline-flex flex-wrap items-center gap-2 font-heading text-2xl font-medium tracking-tight text-foreground md:text-3xl">
                     {section.title}
-                    {hasSectionBulk && <span className="rounded-full border border-border/70 px-2 py-0.5 text-[0.62rem] font-medium uppercase tracking-[0.12em] text-muted-foreground">Bulk deals</span>}
+                    {hasSectionBulk && <span className="inline-flex h-[19px] shrink-0 items-center rounded-[16px] px-2 text-[0.58rem] font-semibold uppercase tracking-wide" style={{ backgroundColor: accent, color: HUB_ON_COLOR[hubId] }}>Bulk deals</span>}
                   </span>
                   {section.desc && <span className="mt-2 block max-w-2xl text-sm leading-relaxed text-muted-foreground">{section.desc}</span>}
                 </span>
@@ -119,4 +119,4 @@ export function ServiceHubRoutePage({ hubId }: { hubId: HubId }) {
       </div>
     </main>
   )
-            } 
+                            } 
