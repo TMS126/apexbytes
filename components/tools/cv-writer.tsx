@@ -32,7 +32,7 @@ import {
 } from "@/lib/data/cv-options"
 
 const CV_HELP = [
-  { question: "What information do I need before I start?", answer: "Your contact details, a short introduction, work history with start and end dates, your qualifications and your skills. Required fields are marked with an asterisk." },
+  { question: "What information do I need before I start?", answer: "Your name, a phone number or email, a short introduction, your work history, your qualifications and your skills. Required fields are marked with an asterisk; everything else is optional." },
   { question: "What is the difference between Traditional and Modern?", answer: "Traditional is a single column with a centred heading, which prints cleanly and suits most employers. Modern uses a coloured side panel for contact, skills and languages, with your experience on the right." },
   { question: "What does the South Africa / International choice change?", answer: "South Africa adds optional ID number, date of birth, nationality, marital status and a photo. International leaves those out, because employers abroad usually do not want them. Only include personal details an employer asks for." },
   { question: "I have no work experience. Can I still make a CV?", answer: "Yes. Tick “I have no work experience yet” and your CV will lead with your education, skills and languages." },
@@ -141,6 +141,8 @@ export function CvTool() {
     setNotice(null)
     const reader = new FileReader()
     reader.onload = () => set("photo", typeof reader.result === "string" ? reader.result : null)
+    // AUDIT FIX: a failed read used to fail silently with no message.
+    reader.onerror = () => setNotice("That photo could not be read. Try a different JPG or PNG.")
     reader.readAsDataURL(file)
   }
 
@@ -191,7 +193,7 @@ export function CvTool() {
                       searchPlaceholder="Type a job title…"
                       hint="The job you are looking for or do best. Pick a common title or type your own."
                     />
-                    <TextField id="phone" label="Phone number" value={data.phone} onChange={(value) => set("phone", value)} placeholder="A number employers can reach you on" type="tel" inputMode="tel" required />
+                    <TextField id="phone" label="Phone number" value={data.phone} onChange={(value) => set("phone", value)} placeholder="A number employers can reach you on" type="tel" inputMode="tel" hint="Add a phone number, an email, or both." />
                     <TextField id="email" label="Email address" value={data.email} onChange={(value) => set("email", value)} placeholder="name@example.com" type="email" inputMode="email" />
                     {sa ? (
                       <SelectField id="province" label="Province" value={data.province} onChange={(value) => setData((current) => ({ ...current, province: value, city: "" }))} options={PROVINCES} />
@@ -339,4 +341,4 @@ export function CvTool() {
       <Footer />
     </div>
   )
-    } 
+                        } 
