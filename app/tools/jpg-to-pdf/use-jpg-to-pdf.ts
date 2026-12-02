@@ -1,12 +1,20 @@
 // app/tools/jpg-to-pdf/use-jpg-to-pdf.ts
 "use client"
 
+// ── Imports ────────────────────────────────────────────────────────────────
 import { useState, useCallback, useEffect, useRef } from "react"
-import { jsPDF } from "jspdf"
 import { BIZ, waLink } from "@/lib/brand"
-import { ACCEPTED_TYPES, MAX_FILES, MAX_FILE_SIZE_MB, PAGE_SIZES } from "./constants"
-import { buildFileName, compressImage, fitToPage, loadHistory, saveHistory, clearHistory, resolveFileType, generateThumbnail, generateCroppedPreview, hashFile } from "./utils"
+import { ACCEPTED_TYPES, MAX_FILES, MAX_FILE_SIZE_MB } from "./constants"
+import { clearHistory, compressImage, generateCroppedPreview, generateThumbnail, hashFile, loadHistory, resolveFileType, saveHistory } from "./utils"
+import { buildPdfs } from "./pdf-builder"
+import { downloadSequentially, triggerDownload } from "./download"
+import { mapWithConcurrency } from "./task-queue"
 import type { ImageItem, ConvertMode, PageSize, ConvertError, ConvertedFile, HistoryEntry, ReconvertPrompt, CropRect, ImageFilter } from "./types"
+
+// Hashing reads whole files and thumbnails decode whole photos, so both run a
+// couple at a time instead of all 20 at once.
+const HASH_CONCURRENCY = 3
+const THUMB_CONCURRENCY = 2
 
 export function useJpgToPdf() {
   // ─── STATE ──────────────────────────────────────────────────────────────
@@ -27,11 +35,14 @@ export function useJpgToPdf() {
   const [estimatedBytes, setEstimatedBytes] = useState<number | null>(null)
   const [retryingIds, setRetryingIds] = useState<Set<string>>(new Set())
 
-  // Always-fresh snapshot of images, readable from inside async work
-  // (hashing, preview regeneration) without depending on stale closures.
+  // Always-fresh snapshot of images for async work (hashing, previews).
   const imagesRef = useRef<ImageItem[]>(images)
   useEffect(() => { imagesRef.current = images }, [images])
 
+  // AUDIT FIX: preview object URLs were never revoked when leaving the page.
+  useEffect(() => {
+    return () => { imagesRef.current.forEach((img) => URL.revokeObjectURL(img.previewUrl)) }
+  }, [])
 
   // ─── LIVE SIZE ESTIMATE ─────────────────────────────────────────────────
   useEffect(() => {
@@ -58,11 +69,8 @@ export function useJpgToPdf() {
   }, [images, quality, rotations, filters])
 
   // ─── FILE INTAKE ────────────────────────────────────────────────────────
-  // Identity is decided by SHA-256 of the file's actual bytes (see
-  // hashFile in utils.ts), not name/size/lastModified — a re-uploaded
-  // photo replaces its existing grid entry in place no matter what the
-  // OS renamed it to; two different files are never confused just
-  // because their metadata happens to match.
+  // Identity = SHA-256 of the file's bytes, so a re-uploaded photo replaces its
+  // grid entry in place whatever the OS renamed it to.
   const addFiles = useCallback((fileList: FileList | File[]) => {
     setConvertedFiles([])
     setSendNotice(null)
@@ -85,7 +93,7 @@ export function useJpgToPdf() {
     if (candidates.length === 0) { setErrors(incomingErrors); return }
 
     ;(async () => {
-      const hashed = await Promise.all(candidates.map(async (file) => ({ file, hash: await hashFile(file) })))
+      const hashed = await mapWithConcurrency(candidates, HASH_CONCURRENCY, async (file) => ({ file, hash: await hashFile(file) }))
 
       const working = [...imagesRef.current]
       const toThumbnail: { id: string; file: File }[] = []
@@ -116,26 +124,30 @@ export function useJpgToPdf() {
       imagesRef.current = working
 
       if (replacedIds.length > 0) {
-        // Re-uploaded content is treated as a fresh photo — rotation,
-        // filter, and "already converted" status don't carry over.
+        // Re-uploaded content is a fresh photo: rotation, filter and
+        // "already converted" status don't carry over.
         setRotations((prev) => { const next = { ...prev }; replacedIds.forEach((id) => { delete next[id] }); return next })
         setFilters((prev) => { const next = { ...prev }; replacedIds.forEach((id) => { delete next[id] }); return next })
         setConvertedIds((prev) => { const next = new Set(prev); replacedIds.forEach((id) => next.delete(id)); return next })
       }
 
-      toThumbnail.forEach((item) => {
-        generateThumbnail(item.file)
-          .then((thumbUrl) => {
-            setImages((prev) => prev.map((img) => {
-              if (img.id !== item.id) return img
-              URL.revokeObjectURL(img.previewUrl)
-              return { ...img, previewUrl: thumbUrl }
-            }))
-          })
-          .catch(() => {})
-      })
-
       setErrors(incomingErrors)
+
+      // Thumbnails render two at a time. If a photo was removed while its
+      // thumbnail was being made, the new URL is revoked instead of leaking.
+      void mapWithConcurrency(toThumbnail, THUMB_CONCURRENCY, async (item) => {
+        try {
+          const thumbUrl = await generateThumbnail(item.file)
+          if (!imagesRef.current.some((img) => img.id === item.id)) { URL.revokeObjectURL(thumbUrl); return }
+          setImages((prev) => prev.map((img) => {
+            if (img.id !== item.id) return img
+            URL.revokeObjectURL(img.previewUrl)
+            return { ...img, previewUrl: thumbUrl }
+          }))
+        } catch {
+          // Keep the full-size preview if a thumbnail can't be made.
+        }
+      })
     })()
   }, [])
 
@@ -146,16 +158,8 @@ export function useJpgToPdf() {
       if (target) URL.revokeObjectURL(target.previewUrl)
       return prev.filter((img) => img.id !== id)
     })
-    setRotations((prev) => {
-      const next = { ...prev }
-      delete next[id]
-      return next
-    })
-    setFilters((prev) => {
-      const next = { ...prev }
-      delete next[id]
-      return next
-    })
+    setRotations((prev) => { const next = { ...prev }; delete next[id]; return next })
+    setFilters((prev) => { const next = { ...prev }; delete next[id]; return next })
     // A removed image's id could otherwise linger in convertedIds forever.
     setConvertedIds((prev) => { const next = new Set(prev); next.delete(id); return next })
   }
@@ -163,15 +167,15 @@ export function useJpgToPdf() {
   const toggleSelect = (id: string) => setImages((p) => p.map((i) => (i.id === id ? { ...i, selected: !i.selected } : i)))
   const selectAll = (value: boolean) => setImages((p) => p.map((i) => ({ ...i, selected: value })))
 
-  // Grid thumbnail must reflect what will actually be converted — crop,
-  // rotation (when cropped — see rotateImage note below), and filter are
-  // all passed explicitly by the caller rather than re-read off a
-  // possibly-stale ref, so a preview never lags one state update behind.
+  // Grid thumbnail must reflect what will actually be converted. Crop,
+  // rotation (when cropped) and filter are passed explicitly by the caller so a
+  // preview never lags one state update behind.
   const regeneratePreview = useCallback(async (id: string, crop: CropRect | undefined, rotation: number, filter: ImageFilter) => {
     const target = imagesRef.current.find((img) => img.id === id)
     if (!target) return
     try {
       const thumbUrl = await generateCroppedPreview(target.file, crop, rotation, filter)
+      if (!imagesRef.current.some((img) => img.id === id)) { URL.revokeObjectURL(thumbUrl); return }
       setImages((prev) => prev.map((img) => {
         if (img.id !== id) return img
         URL.revokeObjectURL(img.previewUrl)
@@ -182,12 +186,9 @@ export function useJpgToPdf() {
     }
   }, [])
 
-  // Rotation is normally shown via a CSS transform in the grid (cheap,
-  // instant). It only gets BAKED into the thumbnail pixels here when the
-  // image is cropped — because a quad/perspective crop's math depends on
-  // rotation, the crop itself has to be redrawn. (image-grid.tsx applies
-  // 0deg of CSS rotation for cropped images specifically to avoid double-
-  // rotating an image that's already baked.)
+  // Rotation is normally a CSS transform in the grid (instant). It is only
+  // BAKED into the thumbnail when the image is cropped, because a quad crop's
+  // math depends on rotation (image-grid.tsx skips the CSS rotation for those).
   const rotateImage = (id: string) => {
     const next = ((rotations[id] || 0) + 90) % 360
     setRotations((p) => ({ ...p, [id]: next }))
@@ -206,10 +207,8 @@ export function useJpgToPdf() {
     regeneratePreview(id, crop, rotations[id] || 0, filters[id] || "none")
   }
 
-  // Filter changes always bake through the canvas (grayscale/B&W/sepia
-  // aren't representable as a simple CSS transform on the thumbnail).
-  // Rotation is only baked alongside it if the image is also cropped —
-  // otherwise the uncropped thumbnail keeps rotating live via CSS.
+  // Filters always bake through the canvas. Rotation is baked alongside only
+  // if the image is also cropped.
   const setFilter = (id: string, filter: ImageFilter) => {
     setFilters((p) => ({ ...p, [id]: filter }))
     const target = imagesRef.current.find((img) => img.id === id)
@@ -256,16 +255,6 @@ export function useJpgToPdf() {
     setReconvertPrompt(null)
   }
 
-  // ─── DOWNLOAD HELPER ────────────────────────────────────────────────────
-  const triggerDownload = (blob: Blob, fileName: string) => {
-    const url = URL.createObjectURL(blob)
-    const link = document.createElement("a")
-    link.href = url
-    link.download = fileName
-    link.click()
-    URL.revokeObjectURL(url)
-  }
-
   // ─── CONVERSION ─────────────────────────────────────────────────────────
   const runConvert = async (idsToConvert: string[]) => {
     const targets = images.filter((img) => idsToConvert.includes(img.id))
@@ -277,53 +266,8 @@ export function useJpgToPdf() {
     setConvertedFiles([])
     setSendNotice(null)
 
-    const failures: ConvertError[] = []
-    const results: ConvertedFile[] = []
-    const usedNames = new Set<string>()
-
     try {
-      if (mode === "merge") {
-        const pdf = new jsPDF({ unit: "mm", format: [PAGE_SIZES[pageSize].w, PAGE_SIZES[pageSize].h] })
-        let addedAny = false
-        for (let i = 0; i < targets.length; i++) {
-          const { id, file, crop } = targets[i]
-          try {
-            const { dataUrl, width, height } = await compressImage(file, rotations[id] || 0, quality, crop, filters[id])
-            const { x, y, renderW, renderH } = fitToPage(width, height, PAGE_SIZES[pageSize])
-            if (addedAny) pdf.addPage([PAGE_SIZES[pageSize].w, PAGE_SIZES[pageSize].h])
-            pdf.addImage(dataUrl, "JPEG", x, y, renderW, renderH)
-            addedAny = true
-          } catch (err) {
-            failures.push({ fileName: file.name, reason: err instanceof Error ? err.message : "Failed to process.", id })
-          }
-          setProgress(Math.round(((i + 1) / targets.length) * 100))
-        }
-        if (addedAny) {
-          const blob = pdf.output("blob") as Blob
-          const sourceName = targets.length === 1 ? targets[0].file.name : `${targets[0].file.name}-merged-${targets.length}-images`
-          const fileName = buildFileName(sourceName, usedNames)
-          triggerDownload(blob, fileName)
-          results.push({ fileName, blob, sourceIds: targets.map((t) => t.id) })
-        }
-      } else {
-        for (let i = 0; i < targets.length; i++) {
-          const { id, file, crop } = targets[i]
-          try {
-            const { dataUrl, width, height } = await compressImage(file, rotations[id] || 0, quality, crop, filters[id])
-            const { x, y, renderW, renderH } = fitToPage(width, height, PAGE_SIZES[pageSize])
-            const pdf = new jsPDF({ unit: "mm", format: [PAGE_SIZES[pageSize].w, PAGE_SIZES[pageSize].h] })
-            pdf.addImage(dataUrl, "JPEG", x, y, renderW, renderH)
-            const blob = pdf.output("blob") as Blob
-            const fileName = buildFileName(file.name, usedNames)
-            triggerDownload(blob, fileName)
-            results.push({ fileName, blob, sourceIds: [id] })
-            if (i < targets.length - 1) await new Promise((r) => setTimeout(r, 300))
-          } catch (err) {
-            failures.push({ fileName: file.name, reason: err instanceof Error ? err.message : "Failed to process.", id })
-          }
-          setProgress(Math.round(((i + 1) / targets.length) * 100))
-        }
-      }
+      const { results, failures } = await buildPdfs({ targets, mode, pageSize, quality, rotations, filters, onProgress: setProgress })
 
       if (failures.length > 0) setErrors(failures)
       setConvertedFiles(results)
@@ -338,6 +282,11 @@ export function useJpgToPdf() {
         const updated = [...entries, ...history].slice(0, 8)
         setHistory(updated)
         saveHistory(updated)
+
+        await downloadSequentially(results)
+        if (results.length > 1) {
+          setSendNotice("Your browser may ask to allow multiple downloads. If any file is missing, use the Download buttons below.")
+        }
       }
     } catch (err) {
       setErrors([{ fileName: "General", reason: err instanceof Error ? err.message : "Something went wrong." }])
@@ -365,22 +314,27 @@ export function useJpgToPdf() {
     if (ids.length > 0) runConvert(ids)
   }
 
+  // ─── MANUAL DOWNLOAD (recovers from blocked automatic downloads) ────────
+  const downloadFile = (file: ConvertedFile) => triggerDownload(file.blob, file.fileName)
+  const downloadAll = () => { void downloadSequentially(convertedFiles) }
+
   // ─── SEND ───────────────────────────────────────────────────────────────
   const handleSend = async (file: ConvertedFile) => {
     setSendNotice(null)
     const message = `Hi ${BIZ.name}! I converted a PDF using your JPG to PDF tool (${file.fileName}) and would like some help with it.`
+    const pdfFile = new File([file.blob], file.fileName, { type: "application/pdf" })
 
     const canNativeShare =
       typeof navigator !== "undefined" && "share" in navigator && "canShare" in navigator &&
-      navigator.canShare({ files: [new File([file.blob], file.fileName, { type: "application/pdf" })] })
+      navigator.canShare({ files: [pdfFile] })
 
     if (canNativeShare) {
       try {
-        await navigator.share({ files: [new File([file.blob], file.fileName, { type: "application/pdf" })], title: file.fileName, text: message })
+        await navigator.share({ files: [pdfFile], title: file.fileName, text: message })
         setSendNotice("Share sheet opened — pick WhatsApp to send it over.")
         return
       } catch {
-        // user cancelled — fall through to WhatsApp fallback
+        // User cancelled — fall through to the WhatsApp fallback.
       }
     }
     window.open(waLink(message), "_blank", "noopener,noreferrer")
@@ -396,6 +350,6 @@ export function useJpgToPdf() {
     rotations, filters, isConverting, progress, errors, convertedFiles, convertedIds, reconvertPrompt,
     sendNotice, history, selectedCount, estimatedBytes, retryingIds,
     addFiles, removeImage, toggleSelect, selectAll, rotateImage, resetRotation, setCrop, setFilter, retryImage, reorder,
-    clearAll, requestConvert, resolveReconvert, handleSend, clearRecents,
+    clearAll, requestConvert, resolveReconvert, handleSend, clearRecents, downloadFile, downloadAll,
   }
           } 
