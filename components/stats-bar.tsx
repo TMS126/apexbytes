@@ -1,22 +1,16 @@
 // components/stats-bar.tsx
 "use client"
 
-import { useMounted } from "@/hooks/use-mounted"
-import { useTheme } from "next-themes"
 import { PlusCircle, Gear, Wrench, CalendarCheck } from "@phosphor-icons/react"
-import { BIZ, pickHex } from "@/lib/brand"
+import { BIZ } from "@/lib/brand"
 import { ScrollBounce } from "@/components/scroll-bounce"
 
 export function StatsBar() {
-  const { resolvedTheme } = useTheme()
-  const mounted = useMounted()
-  const isDark = mounted && resolvedTheme === "dark"
-
   const stats = [
-    { icon: PlusCircle, color: pickHex("blue", isDark), value: BIZ.hubCount, label: "Service Hubs" },
-    { icon: Gear, color: pickHex("green", isDark), value: BIZ.serviceCount, label: "Services" },
-    { icon: Wrench, color: pickHex("orange", isDark), value: "Fast", label: "Turnaround" },
-    { icon: CalendarCheck, color: pickHex("blueMid", isDark), value: `${new Date().getFullYear() - parseInt(BIZ.yearFounded)}+ yrs`, label: "Experience" },
+    { icon: PlusCircle, value: BIZ.hubCount, label: "Service Hubs" },
+    { icon: Gear, value: BIZ.serviceCount, label: "Services" },
+    { icon: Wrench, value: "Fast", label: "Turnaround" },
+    { icon: CalendarCheck, value: `${new Date().getFullYear() - parseInt(BIZ.yearFounded)}+ yrs`, label: "Experience" },
   ]
 
   return (
@@ -33,17 +27,17 @@ export function StatsBar() {
               <div
                 role="listitem"
                 aria-label={`${stat.value} ${stat.label}`}
-                style={{ ["--stat-color" as string]: stat.color }}
                 className="group relative flex min-h-[150px] flex-col items-center justify-center gap-2 px-3 py-6 text-center"
               >
-                <Icon size={24} weight="regular" aria-hidden="true" className="mb-0.5 text-muted-foreground transition-colors duration-250 ease-out group-hover:text-[var(--stat-color)]" />
+                {/* Blue in light mode, seal orange in dark mode, always. */}
+                <Icon size={24} weight="regular" aria-hidden="true" className="mb-0.5 text-[var(--brand-blue)] dark:text-[var(--brand-orange)]" />
                 <div className="text-2xl font-medium text-foreground">{stat.value}</div>
                 <div className="text-xs font-medium uppercase tracking-widest text-muted-foreground sm:text-sm">{stat.label}</div>
-                    </div>
+              </div>
             </ScrollBounce>
           )
         })}
       </div>
     </section>
   )
-    }
+} 
