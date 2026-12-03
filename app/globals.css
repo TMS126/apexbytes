@@ -2252,8 +2252,8 @@ textarea:focus, textarea:focus-visible, select:focus, select:focus-visible {
 }
 
 
-/* One tooltip surface site-wide: contact icons, QR guidance, and Radix tooltips
-   share the same quiet editorial popover treatment. */
+/* One custom tooltip surface site-wide: contact icons, QR guidance, and
+   component tooltips share the same quiet editorial popover treatment. */
 .abh-tooltip-surface {
   border: 1px solid var(--border);
   border-radius: 10px;
