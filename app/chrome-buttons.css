@@ -1,26 +1,24 @@
-/* app/chrome-buttons.css  (full file) */
+/* app/chrome-buttons.css */
 /* Loaded last. Lives in the same "base" layer as pills.css / no-borders.css so its
    !important beats theirs; the 8x :root prefix beats their specificity. */
 
 :root {
-  --chrome-hover: color-mix(in srgb, var(--foreground) 9%, transparent);
-  --chrome-press: color-mix(in srgb, var(--foreground) 16%, transparent);
+  --chrome-rest: color-mix(in srgb, var(--foreground) 6%, transparent);
   --chrome-ease: 160ms cubic-bezier(0.2, 0, 0, 1);
 
-  /* Flat acrylic: tint + blur only. No sheen, no inner highlight, no glow. */
+  /* Flat acrylic nav: dark see-through tint + medium blur. No sheen, no glow. */
   --nav-acrylic-tint: color-mix(in srgb, var(--background) 42%, transparent);
   --nav-acrylic-blur: 12px;
 
-  /* One neutral drop shadow for every button hover (same as the hero Quote / Services). */
+  /* Pop-up drop shadow: used by the two home hero buttons only. */
   --btn-hover-shadow: 0 14px 28px -12px rgba(0, 0, 0, 0.28), 0 4px 10px -5px rgba(0, 0, 0, 0.16);
 
-  /* Coloured action shadows were glows — neutralised. */
+  /* Coloured action shadows were glows, so they are off. */
   --shadow-action-brand: none;
   --shadow-action-whatsapp: none;
 }
 :root.dark {
-  --chrome-hover: color-mix(in srgb, var(--foreground) 13%, transparent);
-  --chrome-press: color-mix(in srgb, var(--foreground) 21%, transparent);
+  --chrome-rest: color-mix(in srgb, var(--foreground) 9%, transparent);
   --nav-acrylic-tint: color-mix(in srgb, var(--background) 56%, transparent);
   --btn-hover-shadow: 0 14px 28px -12px rgba(0, 0, 0, 0.66), 0 4px 10px -5px rgba(0, 0, 0, 0.42);
   --shadow-action-brand: none;
@@ -92,9 +90,6 @@
     animation: none !important;
   }
 
-  /* app/chrome-buttons.css — inside @layer base { … }
-   REPLACE section 3 ("ALL buttons…") with this: */
-
   /* ── 3. Every button hovers like the theme toggle ─────────────────────────
      The toggle only shifts its colour (muted -> foreground): no fill, no
      border, no shadow, no lift. Everything else follows, including the nav
@@ -120,29 +115,46 @@
   :root:root:root:root:root:root:root:root :is(button, [role="button"], a[class*="rounded-full"])[class*="text-muted-foreground"]:not([class*="hover:text-"]):not(:disabled):not([aria-disabled="true"]):hover {
     color: var(--foreground) !important;
   }
-/* app/chrome-buttons.css — inside @layer base { … }
-   ADD as the last block (after 3b): */
 
-  /* ── 4. The ONLY pop-up shadow on the site: the two home hero buttons ───── */
+  /* ── 3b. No borders on any button, at rest or on hover ─────────────────────
+     Every button, role="button" and capsule link, site wide (service modal,
+     downloads, CV builder, tools, quote buttons, floating buttons, dropdown
+     triggers). Only checkboxes, switches and radios keep theirs: the border
+     IS the control, and without it they disappear. */
+  :root:root:root:root:root:root:root:root :is(
+    button, [role="button"],
+    a.abh-site-cta, a.abh-site-cta-primary, a.abh-site-cta-secondary,
+    a.abh-navbar-quote-cta, a.abh-service-request-cta, a.abh-btn-primary, a.abh-btn-cta,
+    a.abh-line-cta, a.abh-wa-btn, a.abh-identity-btn, a.abh-mission-cta, a.abh-map-action,
+    a.abh-pill-action, a[data-pill], a[class*="rounded-full"], a[class*="rounded"][class*="border"]
+  ):not([role="checkbox"]):not([role="switch"]):not([role="radio"]) {
+    border-color: transparent !important;
+  }
+
+  /* Theme-toggle look: outline-style buttons (a border but no fill of their
+     own) become bare, transparent buttons, with no outline and no box. */
+  :root:root:root:root:root:root:root:root :is(button, [role="button"], a[class*="rounded"]):is([class~="border"], [class*="border-"], .abh-site-cta-secondary, .cv-secondary-button):not([class*="bg-"]):not(:has(img)):not(:has(video)):not([role="checkbox"]):not([role="switch"]):not([role="radio"]) {
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+
+  /* ── 4. The two home hero buttons: no border, pop-up shadow on hover only ──
+     12x :root so this beats sections 3 and 3b. The secondary (Services)
+     button keeps a quiet resting fill so it still reads as a button now that
+     its outline is gone; its own hover colour takes over on hover. */
   :root:root:root:root:root:root:root:root:root:root:root:root .abh-home-hero a.abh-site-cta {
+    border-color: transparent !important;
     transition: background-color 180ms ease, color 180ms ease, box-shadow 260ms cubic-bezier(0.2, 0, 0, 1);
+  }
+  :root:root:root:root:root:root:root:root:root:root:root:root .abh-home-hero a.abh-site-cta-secondary:not(:hover):not(:focus-visible) {
+    background: var(--chrome-rest) !important;
   }
   :root:root:root:root:root:root:root:root:root:root:root:root .abh-home-hero a.abh-site-cta:hover,
   :root:root:root:root:root:root:root:root:root:root:root:root .abh-home-hero a.abh-site-cta:focus-visible {
     box-shadow: var(--btn-hover-shadow) !important;
   }
-  /* Soft fill (Services-style) for buttons with no hover colour of their own. */
-  :root:root:root:root:root:root:root:root :is(button, [role="button"]):not(:disabled):not([aria-disabled="true"]):not([aria-haspopup="listbox"]):not([class*="hover:bg-"]):not(.abh-site-cta):not(.abh-site-cta-primary):not(.abh-site-cta-secondary):not(.abh-navbar-quote-cta):not(.abh-service-request-cta):not(.abh-btn-primary):not(.abh-btn-cta):not(.abh-line-cta):not(.abh-wa-btn):not(.abh-identity-btn):not(.abh-mission-cta):not(.abh-map-action):not(.abh-pill-action):not(.cv-secondary-button):not(:has(img)):not(:has(video)) {
-    &:hover {
-      background: var(--chrome-hover) !important;
-    }
-    &:active {
-      background: var(--chrome-press) !important;
-      transform: none !important;
-    }
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   :root { --chrome-ease: 0ms; }
-       } 
+} 
