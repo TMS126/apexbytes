@@ -295,14 +295,24 @@ export function PageNoticeBell({ page, className }: { page: NoticePage; classNam
                   <h2 id={titleId} className="text-lg font-semibold text-foreground">{PAGE_LABEL[page]} notices</h2>
                   <p className="mt-0.5 text-sm text-muted-foreground">{visibleNotices.length} update{visibleNotices.length === 1 ? "" : "s"} remaining</p>
                 </div>
-                <button
-                  type="button"
-                  onClick={closeAndRestoreFocus}
-                  aria-label="Close notifications"
-                  className="inline-flex size-8 shrink-0 items-center justify-center rounded-[14px] text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                >
-                  <span aria-hidden="true">×</span>
-                </button>
+                <div className="flex shrink-0 items-center gap-1">
+                  <button
+                    type="button"
+                    onClick={dismissAll}
+                    aria-label="Dismiss all notifications"
+                    className="rounded-full px-3 py-1.5 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  >
+                    Dismiss all
+                  </button>
+                  <button
+                    type="button"
+                    onClick={closeAndRestoreFocus}
+                    aria-label="Close notifications"
+                    className="inline-flex size-8 shrink-0 items-center justify-center rounded-[14px] text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  >
+                    <span aria-hidden="true">×</span>
+                  </button>
+                </div>
               </div>
               <div className="flex flex-col gap-4">
                 {groups.map((group) => (
