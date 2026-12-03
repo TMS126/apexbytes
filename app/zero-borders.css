@@ -1,0 +1,63 @@
+/* FILE LOCATION: app/zero-borders.css  (NEW FILE, create it next to app/globals.css) */
+/* Loaded LAST from app/layout.tsx so it wins over every other border rule.
+   Border WIDTH is kept, only the COLOUR becomes transparent, so nothing shifts.
+   It applies at rest, hover, press and focus-within.
+   Covers: buttons, sections, h2 (all headings), links, <a>, scroll cues, labels,
+   svg icons, alerts, dialogs, cards, pills, chips, popovers, menus, and their ::before / ::after.
+
+   KEPT on purpose (not borders you see on hover):
+   - text field underline (input, textarea, select, combobox)
+   - checkbox / radio / switch (their border IS the control)
+   - loading spinners (drawn with borders)
+   - table lines and hr dividers
+   - selected-tab marker (aria-selected, data-state=active, aria-current=page)
+   - keyboard focus ring (focus-visible)
+   Add data-keep-border to any element that must keep its border. */
+
+@layer base {
+  /* 1. Every border invisible, every state. */
+  :root:root:root:root:root:root:root:root:root:root:root:root *:not(:where(
+    .animate-spin, [class*="animate-spin"], [data-keep-border],
+    input, textarea, select, hr, table, thead, tbody, tfoot, tr, th, td,
+    [role="checkbox"], [role="switch"], [role="radio"], [role="combobox"],
+    [cmdk-input], button[aria-haspopup="listbox"],
+    [aria-selected="true"], [data-state="active"], [aria-current="page"]
+  )) {
+    border-color: transparent !important;
+  }
+  :root:root:root:root:root:root:root:root:root:root:root:root *:not(:where(
+    .animate-spin, [class*="animate-spin"], [data-keep-border],
+    input, textarea, select, hr, table, thead, tbody, tfoot, tr, th, td,
+    [role="checkbox"], [role="switch"], [role="radio"], [role="combobox"],
+    [cmdk-input], button[aria-haspopup="listbox"],
+    [aria-selected="true"], [data-state="active"], [aria-current="page"]
+  ))::before {
+    border-color: transparent !important;
+  }
+  :root:root:root:root:root:root:root:root:root:root:root:root *:not(:where(
+    .animate-spin, [class*="animate-spin"], [data-keep-border],
+    input, textarea, select, hr, table, thead, tbody, tfoot, tr, th, td,
+    [role="checkbox"], [role="switch"], [role="radio"], [role="combobox"],
+    [cmdk-input], button[aria-haspopup="listbox"],
+    [aria-selected="true"], [data-state="active"], [aria-current="page"]
+  ))::after {
+    border-color: transparent !important;
+  }
+
+  /* 2. No outline boxes on hover or click. Keyboard focus keeps its ring. */
+  :root:root:root:root:root:root:root:root:root:root:root:root :is(
+    button, [role="button"], a, h1, h2, h3, h4, h5, h6, section, label, svg,
+    [role="alert"], [role="dialog"], [role="alertdialog"], dialog,
+    [data-slot="card"], [data-card], .abh-card, .abh-hub-card, .abh-service-card,
+    .abh-scroll-cue, .abh-editorial-scroll-cue, .abh-fixed-scroll-cue
+  ):not(:focus-visible) {
+    outline: none !important;
+  }
+
+  /* 3. Shadow "rings" that fake a 1px border. */
+  :root:root:root:root:root:root:root:root:root:root:root:root :is(
+    [class*="shadow-[0_0_0_"], [class*="shadow-[inset_0_0_0_"]
+  ):not(:focus-visible) {
+    box-shadow: none !important;
+  }
+}
