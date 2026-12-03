@@ -21,6 +21,7 @@ import './quote-cta-ring.css'
 import './card-link-underline.css'
 import './gallery-case.css'
 import './chrome-buttons.css'
+import './zero-borders.css'
 
 // The middleware generates a per-request CSP nonce and forwards it to Next.js.
 // Request-time rendering is required so inline bootstrap/flight scripts receive that nonce.
@@ -63,3 +64,67 @@ export const metadata: Metadata = {
     images: [{ url: '/api/og', width: 1200, height: 630, alt: BIZ.name }],
   },
   twitter: { card: 'summary_large_image', title: SITE_TITLE, description: SITE_DESCRIPTION, images: ['/api/og'] },
+
+  icons: {
+    icon: [
+      { url: '/favicon-light-32.png', sizes: '32x32', type: 'image/png', media: '(prefers-color-scheme: light)' },
+      { url: '/favicon-light-16.png', sizes: '16x16', type: 'image/png', media: '(prefers-color-scheme: light)' },
+      { url: '/favicon-dark-32.png', sizes: '32x32', type: 'image/png', media: '(prefers-color-scheme: dark)' },
+      { url: '/favicon-dark-16.png', sizes: '16x16', type: 'image/png', media: '(prefers-color-scheme: dark)' },
+      { url: '/favicon-1.ico', type: 'image/ico' },
+    ],
+    apple: [{ url: '/apple-icon.png', type: 'image/png' }],
+    shortcut: [{ url: '/logo.png', type: 'image/png' }],
+  },
+}
+
+// themeColor is a <meta> tag: it needs real hex values, not var(--x) strings.
+export const viewport: Viewport = {
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: HEX.light.page },
+    { media: '(prefers-color-scheme: dark)', color: HEX.dark.page },
+  ],
+  width: 'device-width', initialScale: 1,
+}
+
+export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  const nonce = (await headers()).get('x-nonce') ?? undefined
+  const isProd = process.env.NODE_ENV === 'production'
+
+  return (
+    <html
+      lang="en"
+      suppressHydrationWarning
+      className={`${dmSans.variable} ${manrope.variable}`}
+    >
+      <body className="font-sans antialiased min-h-screen bg-background text-foreground transition-colors duration-300 text-base leading-relaxed">
+        <a href="#main-content" className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[99999] focus:px-4 focus:py-2 focus:bg-background focus:text-brand-blue focus:font-medium focus:rounded-lg focus:shadow-lg focus:outline-none">
+          Skip to main content
+        </a>
+
+        <MaintenanceBanner />
+
+        <LocalBusinessJsonLd nonce={nonce ?? ""} />
+
+        <ThemeProvider nonce={nonce} attribute="class" defaultTheme="light" enableSystem disableTransitionOnChange={false}>
+          <InstanceGuardProvider><div id="site-shell">{children}</div></InstanceGuardProvider>
+          <SiteScrollDownCue />
+          <div className="abh-floating-search pointer-events-none fixed right-3 z-[9992] md:right-5" style={{ bottom: "calc(env(safe-area-inset-bottom, 0px) + 14rem)" }}>
+            <FloatingSearchWidget />
+          </div>
+          <QuoteCartBridge />
+          {/* WhatsApp FAB intentionally disabled until we bring it back. */}
+        </ThemeProvider>
+
+        {isProd && GA_MEASUREMENT_ID && (
+          <>
+            <Analytics />
+            <SpeedInsights />
+            <Script nonce={nonce} src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`} strategy="afterInteractive" />
+            <Script nonce={nonce} id="ga4-init" strategy="afterInteractive">{`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${GA_MEASUREMENT_ID}');`}</Script>
+          </>
+        )}
+      </body>
+    </html>
+  )
+}
