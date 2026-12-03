@@ -434,3 +434,36 @@
 @media (prefers-reduced-motion: reduce) {
   :root { --chrome-ease: 0ms; }
 }
+
+/* Share sheets are portaled to body and must not inherit the site's CTA or
+   hub/destructive fills. Keep the panel and every destination neutral; brand
+   colours are reserved for icons/text on interaction, never the surface. */
+:root:root:root:root:root:root:root:root .abh-share-sheet {
+  background: var(--popover) !important;
+  background-image: none !important;
+  color: var(--popover-foreground) !important;
+}
+
+:root:root:root:root:root:root:root:root .abh-share-sheet .abh-share-action {
+  background: var(--secondary) !important;
+  background-image: none !important;
+  color: var(--secondary-foreground) !important;
+  box-shadow: none !important;
+  transition: background-color 180ms ease, color 180ms ease, transform 180ms ease !important;
+}
+
+:root:root:root:root:root:root:root:root .abh-share-sheet .abh-share-action:hover,
+:root:root:root:root:root:root:root:root .abh-share-sheet .abh-share-action:focus-visible {
+  background: var(--muted) !important;
+  color: var(--foreground) !important;
+}
+
+:root:root:root:root:root:root:root:root .abh-share-sheet .abh-share-action:active {
+  background: var(--muted) !important;
+  transform: scale(0.98);
+}
+
+:root:root:root:root:root:root:root:root .abh-share-sheet .abh-share-action:focus-visible {
+  outline: 2px solid var(--ring) !important;
+  outline-offset: 2px;
+}

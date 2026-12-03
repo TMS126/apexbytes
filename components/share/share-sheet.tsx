@@ -4,7 +4,7 @@
 // ── Imports ────────────────────────────────────────────────────────────────
 import { useEffect, useId, useMemo, useRef, useState, useSyncExternalStore } from "react"
 import { createPortal } from "react-dom"
-import { Check, Copy, EnvelopeSimple, FacebookLogo, ShareNetwork, WhatsappLogo, X } from "@phosphor-icons/react"
+import { Check, Copy, EnvelopeSimple, FacebookLogo, LinkedinLogo, ShareNetwork, TelegramLogo, TwitterLogo, WhatsappLogo, X } from "@phosphor-icons/react"
 import { useFocusTrap } from "@/components/services-page/shared"
 
 // ── Types ──────────────────────────────────────────────────────────────────
@@ -93,6 +93,7 @@ export function ShareSheet({ open, onClose, url, title, subtitle, text }: ShareS
   const nativeShare = async () => {
     try {
       await navigator.share({ title: `${title} | ApexBytesHub`, text: message, url: href })
+      setStatus("")
       onClose()
     } catch {
       // Dismissed native sheet — keep ours open.
@@ -103,8 +104,15 @@ export function ShareSheet({ open, onClose, url, title, subtitle, text }: ShareS
 
   const whatsappHref = `https://wa.me/?text=${encodeURIComponent(`${message}\n${href}`)}`
   const facebookHref = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(href)}`
+  const twitterHref = `https://twitter.com/intent/tweet?text=${encodeURIComponent(message)}&url=${encodeURIComponent(href)}`
+  const linkedinHref = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(href)}`
+  const telegramHref = `https://t.me/share/url?url=${encodeURIComponent(href)}&text=${encodeURIComponent(message)}`
   const emailHref = `mailto:?subject=${encodeURIComponent(`${title} | ApexBytesHub`)}&body=${encodeURIComponent(`${message}\n\n${href}`)}`
-  const rowClass = "inline-flex h-11 items-center justify-center gap-2 rounded-full px-4 text-sm font-semibold"
+  const rowClass = "abh-share-action inline-flex h-11 items-center justify-center gap-2 rounded-full px-4 text-sm font-semibold"
+  const closeSheet = () => {
+    setStatus("")
+    onClose()
+  }
 
   return createPortal(
     // Stops clicks/keys from reaching React ancestors (gallery cards open on click).
@@ -118,7 +126,7 @@ export function ShareSheet({ open, onClose, url, title, subtitle, text }: ShareS
         type="button"
         tabIndex={-1}
         aria-label="Close share panel"
-        onClick={onClose}
+        onClick={closeSheet}
         className="absolute inset-0 cursor-default bg-black/50 animate-in fade-in duration-150"
       />
 
@@ -129,7 +137,8 @@ export function ShareSheet({ open, onClose, url, title, subtitle, text }: ShareS
         aria-modal="true"
         aria-labelledby={titleId}
         tabIndex={-1}
-        className="relative w-full max-w-md rounded-t-[14px] bg-popover p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] text-popover-foreground shadow-[var(--shadow-card-lift)] animate-in slide-in-from-bottom-4 duration-200 sm:rounded-[14px] sm:zoom-in-95 motion-reduce:animate-none"
+        data-share-sheet
+        className="abh-share-sheet relative w-full max-w-md rounded-t-[14px] bg-popover p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] text-popover-foreground shadow-[var(--shadow-card-lift)] animate-in slide-in-from-bottom-4 duration-200 sm:rounded-[14px] sm:zoom-in-95 motion-reduce:animate-none"
       >
         <div className="flex items-start justify-between gap-3">
           <div className="min-w-0">
@@ -139,7 +148,7 @@ export function ShareSheet({ open, onClose, url, title, subtitle, text }: ShareS
           </div>
           <button
             type="button"
-            onClick={onClose}
+            onClick={closeSheet}
             aria-label="Close share panel"
             className="flex size-9 shrink-0 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
@@ -159,26 +168,38 @@ export function ShareSheet({ open, onClose, url, title, subtitle, text }: ShareS
 
         {/* ── Channels ── */}
         <div className="mt-3 grid grid-cols-2 gap-2">
-          <a href={whatsappHref} target="_blank" rel="noopener noreferrer" onClick={onClose} className={`abh-wa-btn col-span-2 ${rowClass}`}>
+          <a href={whatsappHref} target="_blank" rel="noopener noreferrer" onClick={closeSheet} className={`col-span-2 ${rowClass}`}>
             <WhatsappLogo size={18} weight="fill" aria-hidden="true" />
             Share on WhatsApp
           </a>
-          <a href={facebookHref} target="_blank" rel="noopener noreferrer" onClick={onClose} className={`abh-site-cta-secondary ${rowClass}`}>
+          <a href={facebookHref} target="_blank" rel="noopener noreferrer" onClick={closeSheet} className={rowClass}>
             <FacebookLogo size={17} weight="fill" aria-hidden="true" />
             Facebook
           </a>
-          <a href={emailHref} onClick={onClose} className={`abh-site-cta-secondary ${rowClass}`}>
+          <a href={twitterHref} target="_blank" rel="noopener noreferrer" onClick={closeSheet} className={rowClass}>
+            <TwitterLogo size={17} weight="fill" aria-hidden="true" />
+            X / Twitter
+          </a>
+          <a href={linkedinHref} target="_blank" rel="noopener noreferrer" onClick={closeSheet} className={rowClass}>
+            <LinkedinLogo size={17} weight="fill" aria-hidden="true" />
+            LinkedIn
+          </a>
+          <a href={telegramHref} target="_blank" rel="noopener noreferrer" onClick={closeSheet} className={rowClass}>
+            <TelegramLogo size={17} weight="fill" aria-hidden="true" />
+            Telegram
+          </a>
+          <a href={emailHref} onClick={closeSheet} className={rowClass}>
             <EnvelopeSimple size={17} aria-hidden="true" />
             Email
           </a>
-          <button type="button" onClick={() => void copyLink()} className={`abh-site-cta-secondary ${canNativeShare ? "" : "col-span-2"} ${rowClass}`}>
+          <button type="button" onClick={() => void copyLink()} className={`${canNativeShare ? "" : "col-span-2"} ${rowClass}`}>
             {status === "copied" ? <Check size={16} weight="bold" aria-hidden="true" /> : <Copy size={16} aria-hidden="true" />}
             {status === "copied" ? "Copied" : "Copy link"}
           </button>
           {canNativeShare && (
-            <button type="button" onClick={() => void nativeShare()} className={`abh-site-cta-secondary ${rowClass}`}>
+            <button type="button" onClick={() => void nativeShare()} className={rowClass}>
               <ShareNetwork size={16} aria-hidden="true" />
-              More
+              More apps
             </button>
           )}
         </div>
