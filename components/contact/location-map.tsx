@@ -25,7 +25,7 @@ function RecenterButton() {
     <button
       type="button"
       onClick={() => map.flyTo(center, 15, { duration: 0.65 })}
-      className="abh-map-action inline-flex h-12 min-w-0 w-full items-center justify-center gap-2 rounded-[14px] bg-card/95 px-3 text-sm font-semibold text-foreground shadow-xl  transition-colors active:scale-95"
+      className="abh-map-action inline-flex min-h-12 min-w-0 w-full items-center justify-center gap-2 rounded-[14px] bg-card/95 px-3 py-2 text-sm font-semibold text-foreground shadow-xl transition-colors active:scale-95"
       aria-label="Show ApexBytesHub on the map"
     >
       <Target size={16} weight="bold" aria-hidden="true" />
@@ -50,15 +50,15 @@ function DirectionsButton() {
   }
 
   return (
-    <div className="absolute inset-x-4 bottom-4 z-[1000]">
+    <div className="pointer-events-none absolute inset-x-3 bottom-3 z-[1000] sm:inset-x-4 sm:bottom-4">
       <div className="mb-2 flex justify-end">
-        {message && <p role="status" className="max-w-[min(100%,28rem)] rounded-[14px] bg-card/95 px-3 py-2 text-right text-xs font-medium leading-relaxed text-muted-foreground shadow-md ">{message}</p>}
+        {message && <p role="status" className="pointer-events-auto max-w-[min(100%,28rem)] rounded-[14px] bg-card/95 px-3 py-2 text-right text-xs font-medium leading-relaxed text-muted-foreground shadow-md">{message}</p>}
       </div>
-      <div className="grid grid-cols-2 gap-2">
+      <div className="pointer-events-auto grid grid-cols-1 gap-2 sm:grid-cols-2">
         <button
           type="button"
           onClick={openDirections}
-          className="abh-map-action inline-flex h-12 min-w-0 w-full items-center justify-center gap-2 rounded-[14px] bg-card/95 px-3 text-sm font-semibold text-foreground shadow-xl  transition-colors active:scale-95"
+          className="abh-map-action inline-flex min-h-12 min-w-0 w-full items-center justify-center gap-2 rounded-[14px] bg-card/95 px-3 py-2 text-sm font-semibold text-foreground shadow-xl transition-colors active:scale-95"
           aria-label={`Open driving directions to ${BIZ.name} in Google Maps`}
         >
           <MapPinLine size={16} weight="bold" aria-hidden="true" />

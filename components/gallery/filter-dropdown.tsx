@@ -57,7 +57,7 @@ export function FilterDropdown({
               data-no-lift
               aria-pressed={isActive}
               className={cn(
-                "abh-underline-button px-3 py-2 text-base font-medium whitespace-nowrap transition-colors duration-150 active:scale-95",
+                "abh-flat-control abh-underline-button px-3 py-2 text-base font-medium whitespace-nowrap transition-colors duration-150 active:scale-95",
                 "shadow-none",
                 "outline-none focus-visible:ring-2 focus-visible:ring-offset-2"
               )}
@@ -85,7 +85,7 @@ export function FilterDropdown({
             aria-expanded={open}
             aria-haspopup="listbox"
             className={cn(
-              "abh-underline-button flex size-14 items-center justify-center gap-2 bg-transparent p-0",
+              "abh-flat-control abh-underline-button flex size-14 items-center justify-center gap-2 bg-transparent p-0",
               "text-[0.94rem] font-medium whitespace-nowrap transition-all duration-150 active:scale-95",
               "shadow-none",
               "outline-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2",
@@ -130,7 +130,7 @@ export function FilterDropdown({
                         onClick={() => handleSelect(opt.id)}
                         data-no-lift
                           className={cn(
-                          "abh-underline-button flex size-14 shrink-0 items-center justify-center p-0",
+                          "abh-flat-control abh-underline-button flex size-14 shrink-0 items-center justify-center p-0",
                           "text-sm font-medium whitespace-nowrap transition-all duration-150 active:scale-95",
                           "shadow-none",
                           "outline-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2"

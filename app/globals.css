@@ -31,6 +31,18 @@ html[data-scroll-locked] body { overflow: hidden; }
   box-shadow: -0.35rem 0 0 color-mix(in srgb, currentColor 9%, transparent),
               0.35rem 0 0 color-mix(in srgb, currentColor 9%, transparent);
 }
+
+/* Editorial text controls never become rounded hover chips. Their affordance
+   is colour plus an animated rule; keyboard focus remains visible. */
+.abh-flat-control,
+.abh-flat-control:hover,
+.abh-flat-control:focus-visible {
+  background: transparent !important;
+  background-image: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+.abh-flat-control:focus-visible { outline: 2px solid var(--ring); outline-offset: 4px; }
 .abh-site-header .abh-link-underline:hover,
 .abh-site-header .abh-link-underline:focus-visible {
   background: transparent;
@@ -239,15 +251,17 @@ textarea::placeholder { color: var(--muted-foreground); opacity: 1; }
 .abh-faq-answer { margin: 0 .25rem 1rem; border-left: 0; border-radius: 0; background: transparent; padding: .1rem 0 .1rem 0; color: color-mix(in srgb, var(--foreground) 82%, transparent); font-size: 1rem; line-height: 1.65; white-space: pre-wrap; }
 @media (min-width: 768px) { .abh-faq-list { margin-inline: 1.5rem; } .abh-faq-answer { margin-inline: 2rem; } }
 
-/* Gallery filters use an accent rule; FAQs deliberately do not. */
-.abh-gallery-filter:hover, .abh-gallery-filter:focus-visible { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .35rem; }
+/* Gallery filters use the existing accent rule; FAQs deliberately do not. */
+.abh-gallery-filter:hover .abh-gallery-filter-rule,
+.abh-gallery-filter:focus-visible .abh-gallery-filter-rule { transform: translateX(-50%) scaleX(1); opacity: 1; }
 .abh-faq-trigger:hover .abh-faq-question { color: var(--foreground); }
 
 /* Review branding is intentionally limited to the word Google on hover. */
-.abh-review-link:hover .abh-google-word, .abh-review-link:focus-visible .abh-google-word { color: #4285f4; }
-
-@media (min-width: 768px) {
-  .abh-footer-legal-links { position: absolute; left: 50%; transform: translateX(-50%); }
+.abh-review-link:hover .abh-google-word, .abh-review-link:focus-visible .abh-google-word {
+  background: linear-gradient(90deg, #4285f4 0 25%, #db4437 25% 50%, #f4b400 50% 75%, #0f9d58 75% 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 /* Minimal pricing page: editorial spacing, hairline structure, and no filter-style chips. */
@@ -1664,12 +1678,12 @@ button:not(.abh-site-cta):not([class*="rounded-full"]):not([data-pill]):not(.gal
 
 /* Calculator bulk marks stay readable on both calculator surfaces. */
 .abh-calc-bulk-label {
-  background: #DCEBF5;
-  color: #0F3F66;
+  background: var(--bulk-ribbon-bg);
+  color: var(--bulk-ribbon-text);
 }
 .dark .abh-calc-bulk-label {
-  background: #F1FAFF;
-  color: #25283E;
+  background: #b9dcf1;
+  color: #123b5d;
 }
 
 .abh-press {

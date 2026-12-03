@@ -26,13 +26,13 @@ export function FAQAccordionList({ idPrefix, defaultOpenIndex = null }: FAQAccor
               data-no-lift
               aria-expanded={isOpen}
               aria-controls={answerId}
-              className="abh-faq-trigger"
+              className="abh-faq-trigger abh-flat-control"
             >
               <h4 className="abh-faq-question">
                 <span className="abh-faq-number">{String(index + 1).padStart(2, "0")}</span>
                 <span>{faq.question}</span>
               </h4>
-              {isOpen ? <Minus size={20} weight="bold" aria-hidden="true" /> : <Plus size={20} weight="bold" aria-hidden="true" />}
+              {isOpen ? <Minus size={20} weight="regular" aria-hidden="true" /> : <Plus size={20} weight="regular" aria-hidden="true" />}
             </button>
             <div id={answerId} role="region" aria-label={faq.question} aria-hidden={!isOpen} inert={!isOpen} className={isOpen ? "block" : "hidden"}>
               <div className="abh-faq-answer">{faq.answer}</div>

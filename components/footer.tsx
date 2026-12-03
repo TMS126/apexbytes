@@ -6,18 +6,12 @@ import { useTheme } from "next-themes"
 import Image from "next/image"
 import Link from "next/link"
 import { WhatsappLogo, EnvelopeSimple, FacebookLogo, Phone, Star } from "@phosphor-icons/react"
-import { QRCodeSVG } from "qrcode.react"
+import { useEffect, useState } from "react"
 import { BIZ, WA, FOOTER_NAV } from "@/lib/brand"
 import { ScrollBounce } from "@/components/scroll-bounce"
 import { FaqAccordion } from "@/components/footer/faq-accordion"
 
-// ── QR code ────────────────────────────────────────────────────────────────
-// Encodes ONLY the short chat link. The old code encoded the full link with a
-// prefilled message (~150 chars → a dense ~57×57 grid) at 88px, which is far
-// too small to scan. 25 characters = a 25×25 grid, drawn large, level M, on a
-// white tile that provides the quiet zone scanners need (also in dark mode).
-const QR_URL = `https://wa.me/${BIZ.whatsappPhoneE164.replace("+", "")}`
-const QR_SIZE = 140
+const QR_ASSETS = Array.from({ length: 9 }, (_, index) => `/qr${index + 1}.png`)
 
 function FooterContent() {
   const pathname = usePathname()
@@ -26,6 +20,17 @@ function FooterContent() {
   const { resolvedTheme } = useTheme()
   const mounted = useMounted()
   const showFaq = pathname !== "/contact"
+  const [qrAsset, setQrAsset] = useState(QR_ASSETS[0])
+
+  useEffect(() => {
+    const frame = window.requestAnimationFrame(() => setQrAsset((current) => {
+      const candidates = QR_ASSETS.filter((asset) => asset !== current)
+      return candidates[Math.floor(Math.random() * candidates.length)] ?? QR_ASSETS[0]
+    }))
+    return () => {
+      window.cancelAnimationFrame(frame)
+    }
+  }, [pathname])
 
   return (
     <div className="border-t border-border/50 bg-background pt-16 pb-12">
@@ -117,27 +122,20 @@ function FooterContent() {
                     aria-label={`Scan the QR code, or tap, to message ${BIZ.name} on WhatsApp`}
                     className="block rounded-[14px] bg-white p-5 transition-shadow hover:shadow-[var(--shadow-card-lift)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                   >
-                    <QRCodeSVG
-                      value={QR_URL}
-                      size={QR_SIZE}
-                      level="M"
-                      title={`WhatsApp QR code for ${BIZ.name}`}
-                      bgColor="#ffffff"
-                      fgColor="#151515"
-                    />
+                    <Image src={qrAsset} alt={`WhatsApp QR code for ${BIZ.name}`} title={`WhatsApp QR code for ${BIZ.name}`} width={140} height={140} className="h-[140px] w-[140px] object-contain" priority={false} />
                   </a>
                 </div>
               </div>
 
               {/* ── Legal row: bottom edge = QR bottom edge ── */}
-              <div className="abh-footer-legal-row relative flex flex-col items-center gap-2 border-t border-border/50 pt-6 text-center md:col-span-2 md:col-start-1 md:row-start-2 md:flex-row md:items-end md:justify-between md:self-end md:text-left">
+              <div className="abh-footer-legal-row flex flex-col items-center gap-3 border-t border-border/50 pt-6 text-center md:col-span-3 md:col-start-1 md:row-start-2 md:grid md:grid-cols-[1fr_auto_1fr] md:items-center md:text-left">
                 {/* AUDIT FIX: the year comes from BIZ.year (fixed at build), not
                     new Date() in a client component, which can mismatch server
                     and browser around New Year. */}
                 <p className="text-[0.78rem] font-medium leading-none text-muted-foreground">
                   © {BIZ.year} {BIZ.name}. All rights reserved.
                 </p>
-                <div className="abh-footer-legal-links relative z-10 flex items-center justify-center gap-4">
+                <div className="abh-footer-legal-links flex items-center justify-center gap-4 md:col-start-2 md:row-start-1">
                   {/* py-2 -my-2 keeps the 44px-ish tap area without lifting the text off the shared bottom edge */}
                   <Link href="/terms" prefetch className="-my-2 px-1 py-2 text-[0.78rem] font-medium leading-none text-muted-foreground transition-colors hover:text-brand-blue">
                     Terms
@@ -147,6 +145,7 @@ function FooterContent() {
                     Privacy Policy
                   </Link>
                 </div>
+                <span aria-hidden="true" className="hidden md:block md:col-start-3" />
               </div>
             </div>
           </ScrollBounce>

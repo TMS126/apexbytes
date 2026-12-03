@@ -10,7 +10,7 @@ import Link from "next/link"
 import { useSearchParams } from "next/navigation"
 import { useTheme } from "next-themes"
 import { DownloadSimple, AddressBook, Clock, Sparkle, WhatsappLogo, FacebookLogo, Phone, EnvelopeSimple, Copy, Check, ClipboardText, ReadCvLogo, Star, X } from "@phosphor-icons/react"
-import { BRAND, BIZ, CONTACT_LINKS, waChatLink } from "@/lib/brand"
+import { BRAND, BIZ, CONTACT_LINKS, HOURS, waChatLink } from "@/lib/brand"
 import { cn } from "@/lib/utils"
 import { ScrollBounce } from "@/components/scroll-bounce"
 import { FORM_HUB_KEYS, CONTACT_GREY, downloadBusinessVCard } from "@/lib/contact-data"
@@ -318,6 +318,29 @@ function ContactPageInner() {
                   )}
                 </div>
               </div>
+            </ScrollBounce>
+
+            <ScrollBounce delay={0.06}>
+              <section id="contact-hours" className="abh-card p-6" style={SCROLL_MARGIN} aria-labelledby="contact-hours-heading">
+                <div className="flex items-start gap-3">
+                  <Clock size={22} weight="regular" className="mt-0.5 shrink-0 text-muted-foreground" aria-hidden="true" />
+                  <div className="min-w-0 flex-1">
+                    <h2 id="contact-hours-heading" className="abh-section-heading mb-1">Business hours</h2>
+                    <p className="mb-4 text-sm text-muted-foreground">Walk in or message us during the hours below.</p>
+                    <div className="divide-y divide-border/70 border-y border-border/70">
+                      <div className="flex flex-col gap-1 py-3 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
+                        <span className="text-sm font-medium text-foreground">{HOURS.printAndDoc.label}</span>
+                        <span className="text-sm text-muted-foreground sm:text-right">{HOURS.printAndDoc.hours}</span>
+                      </div>
+                      <div className="flex flex-col gap-1 py-3 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
+                        <span className="text-sm font-medium text-foreground">{HOURS.techDesignEservice.label}</span>
+                        <span className="text-sm text-muted-foreground sm:text-right">{HOURS.techDesignEservice.lines.join(" · ")}</span>
+                      </div>
+                    </div>
+                    <p className="mt-3 text-xs text-muted-foreground">{HOURS.printAndDoc.note}. {HOURS.techDesignEservice.note}.</p>
+                  </div>
+                </div>
+              </section>
             </ScrollBounce>
 
             <ScrollBounce delay={0.1}>
