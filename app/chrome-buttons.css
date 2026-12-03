@@ -358,7 +358,6 @@
   }
   :root:root:root:root:root:root:root:root .abh-hub-card:is(:hover, :focus-visible) {
     background: color-mix(in srgb, var(--hub-fill, var(--hub-accent)) 9%, var(--card)) !important;
-    border-color: color-mix(in srgb, var(--hub-fill, var(--hub-accent)) 55%, var(--border)) !important;
     color: var(--foreground) !important;
     box-shadow: var(--shadow-card-lift) !important;
   }
@@ -381,11 +380,40 @@
   :root:root:root:root:root:root:root:root:root:root:root:root .abh-home-hero a.abh-site-cta-secondary:not(:hover):not(:focus-visible) {
     background: var(--chrome-rest) !important;
   }
+   
   :root:root:root:root:root:root:root:root:root:root:root:root .abh-home-hero a.abh-site-cta:hover,
   :root:root:root:root:root:root:root:root:root:root:root:root .abh-home-hero a.abh-site-cta:focus-visible {
     box-shadow: var(--btn-hover-shadow) !important;
   }
+  /* ── 6. NO BORDERS ANYWHERE ────────────────────────────────────────────────
+     Every border on the site is transparent: buttons, pills, capsules, links,
+     cards, containers, panels, dividers made from borders. Only the border
+     COLOUR changes, so nothing shifts. Static rings (ring-1 and friends) are
+     hidden too, but keyboard focus rings stay.
+     Kept on purpose: text fields and dropdown inputs, checkboxes / switches /
+     radios (the border IS the control), table lines and hr dividers, the
+     selected-tab indicator, and spinners (they are drawn with borders).
+     Add data-keep-border to any element that must keep its border. */
+  :root:root:root:root:root:root:root:root :where(*):not(:is(
+    input, textarea, select, hr,
+    table, thead, tbody, tfoot, tr, th, td,
+    [role="checkbox"], [role="switch"], [role="radio"],
+    [aria-selected="true"], [data-state="active"], [aria-current="page"],
+    [class*="animate-spin"], [data-keep-border]
+  )) {
+    border-color: transparent !important;
+  }
+  :root:root:root:root:root:root:root:root :where(*):not(:focus):not(:focus-visible):not(:is(input, textarea, select, [data-keep-border])) {
+    --tw-ring-color: transparent !important;
+  }
+
+  /* The search pill only had a border, so it gets a soft fill to stay visible. */
+  :root:root:root:root:root:root:root:root .abh-reference-search {
+    background-color: var(--chrome-rest) !important;
+    box-shadow: none !important;
+  }
 }
+
 
 @media (prefers-reduced-motion: reduce) {
   :root { --chrome-ease: 0ms; }
