@@ -442,12 +442,25 @@
   background: var(--popover) !important;
   background-image: none !important;
   color: var(--popover-foreground) !important;
+  isolation: isolate;
+}
+
+:root:root:root:root:root:root:root:root .abh-share-backdrop,
+:root:root:root:root:root:root:root:root .abh-share-backdrop:hover,
+:root:root:root:root:root:root:root:root .abh-share-backdrop:focus,
+:root:root:root:root:root:root:root:root .abh-share-backdrop:active {
+  background: rgba(0, 0, 0, 0.5) !important;
+  background-image: none !important;
+  color: transparent !important;
+  box-shadow: none !important;
+  transform: none !important;
+  outline: none !important;
 }
 
 :root:root:root:root:root:root:root:root .abh-share-sheet .abh-share-action {
   background: var(--secondary) !important;
   background-image: none !important;
-  color: var(--secondary-foreground) !important;
+  color: var(--popover-foreground) !important;
   box-shadow: none !important;
   transition: background-color 180ms ease, color 180ms ease, transform 180ms ease !important;
 }
@@ -466,4 +479,9 @@
 :root:root:root:root:root:root:root:root .abh-share-sheet .abh-share-action:focus-visible {
   outline: 2px solid var(--ring) !important;
   outline-offset: 2px;
+}
+
+:root:root:root:root:root:root:root:root .abh-share-sheet .abh-share-action svg {
+  color: currentColor !important;
+  flex: 0 0 auto;
 }

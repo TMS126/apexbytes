@@ -20,8 +20,6 @@ export interface ShareSheetProps {
 // ── Client-only helpers (no hydration mismatch) ────────────────────────────
 const subscribe = () => () => {}
 const useIsClient = () => useSyncExternalStore(subscribe, () => true, () => false)
-const useCanNativeShare = () =>
-  useSyncExternalStore(subscribe, () => typeof navigator.share === "function", () => false)
 
 // ── Branded share sheet ────────────────────────────────────────────────────
 // One share UI for the whole site: gallery cards, gallery viewer, project
@@ -29,7 +27,6 @@ const useCanNativeShare = () =>
 // ScrollBounce stacking contexts and the gallery viewer can never cover it.
 export function ShareSheet({ open, onClose, url, title, subtitle, text }: ShareSheetProps) {
   const mounted = useIsClient()
-  const canNativeShare = useCanNativeShare()
   const [status, setStatus] = useState<"" | "copied" | "failed">("")
   const panelRef = useRef<HTMLDivElement>(null)
   const inputRef = useRef<HTMLInputElement>(null)
@@ -91,6 +88,10 @@ export function ShareSheet({ open, onClose, url, title, subtitle, text }: ShareS
   }
 
   const nativeShare = async () => {
+    if (typeof navigator.share !== "function") {
+      flash("failed")
+      return
+    }
     try {
       await navigator.share({ title: `${title} | ApexBytesHub`, text: message, url: href })
       setStatus("")
@@ -127,7 +128,8 @@ export function ShareSheet({ open, onClose, url, title, subtitle, text }: ShareS
         tabIndex={-1}
         aria-label="Close share panel"
         onClick={closeSheet}
-        className="absolute inset-0 cursor-default bg-black/50 animate-in fade-in duration-150"
+        data-share-backdrop
+        className="abh-share-backdrop absolute inset-0 cursor-default bg-black/50 animate-in fade-in duration-150"
       />
 
       {/* ── Panel ── */}
@@ -168,7 +170,7 @@ export function ShareSheet({ open, onClose, url, title, subtitle, text }: ShareS
 
         {/* ── Channels ── */}
         <div className="mt-3 grid grid-cols-2 gap-2">
-          <a href={whatsappHref} target="_blank" rel="noopener noreferrer" onClick={closeSheet} className={`col-span-2 ${rowClass}`}>
+          <a href={whatsappHref} target="_blank" rel="noopener noreferrer" onClick={closeSheet} className={rowClass}>
             <WhatsappLogo size={18} weight="fill" aria-hidden="true" />
             Share on WhatsApp
           </a>
@@ -192,21 +194,20 @@ export function ShareSheet({ open, onClose, url, title, subtitle, text }: ShareS
             <EnvelopeSimple size={17} aria-hidden="true" />
             Email
           </a>
-          <button type="button" onClick={() => void copyLink()} className={`${canNativeShare ? "" : "col-span-2"} ${rowClass}`}>
+          <button type="button" onClick={() => void copyLink()} className={rowClass}>
             {status === "copied" ? <Check size={16} weight="bold" aria-hidden="true" /> : <Copy size={16} aria-hidden="true" />}
             {status === "copied" ? "Copied" : "Copy link"}
           </button>
-          {canNativeShare && (
-            <button type="button" onClick={() => void nativeShare()} className={rowClass}>
-              <ShareNetwork size={16} aria-hidden="true" />
-              More apps
-            </button>
-          )}
         </div>
+
+        <button type="button" onClick={() => void nativeShare()} className={`mx-auto mt-2 min-w-40 ${rowClass}`}>
+          <ShareNetwork size={16} aria-hidden="true" />
+          More apps
+        </button>
 
         <p role="status" aria-live="polite" className="mt-3 min-h-4 text-center text-xs text-muted-foreground">
           {status === "copied" && "Link copied to your clipboard."}
-          {status === "failed" && "Couldn’t copy automatically — the link is selected above."}
+          {status === "failed" && "Couldn’t complete that action — the link is selected above."}
         </p>
       </div>
     </div>,
