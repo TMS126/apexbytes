@@ -290,6 +290,16 @@
     color: var(--on-accent-quote) !important;
   }
 
+  /* Hero CTAs are identical at rest; their hover colours distinguish the actions. */
+  :root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .abh-home-hero a.abh-site-cta-primary:is(:hover, :focus-visible) {
+    background: color-mix(in srgb, var(--brand-blue) 15%, transparent) !important;
+    color: var(--brand-blue) !important;
+  }
+  :root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .abh-home-hero a.abh-site-cta-secondary:is(:hover, :focus-visible) {
+    background: color-mix(in srgb, var(--brand-orange-text) 15%, transparent) !important;
+    color: var(--brand-orange-text) !important;
+  }
+
   /* ── 3b. Nav: ONLY the sublinks get the hover highlight ────────────────────
      The main links (Home, Services, Tools...) are back to their own styling.
      The highlight uses each hub's colour and is painted with side spread, so

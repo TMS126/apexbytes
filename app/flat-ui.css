@@ -89,12 +89,13 @@
   );
 }
 
-/* 5. Borderless controls that still need a resting shape ------------------- */
+/* 5. Borderless controls: plain at rest, softly surfaced on interaction. */
 .abh-notice-trigger,
 .abh-editorial-scroll-cue,
 .abh-scroll-cue,
 .gallery-case-menu-btn {
-  background-color: color-mix(in srgb, var(--foreground) 6%, var(--background));
+  background-color: transparent !important;
+  background-image: none !important;
 }
 
 .abh-notice-trigger:hover,

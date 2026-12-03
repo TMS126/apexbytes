@@ -231,10 +231,12 @@ textarea::placeholder { color: var(--muted-foreground); opacity: 1; }
 /* Shared FAQ language: one divided list, one trigger, one answer surface. */
 .abh-faq-list { margin-inline: .5rem; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
 .abh-faq-item + .abh-faq-item { border-top: 1px solid var(--border); }
-.abh-faq-trigger { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.25rem 0; text-align: left; color: var(--foreground); }
+.abh-faq-trigger { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.25rem 0; text-align: left; color: var(--foreground); background: transparent !important; background-image: none !important; }
+.abh-faq-trigger:hover { background: transparent !important; background-image: none !important; }
+.abh-faq-trigger:focus-visible { outline: 2px solid var(--ring); outline-offset: 4px; }
 .abh-faq-question { display: flex; min-width: 0; align-items: flex-start; gap: .75rem; font-size: 1.15rem; font-weight: 600; line-height: 1.35; }
 .abh-faq-number { flex: 0 0 auto; color: var(--muted-foreground); font-size: .72rem; font-weight: 500; letter-spacing: .18em; }
-.abh-faq-answer { margin: 0 .25rem 1rem; border-radius: 14px; background: color-mix(in srgb, var(--muted) 50%, transparent); padding: .75rem 1rem; color: color-mix(in srgb, var(--foreground) 82%, transparent); font-size: 1rem; line-height: 1.65; white-space: pre-wrap; }
+.abh-faq-answer { margin: 0 .25rem 1rem; border-left: 2px solid var(--border); border-radius: 0; background: transparent; padding: .1rem 0 .1rem 1rem; color: color-mix(in srgb, var(--foreground) 82%, transparent); font-size: 1rem; line-height: 1.65; white-space: pre-wrap; }
 @media (min-width: 768px) { .abh-faq-list { margin-inline: 1.5rem; } .abh-faq-answer { margin-inline: 2rem; } }
 
 /* Site-wide text hierarchy: neutral copy stays readable and consistent;

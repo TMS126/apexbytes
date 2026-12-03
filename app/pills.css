@@ -14,7 +14,7 @@
    ========================================================================== */
 
 :root {
-  --pill-bg: var(--chrome-rest, color-mix(in srgb, var(--foreground) 6%, transparent));
+  --pill-bg: transparent;
   --pill-bg-hover: var(--chrome-hover, color-mix(in srgb, var(--foreground) 10%, transparent));
   --pill-border: #d8d8d3;
   --pill-border-hover: #1b1b1b;
@@ -27,7 +27,7 @@
 }
 
 .dark {
-  --pill-bg: var(--chrome-rest, color-mix(in srgb, var(--foreground) 9%, transparent));
+  --pill-bg: transparent;
   --pill-bg-hover: var(--chrome-hover, color-mix(in srgb, var(--foreground) 13%, transparent));
   --pill-border: #3b4048;
   --pill-border-hover: #f1f1ec;
@@ -129,8 +129,8 @@
   box-shadow: none !important;
 }
 
-/* The two home hero CTAs keep their own hierarchy: the primary stays a text
-   CTA and the secondary keeps its quiet chrome fill (chrome-buttons.css). */
+/* The two home hero CTAs share the same plain resting state. Their distinct
+   colours are reserved for hover/focus, so neither reads as a filled chip. */
 .abh-home-hero a.abh-site-cta {
   background: transparent !important;
   box-shadow: none !important;
