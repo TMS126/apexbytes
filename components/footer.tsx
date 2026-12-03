@@ -100,24 +100,15 @@ function FooterContent() {
                 </ul>
               </nav>
 
-              {/* ── Connect: icons on top, QR pinned to the bottom ── */}
-              <div className="flex flex-col items-center gap-8 text-center md:col-start-3 md:row-span-2 md:row-start-1 md:items-end md:justify-between md:text-right">
-                <div className="flex flex-col items-center md:items-end">
-                  <h3 className="mb-5 text-[0.84rem] font-medium uppercase tracking-widest text-muted-foreground">Connect With us:</h3>
-                  <div className="flex items-center justify-center gap-4 md:justify-end">
-                    <a href={WA.general} target="_blank" rel="noopener noreferrer" aria-label={`Contact ${BIZ.name} on WhatsApp`} title="WhatsApp" className="abh-footer-icon-link"><WhatsappLogo weight="regular" size={25} /></a>
-                    <a href={`mailto:${BIZ.email}`} aria-label={`Email ${BIZ.name}`} title="Email" className="abh-footer-icon-link"><EnvelopeSimple weight="regular" size={25} /></a>
-                    <a href={BIZ.facebookUrl} target="_blank" rel="noopener noreferrer" aria-label="Visit ApexbytesHub on Facebook" title="Facebook" className="abh-footer-icon-link"><FacebookLogo weight="regular" size={25} /></a>
-                    <a href={`tel:${BIZ.callPhoneE164}`} aria-label={`Call ${BIZ.name}`} title="Phone" className="abh-footer-icon-link"><Phone weight="regular" size={25} /></a>
-                  </div>
-                </div>
-
-                {/* Caption sits ABOVE the code so the QR's bottom edge is flush. */}
-                <div className="flex flex-col items-center md:items-end">
-                  <p className="mb-3 text-xs font-medium text-muted-foreground">Scan to chat on WhatsApp</p>
-                  <div className="block size-[180px] shrink-0 rounded-[14px] bg-white p-1">
-                    <Image src={qrAsset} alt={`WhatsApp QR code for ${BIZ.name}`} title={`WhatsApp QR code for ${BIZ.name}`} width={172} height={172} className="h-[172px] w-[172px] object-contain" priority={false} />
-                  </div>
+              {/* ── Connect: one icon grid with the enlarged QR below it ── */}
+              <div className="grid w-full max-w-[360px] grid-cols-4 items-center gap-4 text-center md:col-start-3 md:row-span-2 md:row-start-1 md:ml-auto">
+                <h3 className="col-span-4 text-[0.84rem] font-medium uppercase tracking-widest text-muted-foreground">Connect With us:</h3>
+                <a href={WA.general} target="_blank" rel="noopener noreferrer" aria-label={`Contact ${BIZ.name} on WhatsApp`} title="WhatsApp" className="abh-footer-icon-link flex justify-center"><WhatsappLogo weight="regular" size={25} /></a>
+                <a href={`mailto:${BIZ.email}`} aria-label={`Email ${BIZ.name}`} title="Email" className="abh-footer-icon-link flex justify-center"><EnvelopeSimple weight="regular" size={25} /></a>
+                <a href={BIZ.facebookUrl} target="_blank" rel="noopener noreferrer" aria-label="Visit ApexbytesHub on Facebook" title="Facebook" className="abh-footer-icon-link flex justify-center"><FacebookLogo weight="regular" size={25} /></a>
+                <a href={`tel:${BIZ.callPhoneE164}`} aria-label={`Call ${BIZ.name}`} title="Phone" className="abh-footer-icon-link flex justify-center"><Phone weight="regular" size={25} /></a>
+                <div className="col-span-4 flex justify-center rounded-[14px] bg-white p-1">
+                  <Image src={qrAsset} alt={`WhatsApp QR code for ${BIZ.name}`} title={`WhatsApp QR code for ${BIZ.name}`} width={222} height={222} className="size-[222px] object-contain" priority={false} />
                 </div>
               </div>
 
