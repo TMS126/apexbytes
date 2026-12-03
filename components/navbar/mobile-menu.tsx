@@ -163,13 +163,13 @@ export function MobileMenu({ menuOpen, setMenuOpen, pathname }: MobileMenuProps)
               aria-current={selected ? "page" : undefined}
               tabIndex={menuOpen && servicesOpen && expandedHub === hubId ? 0 : -1}
               className={cn(
-                "group flex min-h-12 items-center gap-3 rounded-xl px-3 py-2 text-[0.98rem] text-foreground transition-[background-color,color,transform] duration-180 hover:font-semibold ease-out hover:bg-muted hover:text-brand-blue focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring active:scale-[0.985] motion-reduce:transition-none",
-                selected && "bg-muted font-semibold text-brand-blue"
+                "group flex min-h-12 items-center gap-3 rounded-xl px-3 py-2 text-[0.98rem] text-foreground hover:font-bold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring active:scale-[0.985] motion-reduce:transition-none",
+                selected && "font-bold text-brand-blue"
               )}
             >
               <IconComponent size={21} weight="regular" className="shrink-0 text-brand-blue" aria-hidden="true" />
               <span className="min-w-0 flex-1 truncate">{service.name}</span>
-              <CaretRight size={17} className="shrink-0 text-muted-foreground transition-transform duration-150 group-hover:translate-x-0.5 motion-reduce:transition-none" aria-hidden="true" />
+              <CaretRight size={17} className="shrink-0 text-muted-foreground" aria-hidden="true" />
             </Link>
           )
         })
@@ -222,8 +222,8 @@ export function MobileMenu({ menuOpen, setMenuOpen, pathname }: MobileMenuProps)
                     aria-current={active ? "page" : undefined}
                     tabIndex={menuOpen ? 0 : -1}
                     className={cn(
-                      "flex-1 py-5 text-left font-heading text-[1.55rem] font-semibold tracking-[-0.035em] transition-colors duration-160 hover:text-brand-blue focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring motion-reduce:transition-none",
-                      active ? "text-brand-blue" : "text-foreground"
+                      "flex-1 py-5 text-left font-heading text-[1.55rem] font-semibold tracking-[-0.035em] hover:font-bold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring motion-reduce:transition-none",
+                      active ? "font-bold text-brand-blue" : "text-foreground"
                     )}
                   >
                     {item.label}
@@ -253,7 +253,7 @@ export function MobileMenu({ menuOpen, setMenuOpen, pathname }: MobileMenuProps)
                           return (
                             <div key={hubId} className="rounded-xl">
                               <div className="flex items-center gap-2">
-                                <Link href={hubRouteFor(hubId)} onClick={close} aria-current={hubSelected ? "page" : undefined} tabIndex={menuOpen && servicesOpen ? 0 : -1} className={cn("flex-1 px-3 py-3 text-base font-medium transition-[color,transform] duration-160 hover:text-brand-blue focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring active:scale-[0.985] motion-reduce:transition-none", hubSelected && "font-semibold text-brand-blue")}>
+                                <Link href={hubRouteFor(hubId)} onClick={close} aria-current={hubSelected ? "page" : undefined} tabIndex={menuOpen && servicesOpen ? 0 : -1} className={cn("flex-1 px-3 py-3 text-base font-medium hover:font-bold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring active:scale-[0.985] motion-reduce:transition-none", hubSelected && "font-bold text-brand-blue")}>
                                   {SERVICE_LABELS[hubId] ?? HUB_NAMES[hubId]}
                                 </Link>
                                 <button type="button" onClick={() => setExpandedHub((current) => current === hubId ? null : hubId)} aria-expanded={hubOpen} aria-controls={`hub-${hubId}-services`} aria-label={`${hubOpen ? "Collapse" : "Expand"} ${SERVICE_LABELS[hubId]} services`} tabIndex={menuOpen && servicesOpen ? 0 : -1} className="flex size-10 shrink-0 items-center justify-center rounded-full text-muted-foreground transition-[background-color,transform] duration-160 hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring active:scale-[0.9] motion-reduce:transition-none">
@@ -278,7 +278,7 @@ export function MobileMenu({ menuOpen, setMenuOpen, pathname }: MobileMenuProps)
                         {TOOL_LINKS.map((tool) => {
                           const selected = pathname === tool.path
                           const ToolIcon = tool.Icon
-                          return <Link key={tool.id} href={tool.path} onClick={close} aria-current={selected ? "page" : undefined} tabIndex={menuOpen && toolsOpen ? 0 : -1} className={cn("group flex min-h-12 items-center gap-3 rounded-xl px-3 py-2 text-[0.98rem] text-foreground transition-[background-color,color,transform] duration-160 hover:font-semibold hover:bg-muted hover:text-brand-blue focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring active:scale-[0.985] motion-reduce:transition-none", selected && "bg-muted font-semibold text-brand-blue")}><ToolIcon size={21} weight="regular" className="shrink-0 text-brand-blue" aria-hidden="true" /><span className="min-w-0 flex-1 truncate">{tool.label}</span><CaretRight size={17} className="shrink-0 text-muted-foreground transition-transform duration-150 group-hover:translate-x-0.5" aria-hidden="true" /></Link>
+                          return <Link key={tool.id} href={tool.path} onClick={close} aria-current={selected ? "page" : undefined} tabIndex={menuOpen && toolsOpen ? 0 : -1} className={cn("group flex min-h-12 items-center gap-3 rounded-xl px-3 py-2 text-[0.98rem] text-foreground hover:font-bold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring active:scale-[0.985] motion-reduce:transition-none", selected && "font-bold text-brand-blue")}><ToolIcon size={21} weight="regular" className="shrink-0 text-brand-blue" aria-hidden="true" /><span className="min-w-0 flex-1 truncate">{tool.label}</span><CaretRight size={17} className="shrink-0 text-muted-foreground" aria-hidden="true" /></Link>
                         })}
                       </div>
                     </div>

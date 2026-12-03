@@ -38,3 +38,14 @@ do not add `!important` border rules in other CSS files.
 - Focus states use the built-in soft tint; only form fields may show a focus line.
 - Elevation shadows are still fine on floating layers (menus, dialogs, toasts),
   but flat cards should not cast tight, border-like halos.
+
+## Hover states
+
+- Text links and FAQ rows: no underline and no background at rest. On hover
+  they show the shared soft fill only (the same fill used by buttons).
+- Desktop and mobile navigation links: no underline, no fill, no colour change.
+  Hover and the current page use bold weight only.
+- Footer quick links: no fill, no movement, no colour change. Hover and the
+  current page use bold weight only.
+- Do not add hover underlines, hover backgrounds to nav/quick links, or
+  persistent hover styles. Keep hover feedback to one signal per element.

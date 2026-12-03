@@ -227,7 +227,7 @@
     .abh-card, [data-card], .abh-hub-card, .abh-service-card,
     :has(img), :has(video), :has(h1, h2, h3, h4, h5, h6),
     p a, blockquote a, [class*="rounded"], [class*="underline"], .abh-link-underline,
-    [aria-current]
+    [aria-current], nav[aria-label="Footer navigation"] *
   ))
   ):is(:hover, :focus-visible) {
     --chrome-fill: color-mix(in srgb, currentColor 11%, transparent);

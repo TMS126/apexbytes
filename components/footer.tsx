@@ -83,9 +83,8 @@ function FooterContent() {
                         <Link
                           href={page.path}
                           aria-current={isActive ? "page" : undefined}
-                          // AUDIT FIX: transition-all → only what actually animates.
-                          className={`text-base transition-[transform,color] duration-200 inline-block hover:translate-x-1 hover:text-brand-blue ${
-                            isActive ? "font-medium text-zinc-900 dark:text-white" : "font-medium text-zinc-600 dark:text-zinc-300"
+                          className={`inline-block text-base hover:font-bold ${
+                            isActive ? "font-bold text-zinc-900 dark:text-white" : "font-medium text-zinc-600 dark:text-zinc-300"
                           }`}
                         >
                           {page.label}

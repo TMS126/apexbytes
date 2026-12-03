@@ -14,61 +14,40 @@ main { overflow-x: clip; }
 
 html[data-scroll-locked] body { overflow: hidden; }
 
-/* Interactive text controls use a theme-aware underline instead of pill-shaped chrome. */
+/* Interactive text links: no underline, no background and no colour change.
+   Hover, focus and the current page are shown with bold weight only. */
 .abh-link-underline {
   position: relative;
   text-decoration: none;
 }
-.abh-link-underline::after {
-  content: "";
-  position: absolute;
-  left: 50%;
-  width: 100%;
-  bottom: -0.25rem;
-  height: 2px;
-  background: var(--line-rule);
-  transform: translateX(-50%) scaleX(0);
-  transform-origin: center;
-  transition: transform 220ms ease-out;
+.abh-link-underline[aria-current="page"] { font-weight: 700; }
+
+/* Content links (service rows, hub "Explore", inline actions) use the same
+   soft hover fill as buttons. Nav links stay fill-free: they only go bold. */
+.abh-link-underline:hover,
+.abh-link-underline:focus-visible {
+  background: color-mix(in srgb, currentColor 9%, transparent);
+  border-radius: 0.5rem;
+  box-shadow: -0.35rem 0 0 color-mix(in srgb, currentColor 9%, transparent),
+              0.35rem 0 0 color-mix(in srgb, currentColor 9%, transparent);
 }
-.abh-link-underline[aria-current="page"]::after { transform: translateX(-50%) scaleX(1); }
-/* AUDIT FIX: this class previously only revealed its underline for the
-   active page — hovering or focusing any other abh-link-underline did
-   nothing. Adding the missing trigger here fixes every existing usage
-   site-wide at once (nav links, service rows, hub-card "Explore", etc.),
-   not just the one that was reported. */
-.abh-link-underline:hover::after,
-.abh-link-underline:focus-visible::after { transform: translateX(-50%) scaleX(1); }
-.abh-link-underline::after,
-.dark .abh-link-underline::after { background: var(--link-underline-color, var(--line-rule)); }
-@media (prefers-reduced-motion: reduce) {
-  .abh-link-underline::after { transition: none; }
+.abh-site-header .abh-link-underline:hover,
+.abh-site-header .abh-link-underline:focus-visible {
+  background: transparent;
+  box-shadow: none;
+  font-weight: 700;
 }
 
-/* Same centre-out rule as the navbar links, for flat action labels such as
-   downloads and filters. Apply to the label span so the rule hugs the text
-   instead of the whole pill. */
+/* Flat action labels (downloads, filters) follow the same rule. */
 .abh-action-underline {
   position: relative;
   display: inline-block;
+  text-decoration: none;
 }
-.abh-action-underline::after {
-  content: "";
-  position: absolute;
-  left: 50%;
-  width: 100%;
-  bottom: -0.18rem;
-  height: 2px;
-  border-radius: 9999px;
-  background: currentColor;
-  transform: translateX(-50%) scaleX(0);
-  transform-origin: center;
-  transition: transform 220ms ease-out;
-  pointer-events: none;
-}
-.abh-action-underline[data-active="true"]::after { transform: translateX(-50%) scaleX(1); }
-@media (prefers-reduced-motion: reduce) {
-  .abh-action-underline::after { transition: none; }
+.abh-action-underline:hover,
+.abh-action-underline:focus-visible,
+.abh-action-underline[data-active="true"] {
+  font-weight: 700;
 }
 
 .abh-gallery-viewer[role="dialog"] {
@@ -252,13 +231,11 @@ textarea::placeholder { color: var(--muted-foreground); opacity: 1; }
 /* Shared FAQ language: one divided list, one trigger, one answer surface. */
 .abh-faq-list { margin-inline: .5rem; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
 .abh-faq-item + .abh-faq-item { border-top: 1px solid var(--border); }
-.abh-faq-trigger { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.25rem 0; text-align: left; color: var(--foreground); transition: color 160ms ease; }
-.abh-faq-trigger:hover, .abh-faq-trigger:focus-visible { color: var(--line-rule); }
+.abh-faq-trigger { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.25rem 0; text-align: left; color: var(--foreground); }
 .abh-faq-question { display: flex; min-width: 0; align-items: flex-start; gap: .75rem; font-size: 1.15rem; font-weight: 600; line-height: 1.35; }
 .abh-faq-number { flex: 0 0 auto; color: var(--muted-foreground); font-size: .72rem; font-weight: 500; letter-spacing: .18em; }
 .abh-faq-answer { margin: 0 .25rem 1rem; border-radius: 14px; background: color-mix(in srgb, var(--muted) 50%, transparent); padding: .75rem 1rem; color: color-mix(in srgb, var(--foreground) 82%, transparent); font-size: 1rem; line-height: 1.65; white-space: pre-wrap; }
 @media (min-width: 768px) { .abh-faq-list { margin-inline: 1.5rem; } .abh-faq-answer { margin-inline: 2rem; } }
-@media (prefers-reduced-motion: reduce) { .abh-faq-trigger { transition: none; } }
 
 /* Site-wide text hierarchy: neutral copy stays readable and consistent;
    brand colors remain reserved for links, actions, and meaningful status. */

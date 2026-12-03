@@ -197,7 +197,7 @@ export function Navbar() {
                     <Link
                       href={item.path}
                       aria-current={active ? "page" : undefined}
-                      className={cn("abh-link-underline whitespace-nowrap py-3 text-[0.9rem] font-semibold text-muted-foreground hover:text-foreground", active && "text-foreground")}
+                      className={cn("abh-link-underline whitespace-nowrap py-3 text-[0.9rem] font-semibold text-muted-foreground", active && "text-foreground")}
                     >
                       {item.label}
                     </Link>
@@ -218,7 +218,6 @@ export function Navbar() {
                                     <Link
                                       href={hubRouteFor(hubId)}
                                       aria-current={pathname === hubRouteFor(hubId) || pathname.startsWith(`${hubRouteFor(hubId)}/`) ? "page" : undefined}
-                                      style={{ ["--link-underline-color" as string]: theme === "dark" ? HUB_COLORS[hubId].accentDark : HUB_COLORS[hubId].accentLight }}
                                       className="abh-link-underline mb-3 inline-flex items-center gap-2 text-sm font-semibold text-foreground"
                                     >
                                       <HubIcon id={hubId} size={20} weight="regular" />
@@ -230,8 +229,7 @@ export function Navbar() {
                                           key={`${service.sectionTitle}-${service.name}`}
                                           href={serviceRouteFor(hubId, service.sectionTitle, service.name)}
                                           aria-current={pathname === serviceRouteFor(hubId, service.sectionTitle, service.name) ? "page" : undefined}
-                                          style={{ ["--link-underline-color" as string]: theme === "dark" ? HUB_COLORS[hubId].accentDark : HUB_COLORS[hubId].accentLight }}
-                                          className="abh-link-underline block w-fit py-1 text-sm text-muted-foreground hover:font-semibold hover:text-foreground"
+                                              className="abh-link-underline block w-fit py-1 text-sm text-muted-foreground hover:font-bold"
                                         >
                                           {service.name}
                                         </Link>
@@ -260,7 +258,7 @@ export function Navbar() {
                                 key={subitem.path}
                                 href={subitem.path}
                                 aria-current={selected ? "page" : undefined}
-                                className={cn("abh-link-underline flex w-fit items-center gap-2 py-1 text-sm text-muted-foreground transition-colors hover:font-semibold hover:text-foreground", selected && "font-semibold text-foreground")}
+                                className={cn("abh-link-underline flex w-fit items-center gap-2 py-1 text-sm text-muted-foreground hover:font-bold", selected && "font-bold text-foreground")}
                               >
                                 <ToolIcon size={16} weight="regular" aria-hidden="true" />
                                 <span>{subitem.label}</span>
