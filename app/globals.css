@@ -2252,15 +2252,35 @@ textarea:focus, textarea:focus-visible, select:focus, select:focus-visible {
 }
 
 
+/* One tooltip surface site-wide: contact icons, QR guidance, and Radix tooltips
+   share the same quiet editorial popover treatment. */
+.abh-tooltip-surface {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--popover);
+  color: var(--popover-foreground);
+  box-shadow: 0 10px 24px -14px rgba(0, 0, 0, 0.45);
+}
+.dark .abh-tooltip-surface {
+  border-color: rgba(255, 255, 255, 0.2);
+  background: #18181b;
+  color: #f4f4f5;
+  box-shadow: 0 18px 44px -12px rgba(0, 0, 0, 0.92), 0 0 0 1px rgba(255, 255, 255, 0.07);
+}
+.abh-tooltip-surface .text-foreground { color: var(--popover-foreground); }
+.abh-tooltip-surface .text-muted-foreground { color: color-mix(in srgb, var(--popover-foreground) 68%, transparent); }
+
 /* Contact icon tooltips: explicit hover/focus control so the label is never
-   lost to a utility-layer conflict, and the dark-mode shadow stays legible. */
+   lost to a utility-layer conflict. */
 .abh-contact-tip {
   opacity: 0;
   transform: translate(-50%, 0.25rem);
   transition: opacity 160ms ease, transform 160ms ease;
 }
 .abh-contact-link:hover .abh-contact-tip,
-.abh-contact-link:focus-visible .abh-contact-tip {
+.abh-contact-link:focus-visible .abh-contact-tip,
+.abh-qr-tooltip-trigger:hover .abh-contact-tip,
+.abh-qr-tooltip-trigger:focus-visible .abh-contact-tip {
   opacity: 1;
   transform: translate(-50%, 0);
 }

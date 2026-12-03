@@ -221,7 +221,7 @@ function ContactPageInner() {
                                 id={`contact-tooltip-${index}`}
                                 role="tooltip"
                                 data-hover-border
-                                className="abh-contact-tip pointer-events-none absolute left-1/2 top-[calc(100%+0.45rem)] z-20 w-max rounded-[10px] border border-border bg-popover px-2.5 py-1.5 text-center text-[0.68rem] leading-snug text-popover-foreground shadow-[0_10px_24px_-14px_rgba(0,0,0,0.45)] dark:border-white/20 dark:bg-zinc-900 dark:text-zinc-100 dark:shadow-[0_18px_44px_-12px_rgba(0,0,0,0.92),0_0_0_1px_rgba(255,255,255,0.07)]"
+                                className="abh-contact-tip abh-tooltip-surface pointer-events-none absolute left-1/2 top-[calc(100%+0.45rem)] z-20 w-max px-2.5 py-1.5 text-center text-[0.68rem] leading-snug"
                               >
                                 <span className="block font-medium text-foreground">{c.title}</span>
                                 <span className="block whitespace-nowrap text-muted-foreground">{c.value}</span>

@@ -20,7 +20,7 @@ export function ComingSoonTool() {
         </span>
         <span className="text-sm font-medium text-foreground">Coming soon</span>
         {open && (
-          <span id="coming-soon-tooltip" role="tooltip" className="absolute bottom-full left-1/2 mb-2 -translate-x-1/2 whitespace-nowrap rounded-[14px] bg-foreground px-3 py-1.5 text-xs font-medium text-background shadow-md">
+          <span id="coming-soon-tooltip" role="tooltip" className="abh-tooltip-surface absolute bottom-full left-1/2 mb-2 -translate-x-1/2 whitespace-nowrap px-3 py-1.5 text-xs font-medium">
             Coming Soon
           </span>
         )}

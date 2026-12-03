@@ -100,15 +100,21 @@ function FooterContent() {
                 </ul>
               </nav>
 
-              {/* ── Connect: one icon grid with a compact QR below it ── */}
+              {/* ── Connect: one icon grid with a square QR below it ── */}
               <div className="grid w-full max-w-[360px] grid-cols-4 items-center gap-4 text-center md:col-start-3 md:row-span-2 md:row-start-1 md:ml-auto">
                 <h3 className="col-span-4 text-[0.84rem] font-medium uppercase tracking-widest text-muted-foreground">Connect With us:</h3>
                 <a href={WA.general} target="_blank" rel="noopener noreferrer" aria-label={`Contact ${BIZ.name} on WhatsApp`} title="WhatsApp" className="abh-footer-icon-link flex justify-center"><WhatsappLogo weight="regular" size={25} /></a>
                 <a href={`mailto:${BIZ.email}`} aria-label={`Email ${BIZ.name}`} title="Email" className="abh-footer-icon-link flex justify-center"><EnvelopeSimple weight="regular" size={25} /></a>
                 <a href={BIZ.facebookUrl} target="_blank" rel="noopener noreferrer" aria-label="Visit ApexbytesHub on Facebook" title="Facebook" className="abh-footer-icon-link flex justify-center"><FacebookLogo weight="regular" size={25} /></a>
                 <a href={`tel:${BIZ.callPhoneE164}`} aria-label={`Call ${BIZ.name}`} title="Phone" className="abh-footer-icon-link flex justify-center"><Phone weight="regular" size={25} /></a>
-                <div className="col-span-4 flex size-[180px] justify-center rounded-[14px] bg-white p-1">
-                  <Image src={qrAsset} alt={`WhatsApp QR code for ${BIZ.name}`} title={`WhatsApp QR code for ${BIZ.name}`} width={172} height={172} className="size-[172px] object-contain" priority={false} />
+                <div className="col-span-4 flex size-[200px] justify-start rounded-[14px] bg-white p-1">
+                  <span className="abh-qr-tooltip-trigger relative inline-flex size-[190px]" aria-describedby="footer-qr-tooltip">
+                    <Image src={qrAsset} alt={`WhatsApp QR code for ${BIZ.name}`} title={`WhatsApp QR code for ${BIZ.name}`} width={190} height={190} className="size-[190px] object-contain" priority={false} />
+                    <span id="footer-qr-tooltip" role="tooltip" className="abh-contact-tip abh-tooltip-surface pointer-events-none absolute left-1/2 top-[calc(100%+0.45rem)] z-20 w-max -translate-x-1/2 px-2.5 py-1.5 text-center text-[0.68rem] leading-snug">
+                      <span className="block font-medium text-foreground">Scan to chat on WhatsApp</span>
+                      <span className="block whitespace-nowrap text-muted-foreground">Open a conversation with ApexBytesHub</span>
+                    </span>
+                  </span>
                 </div>
               </div>
 
