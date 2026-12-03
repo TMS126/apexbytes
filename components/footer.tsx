@@ -115,15 +115,9 @@ function FooterContent() {
                 {/* Caption sits ABOVE the code so the QR's bottom edge is flush. */}
                 <div className="flex flex-col items-center md:items-end">
                   <p className="mb-3 text-xs font-medium text-muted-foreground">Scan to chat on WhatsApp</p>
-                  <a
-                    href={WA.general}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={`Scan the QR code, or tap, to message ${BIZ.name} on WhatsApp`}
-                    className="block rounded-[14px] bg-white p-5 transition-shadow hover:shadow-[var(--shadow-card-lift)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                  >
-                    <Image src={qrAsset} alt={`WhatsApp QR code for ${BIZ.name}`} title={`WhatsApp QR code for ${BIZ.name}`} width={140} height={140} className="h-[140px] w-[140px] object-contain" priority={false} />
-                  </a>
+                  <div className="block size-[180px] shrink-0 rounded-[14px] bg-white p-1">
+                    <Image src={qrAsset} alt={`WhatsApp QR code for ${BIZ.name}`} title={`WhatsApp QR code for ${BIZ.name}`} width={172} height={172} className="h-[172px] w-[172px] object-contain" priority={false} />
+                  </div>
                 </div>
               </div>
 
