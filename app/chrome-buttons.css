@@ -4,6 +4,8 @@
 
 :root {
   --chrome-rest: color-mix(in srgb, var(--foreground) 6%, transparent);
+  --chrome-hover: color-mix(in srgb, var(--foreground) 9%, transparent);
+  --chrome-press: color-mix(in srgb, var(--foreground) 16%, transparent);
   --chrome-ease: 160ms cubic-bezier(0.2, 0, 0, 1);
 
   /* Flat acrylic nav: dark see-through tint + medium blur. No sheen, no glow. */
@@ -19,6 +21,8 @@
 }
 :root.dark {
   --chrome-rest: color-mix(in srgb, var(--foreground) 9%, transparent);
+  --chrome-hover: color-mix(in srgb, var(--foreground) 13%, transparent);
+  --chrome-press: color-mix(in srgb, var(--foreground) 21%, transparent);
   --nav-acrylic-tint: color-mix(in srgb, var(--background) 56%, transparent);
   --btn-hover-shadow: 0 14px 28px -12px rgba(0, 0, 0, 0.66), 0 4px 10px -5px rgba(0, 0, 0, 0.42);
   --shadow-action-brand: none;
@@ -90,58 +94,87 @@
     animation: none !important;
   }
 
-  /* ── 3. Every button hovers like the theme toggle ─────────────────────────
-     The toggle only shifts its colour (muted -> foreground): no fill, no
-     border, no shadow, no lift. Everything else follows, including the nav
-     Quote button (its colour change stays; its hub-colour ring is separate).
-     The pop-up shadow is kept for the two home hero buttons only (section 4). */
+  /* ── 3. ONE visual language for everything clickable ───────────────────────
+     At rest: nothing but the text or icon. No border, no fill, no shadow.
+     On hover / keyboard focus: a soft rounded highlight appears (like the
+     browser's back / forward / reload buttons). Pressing darkens it.
+     Covers every button, role="button" and capsule link site wide: nav
+     controls, theme toggle, notification bell, scroll arrows, back-to-hubs /
+     tools, CV continue / back, +/- steppers, view PDF, send, download,
+     price-list downloads, the service modal, tools.
+     Left alone on purpose:
+       - checkboxes, switches, radios (their border IS the control)
+       - the selected / active / current state of tabs, chips and toggles
+       - cards, image and video buttons, buttons laid over photos
+       - the two home hero buttons (section 4)
+     Disabled buttons never highlight. */
   :root:root:root:root:root:root:root:root :is(
     button, [role="button"],
     a.abh-site-cta, a.abh-site-cta-primary, a.abh-site-cta-secondary,
     a.abh-navbar-quote-cta, a.abh-service-request-cta, a.abh-btn-primary, a.abh-btn-cta,
     a.abh-line-cta, a.abh-wa-btn, a.abh-identity-btn, a.abh-mission-cta, a.abh-map-action,
-    a.abh-pill-action, a[data-pill], a[class*="rounded-full"]
-  ):not(:disabled):not([aria-disabled="true"]) {
-    transition: color var(--chrome-ease), background-color var(--chrome-ease);
-
-    &:hover,
-    &:focus-visible {
-      box-shadow: none !important;
-      transform: none !important; /* the nav Quote button used to lift 2px */
-    }
+    a.abh-pill-action, a[data-pill], a[class*="rounded-full"],
+    a[class*="rounded"][class*="border"][class*="inline-flex"]
+  ):not([role="checkbox"]):not([role="switch"]):not([role="radio"]):not([aria-pressed="true"]):not([aria-selected="true"]):not([aria-current]):not([data-state="active"]):not([data-state="on"]):not([data-state="checked"]):not(.abh-card):not([data-card]):not([class*="aspect-"]):not(:has(img)):not(:has(video)):not([class*="bg-white/"]):not([class*="bg-black/"]):not(.gallery-case-frame):not(.gallery-case-cta):not(.gallery-case-menu-btn):not(.gallery-case-arrow):not(.abh-home-hero a.abh-site-cta) {
+    background: transparent !important;
+    border-color: transparent !important;
+    box-shadow: none !important;
+    transition: background-color var(--chrome-ease), color var(--chrome-ease);
   }
 
-  /* Muted-text buttons (icon buttons, ghost buttons) brighten to full foreground, exactly like the toggle. */
+  /* Former solid buttons (Get Quote, send, download...) must stay readable on
+     a transparent background, so their light-on-colour text becomes foreground. */
+  :root:root:root:root:root:root:root:root :is(
+    .abh-navbar-quote-cta, .abh-service-request-cta, .abh-btn-primary, .abh-btn-cta,
+    .abh-line-cta, .abh-wa-btn, .abh-identity-btn, .abh-mission-cta, .abh-map-action,
+    .abh-pill-action, .abh-site-cta-primary,
+    button[class*="text-white"], button[class*="text-primary-foreground"], button[class*="text-background"],
+    a[class*="text-white"], a[class*="text-primary-foreground"], a[class*="text-background"]
+  ):not([role="checkbox"]):not([role="switch"]):not([role="radio"]):not([aria-pressed="true"]):not([aria-selected="true"]):not([aria-current]):not([data-state="active"]):not([data-state="on"]):not([data-state="checked"]):not(.abh-card):not([data-card]):not([class*="aspect-"]):not(:has(img)):not(:has(video)):not([class*="bg-white/"]):not([class*="bg-black/"]):not(.gallery-case-frame):not(.gallery-case-cta):not(.gallery-case-menu-btn):not(.gallery-case-arrow):not(.abh-home-hero a.abh-site-cta) {
+    color: var(--foreground) !important;
+  }
+
+  /* Hover / focus: the highlight. */
+  :root:root:root:root:root:root:root:root :is(
+    button, [role="button"],
+    a.abh-site-cta, a.abh-site-cta-primary, a.abh-site-cta-secondary,
+    a.abh-navbar-quote-cta, a.abh-service-request-cta, a.abh-btn-primary, a.abh-btn-cta,
+    a.abh-line-cta, a.abh-wa-btn, a.abh-identity-btn, a.abh-mission-cta, a.abh-map-action,
+    a.abh-pill-action, a[data-pill], a[class*="rounded-full"],
+    a[class*="rounded"][class*="border"][class*="inline-flex"]
+  ):not([role="checkbox"]):not([role="switch"]):not([role="radio"]):not([aria-pressed="true"]):not([aria-selected="true"]):not([aria-current]):not([data-state="active"]):not([data-state="on"]):not([data-state="checked"]):not(.abh-card):not([data-card]):not([class*="aspect-"]):not(:has(img)):not(:has(video)):not([class*="bg-white/"]):not([class*="bg-black/"]):not(.gallery-case-frame):not(.gallery-case-cta):not(.gallery-case-menu-btn):not(.gallery-case-arrow):not(.abh-home-hero a.abh-site-cta):not(:disabled):not([aria-disabled="true"]):is(:hover, :focus-visible) {
+    background: var(--chrome-hover) !important;
+    box-shadow: none !important;
+    transform: none !important; /* the nav Quote button used to lift 2px */
+  }
+  :root:root:root:root:root:root:root:root :is(
+    button, [role="button"],
+    a.abh-site-cta, a.abh-site-cta-primary, a.abh-site-cta-secondary,
+    a.abh-navbar-quote-cta, a.abh-service-request-cta, a.abh-btn-primary, a.abh-btn-cta,
+    a.abh-line-cta, a.abh-wa-btn, a.abh-identity-btn, a.abh-mission-cta, a.abh-map-action,
+    a.abh-pill-action, a[data-pill], a[class*="rounded-full"],
+    a[class*="rounded"][class*="border"][class*="inline-flex"]
+  ):not([role="checkbox"]):not([role="switch"]):not([role="radio"]):not([aria-pressed="true"]):not([aria-selected="true"]):not([aria-current]):not([data-state="active"]):not([data-state="on"]):not([data-state="checked"]):not(.abh-card):not([data-card]):not([class*="aspect-"]):not(:has(img)):not(:has(video)):not([class*="bg-white/"]):not([class*="bg-black/"]):not(.gallery-case-frame):not(.gallery-case-cta):not(.gallery-case-menu-btn):not(.gallery-case-arrow):not(.abh-home-hero a.abh-site-cta):not(:disabled):not([aria-disabled="true"]):active {
+    background: var(--chrome-press) !important;
+  }
+
+  /* Muted icon / ghost buttons also brighten to full foreground, like the toggle always did. */
   :root:root:root:root:root:root:root:root :is(button, [role="button"], a[class*="rounded-full"])[class*="text-muted-foreground"]:not([class*="hover:text-"]):not(:disabled):not([aria-disabled="true"]):hover {
     color: var(--foreground) !important;
   }
 
-  /* ── 3b. No borders on any button, at rest or on hover ─────────────────────
-     Every button, role="button" and capsule link, site wide (service modal,
-     downloads, CV builder, tools, quote buttons, floating buttons, dropdown
-     triggers). Only checkboxes, switches and radios keep theirs: the border
-     IS the control, and without it they disappear. */
-  :root:root:root:root:root:root:root:root :is(
-    button, [role="button"],
-    a.abh-site-cta, a.abh-site-cta-primary, a.abh-site-cta-secondary,
-    a.abh-navbar-quote-cta, a.abh-service-request-cta, a.abh-btn-primary, a.abh-btn-cta,
-    a.abh-line-cta, a.abh-wa-btn, a.abh-identity-btn, a.abh-mission-cta, a.abh-map-action,
-    a.abh-pill-action, a[data-pill], a[class*="rounded-full"], a[class*="rounded"][class*="border"]
-  ):not([role="checkbox"]):not([role="switch"]):not([role="radio"]) {
-    border-color: transparent !important;
-  }
-
-  /* Theme-toggle look: outline-style buttons (a border but no fill of their
-     own) become bare, transparent buttons, with no outline and no box. */
-  :root:root:root:root:root:root:root:root :is(button, [role="button"], a[class*="rounded"]):is([class~="border"], [class*="border-"], .abh-site-cta-secondary, .cv-secondary-button):not([class*="bg-"]):not(:has(img)):not(:has(video)):not([role="checkbox"]):not([role="switch"]):not([role="radio"]) {
-    background: transparent !important;
-    box-shadow: none !important;
+  /* ── 3b. Desktop nav links: plain text at rest, highlight on hover only ───
+     The highlight is painted with side spread so it never shifts the layout. */
+  :root:root:root:root:root:root:root:root .abh-nav-capsule a.abh-link-underline:is(:hover, :focus-visible) {
+    background: var(--chrome-hover) !important;
+    border-radius: 9999px;
+    box-shadow: -10px 0 0 var(--chrome-hover), 10px 0 0 var(--chrome-hover) !important;
+    color: var(--foreground) !important;
   }
 
   /* ── 4. The two home hero buttons: no border, pop-up shadow on hover only ──
-     12x :root so this beats sections 3 and 3b. The secondary (Services)
-     button keeps a quiet resting fill so it still reads as a button now that
-     its outline is gone; its own hover colour takes over on hover. */
+     The secondary (Services) button keeps a quiet resting fill so it still
+     reads as a button now that its outline is gone. */
   :root:root:root:root:root:root:root:root:root:root:root:root .abh-home-hero a.abh-site-cta {
     border-color: transparent !important;
     transition: background-color 180ms ease, color 180ms ease, box-shadow 260ms cubic-bezier(0.2, 0, 0, 1);
