@@ -295,14 +295,14 @@
     color: var(--on-accent-quote) !important;
   }
 
-  /* Hero CTAs are identical at rest; their hover colours distinguish the actions. */
+  /* Hero CTAs are identical at rest; Quote is orange and Services is blue on hover. */
   :root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .abh-home-hero a.abh-site-cta-primary:is(:hover, :focus-visible) {
-    background: color-mix(in srgb, var(--brand-blue) 15%, transparent) !important;
-    color: var(--brand-blue) !important;
-  }
-  :root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .abh-home-hero a.abh-site-cta-secondary:is(:hover, :focus-visible) {
     background: color-mix(in srgb, var(--brand-orange-text) 15%, transparent) !important;
     color: var(--brand-orange-text) !important;
+  }
+  :root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .abh-home-hero a.abh-site-cta-secondary:is(:hover, :focus-visible) {
+    background: color-mix(in srgb, var(--brand-blue) 15%, transparent) !important;
+    color: var(--brand-blue) !important;
   }
 
   /* ── 3b. Nav: ONLY the sublinks get the hover highlight ────────────────────
@@ -463,7 +463,13 @@
   background-image: none !important;
   color: var(--popover-foreground) !important;
   box-shadow: none !important;
+  overflow: hidden;
+  white-space: nowrap;
   transition: background-color 180ms ease, color 180ms ease, transform 180ms ease !important;
+}
+
+:root:root:root:root:root:root:root:root .abh-share-sheet .abh-share-more-action {
+  width: auto !important;
 }
 
 :root:root:root:root:root:root:root:root .abh-share-sheet .abh-share-action:hover,

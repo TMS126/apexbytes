@@ -109,7 +109,7 @@ export function ShareSheet({ open, onClose, url, title, subtitle, text }: ShareS
   const linkedinHref = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(href)}`
   const telegramHref = `https://t.me/share/url?url=${encodeURIComponent(href)}&text=${encodeURIComponent(message)}`
   const emailHref = `mailto:?subject=${encodeURIComponent(`${title} | ApexBytesHub`)}&body=${encodeURIComponent(`${message}\n\n${href}`)}`
-  const rowClass = "abh-share-action inline-flex h-11 items-center justify-center gap-2 rounded-full px-4 text-sm font-semibold"
+  const rowClass = "abh-share-action grid h-11 w-full min-w-0 grid-cols-[1.25rem_minmax(0,1fr)] items-center gap-2 rounded-full px-3 text-center text-sm font-semibold"
   const closeSheet = () => {
     setStatus("")
     onClose()
@@ -169,7 +169,7 @@ export function ShareSheet({ open, onClose, url, title, subtitle, text }: ShareS
         />
 
         {/* ── Channels ── */}
-        <div className="mt-3 grid grid-cols-2 gap-2">
+        <div className="mt-3 grid grid-cols-2 items-stretch gap-2">
           <a href={whatsappHref} target="_blank" rel="noopener noreferrer" onClick={closeSheet} className={rowClass}>
             <WhatsappLogo size={18} weight="fill" aria-hidden="true" />
             Share on WhatsApp
@@ -200,9 +200,9 @@ export function ShareSheet({ open, onClose, url, title, subtitle, text }: ShareS
           </button>
         </div>
 
-        <button type="button" onClick={() => void nativeShare()} className={`mx-auto mt-2 min-w-40 ${rowClass}`}>
+        <button type="button" onClick={() => void nativeShare()} className="abh-share-action abh-share-more-action mx-auto mt-3 inline-flex h-11 min-w-40 items-center justify-center gap-2 rounded-full px-5 text-sm font-semibold">
           <ShareNetwork size={16} aria-hidden="true" />
-          More apps
+          More
         </button>
 
         <p role="status" aria-live="polite" className="mt-3 min-h-4 text-center text-xs text-muted-foreground">
