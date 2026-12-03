@@ -386,15 +386,16 @@
     color: var(--on-brand-orange, #fff) !important;
   }
 
-  /* ── 5. The two home hero buttons: no border, pop-up shadow on hover only ──
-     The secondary (Services) button keeps a quiet resting fill so it still
-     reads as a button now that its outline is gone. */
+  /* ── 5. The two home hero buttons: transparent at rest, pop-up shadow on hover ──
+     Quote and Services share the same resting surface; their accents appear
+     only on hover or keyboard focus. */
   :root:root:root:root:root:root:root:root:root:root:root:root .abh-home-hero a.abh-site-cta {
     border-color: transparent !important;
     transition: background-color 180ms ease, color 180ms ease, box-shadow 260ms cubic-bezier(0.2, 0, 0, 1);
   }
+  :root:root:root:root:root:root:root:root:root:root:root:root .abh-home-hero a.abh-site-cta-primary:not(:hover):not(:focus-visible),
   :root:root:root:root:root:root:root:root:root:root:root:root .abh-home-hero a.abh-site-cta-secondary:not(:hover):not(:focus-visible) {
-    background: var(--chrome-rest) !important;
+    background: transparent !important;
   }
    
   :root:root:root:root:root:root:root:root:root:root:root:root .abh-home-hero a.abh-site-cta:hover,
