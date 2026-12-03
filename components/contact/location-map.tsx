@@ -25,7 +25,7 @@ function RecenterButton() {
     <button
       type="button"
       onClick={() => map.flyTo(center, 15, { duration: 0.65 })}
-      className="abh-map-action inline-flex min-h-12 min-w-0 w-full items-center justify-center gap-2 rounded-[14px] border border-border/80 bg-card/95 px-3 py-2 text-sm font-semibold text-foreground shadow-xl transition-colors active:scale-95"
+      className="abh-map-action inline-flex min-h-12 min-w-0 w-full items-center justify-center gap-2 rounded-full border px-4 py-2 text-sm font-semibold shadow-xl transition-colors active:scale-95"
       aria-label="Show ApexBytesHub on the map"
     >
       <Target size={16} weight="bold" aria-hidden="true" />
@@ -58,7 +58,7 @@ function DirectionsButton() {
         <button
           type="button"
           onClick={openDirections}
-          className="abh-map-action inline-flex min-h-12 min-w-0 w-full items-center justify-center gap-2 rounded-[14px] border border-border/80 bg-card/95 px-3 py-2 text-sm font-semibold text-foreground shadow-xl transition-colors active:scale-95"
+          className="abh-map-action inline-flex min-h-12 min-w-0 w-full items-center justify-center gap-2 rounded-full border px-4 py-2 text-sm font-semibold shadow-xl transition-colors active:scale-95"
           aria-label={`Open driving directions to ${BIZ.name} in Google Maps`}
         >
           <MapPinLine size={16} weight="bold" aria-hidden="true" />
