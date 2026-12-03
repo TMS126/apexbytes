@@ -112,7 +112,7 @@ function FooterContent() {
               </nav>
 
               {/* ── Connect: one icon grid with a square QR below it ── */}
-              <div className="grid w-full max-w-[360px] grid-cols-4 items-center justify-items-center gap-4 text-center md:col-start-3 md:row-span-2 md:row-start-1 md:ml-auto">
+              <div className="grid w-full max-w-[360px] grid-cols-4 items-center justify-items-center justify-self-center gap-4 text-center md:col-start-3 md:row-span-2 md:row-start-1 md:ml-auto md:justify-self-auto">
                 <h3 className="col-span-4 text-[0.84rem] font-medium uppercase tracking-widest text-muted-foreground">Connect With us:</h3>
                 <a href={WA.general} target="_blank" rel="noopener noreferrer" aria-label={`Contact ${BIZ.name} on WhatsApp`} title="WhatsApp" className="abh-footer-icon-link flex justify-center"><WhatsappLogo weight="regular" size={25} /></a>
                 <a href={`mailto:${BIZ.email}`} aria-label={`Email ${BIZ.name}`} title="Email" className="abh-footer-icon-link flex justify-center"><EnvelopeSimple weight="regular" size={25} /></a>
