@@ -122,6 +122,21 @@
   transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
 }
 
+/* Map controls sit over imagery, so they keep an explicit readable surface in
+   both themes instead of inheriting a low-contrast generic pill token. */
+.abh-map-action {
+  border: 1px solid #cbd5e1 !important;
+  background: rgba(255, 255, 255, 0.96) !important;
+  color: #18181b !important;
+  box-shadow: 0 8px 20px -10px rgba(15, 23, 42, 0.65) !important;
+}
+.dark .abh-map-action {
+  border-color: #52525b !important;
+  background: rgba(24, 24, 27, 0.96) !important;
+  color: #fafafa !important;
+  box-shadow: 0 10px 24px -10px rgba(0, 0, 0, 0.95) !important;
+}
+
 /* Static labels keep their hub colour; only controls are neutralised. */
 .abh-pill {
   background: var(--pill-bg) !important;

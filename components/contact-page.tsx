@@ -378,11 +378,6 @@ function ContactPageInner() {
               </section>
             </ScrollBounce>
 
-            <ScrollBounce delay={0.1}>
-              <div className="abh-card overflow-hidden flex-1" id="contact-map" style={SCROLL_MARGIN}>
-                <LocationMap />
-              </div>
-            </ScrollBounce>
           </div>
 
           <ScrollBounce delay={0.2}>
@@ -460,6 +455,11 @@ function ContactPageInner() {
                 <p className="text-sm leading-6 text-muted-foreground">Prefer a quick conversation? Message us directly and we’ll help you choose the right service.</p>
                 <a href={waChatLink()} target="_blank" rel="noopener noreferrer" className="abh-flat-control shrink-0 text-sm font-semibold">WhatsApp us</a>
               </div>
+              <ScrollBounce delay={0.1}>
+                <div className="abh-card overflow-hidden rounded-[14px]" id="contact-map" style={SCROLL_MARGIN}>
+                  <LocationMap />
+                </div>
+              </ScrollBounce>
             </div>
           </ScrollBounce>
         </div>
