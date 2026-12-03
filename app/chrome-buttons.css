@@ -424,13 +424,22 @@
     --tw-ring-color: transparent !important;
   }
 
-  /* Map controls need opaque surfaces because they sit over changing imagery. */
+  /* Keep a solid fallback for browsers without backdrop filtering. */
   :root:root:root:root:root:root:root:root:root:root:root:root .abh-map-action:not(#abh-keep-out),
   :root:root:root:root:root:root:root:root:root:root:root:root .abh-map-zoom-control,
   :root:root:root:root:root:root:root:root:root:root:root:root .leaflet-control-layers {
     background: var(--card) !important;
     color: var(--foreground) !important;
     box-shadow: 0 4px 14px rgb(0 0 0 / 25%) !important;
+  }
+  @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    :root:root:root:root:root:root:root:root:root:root:root:root .abh-map-action:not(#abh-keep-out),
+    :root:root:root:root:root:root:root:root:root:root:root:root .abh-map-zoom-control,
+    :root:root:root:root:root:root:root:root:root:root:root:root .leaflet-control-layers {
+      background: color-mix(in srgb, var(--card) 84%, transparent) !important;
+      -webkit-backdrop-filter: blur(14px) saturate(130%);
+      backdrop-filter: blur(14px) saturate(130%);
+    }
   }
   :root:root:root:root:root:root:root:root:root:root:root:root .abh-map-action:not(#abh-keep-out) {
     font-size: 14px !important;
@@ -439,6 +448,14 @@
   :root:root:root:root:root:root:root:root:root:root:root:root .abh-map-zoom-control button:is(:hover, :focus-visible) {
     background: color-mix(in srgb, var(--foreground) 12%, var(--card)) !important;
     color: var(--foreground) !important;
+  }
+  @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    :root:root:root:root:root:root:root:root:root:root:root:root .abh-map-action:not(#abh-keep-out):is(:hover, :focus-visible) {
+      background: color-mix(in srgb, var(--foreground) 10%, color-mix(in srgb, var(--card) 90%, transparent)) !important;
+    }
+    :root:root:root:root:root:root:root:root:root:root:root:root .abh-map-zoom-control button:is(:hover, :focus-visible) {
+      background: color-mix(in srgb, var(--foreground) 12%, transparent) !important;
+    }
   }
   :root:root:root:root:root:root:root:root:root:root:root:root .abh-map-zoom-control button {
     color: var(--foreground) !important;
