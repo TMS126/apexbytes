@@ -107,7 +107,7 @@ function FooterContent() {
                 <a href={`mailto:${BIZ.email}`} aria-label={`Email ${BIZ.name}`} title="Email" className="abh-footer-icon-link flex justify-center"><EnvelopeSimple weight="regular" size={25} /></a>
                 <a href={BIZ.facebookUrl} target="_blank" rel="noopener noreferrer" aria-label="Visit ApexbytesHub on Facebook" title="Facebook" className="abh-footer-icon-link flex justify-center"><FacebookLogo weight="regular" size={25} /></a>
                 <a href={`tel:${BIZ.callPhoneE164}`} aria-label={`Call ${BIZ.name}`} title="Phone" className="abh-footer-icon-link flex justify-center"><Phone weight="regular" size={25} /></a>
-                <div className="col-span-4 flex justify-center rounded-[14px] bg-white p-1">
+                <div className="col-span-4 flex size-[180px] justify-center rounded-[14px] bg-white p-1">
                   <Image src={qrAsset} alt={`WhatsApp QR code for ${BIZ.name}`} title={`WhatsApp QR code for ${BIZ.name}`} width={172} height={172} className="size-[172px] object-contain" priority={false} />
                 </div>
               </div>
