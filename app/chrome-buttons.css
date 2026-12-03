@@ -424,6 +424,69 @@
     --tw-ring-color: transparent !important;
   }
 
+  /* Map controls need opaque surfaces because they sit over changing imagery. */
+  :root:root:root:root:root:root:root:root:root:root:root:root .abh-map-action:not(#abh-keep-out),
+  :root:root:root:root:root:root:root:root:root:root:root:root .abh-map-zoom-control,
+  :root:root:root:root:root:root:root:root:root:root:root:root .leaflet-control-layers {
+    background: var(--card) !important;
+    color: var(--foreground) !important;
+    box-shadow: 0 4px 14px rgb(0 0 0 / 25%) !important;
+  }
+  :root:root:root:root:root:root:root:root:root:root:root:root .abh-map-action:not(#abh-keep-out) {
+    font-size: 14px !important;
+  }
+  :root:root:root:root:root:root:root:root:root:root:root:root .abh-map-action:not(#abh-keep-out):is(:hover, :focus-visible),
+  :root:root:root:root:root:root:root:root:root:root:root:root .abh-map-zoom-control button:is(:hover, :focus-visible) {
+    background: color-mix(in srgb, var(--foreground) 12%, var(--card)) !important;
+    color: var(--foreground) !important;
+  }
+  :root:root:root:root:root:root:root:root:root:root:root:root .abh-map-zoom-control button {
+    color: var(--foreground) !important;
+    font-size: 1.5rem !important;
+    line-height: 1 !important;
+  }
+  :root:root:root:root:root:root:root:root:root:root:root:root .abh-map-zoom-control button:focus-visible,
+  :root:root:root:root:root:root:root:root:root:root:root:root .abh-map-action:not(#abh-keep-out):focus-visible,
+  :root:root:root:root:root:root:root:root:root:root:root:root .leaflet-control-layers-toggle:focus-visible,
+  :root:root:root:root:root:root:root:root:root:root:root:root .leaflet-control-layers input:focus-visible {
+    outline: 2px solid var(--foreground) !important;
+    outline-offset: -3px;
+  }
+  :root:root:root:root:root:root:root:root:root:root:root:root .leaflet-control-layers {
+    border-radius: 14px !important;
+  }
+  :root:root:root:root:root:root:root:root:root:root:root:root .leaflet-control-layers-toggle {
+    display: grid;
+    width: 44px;
+    height: 44px;
+    place-items: center;
+  }
+  :root:root:root:root:root:root:root:root:root:root:root:root .leaflet-control-layers-toggle::before {
+    content: "";
+    display: block;
+    width: 26px;
+    height: 26px;
+    margin: 9px auto;
+    background: var(--foreground);
+    mask: url('../node_modules/leaflet/dist/images/layers.png') center / contain no-repeat;
+  }
+  :root:root:root:root:root:root:root:root:root:root:root:root .leaflet-control-layers-expanded {
+    padding: 10px 14px;
+  }
+  :root:root:root:root:root:root:root:root:root:root:root:root .leaflet-control-layers label {
+    display: flex !important;
+    min-height: 36px;
+    align-items: center;
+    gap: 8px;
+    color: var(--foreground) !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    cursor: pointer;
+  }
+  :root:root:root:root:root:root:root:root:root:root:root:root .leaflet-control-layers input {
+    accent-color: var(--foreground);
+  }
+
   /* The search pill only had a border, so it gets a soft fill to stay visible. */
   :root:root:root:root:root:root:root:root .abh-reference-search {
     background-color: var(--chrome-rest) !important;
