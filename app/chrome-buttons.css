@@ -108,19 +108,24 @@
     animation: none !important;
   }
 
-  /* ── 3. ONE visual language for everything clickable ───────────────────────
-     At rest: nothing but the text or icon. No border, no fill, no shadow.
-     On hover / focus: a soft rounded highlight in the button's OWN colour
-     (tinted from currentColor, so WhatsApp links glow green, Facebook blue,
-     hub buttons their hub colour). Pressing darkens it. Disabled never highlights.
+  /* ── 3. ONE hover language for everything clickable: the Chrome toolbar look ─
+     This is how the back / forward / reload buttons behave in desktop Chrome.
+     At rest: nothing but the text or icon (no border, no fill, no shadow).
+     On hover / keyboard focus ONLY: a soft rounded highlight fades in behind
+     it. Pressing darkens it. Disabled buttons never react.
+     Applies to every button, role="button", capsule / pill link, and every
+     plain text link outside the main nav: theme toggle, notification bell,
+     scroll cues and arrows, back-to-hubs / tools, CV continue / back, +/-
+     steppers, view PDF, send, download, price-list downloads, tools...
+     Colour also shows on HOVER ONLY: brand buttons take their brand colour,
+     hub buttons their hub colour, and the highlight is tinted to match.
      Left alone on purpose:
        - checkboxes, switches, radios (their border IS the control)
-       - selected / active / current tabs, chips and toggles
-       - cards (incl. hub and service cards), image / video buttons, buttons over photos
-       - the per-notice "Dismiss this update" text links in the bell
-       - the two home hero buttons (section 5)
-     The exclusion list lives in one :not(:is(…)) so it stays cheap to read
-     and does not inflate specificity. Order matters: later rules win. */
+       - selected / active tabs, chips and toggles
+       - cards, and image / video / photo-overlay buttons
+       - the per-notice "Dismiss this update" links in the bell
+       - the main nav links (they keep their own hover); the two home hero buttons (section 5)
+     Order matters: later rules win. */
   :root:root:root:root:root:root:root:root :is(
     button, [role="button"],
     a.abh-site-cta, a.abh-site-cta-primary, a.abh-site-cta-secondary,
@@ -130,7 +135,7 @@
     a[class*="rounded"][class*="border"][class*="inline-flex"]
   ):not(:is(
     [role="checkbox"], [role="switch"], [role="radio"],
-    [aria-pressed="true"], [aria-selected="true"], [aria-current],
+    [aria-pressed="true"], [aria-selected="true"],
     [data-state="active"], [data-state="on"], [data-state="checked"],
     .abh-card, [data-card], .abh-hub-card, .abh-service-card,
     [class*="aspect-"], :has(img), :has(video),
@@ -148,12 +153,12 @@
   /* Former solid buttons stay readable on a transparent background. */
   :root:root:root:root:root:root:root:root :is(
     .abh-btn-primary, .abh-btn-cta, .abh-line-cta, .abh-identity-btn, .abh-mission-cta,
-    .abh-map-action, .abh-pill-action, .abh-site-cta-primary,
+    .abh-map-action, .abh-pill-action, .abh-site-cta-primary, .abh-wa-btn,
     button[class*="text-white"], button[class*="text-primary-foreground"], button[class*="text-background"],
     a[class*="text-white"], a[class*="text-primary-foreground"], a[class*="text-background"]
   ):not(:is(
     [role="checkbox"], [role="switch"], [role="radio"],
-    [aria-pressed="true"], [aria-selected="true"], [aria-current],
+    [aria-pressed="true"], [aria-selected="true"],
     [data-state="active"], [data-state="on"], [data-state="checked"],
     .abh-card, [data-card], .abh-hub-card, .abh-service-card,
     [class*="aspect-"], :has(img), :has(video),
@@ -165,7 +170,12 @@
     color: var(--foreground) !important;
   }
 
-  /* Hover / focus: highlight tinted from the button's own colour. */
+  /* Get a Quote keeps its accent text (blue in light, orange in dark) at rest, as asked. */
+  :root:root:root:root:root:root:root:root:root:root:root:root :is(.abh-navbar-quote-cta, .abh-service-request-cta) {
+    color: var(--accent-quote) !important;
+  }
+
+  /* HOVER: buttons, pills, capsules. */
   :root:root:root:root:root:root:root:root :is(
     button, [role="button"],
     a.abh-site-cta, a.abh-site-cta-primary, a.abh-site-cta-secondary,
@@ -175,7 +185,7 @@
     a[class*="rounded"][class*="border"][class*="inline-flex"]
   ):not(:is(
     [role="checkbox"], [role="switch"], [role="radio"],
-    [aria-pressed="true"], [aria-selected="true"], [aria-current],
+    [aria-pressed="true"], [aria-selected="true"],
     [data-state="active"], [data-state="on"], [data-state="checked"],
     .abh-card, [data-card], .abh-hub-card, .abh-service-card,
     [class*="aspect-"], :has(img), :has(video),
@@ -184,7 +194,7 @@
     .gallery-case-frame, .gallery-case-cta, .gallery-case-menu-btn, .gallery-case-arrow,
     .abh-home-hero a.abh-site-cta
   )):not(:disabled):not([aria-disabled="true"]):is(:hover, :focus-visible) {
-    background: color-mix(in srgb, currentColor 16%, transparent) !important;
+    background: color-mix(in srgb, currentColor 13%, transparent) !important;
     box-shadow: none !important;
     transform: none !important; /* the nav Quote button used to lift 2px */
   }
@@ -197,7 +207,7 @@
     a[class*="rounded"][class*="border"][class*="inline-flex"]
   ):not(:is(
     [role="checkbox"], [role="switch"], [role="radio"],
-    [aria-pressed="true"], [aria-selected="true"], [aria-current],
+    [aria-pressed="true"], [aria-selected="true"],
     [data-state="active"], [data-state="on"], [data-state="checked"],
     .abh-card, [data-card], .abh-hub-card, .abh-service-card,
     [class*="aspect-"], :has(img), :has(video),
@@ -206,55 +216,33 @@
     .gallery-case-frame, .gallery-case-cta, .gallery-case-menu-btn, .gallery-case-arrow,
     .abh-home-hero a.abh-site-cta
   )):not(:disabled):not([aria-disabled="true"]):active {
-    background: color-mix(in srgb, currentColor 24%, transparent) !important;
+    background: color-mix(in srgb, currentColor 22%, transparent) !important;
   }
 
-  /* Muted icon / ghost buttons brighten to full foreground, like the toggle always did. */
+  /* HOVER: plain text links (not nav, not inline prose, not cards).
+     The highlight is painted with side spread, so nothing shifts. */
+  :root:root:root:root:root:root:root:root :is(
+    a[href]:not(:is(
+    .abh-site-header *, .abh-mobile-nav *,
+    .abh-card, [data-card], .abh-hub-card, .abh-service-card,
+    :has(img), :has(video), :has(h1, h2, h3, h4, h5, h6),
+    p a, blockquote a, [class*="rounded"], [class*="underline"], .abh-link-underline,
+    [aria-current]
+  ))
+  ):is(:hover, :focus-visible) {
+    --chrome-fill: color-mix(in srgb, currentColor 11%, transparent);
+    background: var(--chrome-fill) !important;
+    border-radius: 0.5rem;
+    box-shadow: -0.4rem 0 0 var(--chrome-fill), 0.4rem 0 0 var(--chrome-fill) !important;
+    transition: background-color var(--chrome-ease), box-shadow var(--chrome-ease);
+  }
+
+  /* HOVER: muted icon / ghost buttons brighten to full foreground, like the toggle always did. */
   :root:root:root:root:root:root:root:root :is(button, [role="button"], a[class*="rounded-full"])[class*="text-muted-foreground"]:not([class*="hover:text-"]):not(:disabled):not([aria-disabled="true"]):hover {
     color: var(--foreground) !important;
   }
 
-  /* ── 3a. Brand colours: real brand colours, on the text / icon only ─────── */
-  :root:root:root:root:root:root:root:root:root:root:root:root :is(.abh-wa-btn, a[href*="wa.me"], a[href*="whatsapp.com"], :is(a, button)[aria-label*="WhatsApp" i]) {
-    color: var(--accent-whatsapp) !important; /* WhatsApp */
-  }
-  :root:root:root:root:root:root:root:root:root:root:root:root :is(a[href*="facebook.com"], a[href*="fb.com"], a[href*="fb.me"], :is(a, button)[aria-label*="Facebook" i]) {
-    color: var(--brand-facebook) !important; /* Facebook */
-  }
-  :root:root:root:root:root:root:root:root:root:root:root:root :is(a[href*="instagram.com"], :is(a, button)[aria-label*="Instagram" i]) {
-    color: var(--brand-instagram) !important; /* Instagram */
-  }
-  :root:root:root:root:root:root:root:root:root:root:root:root :is(a[href*="linkedin.com"], :is(a, button)[aria-label*="LinkedIn" i]) {
-    color: var(--brand-linkedin) !important; /* LinkedIn */
-  }
-  :root:root:root:root:root:root:root:root:root:root:root:root :is(a[href*="youtube.com"], a[href*="youtu.be"], :is(a, button)[aria-label*="YouTube" i]) {
-    color: var(--brand-youtube) !important; /* YouTube */
-  }
-  :root:root:root:root:root:root:root:root:root:root:root:root :is(a[href*="adobe.com"], :is(a, button)[aria-label*="Adobe" i]) {
-    color: var(--brand-adobe) !important; /* Adobe */
-  }
-
-  /* Get a Quote: orange text in dark, blue in light. On hover it fills with
-     that colour, so it still gets its colour like every other button. */
-  :root:root:root:root:root:root:root:root:root:root:root:root :is(.abh-navbar-quote-cta, .abh-service-request-cta) {
-    color: var(--accent-quote) !important;
-  }
-  :root:root:root:root:root:root:root:root:root:root:root:root :is(a.abh-navbar-quote-cta, a.abh-service-request-cta, button.abh-service-request-cta):not(:is(
-    [role="checkbox"], [role="switch"], [role="radio"],
-    [aria-pressed="true"], [aria-selected="true"], [aria-current],
-    [data-state="active"], [data-state="on"], [data-state="checked"],
-    .abh-card, [data-card], .abh-hub-card, .abh-service-card,
-    [class*="aspect-"], :has(img), :has(video),
-    [class*="bg-white/"], [class*="bg-black/"],
-    [class*="underline-offset"],
-    .gallery-case-frame, .gallery-case-cta, .gallery-case-menu-btn, .gallery-case-arrow,
-    .abh-home-hero a.abh-site-cta
-  )):not(:disabled):not([aria-disabled="true"]):is(:hover, :focus-visible) {
-    background: var(--accent-quote) !important;
-    color: var(--on-accent-quote) !important;
-  }
-
-  /* Hub-scoped buttons turn their hub colour on hover. */
+  /* HOVER: hub-scoped buttons turn their hub colour. */
   :root:root:root:root:root:root:root:root [data-hub] :is(
     button, [role="button"],
     a.abh-site-cta, a.abh-site-cta-primary, a.abh-site-cta-secondary,
@@ -264,7 +252,7 @@
     a[class*="rounded"][class*="border"][class*="inline-flex"]
   ):not(:is(
     [role="checkbox"], [role="switch"], [role="radio"],
-    [aria-pressed="true"], [aria-selected="true"], [aria-current],
+    [aria-pressed="true"], [aria-selected="true"],
     [data-state="active"], [data-state="on"], [data-state="checked"],
     .abh-card, [data-card], .abh-hub-card, .abh-service-card,
     [class*="aspect-"], :has(img), :has(video),
@@ -274,6 +262,32 @@
     .abh-home-hero a.abh-site-cta
   )):not(:is(.abh-wa-btn, .abh-navbar-quote-cta, .abh-service-request-cta, [href*="wa.me"], [href*="whatsapp.com"], [href*="facebook.com"], [href*="instagram.com"], [href*="linkedin.com"], [href*="youtube.com"], [href*="adobe.com"])):not(:disabled):not([aria-disabled="true"]):is(:hover, :focus-visible) {
     color: var(--hub-accent) !important;
+  }
+
+  /* HOVER: real brand colours (text / icon), only while hovered. */
+  :root:root:root:root:root:root:root:root:root:root:root:root :is(.abh-wa-btn, a[href*="wa.me"], a[href*="whatsapp.com"], :is(a, button)[aria-label*="WhatsApp" i]):is(:hover, :focus-visible) {
+    color: var(--accent-whatsapp) !important;
+  }
+  :root:root:root:root:root:root:root:root:root:root:root:root :is(a[href*="facebook.com"], a[href*="fb.com"], a[href*="fb.me"], :is(a, button)[aria-label*="Facebook" i]):is(:hover, :focus-visible) {
+    color: var(--brand-facebook) !important;
+  }
+  :root:root:root:root:root:root:root:root:root:root:root:root :is(a[href*="instagram.com"], :is(a, button)[aria-label*="Instagram" i]):is(:hover, :focus-visible) {
+    color: var(--brand-instagram) !important;
+  }
+  :root:root:root:root:root:root:root:root:root:root:root:root :is(a[href*="linkedin.com"], :is(a, button)[aria-label*="LinkedIn" i]):is(:hover, :focus-visible) {
+    color: var(--brand-linkedin) !important;
+  }
+  :root:root:root:root:root:root:root:root:root:root:root:root :is(a[href*="youtube.com"], a[href*="youtu.be"], :is(a, button)[aria-label*="YouTube" i]):is(:hover, :focus-visible) {
+    color: var(--brand-youtube) !important;
+  }
+  :root:root:root:root:root:root:root:root:root:root:root:root :is(a[href*="adobe.com"], :is(a, button)[aria-label*="Adobe" i]):is(:hover, :focus-visible) {
+    color: var(--brand-adobe) !important;
+  }
+
+  /* HOVER: Get a Quote fills with its accent (blue in light, orange in dark). */
+  :root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root :is(a.abh-navbar-quote-cta, a.abh-service-request-cta, button.abh-service-request-cta):not(:disabled):not([aria-disabled="true"]):is(:hover, :focus-visible) {
+    background: var(--accent-quote) !important;
+    color: var(--on-accent-quote) !important;
   }
 
   /* ── 3b. Nav: ONLY the sublinks get the hover highlight ────────────────────
@@ -305,7 +319,7 @@
   }
   :root:root:root:root:root:root:root:root :is(a, button)[class*="rounded-full"]:not(:is(
     [role="checkbox"], [role="switch"], [role="radio"],
-    [aria-pressed="true"], [aria-selected="true"], [aria-current],
+    [aria-pressed="true"], [aria-selected="true"],
     [data-state="active"], [data-state="on"], [data-state="checked"],
     .abh-card, [data-card], .abh-hub-card, .abh-service-card,
     [class*="aspect-"], :has(img), :has(video),
