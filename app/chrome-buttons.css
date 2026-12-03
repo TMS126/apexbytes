@@ -230,7 +230,7 @@
     .abh-site-header *, .abh-mobile-nav *,
     .abh-card, [data-card], .abh-hub-card, .abh-service-card,
     :has(img), :has(video), :has(h1, h2, h3, h4, h5, h6),
-    p a, blockquote a, [class*="rounded"], [class*="underline"], .abh-link-underline, .abh-flat-control,
+    p a, blockquote a, [class*="rounded"], [class*="underline"], .abh-link-underline, .abh-flat-control, .abh-review-link,
     [aria-current], nav[aria-label="Footer navigation"] *
   ))
   ):is(:hover, :focus-visible) {
