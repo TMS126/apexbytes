@@ -270,7 +270,7 @@ function ContactPageInner() {
                 </p>
 
                 <div className="mt-5 grid gap-4 border-t border-border/70 pt-5 sm:grid-cols-[180px_minmax(0,1fr)] sm:items-center sm:gap-5">
-                  <div className="flex size-[180px] items-center justify-center rounded-[14px] bg-white p-1">
+                  <div className="flex size-[180px] items-center justify-center justify-self-center rounded-[14px] bg-white p-1 sm:justify-self-start">
                     <Image
                       src={contactQrAsset.src}
                       alt={`QR code to ${contactQrAsset.platform} for ${BIZ.name}`}
