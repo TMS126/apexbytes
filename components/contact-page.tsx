@@ -60,9 +60,8 @@ function ContactPageInner() {
   const [prefilled, setPrefilled] = useState(false)
   const [copiedTitle, setCopiedTitle] = useState<string | null>(null)
   const [cardPreviewPinned, setCardPreviewPinned] = useState(false)
-  const [cardPreviewHovered, setCardPreviewHovered] = useState(false)
   const formCardRef = useRef<HTMLDivElement>(null)
-  const cardPreviewOpen = cardPreviewPinned || cardPreviewHovered
+  const cardPreviewOpen = cardPreviewPinned
 
   useEffect(() => {
     const serviceParam = searchParams.get("service")
@@ -249,14 +248,24 @@ function ContactPageInner() {
                   We usually reply within 15–30 minutes during business hours
                 </p>
 
-                <div
-                  className="mt-4 border-t border-zinc-100 pt-4 dark:border-zinc-800"
-                  onMouseEnter={() => setCardPreviewHovered(true)}
-                  onMouseLeave={() => setCardPreviewHovered(false)}
-                  onBlur={(event) => {
-                    if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setCardPreviewHovered(false)
-                  }}
-                >
+                <div className="mt-5 grid gap-4 border-t border-border/70 pt-5 sm:grid-cols-[180px_minmax(0,1fr)] sm:items-center sm:gap-5">
+                  <div className="flex size-[180px] items-center justify-center rounded-[14px] bg-white p-1">
+                    <Image
+                      src="/qr4.png"
+                      alt={`QR code to the ApexBytesHub website for ${BIZ.name}`}
+                      title="Scan to visit our website"
+                      width={170}
+                      height={170}
+                      className="size-[170px] object-contain"
+                    />
+                  </div>
+                  <div className="min-w-0 text-center sm:text-left">
+                    <p className="text-base font-semibold text-foreground">Scan to visit our website</p>
+                    <p className="mt-1 text-sm leading-6 text-muted-foreground">Explore our hubs, services and tools from your phone.</p>
+                  </div>
+                </div>
+
+                <div className="mt-4 border-t border-zinc-100 pt-4 dark:border-zinc-800">
                   <div className="flex items-center justify-between gap-4">
                     <div className="flex items-center gap-3 min-w-0">
                       <AddressBook size={20} weight="regular" aria-hidden="true" style={{ color: greyColor }} />
@@ -264,7 +273,6 @@ function ContactPageInner() {
                         <button
                           type="button"
                           onClick={() => setCardPreviewPinned((current) => !current)}
-                          onFocus={() => setCardPreviewHovered(true)}
                           aria-expanded={cardPreviewOpen}
                           aria-controls="contact-card-preview"
                           className="text-left text-lg font-normal text-zinc-800 transition-colors hover:text-foreground dark:text-zinc-200"
@@ -297,7 +305,6 @@ function ContactPageInner() {
                           type="button"
                           onClick={() => {
                             setCardPreviewPinned(false)
-                            setCardPreviewHovered(false)
                           }}
                           aria-label="Close contact card preview"
                           className="abh-close-chip absolute right-2 top-2 flex size-8 items-center justify-center rounded-full bg-background/90 text-foreground"
@@ -327,17 +334,24 @@ function ContactPageInner() {
                   <div className="min-w-0 flex-1">
                     <h2 id="contact-hours-heading" className="abh-section-heading mb-1">Business hours</h2>
                     <p className="mb-4 text-sm text-muted-foreground">Walk in or message us during the hours below.</p>
-                    <div className="divide-y divide-border/70 border-y border-border/70">
-                      <div className="flex flex-col gap-1 py-3 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
-                        <span className="text-sm font-medium text-foreground">{HOURS.printAndDoc.label}</span>
-                        <span className="text-sm text-muted-foreground sm:text-right">{HOURS.printAndDoc.hours}</span>
+                    <div className="grid gap-3">
+                      <div className="rounded-[12px] border border-border/70 bg-card/35 px-4 py-3.5">
+                        <div className="grid gap-1.5 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center sm:gap-6">
+                          <span className="text-base font-semibold leading-snug text-foreground">{HOURS.printAndDoc.label}</span>
+                          <span className="text-base leading-7 text-muted-foreground sm:text-right">{HOURS.printAndDoc.hours}</span>
+                        </div>
+                        <p className="mt-2 border-t border-border/60 pt-2 text-sm leading-6 text-muted-foreground">{HOURS.printAndDoc.note}</p>
                       </div>
-                      <div className="flex flex-col gap-1 py-3 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
-                        <span className="text-sm font-medium text-foreground">{HOURS.techDesignEservice.label}</span>
-                        <span className="text-sm text-muted-foreground sm:text-right">{HOURS.techDesignEservice.lines.join(" · ")}</span>
+                      <div className="rounded-[12px] border border-border/70 bg-card/35 px-4 py-3.5">
+                        <div className="grid gap-2 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-start sm:gap-6">
+                          <span className="text-base font-semibold leading-snug text-foreground">{HOURS.techDesignEservice.label}</span>
+                          <div className="space-y-1 text-base leading-7 text-muted-foreground sm:text-right">
+                            {HOURS.techDesignEservice.lines.map((line) => <p key={line}>{line}</p>)}
+                          </div>
+                        </div>
+                        <p className="mt-2 border-t border-border/60 pt-2 text-sm leading-6 text-muted-foreground">{HOURS.techDesignEservice.note}</p>
                       </div>
                     </div>
-                    <p className="mt-3 text-xs text-muted-foreground">{HOURS.printAndDoc.note}. {HOURS.techDesignEservice.note}.</p>
                   </div>
                 </div>
               </section>

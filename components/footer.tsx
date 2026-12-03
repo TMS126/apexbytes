@@ -112,13 +112,13 @@ function FooterContent() {
               </nav>
 
               {/* ── Connect: one icon grid with a square QR below it ── */}
-              <div className="grid w-full max-w-[360px] grid-cols-4 items-center gap-4 text-center md:col-start-3 md:row-span-2 md:row-start-1 md:ml-auto">
+              <div className="grid w-full max-w-[360px] grid-cols-4 items-center justify-items-center gap-4 text-center md:col-start-3 md:row-span-2 md:row-start-1 md:ml-auto">
                 <h3 className="col-span-4 text-[0.84rem] font-medium uppercase tracking-widest text-muted-foreground">Connect With us:</h3>
                 <a href={WA.general} target="_blank" rel="noopener noreferrer" aria-label={`Contact ${BIZ.name} on WhatsApp`} title="WhatsApp" className="abh-footer-icon-link flex justify-center"><WhatsappLogo weight="regular" size={25} /></a>
                 <a href={`mailto:${BIZ.email}`} aria-label={`Email ${BIZ.name}`} title="Email" className="abh-footer-icon-link flex justify-center"><EnvelopeSimple weight="regular" size={25} /></a>
                 <a href={BIZ.facebookUrl} target="_blank" rel="noopener noreferrer" aria-label="Visit ApexbytesHub on Facebook" title="Facebook" className="abh-footer-icon-link flex justify-center"><FacebookLogo weight="regular" size={25} /></a>
                 <a href={`tel:${BIZ.callPhoneE164}`} aria-label={`Call ${BIZ.name}`} title="Phone" className="abh-footer-icon-link flex justify-center"><Phone weight="regular" size={25} /></a>
-                <div className="col-span-4 flex size-[220px] justify-start rounded-[14px] bg-white p-1">
+                <div className="col-span-4 flex size-[220px] justify-center rounded-[14px] bg-white p-1">
                   <span className="abh-qr-tooltip-trigger relative inline-flex size-[210px]" aria-describedby="footer-qr-tooltip">
                     <Image src={qrAsset.src} alt={`QR code to ${qrAsset.platform} for ${BIZ.name}`} title={`QR code to ${qrAsset.platform}`} width={210} height={210} className="size-[210px] object-contain" priority={false} />
                     <span id="footer-qr-tooltip" role="tooltip" className="abh-contact-tip abh-tooltip-surface pointer-events-none absolute left-1/2 top-[calc(100%+0.45rem)] z-20 w-max -translate-x-1/2 px-2.5 py-1.5 text-center text-[0.68rem] leading-snug">
