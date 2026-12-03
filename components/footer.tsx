@@ -65,10 +65,10 @@ function FooterContent() {
                   href={BIZ.googleReviewUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex w-fit items-center gap-2 text-sm font-medium text-zinc-600 transition-colors hover:text-brand-blue dark:text-zinc-300"
+                  className="abh-review-link inline-flex w-fit items-center gap-2 text-sm font-medium text-zinc-600 transition-colors dark:text-zinc-300"
                 >
                   <Star size={15} weight="fill" className="text-[var(--brand-orange)]" aria-hidden="true" />
-                  Leave a Google review
+                  Leave a <span className="abh-google-word transition-colors">Google</span> review
                 </a>
               </div>
 
@@ -130,14 +130,14 @@ function FooterContent() {
               </div>
 
               {/* ── Legal row: bottom edge = QR bottom edge ── */}
-              <div className="flex flex-col items-center gap-2 border-t border-border/50 pt-6 text-center md:col-span-2 md:col-start-1 md:row-start-2 md:flex-row md:items-end md:justify-between md:self-end md:text-left">
+              <div className="abh-footer-legal-row relative flex flex-col items-center gap-2 border-t border-border/50 pt-6 text-center md:col-span-2 md:col-start-1 md:row-start-2 md:flex-row md:items-end md:justify-between md:self-end md:text-left">
                 {/* AUDIT FIX: the year comes from BIZ.year (fixed at build), not
                     new Date() in a client component, which can mismatch server
                     and browser around New Year. */}
                 <p className="text-[0.78rem] font-medium leading-none text-muted-foreground">
                   © {BIZ.year} {BIZ.name}. All rights reserved.
                 </p>
-                <div className="relative z-10 flex items-center justify-center gap-4">
+                <div className="abh-footer-legal-links relative z-10 flex items-center justify-center gap-4">
                   {/* py-2 -my-2 keeps the 44px-ish tap area without lifting the text off the shared bottom edge */}
                   <Link href="/terms" prefetch className="-my-2 px-1 py-2 text-[0.78rem] font-medium leading-none text-muted-foreground transition-colors hover:text-brand-blue">
                     Terms

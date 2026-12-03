@@ -107,14 +107,20 @@ export default function PricingPage({ nonce }: { nonce?: string }) {
     const link = document.createElement('a')
     link.href = '/ApexBytesHub_Pricing_Catalog_v2.pdf'
     link.download = 'CAT-ABH-Pricing-Catalog.pdf'
+    link.rel = 'noopener'
+    document.body.appendChild(link)
     link.click()
+    window.setTimeout(() => link.remove(), 1000)
   }, [])
 
   const handleHubDownload = useCallback((hubId: HubId) => {
     const link = document.createElement('a')
     link.href = `/ApexBytesHub_Pricing_${hubId}.pdf`
     link.download = `CAT-ABH-Pricing-${HUBS[hubId].title.replace(/\s+/g, '-')}.pdf`
+    link.rel = 'noopener'
+    document.body.appendChild(link)
     link.click()
+    window.setTimeout(() => link.remove(), 1000)
   }, [])
 
   // ── Search ──────────────────────────────────────────────────────────────────
@@ -157,7 +163,7 @@ export default function PricingPage({ nonce }: { nonce?: string }) {
     <>
       <style nonce={nonce}>{`[data-widget="whatsapp-fab"] { display: none !important; }`}</style>
 
-      <div className="min-h-screen bg-background flex flex-col">
+      <div className="abh-pricing-page min-h-screen bg-background flex flex-col">
         <Navbar />
         <PageNoticeBell page="pricing" />
 
@@ -251,7 +257,7 @@ export default function PricingPage({ nonce }: { nonce?: string }) {
                 </div>
 
                 {/* ── Desktop: 5-card selector row + two-card expanded panel ── */}
-                <div className="hidden md:block" onMouseLeave={() => setHoveredHub(null)}>
+                <div className="abh-pricing-selector hidden md:block" onMouseLeave={() => setHoveredHub(null)}>
 
                   {/* Selector row */}
                   <ScrollBounce delay={0.06}>

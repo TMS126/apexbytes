@@ -228,7 +228,7 @@ textarea::placeholder { color: var(--muted-foreground); opacity: 1; }
 .dark .abh-reference-search-results .abh-search-muted { color: #a1a1aa; }
 @media (prefers-reduced-motion: reduce) { .abh-reference-search, .abh-reference-search-row { transition: none; } }
 
-/* Shared FAQ language: one divided list, one trigger, one answer surface. */
+/* Shared FAQ language: a quiet divided list with plain text answers. */
 .abh-faq-list { margin-inline: .5rem; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
 .abh-faq-item + .abh-faq-item { border-top: 1px solid var(--border); }
 .abh-faq-trigger { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.25rem 0; text-align: left; color: var(--foreground); background: transparent !important; background-image: none !important; }
@@ -236,8 +236,27 @@ textarea::placeholder { color: var(--muted-foreground); opacity: 1; }
 .abh-faq-trigger:focus-visible { outline: 2px solid var(--ring); outline-offset: 4px; }
 .abh-faq-question { display: flex; min-width: 0; align-items: flex-start; gap: .75rem; font-size: 1.15rem; font-weight: 600; line-height: 1.35; }
 .abh-faq-number { flex: 0 0 auto; color: var(--muted-foreground); font-size: .72rem; font-weight: 500; letter-spacing: .18em; }
-.abh-faq-answer { margin: 0 .25rem 1rem; border-left: 2px solid var(--border); border-radius: 0; background: transparent; padding: .1rem 0 .1rem 1rem; color: color-mix(in srgb, var(--foreground) 82%, transparent); font-size: 1rem; line-height: 1.65; white-space: pre-wrap; }
+.abh-faq-answer { margin: 0 .25rem 1rem; border-left: 0; border-radius: 0; background: transparent; padding: .1rem 0 .1rem 0; color: color-mix(in srgb, var(--foreground) 82%, transparent); font-size: 1rem; line-height: 1.65; white-space: pre-wrap; }
 @media (min-width: 768px) { .abh-faq-list { margin-inline: 1.5rem; } .abh-faq-answer { margin-inline: 2rem; } }
+
+/* Gallery filters use an accent rule; FAQs deliberately do not. */
+.abh-gallery-filter:hover, .abh-gallery-filter:focus-visible { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .35rem; }
+.abh-faq-trigger:hover .abh-faq-question { color: var(--foreground); }
+
+/* Review branding is intentionally limited to the word Google on hover. */
+.abh-review-link:hover .abh-google-word, .abh-review-link:focus-visible .abh-google-word { color: #4285f4; }
+
+@media (min-width: 768px) {
+  .abh-footer-legal-links { position: absolute; left: 50%; transform: translateX(-50%); }
+}
+
+/* Minimal pricing page: editorial spacing, hairline structure, and no filter-style chips. */
+.abh-pricing-page .abh-pricing-selector { border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding-block: 1rem; }
+.abh-pricing-page .abh-pricing-selector button { border-radius: 0; background: transparent !important; }
+.abh-pricing-page .abh-pricing-selector button:hover:not([aria-pressed="true"]) { text-decoration: underline; text-underline-offset: .35rem; }
+.abh-pricing-page .abh-pricing-addon { border-radius: 0; background: transparent; }
+.abh-pricing-page .abh-pricing-addon li { border-radius: 0; background: transparent; }
+
 
 /* Site-wide text hierarchy: neutral copy stays readable and consistent;
    brand colors remain reserved for links, actions, and meaningful status. */

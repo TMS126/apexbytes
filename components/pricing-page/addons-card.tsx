@@ -7,7 +7,7 @@ import { sortItemsByPrice } from "@/lib/data"
 
 export function AddOnsCard() {
   return (
-    <section className="rounded-[14px] border border-border bg-card px-5 py-6 md:px-7 md:py-7" aria-labelledby="pricing-add-ons-title">
+    <section className="abh-pricing-addon rounded-[14px] border border-border bg-card px-5 py-6 md:px-7 md:py-7" aria-labelledby="pricing-add-ons-title">
       <div className="mb-5 flex items-start gap-3">
         <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full" style={{ backgroundColor: `${TOKEN.orangeText}1a` }} aria-hidden="true">
           <Sparkle size={18} weight="bold" className="text-muted-foreground" aria-hidden="true" />
