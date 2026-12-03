@@ -8,6 +8,16 @@ import type { HomeNotice } from "@/components/page-notice-bell"
 // both pages stay in step; re-verify every date against the linked source.
 export const OFFICIAL_NOTICES: HomeNotice[] = [
   {
+    id: "home-affairs-smart-id-bank-branches-2026-12-02",
+    variant: "info",
+    Icon: Buildings,
+    header: "Smart ID Card replacements at 906 bank branches",
+    body: "Home Affairs says 906 bank branches have joined its Smart ID Card replacement partnership, lifting permanent service points from 214 to 1,120. At participating branches the digital application takes about five minutes, with no prior booking or paperwork. Use the Home Affairs online branch finder to locate the nearest participating branch.",
+    date: "Announced 2 December 2026",
+    sourceLabel: "Official gov.za media statement, Department of Home Affairs, 2 December 2026",
+    sourceUrl: "https://www.gov.za/news/media-statements/home-affairs-releases-map-illustrating-423-increase-smart-id-card-service-02",
+  },
+  {
     id: "nsfas-tvet-accommodation-mop-up-2026-12-04",
     variant: "warning",
     Icon: Buildings,
