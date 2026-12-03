@@ -33,6 +33,18 @@ const GRID_CONTACT_LINKS = [
   { title: "Facebook", value: "ApexBytesHub", href: BIZ.facebookUrl },
 ]
 const SCROLL_MARGIN = { scrollMarginTop: "calc(var(--nav-h, 74px) + 1rem)" }
+const CONTACT_QR_ASSETS = [
+  { src: "/qr1.png", platform: "contact card", reason: "save our contact details", detail: "Add ApexBytesHub to your phone" },
+  { src: "/qr2.png", platform: "Google review", reason: "leave us a review", detail: "Tell others how we helped" },
+  { src: "/qr3.png", platform: "location", reason: "find ApexBytesHub", detail: "Open our location in Maps" },
+  { src: "/qr4.png", platform: "website", reason: "visit our website", detail: "Explore ApexBytesHub online" },
+  { src: "/qr5.png", platform: "Instagram", reason: "follow us on Instagram", detail: "See our latest work and updates" },
+  { src: "/qr6.png", platform: "Facebook", reason: "visit us on Facebook", detail: "See our page and updates" },
+  { src: "/qr7.png", platform: "email", reason: "email ApexBytesHub", detail: "Start an email with us" },
+  { src: "/qr8.png", platform: "WhatsApp", reason: "chat on WhatsApp", detail: "Open a conversation with ApexBytesHub" },
+  { src: "/qr9.png", platform: "phone", reason: "call ApexBytesHub", detail: "Open your phone dialler" },
+] as const
+type ContactQrAsset = (typeof CONTACT_QR_ASSETS)[number]
 
 const LocationMap = dynamic(
   () => import("@/components/contact/location-map").then((module) => module.LocationMap),
@@ -60,8 +72,17 @@ function ContactPageInner() {
   const [prefilled, setPrefilled] = useState(false)
   const [copiedTitle, setCopiedTitle] = useState<string | null>(null)
   const [cardPreviewPinned, setCardPreviewPinned] = useState(false)
+  const [contactQrAsset, setContactQrAsset] = useState<ContactQrAsset>(CONTACT_QR_ASSETS[0])
   const formCardRef = useRef<HTMLDivElement>(null)
   const cardPreviewOpen = cardPreviewPinned
+
+  useEffect(() => {
+    const frame = window.requestAnimationFrame(() => setContactQrAsset((current) => {
+      const candidates = CONTACT_QR_ASSETS.filter((asset) => asset.src !== current.src)
+      return candidates[Math.floor(Math.random() * candidates.length)] ?? CONTACT_QR_ASSETS[0]
+    }))
+    return () => window.cancelAnimationFrame(frame)
+  }, [])
 
   useEffect(() => {
     const serviceParam = searchParams.get("service")
@@ -251,17 +272,17 @@ function ContactPageInner() {
                 <div className="mt-5 grid gap-4 border-t border-border/70 pt-5 sm:grid-cols-[180px_minmax(0,1fr)] sm:items-center sm:gap-5">
                   <div className="flex size-[180px] items-center justify-center rounded-[14px] bg-white p-1">
                     <Image
-                      src="/qr4.png"
-                      alt={`QR code to the ApexBytesHub website for ${BIZ.name}`}
-                      title="Scan to visit our website"
+                      src={contactQrAsset.src}
+                      alt={`QR code to ${contactQrAsset.platform} for ${BIZ.name}`}
+                      title={`Scan to ${contactQrAsset.reason}`}
                       width={170}
                       height={170}
                       className="size-[170px] object-contain"
                     />
                   </div>
                   <div className="min-w-0 text-center sm:text-left">
-                    <p className="text-base font-semibold text-foreground">Scan to visit our website</p>
-                    <p className="mt-1 text-sm leading-6 text-muted-foreground">Explore our hubs, services and tools from your phone.</p>
+                    <p className="text-base font-semibold text-foreground">Scan to {contactQrAsset.reason}</p>
+                    <p className="mt-1 text-sm leading-6 text-muted-foreground">{contactQrAsset.detail}</p>
                   </div>
                 </div>
 
@@ -275,7 +296,7 @@ function ContactPageInner() {
                           onClick={() => setCardPreviewPinned((current) => !current)}
                           aria-expanded={cardPreviewOpen}
                           aria-controls="contact-card-preview"
-                          className="text-left text-lg font-normal text-zinc-800 transition-colors hover:text-foreground dark:text-zinc-200"
+                          className="abh-flat-control text-left text-lg font-normal text-zinc-800 dark:text-zinc-200"
                         >
                           Save Our Contact
                         </button>
@@ -336,14 +357,14 @@ function ContactPageInner() {
                     <p className="mb-4 text-sm text-muted-foreground">Walk in or message us during the hours below.</p>
                     <div className="grid gap-3">
                       <div className="rounded-[12px] border border-border/70 bg-card/35 px-4 py-3.5">
-                        <div className="grid gap-1.5 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center sm:gap-6">
+                        <div className="grid gap-1.5 sm:grid-cols-[minmax(0,1fr)_minmax(13rem,auto)] sm:items-center sm:gap-6">
                           <span className="text-base font-semibold leading-snug text-foreground">{HOURS.printAndDoc.label}</span>
                           <span className="text-base leading-7 text-muted-foreground sm:text-right">{HOURS.printAndDoc.hours}</span>
                         </div>
                         <p className="mt-2 border-t border-border/60 pt-2 text-sm leading-6 text-muted-foreground">{HOURS.printAndDoc.note}</p>
                       </div>
                       <div className="rounded-[12px] border border-border/70 bg-card/35 px-4 py-3.5">
-                        <div className="grid gap-2 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-start sm:gap-6">
+                        <div className="grid gap-2 sm:grid-cols-[minmax(0,1fr)_minmax(13rem,auto)] sm:items-start sm:gap-6">
                           <span className="text-base font-semibold leading-snug text-foreground">{HOURS.techDesignEservice.label}</span>
                           <div className="space-y-1 text-base leading-7 text-muted-foreground sm:text-right">
                             {HOURS.techDesignEservice.lines.map((line) => <p key={line}>{line}</p>)}
@@ -365,7 +386,8 @@ function ContactPageInner() {
           </div>
 
           <ScrollBounce delay={0.2}>
-            <div id="contact-form" ref={formCardRef} className="abh-card p-8 flex flex-col h-full rounded-[14px]" style={SCROLL_MARGIN}>
+            <div className="flex flex-col gap-4">
+              <div id="contact-form" ref={formCardRef} className="abh-card flex flex-col rounded-[14px] p-8" style={SCROLL_MARGIN}>
               <h2 className="abh-section-heading mb-2">Send a Message</h2>
               {prefilled && (
                 <p className="flex items-center gap-1.5 text-[0.84rem] font-medium mb-4" style={{ color: greyColor }}>
@@ -373,7 +395,7 @@ function ContactPageInner() {
                   Prefilled from the gallery — feel free to edit before sending
                 </p>
               )}
-              <div className={cn("flex flex-col gap-4 flex-1", !prefilled && "mt-4")}>
+              <div className={cn("flex flex-col gap-4", !prefilled && "mt-4")}>
                 {[
                   { label: "Your Name", type: "text", key: "name", validate: isNameValid, error: "Name too short" },
                   { label: "Phone Number", type: "tel", key: "phone", validate: isPhoneValid, error: "Invalid phone number" },
@@ -406,16 +428,16 @@ function ContactPageInner() {
                   <HubSelect id="contact-service" value={formData.service} onChange={(val) => setFormData({ ...formData, service: val })} />
                 </div>
 
-                <div className="flex-1 flex flex-col">
+                <div className="flex flex-col">
                   <label htmlFor="contact-message" className="abh-label block mb-1.5">Your Message</label>
-                  <div className="flex-1 flex flex-col rounded-[14px]">
+                  <div className="rounded-[14px]">
                     <textarea
                       id="contact-message"
                       aria-invalid={touched.message && !isMessageValid(formData.message)}
                       data-valid={isMessageValid(formData.message) || undefined}
                       aria-describedby={touched.message && !isMessageValid(formData.message) ? "contact-message-error" : undefined}
                       maxLength={1000}
-                      className="w-full flex-1 rounded-[14px] bg-card px-4 py-3 text-base font-normal text-foreground transition-colors outline-none resize-none placeholder:text-muted-foreground"
+                      className="w-full rounded-[14px] bg-card px-4 py-3 text-base font-normal text-foreground transition-colors outline-none resize-none placeholder:text-muted-foreground"
                       rows={4}
                       value={formData.message}
                       onBlur={() => setTouched({ ...touched, message: true })}
@@ -427,11 +449,16 @@ function ContactPageInner() {
                   )}
                 </div>
 
-                <button onClick={handleSubmit} disabled={!isFormValid} className="abh-wa-btn mt-auto w-full py-4 disabled:opacity-50 shadow-lg">
+                <button onClick={handleSubmit} disabled={!isFormValid} className="abh-wa-btn mt-2 w-full py-4 disabled:opacity-50 shadow-lg">
                   <WhatsappLogo size={18} weight="fill" aria-hidden="true" />
                   Send via WhatsApp
                 </button>
                 {submitStatus && <p role="status" className="mt-3 text-center text-sm text-muted-foreground">{submitStatus}</p>}
+              </div>
+              </div>
+              <div className="abh-card flex items-center justify-between gap-4 rounded-[14px] px-5 py-4">
+                <p className="text-sm leading-6 text-muted-foreground">Prefer a quick conversation? Message us directly and we’ll help you choose the right service.</p>
+                <a href={waChatLink()} target="_blank" rel="noopener noreferrer" className="abh-flat-control shrink-0 text-sm font-semibold">WhatsApp us</a>
               </div>
             </div>
           </ScrollBounce>
