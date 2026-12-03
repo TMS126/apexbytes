@@ -8,6 +8,16 @@ import type { HomeNotice } from "@/components/page-notice-bell"
 // both pages stay in step; re-verify every date against the linked source.
 export const OFFICIAL_NOTICES: HomeNotice[] = [
   {
+    id: "sars-influencer-webinar-2026-12-10",
+    variant: "info",
+    Icon: Megaphone,
+    header: "SARS webinar: tax for influencers and content creators",
+    body: "SARS hosts a webinar on Thursday, 10 December, 17:00–19:00, on tax obligations for people who earn money, products or other benefits from content. Topics include how content income is treated, business structures, and what to declare. Watch on SARS's YouTube channel and read its influencer guide beforehand.",
+    date: "10 Dec 2026, 17:00–19:00",
+    sourceLabel: "Official SARS latest news announcement, 3 December 2026",
+    sourceUrl: "https://www.sars.gov.za/latest-news/invite-to-webinar-on-10-december-2026-tax-obligations-for-influencers-and-content-creators/",
+  },
+  {
     id: "home-affairs-smart-id-bank-branches-2026-12-02",
     variant: "info",
     Icon: Buildings,
