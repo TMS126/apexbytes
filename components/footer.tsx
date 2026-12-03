@@ -100,7 +100,7 @@ function FooterContent() {
                 </ul>
               </nav>
 
-              {/* ── Connect: one icon grid with the enlarged QR below it ── */}
+              {/* ── Connect: one icon grid with a compact QR below it ── */}
               <div className="grid w-full max-w-[360px] grid-cols-4 items-center gap-4 text-center md:col-start-3 md:row-span-2 md:row-start-1 md:ml-auto">
                 <h3 className="col-span-4 text-[0.84rem] font-medium uppercase tracking-widest text-muted-foreground">Connect With us:</h3>
                 <a href={WA.general} target="_blank" rel="noopener noreferrer" aria-label={`Contact ${BIZ.name} on WhatsApp`} title="WhatsApp" className="abh-footer-icon-link flex justify-center"><WhatsappLogo weight="regular" size={25} /></a>
@@ -108,7 +108,7 @@ function FooterContent() {
                 <a href={BIZ.facebookUrl} target="_blank" rel="noopener noreferrer" aria-label="Visit ApexbytesHub on Facebook" title="Facebook" className="abh-footer-icon-link flex justify-center"><FacebookLogo weight="regular" size={25} /></a>
                 <a href={`tel:${BIZ.callPhoneE164}`} aria-label={`Call ${BIZ.name}`} title="Phone" className="abh-footer-icon-link flex justify-center"><Phone weight="regular" size={25} /></a>
                 <div className="col-span-4 flex justify-center rounded-[14px] bg-white p-1">
-                  <Image src={qrAsset} alt={`WhatsApp QR code for ${BIZ.name}`} title={`WhatsApp QR code for ${BIZ.name}`} width={222} height={222} className="size-[222px] object-contain" priority={false} />
+                  <Image src={qrAsset} alt={`WhatsApp QR code for ${BIZ.name}`} title={`WhatsApp QR code for ${BIZ.name}`} width={172} height={172} className="size-[172px] object-contain" priority={false} />
                 </div>
               </div>
 
@@ -122,11 +122,11 @@ function FooterContent() {
                 </p>
                 <div className="abh-footer-legal-links flex items-center justify-center gap-4 md:col-start-2 md:row-start-1">
                   {/* py-2 -my-2 keeps the 44px-ish tap area without lifting the text off the shared bottom edge */}
-                  <Link href="/terms" prefetch className="-my-2 px-1 py-2 text-[0.78rem] font-medium leading-none text-muted-foreground transition-colors hover:text-brand-blue">
+                  <Link href="/terms" prefetch className="abh-flat-control -my-2 px-1 py-2 text-[0.78rem] font-medium leading-none text-muted-foreground transition-colors hover:text-brand-blue">
                     Terms
                   </Link>
                   <span className="leading-none text-zinc-200 dark:text-zinc-700" aria-hidden="true">·</span>
-                  <Link href="/privacy" prefetch className="-my-2 px-1 py-2 text-[0.78rem] font-medium leading-none text-muted-foreground transition-colors hover:text-brand-blue">
+                  <Link href="/privacy" prefetch className="abh-flat-control -my-2 px-1 py-2 text-[0.78rem] font-medium leading-none text-muted-foreground transition-colors hover:text-brand-blue">
                     Privacy Policy
                   </Link>
                 </div>

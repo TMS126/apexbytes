@@ -2,12 +2,13 @@
 "use client"
 
 import Link from "next/link"
-import { ArrowLeft, ArrowUpRight, ClipboardText, Clock, ReadCvLogo, Star } from "@phosphor-icons/react"
+import { ArrowUpRight, ClipboardText, Clock, ReadCvLogo, Star } from "@phosphor-icons/react"
 import { useTheme } from "next-themes"
 import { HUB_COLORS, HubKey } from "@/lib/brand"
 import { HUBS, sortItemsByPrice } from "@/lib/data"
 import { usePersistentDialog } from "@/hooks/use-persistent-dialog"
 import { ReviewModal } from "@/components/review-modal"
+import { BackPill } from "@/components/back-pill"
 import { HubIcon } from "./shared"
 import { getTurnaround, serviceRouteFor, hubRouteFor, HUB_ORDER, type SelectedService } from "./lib"
 import { ServiceDetailModal } from "./service-detail-modal"
@@ -75,12 +76,7 @@ export function ServiceDetailPage({ service }: { service: SelectedService }) {
   return (
     <main id="main-content" data-hub={service.hubId} className="min-h-screen bg-background pb-24">
       <header className="abh-editorial-hero abh-service-detail-hero">
-        <Link href={`/services/${service.hubId}`} aria-label={`Back to ${hub.title}`} className="mb-8 inline-flex items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-foreground">
-          <span className="inline-flex size-10 items-center justify-center text-muted-foreground">
-            <HubIcon id={service.hubId} size={20} color="currentColor" />
-          </span>
-          <ArrowLeft size={15} aria-hidden="true" className="text-muted-foreground transition-colors hover:text-[var(--hub-accent)]" style={{ ["--hub-accent" as string]: accent }} />
-        </Link>
+        <BackPill href={`/services/${service.hubId}`} label={`Back to ${hub.title}`} ariaLabel={`Back to ${hub.title}`} className="mb-8" />
         <span className="abh-eyebrow mb-2">
           {hub.title}
         </span>
