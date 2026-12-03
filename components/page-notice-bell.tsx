@@ -119,7 +119,7 @@ const PAGE_NOTICES: Record<Exclude<NoticePage, "home">, HomeNotice[]> = {
 function NoticeCard({ notice, onDismiss }: { notice: HomeNotice; onDismiss: (id: string) => void }) {
   const color = VARIANT_TEXT[notice.variant]
   return (
-    <article className="rounded-[14px] border border-border/70 bg-card/55 px-4 py-3.5">
+    <article className="rounded-[14px] bg-card/55 px-4 py-3.5">
       <div className="flex items-start gap-3">
         <notice.Icon size={19} weight="bold" className="mt-0.5 shrink-0 text-muted-foreground" aria-hidden="true" />
         <div className="flex min-w-0 flex-col gap-1">
@@ -133,7 +133,7 @@ function NoticeCard({ notice, onDismiss }: { notice: HomeNotice; onDismiss: (id:
           {notice.closingDate && (
             <span
               tabIndex={0}
-              className="abh-closing-chip mt-1 inline-flex w-fit max-w-full rounded-[16px] px-2.5 py-1 text-xs font-semibold leading-snug break-words focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="abh-closing-chip mt-1 inline-flex w-fit max-w-full rounded-[16px] px-2.5 py-1 text-xs font-semibold leading-snug break-words"
             >
               Closes {notice.closingDate}
             </span>
@@ -144,7 +144,7 @@ function NoticeCard({ notice, onDismiss }: { notice: HomeNotice; onDismiss: (id:
               href={notice.sourceUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-1 w-fit text-sm text-muted-foreground underline decoration-dotted underline-offset-2 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="mt-1 w-fit text-sm text-muted-foreground underline decoration-dotted underline-offset-2 hover:text-foreground"
             >
               Source: {notice.sourceLabel}
             </a>
@@ -152,7 +152,7 @@ function NoticeCard({ notice, onDismiss }: { notice: HomeNotice; onDismiss: (id:
           <button
             type="button"
             onClick={() => onDismiss(notice.id)}
-            className="mt-2 w-fit text-sm font-medium text-foreground underline underline-offset-4 hover:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            className="mt-2 w-fit text-sm font-medium text-foreground underline underline-offset-4 hover:text-muted-foreground"
           >
             Dismiss this update
           </button>
@@ -272,7 +272,7 @@ export function PageNoticeBell({ page, className }: { page: NoticePage; classNam
           aria-expanded={open}
           aria-controls={open ? panelId : undefined}
           aria-label={`Open ${PAGE_LABEL[page]} notifications (${visibleNotices.length})`}
-          className="abh-notice-trigger flex size-11 items-center justify-center rounded-full text-foreground transition-[color,box-shadow] hover:text-muted-foreground hover:shadow-[var(--shadow-card-lift)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          className="abh-notice-trigger flex size-11 items-center justify-center rounded-full text-foreground transition-[color,box-shadow] hover:text-muted-foreground hover:shadow-[var(--shadow-card-lift)]"
         >
           <AnnouncementIconChip unread={unread} />
         </button>
@@ -288,7 +288,7 @@ export function PageNoticeBell({ page, className }: { page: NoticePage; classNam
               aria-labelledby={titleId}
               tabIndex={-1}
               {...panelMotion}
-              className="fixed right-3 top-[calc(var(--nav-h,74px)+4.1rem)] z-[9999] max-h-[calc(100dvh-var(--nav-h,74px)-5.5rem)] w-[min(26rem,calc(100vw-1.5rem))] overflow-y-auto overscroll-contain rounded-[14px] border border-border/80 bg-background p-4 shadow-xl outline-none md:right-5"
+              className="fixed right-3 top-[calc(var(--nav-h,74px)+4.1rem)] z-[9999] max-h-[calc(100dvh-var(--nav-h,74px)-5.5rem)] w-[min(26rem,calc(100vw-1.5rem))] overflow-y-auto overscroll-contain rounded-[14px] bg-background p-4 shadow-xl outline-none md:right-5"
             >
               <div className="mb-4 flex items-start justify-between gap-3">
                 <div className="min-w-0 flex-1">
@@ -300,7 +300,7 @@ export function PageNoticeBell({ page, className }: { page: NoticePage; classNam
                     type="button"
                     onClick={dismissAll}
                     aria-label="Dismiss all notifications"
-                    className="rounded-full px-3 py-1.5 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                    className="rounded-full px-3 py-1.5 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
                   >
                     Dismiss all
                   </button>
@@ -308,7 +308,7 @@ export function PageNoticeBell({ page, className }: { page: NoticePage; classNam
                     type="button"
                     onClick={closeAndRestoreFocus}
                     aria-label="Close notifications"
-                    className="inline-flex size-8 shrink-0 items-center justify-center rounded-[14px] text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                    className="inline-flex size-8 shrink-0 items-center justify-center rounded-[14px] text-muted-foreground transition-colors hover:text-foreground"
                   >
                     <span aria-hidden="true">×</span>
                   </button>
@@ -324,12 +324,12 @@ export function PageNoticeBell({ page, className }: { page: NoticePage; classNam
                   </section>
                 ))}
               </div>
-              <div className="mt-4 flex justify-end border-t border-border/70 pt-3">
+              <div className="mt-4 flex justify-end pt-3">
                 <button
                   type="button"
                   onClick={dismissAll}
                   aria-label="Dismiss all notifications"
-                  className="rounded-full px-3 py-1.5 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  className="rounded-full px-3 py-1.5 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
                 >
                   Dismiss all
                 </button>

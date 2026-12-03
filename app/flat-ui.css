@@ -1,0 +1,113 @@
+/* ==========================================================================
+   app/flat-ui.css — the single source of truth for borders, rings and focus
+   --------------------------------------------------------------------------
+   Imported LAST in app/layout.tsx.
+
+   Why this file is not wrapped in @layer:
+   Tailwind v4 puts its utilities in @layer utilities. Plain (unlayered) CSS
+   always wins over layered CSS for normal declarations, so this file can
+   switch off a border or a ring without a single selector-specificity trick.
+   That is exactly what the old zero-borders.css / pills.css / chrome-buttons.css
+   stack got wrong: each file tried to out-rank the previous one with
+   :root:root:root… chains and !important, so a pill border could still win.
+
+   The rules below are the whole policy:
+   1. rings are switched off at the CSS-variable level (works for every
+      ring-* utility, including focus-visible:ring-*);
+   2. decorative borders are removed everywhere;
+   3. 1px "shadow rings" baked into class names are removed;
+   4. keyboard focus is a soft tint, never an outline or a ring;
+   5. controls that used their hairline to be visible rest on a soft fill.
+
+   Functional borders that stay on purpose:
+   - text-field / textarea / select underlines and boxes
+   - checkboxes, radios and switches (the border IS the control)
+   - combobox triggers and listbox buttons
+   - tables and <hr>
+   - upload drop zones (.border-dashed)
+   - error alerts
+   - anything marked data-keep-border
+   ========================================================================== */
+
+/* 1. Rings -----------------------------------------------------------------
+   Tailwind draws ring-* with these variables. Zeroing them removes the ring
+   from every utility and variant without touching layout or other shadows. */
+*,
+*::before,
+*::after {
+  --tw-ring-shadow: 0 0 #0000;
+  --tw-ring-offset-shadow: 0 0 #0000;
+  --tw-inset-ring-shadow: 0 0 #0000;
+  --tw-ring-color: transparent;
+}
+
+/* 2. Decorative borders ----------------------------------------------------
+   The trailing :not(#abh-keep-out) matches nothing. It exists only to raise
+   this selector's specificity above class-level rules such as the old
+   .abh-line-left { border-left-width: 1px !important }. Without it, any
+   hand-written class rule with !important could still out-rank this reset. */
+*:not(
+  input,
+  textarea,
+  select,
+  option,
+  hr,
+  table,
+  thead,
+  tbody,
+  tfoot,
+  tr,
+  th,
+  td,
+  [role="checkbox"],
+  [role="switch"],
+  [role="radio"],
+  [role="combobox"],
+  [aria-haspopup="listbox"],
+  [data-keep-border],
+  .border-dashed,
+  .animate-spin,
+  [class*="animate-spin"],
+  .abh-error-alert
+):not(#abh-keep-out) {
+  border-width: 0 !important;
+}
+
+/* 3. Baked-in 1px shadow rings --------------------------------------------- */
+[class*="0_0_0_1px"],
+[class*="0_0_0_2px"],
+[class*="inset_0_0_0_"] {
+  box-shadow: none;
+}
+
+/* 4. Focus: a soft tint, not a ring --------------------------------------- */
+:is(a, button, [role="button"], summary, [tabindex]):focus-visible {
+  outline: none;
+  background-image: linear-gradient(
+    color-mix(in srgb, currentColor 9%, transparent),
+    color-mix(in srgb, currentColor 9%, transparent)
+  );
+}
+
+/* 5. Borderless controls that still need a resting shape ------------------- */
+.abh-notice-trigger,
+.abh-editorial-scroll-cue,
+.abh-scroll-cue,
+.gallery-case-menu-btn {
+  background-color: color-mix(in srgb, var(--foreground) 6%, var(--background));
+}
+
+.abh-notice-trigger:hover,
+.abh-editorial-scroll-cue:hover,
+.abh-scroll-cue:hover,
+.gallery-case-menu-btn:hover {
+  background-color: color-mix(in srgb, var(--foreground) 10%, var(--background));
+}
+
+/* Search fields are underline-only: the old focus ring is gone. */
+.abh-reference-search,
+.abh-reference-search:focus-within,
+.abh-expanding-search-shell,
+.abh-expanding-search-shell:focus-within {
+  box-shadow: none;
+}

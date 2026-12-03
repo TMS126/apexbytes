@@ -167,8 +167,8 @@ function OtherProjectsPanel({ siblings, currentId, accent, onSelect, compact = f
   const others = siblings.filter((p) => p.id !== currentId)
   if (others.length === 0) return null
   return (
-    <aside className={cn("border-l border-zinc-200/80 dark:border-zinc-800/80", compact ? "hidden md:flex md:w-1/3 md:h-full md:min-h-0 md:flex-col md:overflow-y-auto p-6" : "hidden md:block fixed inset-x-0 bottom-24 z-30") } aria-label="Other projects">
-      <h3 className="abh-eyebrow border-l-2 abh-line-left pl-3">Other projects</h3>
+    <aside className={cn("", compact ? "hidden md:flex md:w-1/3 md:h-full md:min-h-0 md:flex-col md:overflow-y-auto p-6" : "hidden md:block fixed inset-x-0 bottom-24 z-30") } aria-label="Other projects">
+      <h3 className="abh-eyebrow">Other projects</h3>
       <div className={cn("mt-4 space-y-2", compact && "max-h-[calc(100vh-13rem)] overflow-y-auto overscroll-contain pr-1")}>
         {others.map((p) => (
           <button key={p.id} onClick={() => onSelect(p)} title={`View ${p.title}`} aria-label={`View ${p.title}`} className="group flex w-full items-center gap-3 rounded-[14px] p-2 text-left transition-colors hover:bg-zinc-100 dark:hover:bg-zinc-900 focus-visible:outline-none focus-visible:ring-2" style={{ ["--tw-ring-color" as unknown as keyof import("react").CSSProperties]: accent }}>

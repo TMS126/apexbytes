@@ -37,13 +37,7 @@
    !important rules that sit in the "components" layer.
    ============================================================ */
 @layer base {
-  /* 1. No borders anywhere. Only exceptions: loading spinner and explicit UI rules. */
-  :root:root:root *:not(.animate-spin):not([data-hover-border]):not(input):not(textarea):not(select):not([role="combobox"]):not(button[class*="rounded-full"]):not(a[class*="rounded-full"]):not([role="button"][class*="rounded-full"]):not([data-pill]):not(.gallery-case-cta):not(.gallery-case-menu-btn):not(.gallery-case-arrow):not(.gallery-case-frame):not(:is(.abh-site-cta, .abh-btn-primary, .abh-btn-cta, .abh-line-cta, .abh-wa-btn, .abh-navbar-quote-cta, .abh-service-request-cta, .abh-map-action, .abh-pill-action, .cv-secondary-button, .abh-identity-btn, .abh-mission-cta)),
-  :root:root:root *:not(.animate-spin):not([data-hover-border])::before,
-  :root:root:root *:not(.animate-spin):not([data-hover-border])::after {
-    border: 0 none transparent !important;
-    border-color: transparent !important;
-  }
+  /* 1. Border policy lives in app/flat-ui.css (single source of truth). */
 
   :root:root:root :is(input, textarea, select, [role="combobox"]):not(.abh-search-input):not(.abh-reference-search input):not([cmdk-input]) {
     border: 0 !important;
@@ -78,23 +72,15 @@
     border-radius: 9999px !important;
   }
   :root:root:root button.abh-circle-button:not([data-hover-border]) {
-    border: 1px solid color-mix(in srgb, var(--foreground) 16%, transparent) !important;
     border-radius: 9999px !important;
   }
 
-  /* 2. Keep surfaces borderless without removing keyboard focus visibility. */
+  /* 2. Ring utilities are switched off centrally in app/flat-ui.css. */
   :root:root:root *:not(:focus-visible) {
     --tw-ring-shadow: 0 0 #0000 !important;
     --tw-ring-offset-shadow: 0 0 #0000 !important;
     --tw-inset-ring-shadow: 0 0 #0000 !important;
   }
-    :root:root:root :is(button, a, input, textarea, select, [role="button"], [role="combobox"], [role="searchbox"], [role="textbox"], [contenteditable="true"]):not([cmdk-input]):focus-visible {
-    outline: none !important;
-    box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--foreground) 22%, transparent) !important;
-    --tw-ring-shadow: 0 0 #0000 !important;
-    --tw-ring-offset-shadow: 0 0 #0000 !important;
-    --tw-inset-ring-shadow: 0 0 #0000 !important;
-    }
 
   /* 3. No stray outlines unless focused. */
   :root:root:root *:not(:focus):not(:focus-visible) {
@@ -102,15 +88,13 @@
   }
 
   :root:root:root .abh-map-zoom-control {
-    border: 1px solid var(--border) !important;
     background: var(--card) !important;
   }
   :root:root:root .abh-map-zoom-control button + button {
-    border-top: 1px solid var(--border) !important;
+    background: color-mix(in srgb, var(--foreground) 4%, transparent) !important;
   }
   :root:root:root .abh-map-zoom-control button:focus-visible {
-    outline: 2px solid var(--ring) !important;
-    outline-offset: -2px;
+    outline: none !important;
   }
 
   /* 4. Dark mode fields use a single flat surface with no inset box. */

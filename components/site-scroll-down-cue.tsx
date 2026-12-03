@@ -67,7 +67,7 @@ export function SiteScrollDownCue() {
         window.scrollTo({ top: document.documentElement.scrollHeight, behavior: "smooth" })
       }
       className={cn(
-        "abh-fixed-scroll-cue fixed right-4 z-[9991] flex size-11 items-center justify-center rounded-full bg-zinc-950 text-white shadow-md transition-[opacity,transform,background-color] duration-200 hover:bg-zinc-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 dark:bg-zinc-50 dark:text-zinc-950 dark:hover:bg-zinc-200 md:right-6",
+        "abh-fixed-scroll-cue fixed right-4 z-[9991] flex size-11 items-center justify-center rounded-full bg-zinc-950 text-white shadow-md transition-[opacity,transform,background-color] duration-200 hover:bg-zinc-800 dark:bg-zinc-50 dark:text-zinc-950 dark:hover:bg-zinc-200 md:right-6",
         bottomClass,
         visible
           ? "pointer-events-auto translate-y-0 opacity-100"

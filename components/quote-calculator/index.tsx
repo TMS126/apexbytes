@@ -341,7 +341,7 @@ export function QuoteCalculatorWidget({ embedded = false }: { embedded?: boolean
             onTouchStart={handleBodyTouchStart}
             onTouchEnd={handleBodyTouchEnd}
           >
-            <div data-calculator-cart-area className={embedded ? "order-2 sticky bottom-0 z-20 min-w-0 bg-card md:static md:col-start-3 md:row-start-1 md:min-w-0 md:overflow-hidden md:rounded-[18px] md:shadow-[var(--ui-shadow-popup)]" : ""}>
+            <div data-calculator-cart-area className={embedded ? "order-2 sticky bottom-0 z-20 min-w-0 bg-card md:static md:col-start-3 md:row-start-1 md:min-w-0 md:overflow-hidden md:rounded-[18px]" : ""}>
             <CartSummaryBar
               embedded={embedded}
               isDark={isDark}

@@ -2,20 +2,20 @@
 /* ==========================================================================
    Canonical ApexBytesHub pill system
    --------------------------------------------------------------------------
-   The reference pill is a light, fully-rounded capsule with a hairline border,
-   dark text and no elevation. It replaces the old 14px "button" radius and the
-   filled blue/orange button pills across the site.
+   The reference pill is a fully-rounded capsule with a soft neutral fill,
+   dark text and no hairline, ring or elevation. It replaces the old 14px
+   "button" radius and the filled blue/orange button pills across the site.
 
    Rules:
    - Interactive pills are always 9999px, never 14px.
    - Images, cards and other containers keep their 14px radius.
    - Hub / brand colour is a hover and focus accent, not the resting fill.
-   - Pills are flat: no drop shadow, no inset highlight.
+   - Pills are flat: no border, no ring, no drop shadow, no inset highlight.
    ========================================================================== */
 
 :root {
-  --pill-bg: #ffffff;
-  --pill-bg-hover: #f5f5f2;
+  --pill-bg: var(--chrome-rest, color-mix(in srgb, var(--foreground) 6%, transparent));
+  --pill-bg-hover: var(--chrome-hover, color-mix(in srgb, var(--foreground) 10%, transparent));
   --pill-border: #d8d8d3;
   --pill-border-hover: #1b1b1b;
   --pill-text: #1b1b1b;
@@ -27,8 +27,8 @@
 }
 
 .dark {
-  --pill-bg: #191c21;
-  --pill-bg-hover: #23272e;
+  --pill-bg: var(--chrome-rest, color-mix(in srgb, var(--foreground) 9%, transparent));
+  --pill-bg-hover: var(--chrome-hover, color-mix(in srgb, var(--foreground) 13%, transparent));
   --pill-border: #3b4048;
   --pill-border-hover: #f1f1ec;
   --pill-text: #f1f1ec;
@@ -114,7 +114,6 @@
 .abh-map-action,
 .abh-pill-action,
 .cv-secondary-button {
-  border: 1px solid var(--pill-border) !important;
   background: var(--pill-bg) !important;
   background-image: none !important;
   color: var(--pill-text) !important;
@@ -125,9 +124,15 @@
 
 /* Static labels keep their hub colour; only controls are neutralised. */
 .abh-pill {
-  border: 1px solid var(--pill-border) !important;
   background: var(--pill-bg) !important;
   color: var(--pill-text) !important;
+  box-shadow: none !important;
+}
+
+/* The two home hero CTAs keep their own hierarchy: the primary stays a text
+   CTA and the secondary keeps its quiet chrome fill (chrome-buttons.css). */
+.abh-home-hero a.abh-site-cta {
+  background: transparent !important;
   box-shadow: none !important;
 }
 
@@ -203,7 +208,6 @@
 .cv-secondary-button:focus-visible,
 .abh-pill:hover {
   background: var(--pill-bg-hover) !important;
-  border-color: var(--pill-border-hover) !important;
   color: var(--pill-hover-text, var(--pill-text)) !important;
   box-shadow: none !important;
 }
@@ -217,7 +221,6 @@
 .abh-btn-cta:focus-visible,
 .abh-line-cta:hover,
 .abh-line-cta:focus-visible {
-  border-color: var(--brand-blue) !important;
   color: var(--brand-blue) !important;
 }
 .dark .abh-site-cta:hover,
@@ -228,7 +231,6 @@
 .dark .abh-btn-cta:focus-visible,
 .dark .abh-line-cta:hover,
 .dark .abh-line-cta:focus-visible {
-  border-color: var(--brand-orange) !important;
   color: var(--brand-orange) !important;
 }
 
@@ -236,7 +238,6 @@
 .abh-navbar-quote-cta:focus-visible,
 .abh-mission-cta:hover,
 .abh-mission-cta:focus-visible {
-  border-color: var(--brand-orange) !important;
   color: var(--brand-orange-text) !important;
 }
 
@@ -244,42 +245,21 @@
 .abh-service-request-cta:focus-visible,
 .abh-map-action:hover,
 .abh-map-action:focus-visible {
-  border-color: var(--hub-accent, var(--brand-blue)) !important;
   color: var(--hub-accent, var(--brand-blue)) !important;
 }
 
 .abh-wa-btn:hover,
 .abh-wa-btn:focus-visible {
-  border-color: var(--brand-whatsapp) !important;
   color: var(--brand-whatsapp-accessible-dark) !important;
 }
 .dark .abh-wa-btn:hover,
 .dark .abh-wa-btn:focus-visible {
-  border-color: var(--brand-whatsapp) !important;
   color: var(--brand-whatsapp) !important;
 }
 
 /* Inside a hub, even the shared site CTA takes that hub's colour. */
 [data-hub] :is(.abh-site-cta, .abh-site-cta-primary, .abh-site-cta-secondary, .abh-btn-primary, .abh-btn-cta, .abh-line-cta):is(:hover, :focus-visible) {
-  border-color: var(--hub-accent) !important;
   color: var(--hub-accent) !important;
-}
-
-/* Keyboard focus stays obvious even though the pill is flat. */
-.abh-site-cta:focus-visible,
-.abh-site-cta-primary:focus-visible,
-.abh-site-cta-secondary:focus-visible,
-.abh-navbar-quote-cta:focus-visible,
-.abh-service-request-cta:focus-visible,
-.abh-btn-primary:focus-visible,
-.abh-btn-cta:focus-visible,
-.abh-line-cta:focus-visible,
-.abh-wa-btn:focus-visible,
-.abh-map-action:focus-visible,
-.abh-pill-action:focus-visible,
-[data-pill]:focus-visible {
-  outline: 2px solid var(--pill-border-hover) !important;
-  outline-offset: 2px !important;
 }
 
 /* --------------------------------------------------------------------------

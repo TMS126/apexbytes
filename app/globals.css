@@ -178,7 +178,6 @@ html[data-scroll-locked] body { overflow: hidden; }
 }
 .abh-reference-search:focus-within {
   border-color: var(--abh-search-ink);
-  box-shadow: 0 0 0 1px color-mix(in srgb, var(--abh-search-ink) 20%, transparent);
 }
 .abh-expanding-search-shell {
   border: 1px solid var(--border);
@@ -187,7 +186,6 @@ html[data-scroll-locked] body { overflow: hidden; }
 }
 .abh-expanding-search-shell:focus-within {
   border-color: var(--line-rule);
-  box-shadow: 0 0 0 1px color-mix(in srgb, var(--line-rule) 25%, transparent);
 }
 .abh-expanding-search-shell .abh-search-input,
 .abh-expanding-search-shell .abh-search-input:focus,
@@ -256,7 +254,6 @@ textarea::placeholder { color: var(--muted-foreground); opacity: 1; }
 .abh-faq-item + .abh-faq-item { border-top: 1px solid var(--border); }
 .abh-faq-trigger { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.25rem 0; text-align: left; color: var(--foreground); transition: color 160ms ease; }
 .abh-faq-trigger:hover, .abh-faq-trigger:focus-visible { color: var(--line-rule); }
-.abh-faq-trigger:focus-visible { outline: 2px solid var(--ring); outline-offset: 3px; }
 .abh-faq-question { display: flex; min-width: 0; align-items: flex-start; gap: .75rem; font-size: 1.15rem; font-weight: 600; line-height: 1.35; }
 .abh-faq-number { flex: 0 0 auto; color: var(--muted-foreground); font-size: .72rem; font-weight: 500; letter-spacing: .18em; }
 .abh-faq-answer { margin: 0 .25rem 1rem; border-radius: 14px; background: color-mix(in srgb, var(--muted) 50%, transparent); padding: .75rem 1rem; color: color-mix(in srgb, var(--foreground) 82%, transparent); font-size: 1rem; line-height: 1.65; white-space: pre-wrap; }
@@ -295,7 +292,7 @@ img, video, svg, canvas { max-width: 100%; display: block; }
 input, button, textarea, select { font: inherit; max-width: 100%; }
   button, [role="button"] { border: 0 !important; }
   .abh-pill-action { border-radius: 9999px !important; }
-  .abh-circle-button { border: 1px solid var(--border) !important; border-radius: 9999px !important; }
+  .abh-circle-button { border-radius: 9999px !important; }
 
 /* One box radius across the site. Intentional pills/circles use rounded-full
    and are deliberately excluded from this normalization rule. */
@@ -881,11 +878,10 @@ code, pre, kbd, samp, .abh-mono {
 
 :focus { outline: none; }
 :focus-visible {
-  outline: 2px solid var(--brand-blue);
-  outline-offset: 3px;
+  /* Keyboard focus is a soft tint, painted by app/flat-ui.css. */
+  outline: none;
   border-radius: var(--radius);
 }
-.dark :focus-visible { outline-color: var(--brand-orange); }
 
 /* Acrylic is deliberately limited to the desktop submenu. */
 :root {
@@ -1148,9 +1144,9 @@ button, a, [role="button"] {
   .dark .abh-site-cta-primary { background: var(--brand-orange); color: #171717; }
   .dark .abh-site-cta-primary:hover,
   .dark .abh-site-cta-primary:focus-visible { background: var(--brand-orange); color: #fff; }
-.abh-site-cta-secondary { background: transparent; color: var(--foreground); border: 1px solid var(--border) !important; box-shadow: none; }
+.abh-site-cta-secondary { background: transparent; color: var(--foreground); box-shadow: none; }
 .abh-site-cta-secondary:hover,
-.abh-site-cta-secondary:focus-visible { background: var(--secondary); color: var(--foreground); border-color: color-mix(in srgb, var(--foreground) 24%, var(--border)) !important; }
+.abh-site-cta-secondary:focus-visible { background: var(--secondary); color: var(--foreground); }
   @media (prefers-reduced-motion: reduce) { .abh-site-cta { transition: none; } }
 
   .abh-editorial-hero.abh-service-detail-hero {
@@ -1395,11 +1391,6 @@ body:has([role="dialog"]:not([aria-hidden="true"])) .abh-page-notice-bell {
     box-shadow: none;
   }
 
-  .abh-line-left {
-    border-left-width: 1px !important;
-    border-left-color: var(--line-rule-soft) !important;
-  }
-
   .abh-divider-vertical {
     width: 1px;
     align-self: stretch;
@@ -1424,7 +1415,6 @@ body:has([role="dialog"]:not([aria-hidden="true"])) .abh-page-notice-bell {
   @apply font-sans flex items-center justify-center gap-2 font-medium text-base transition-all duration-200 active:scale-95;
   background: var(--secondary);
   color: var(--foreground);
-  border: 1px solid var(--border) !important;
   border-radius: 9999px !important;
   box-shadow: none;
   position: relative;
@@ -1433,7 +1423,6 @@ body:has([role="dialog"]:not([aria-hidden="true"])) .abh-page-notice-bell {
   .abh-wa-btn:hover, .abh-wa-btn:focus-visible, .abh-wa-btn:active {
   background: var(--foreground);
   color: var(--background);
-  border-color: var(--foreground) !important;
   }
 
   .abh-btn-primary,
@@ -1706,7 +1695,6 @@ button:not(.abh-site-cta):not([class*="rounded-full"]):not([data-pill]):not(.gal
 
 .abh-hub-pill:hover, .abh-hub-pill:focus-visible {
   color: var(--pill-hover-color) !important;
-  border-color: var(--pill-hover-color) !important;
 }
 
 /* ApexBytesHub tactile interface layer: soft acrylic, paper grain, and quiet depth. */
@@ -1789,13 +1777,13 @@ button:active:not(:disabled),
 .abh-line-cta:active,
 .abh-wa-btn:active { transform: translateY(0) scale(0.97); }
 
-/* Pills are soft labels with a subtle inset highlight, never hard outlines. */
+/* Pills are soft labels with a quiet drop shadow, never an outline. */
 .abh-pill,
 .abh-hub-pill,
 .abh-badge,
 .abh-badge-circle,
 [class*="rounded-full"] {
-  box-shadow: inset 0 1px 0 var(--ui-highlight), 0 8px 18px -16px color-mix(in srgb, var(--foreground) 50%, transparent);
+  box-shadow: 0 8px 18px -16px color-mix(in srgb, var(--foreground) 50%, transparent);
 }
 
 /* Fields share the same tactile language while keeping focus visible. */
@@ -1865,7 +1853,6 @@ input:focus, textarea:focus, select:focus,
   color: var(--foreground);
   transition: filter 150ms ease, color 150ms ease;
 }
-.abh-footer-icon-link:focus-visible { outline: 2px solid var(--ring); outline-offset: 4px; }
 .abh-footer-icon-link:hover,
 .abh-footer-icon-link:focus-visible {
   filter: drop-shadow(0 5px 8px color-mix(in srgb, currentColor 30%, transparent));
@@ -1910,10 +1897,6 @@ input:focus, textarea:focus, select:focus,
 .abh-navbar-quote-cta:focus-visible {
   transform: translateY(-2px);
   color: var(--on-brand-blue) !important;
-}
-.abh-navbar-quote-cta:focus-visible {
-  outline: 3px solid var(--foreground);
-  outline-offset: 3px;
 }
   .abh-mobile-nav {
   background: color-mix(in srgb, var(--background) 76%, transparent) !important;
@@ -1960,7 +1943,7 @@ button:not(:disabled):not([data-no-lift]):not(.abh-underline-button):not(.abh-cl
 }
 button:not(:disabled):not([data-no-lift]):not(.abh-underline-button):focus-visible,
 [role="button"]:not([aria-disabled="true"]):not([data-no-lift]):not(.abh-underline-button):focus-visible {
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ring) 28%, transparent) !important;
+  box-shadow: none !important;
 }
 
 @media (max-width: 1279px) {
@@ -2006,7 +1989,7 @@ button:not(:disabled):not([data-no-lift]):not(.abh-underline-button):focus-visib
   color: #172033;
   box-shadow: 0 1px 2px rgb(15 23 42 / .04) !important;
 }
-.cv-editor-field select:focus-visible { border-color: #7aa9eb !important; box-shadow: 0 0 0 3px rgb(37 99 235 / .12) !important; }
+.cv-editor-field select:focus-visible { border-color: #7aa9eb !important; box-shadow: none !important; }
 .cv-combobox-trigger {
   display: flex;
   width: 100%;
@@ -2024,7 +2007,7 @@ button:not(:disabled):not([data-no-lift]):not(.abh-underline-button):focus-visib
   text-align: left;
   box-shadow: 0 1px 2px rgb(15 23 42 / .04) !important;
 }
-.cv-combobox-trigger:focus-visible { border-color: #7aa9eb !important; box-shadow: 0 0 0 3px rgb(37 99 235 / .12) !important; }
+.cv-combobox-trigger:focus-visible { border-color: #7aa9eb !important; box-shadow: none !important; }
 .cv-combobox-trigger--error { border-color: var(--destructive) !important; }
 .cv-combobox-trigger.is-placeholder .cv-combobox-value { color: #8993a3; }
 .cv-combobox-value { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -2071,13 +2054,13 @@ button:not(:disabled):not([data-no-lift]):not(.abh-underline-button):focus-visib
   box-shadow: none !important;
 }
 .dark .cv-combobox-trigger.is-placeholder .cv-combobox-value { color: var(--muted-foreground); }
-.dark .cv-combobox-trigger:focus-visible { border-color: var(--brand-orange) !important; box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand-orange) 22%, transparent) !important; }
+.dark .cv-combobox-trigger:focus-visible { border-color: var(--brand-orange) !important; box-shadow: none !important; }
 .dark .cv-editor-field input:focus,
 .dark .cv-editor-field textarea:focus,
 .dark .cv-editor-field select:focus,
 .dark .cv-editor-field input:focus-visible,
 .dark .cv-editor-field textarea:focus-visible,
-.dark .cv-editor-field select:focus-visible { border-color: var(--brand-orange) !important; box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand-orange) 22%, transparent) !important; }
+.dark .cv-editor-field select:focus-visible { border-color: var(--brand-orange) !important; box-shadow: none !important; }
 .cv-paper .text-slate-900 { color: #172033 !important; }
 .cv-paper .text-slate-600 { color: #536070 !important; }
 .cv-paper .text-slate-500 { color: #687384 !important; }
@@ -2273,21 +2256,6 @@ textarea:focus, textarea:focus-visible, select:focus, select:focus-visible {
   .abh-contact-tip { transition: none; }
 }
 
-
-/* Hub-scoped card hover: the border takes the active hub's colour. */
-[data-hub] .abh-service-card:hover,
-[data-hub] .abh-service-card:focus-visible,
-[data-hub] .abh-hub-link:hover,
-[data-hub] .abh-hub-link:focus-visible {
-  border-color: var(--hub-accent) !important;
-}
-
-
-/* Hub cards: the card border takes its own hub colour on hover/focus. */
-.abh-hub-card:hover,
-.abh-hub-card:focus-visible {
-  border-color: var(--hub-fill, var(--hub-accent)) !important;
-}
 
 button:not(:disabled):not([data-no-lift]):not(.abh-underline-button):not(.abh-close-chip):not(.gallery-case-frame):not([aria-label^="Close"]).abh-hub-card:hover {
   transform: translateY(-2px) !important;

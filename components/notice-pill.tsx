@@ -80,7 +80,7 @@ export function NoticePill({
         "relative inline-flex items-center gap-2",
         announcement ? "rounded-[14px] p-0" : "rounded-[14px] border border-border bg-[var(--notice-surface)] py-1.5 pl-2.5 pr-1.5 shadow-sm",
       )}>
-        {dotVisible && <span className="absolute -right-0.5 -top-0.5 size-2.5 rounded-full bg-[var(--brand-orange)] ring-2 ring-background" aria-hidden="true" />}
+        {dotVisible && <span className="absolute -right-0.5 -top-0.5 size-2.5 rounded-full bg-[var(--brand-orange)]" aria-hidden="true" />}
         <button
           type="button"
           onClick={() => { setUnread(false); setDotVisible(false); try { sessionStorage.setItem(noticeKey, "1") } catch {}; setOpen(true) }}
@@ -88,7 +88,7 @@ export function NoticePill({
           aria-haspopup="dialog"
           aria-label={`Open: ${collapsedLabel}`}
           className={cn(
-            "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-1 focus-visible:ring-zinc-400",
+            "focus-visible:outline-none focus-visible:outline-none",
             announcement
               ? "relative flex size-11 items-center justify-center rounded-[14px] text-foreground transition-colors"
               : "flex items-center gap-2 rounded-[14px]",
@@ -116,7 +116,7 @@ export function NoticePill({
             onClick={onDismiss}
             aria-label={`Dismiss: ${collapsedLabel}`}
             title={`Dismiss: ${collapsedLabel}`}
-            className="w-8 h-8 rounded-full flex items-center justify-center text-muted-foreground hover:text-zinc-600 dark:hover:text-zinc-300 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-1 focus-visible:ring-zinc-400"
+            className="w-8 h-8 rounded-full flex items-center justify-center text-muted-foreground hover:text-zinc-600 dark:hover:text-zinc-300 transition-colors focus-visible:outline-none focus-visible:outline-none"
           >
             <X size={13} weight="bold" aria-hidden="true" />
           </button>
