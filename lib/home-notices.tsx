@@ -8,6 +8,16 @@ import type { HomeNotice } from "@/components/page-notice-bell"
 // both pages stay in step; re-verify every date against the linked source.
 export const OFFICIAL_NOTICES: HomeNotice[] = [
   {
+    id: "home-affairs-smart-id-naturalised-permanent-residents-2026-12-04",
+    variant: "warning",
+    Icon: Buildings,
+    header: "Smart ID Cards open to naturalised citizens and permanent residents",
+    body: "From 4 December 2026, all naturalised South African citizens and permanent residents can apply for a Smart ID Card, including first-time applications and reissues. They must first complete the mandatory online eligibility check at myhomeaffairsonline.dha.gov.za by taking a selfie and scanning their passport, and upload a Permanent Residence Certificate if asked. Other applicants can still apply at Home Affairs offices or participating bank branches. Home Affairs plans to stop producing Green ID Books by 31 March 2027.",
+    date: "From 4 Dec 2026",
+    sourceLabel: "Official gov.za media statement, Department of Home Affairs, 4 December 2026",
+    sourceUrl: "https://www.gov.za/news/media-statements/home-affairs-launches-next-phase-smart-id-card-rollout-naturalised-citizens",
+  },
+  {
     id: "sars-influencer-webinar-2026-12-10",
     variant: "info",
     Icon: Megaphone,
