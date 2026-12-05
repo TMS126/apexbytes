@@ -12,7 +12,7 @@ export const OFFICIAL_NOTICES: HomeNotice[] = [
     variant: "info",
     Icon: Info,
     header: "Public Service Vacancy Circular 44 published",
-    body: "Circular 44 of 2026 was issued on 4 December. Most advertised posts close on 21 December 2026 at 16:00, and some close later in January 2027. It extends the National School of Government posts from Circular 42 to 11 December, the ORBIT TVET College posts to 28 December, and the IPID Director: Strategic Management post from Circular 43 to 21 December.",
+    body: "Circular 44 of 2026 was issued on 4 December. The main closing date is 21 December 2026 at 16:00, and some posts close later, up to 25 January 2027. It extends the National School of Government posts from Circular 42 to 11 December, the ORBIT TVET College posts to 28 December, and the IPID Director: Strategic Management post from Circular 43 to 21 December.",
     closingDate: "21 Dec 2026",
     sourceLabel: "Official DPSA Public Service Vacancy Circular 44 of 2026, 4 December 2026",
     sourceUrl: "https://www.dpsa.gov.za/dpsa2g/documents/vacancies/2026/PSV%20CIRCULAR%2044%20of%202026.pdf",
