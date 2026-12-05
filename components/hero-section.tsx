@@ -79,8 +79,8 @@ export function HeroSection() {
             </span>
           )}
           <p className="mb-4 font-heading text-sm font-medium text-muted-foreground md:text-base">{HERO_SUBHEAD}</p>
-          <h1 className="abh-home-title text-foreground">
-            <span className="block">Design. Print. Upgrade.</span>
+          <h1 className="abh-home-title text-foreground" tabIndex={0}>
+            <span className="abh-home-title__text block">Design. Print. Upgrade.</span>
           </h1>
           <p className="mt-5 max-w-xl font-heading text-base leading-relaxed text-muted-foreground md:text-lg">Design, print &amp; tech, without the hassle.</p>
           <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
