@@ -88,7 +88,7 @@ export function TestimonialsSection({
   }
 
   return (
-    <section className="px-4 py-16 md:px-8">
+    <section className="abh-home-testimonials px-4 py-16 md:px-8">
       <div className="mx-auto max-w-[1300px]">
         <ScrollBounce>
           <div className="mb-12 text-center">
