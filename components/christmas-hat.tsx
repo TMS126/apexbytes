@@ -12,7 +12,7 @@ export function ChristmasHat({ className }: ChristmasHatProps) {
   return (
     <span
       aria-hidden="true"
-      className={`abh-christmas-hat pointer-events-none absolute -right-[16%] -top-[27%] z-20 w-[68%] rotate-[12deg] drop-shadow-[0_1px_1px_rgba(0,0,0,0.35)] ${className ?? ""}`}
+      className={`abh-christmas-hat pointer-events-none absolute right-[12%] -top-[26%] z-20 w-[68%] rotate-[12deg] drop-shadow-[0_1px_1px_rgba(0,0,0,0.35)] ${className ?? ""}`}
     >
       <svg viewBox="0 0 96 80" fill="none" xmlns="http://www.w3.org/2000/svg" className="h-auto w-full">
         {/* Red cone, rising from the brim */}
