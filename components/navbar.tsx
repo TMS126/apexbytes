@@ -17,6 +17,7 @@ import { useNavVisibility, useMobileMenu, useNavContrast } from "@/hooks/use-nav
 import { MobileMenu } from "@/components/navbar/mobile-menu"
 import { NavQuoteCta } from "@/components/navbar/quote-cta"
 import { DesktopMenu } from "@/components/navbar/desktop-menu"
+import { ChristmasHat } from "@/components/christmas-hat"
 
 // Shared by both the logo icon's neutral color and the nav-controls'
 // neutral color — previously duplicated as two near-identical ternary
@@ -155,14 +156,17 @@ export function Navbar() {
               style={{ transition: "opacity 300ms, transform 300ms" }}
               onClick={() => navigate("/")}
             >
-              <Image
-                src="/logo.png"
-                alt="ApexBytesHub home"
-                width={36}
-                height={36}
-                className="relative w-8 h-8 md:w-9 md:h-9 shrink-0 object-contain transition-[filter] duration-300"
-                style={{ filter: useLightLogoIcon ? "brightness(0) invert(1)" : "brightness(0)" }}
-              />
+              <span className="relative inline-flex shrink-0">
+                <Image
+                  src="/logo.png"
+                  alt="ApexBytesHub home"
+                  width={36}
+                  height={36}
+                  className="relative block w-8 h-8 md:w-9 md:h-9 object-contain transition-[filter] duration-300"
+                  style={{ filter: useLightLogoIcon ? "brightness(0) invert(1)" : "brightness(0)" }}
+                />
+                <ChristmasHat />
+              </span>
               <div
                 className="flex max-w-[200px] items-center overflow-hidden font-sans text-[1rem] font-medium min-[360px]:text-[1.12rem] leading-none tracking-tight"
               >

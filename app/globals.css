@@ -1524,6 +1524,12 @@ body:has([role="dialog"]:not([aria-hidden="true"])) .abh-page-notice-bell {
 
   .abh-logo-primary { color: var(--logo-primary); }
   .abh-logo-secondary { color: var(--logo-secondary); }
+
+  /* Seasonal logo decoration: the markup is always present, but only the
+     root layout's date-gated flag makes it visible. */
+  .abh-christmas-hat { display: none; }
+  html[data-christmas="true"] .abh-christmas-hat { display: block; }
+
   .abh-hub-label { color: var(--hub-label-foreground); }
   .abh-link { color: var(--link-foreground); }
   .abh-link:hover { color: var(--foreground); }

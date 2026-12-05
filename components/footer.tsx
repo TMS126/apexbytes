@@ -10,6 +10,7 @@ import { useEffect, useState } from "react"
 import { BIZ, WA, FOOTER_NAV } from "@/lib/brand"
 import { ScrollBounce } from "@/components/scroll-bounce"
 import { FaqAccordion } from "@/components/footer/faq-accordion"
+import { ChristmasHat } from "@/components/christmas-hat"
 
 const QR_ASSETS = [
   { src: "/qr1.png", platform: "contact card", reason: "save our contact details", detail: "Add ApexBytesHub to your phone" },
@@ -62,14 +63,17 @@ function FooterContent() {
               {/* ── Brand ── */}
               <div className="flex flex-col gap-6 md:col-start-1 md:row-start-1">
                 <div className="flex items-center gap-2 select-none">
-                  <div className="relative w-6 h-6 overflow-hidden rounded-[10px] shrink-0" aria-hidden="true">
-                    <Image
-                      src="/logo.png"
-                      alt=""
-                      fill
-                      className={`object-contain transition-[filter] duration-300 ${mounted && resolvedTheme === "dark" ? "brightness-0 invert" : ""}`}
-                    />
-                  </div>
+                  <span className="relative inline-flex shrink-0">
+                    <span className="relative block h-6 w-6 overflow-hidden rounded-[10px]" aria-hidden="true">
+                      <Image
+                        src="/logo.png"
+                        alt=""
+                        fill
+                        className={`object-contain transition-[filter] duration-300 ${mounted && resolvedTheme === "dark" ? "brightness-0 invert" : ""}`}
+                      />
+                    </span>
+                    <ChristmasHat className="-right-[22%] -top-[16%] w-[76%]" />
+                  </span>
                   <h2 className="font-sans font-medium text-lg tracking-tight text-zinc-900 dark:text-white">
                     ApexBytesHub
                   </h2>
