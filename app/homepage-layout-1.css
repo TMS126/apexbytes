@@ -1,0 +1,72 @@
+/* Homepage-only Eloqwnt-inspired treatment. This layer changes presentation only;
+   all section components, links, controls and their behavior remain untouched. */
+.abh-homepage-layout {
+  --home-paper: #f5f5f2;
+  --home-ink: #25283e;
+  --home-rule: color-mix(in srgb, var(--foreground) 16%, transparent);
+  background: var(--home-paper);
+  color: var(--home-ink);
+}
+.dark .abh-homepage-layout {
+  --home-paper: var(--background);
+  --home-ink: var(--foreground);
+  --home-rule: color-mix(in srgb, var(--foreground) 24%, transparent);
+  background: var(--background);
+  color: var(--foreground);
+}
+
+/* The fixed navigation stays legible over the dark hero, then returns to the
+   normal theme-aware surface when the existing scroll state changes. */
+.abh-homepage-layout .abh-site-header[data-nav-scrolled="false"] {
+  --foreground: #fff;
+  --muted-foreground: #e3e9eb;
+  --background: transparent;
+  --border: rgb(255 255 255 / 24%);
+  --line-rule: #fff;
+  color: #fff;
+}
+.abh-homepage-layout .abh-site-header[data-nav-scrolled="true"] {
+  background: color-mix(in srgb, var(--background) 96%, transparent);
+  border-bottom-color: var(--home-rule);
+}
+
+/* Dark-blue opening, with the original copy, CTAs, weather status, marquee
+   and scroll cue retained in their original component tree. */
+.abh-homepage-layout .abh-home-hero {
+  --background: #091a22;
+  --foreground: #fff;
+  --muted-foreground: #d4dfe3;
+  --ring: #fff;
+  min-height: max(690px, 100svh);
+  height: min(940px, 100svh);
+  align-items: stretch;
+  justify-content: flex-end;
+  padding: calc(var(--nav-h) + 24px) max(32px, calc((100vw - 1100px) / 2)) clamp(126px, 16vh, 170px);
+  color: #fff;
+  background:
+    radial-gradient(ellipse at 65% 34%, rgb(50 114 141 / 54%), transparent 48%),
+    radial-gradient(ellipse at 15% 85%, rgb(16 71 93 / 53%), transparent 45%),
+    linear-gradient(125deg, #06131b, #0b202b 62%, #091820);
+}
+.abh-homepage-layout .abh-home-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: .1;
+  background-image: repeating-linear-gradient(0deg, transparent 0 3px, rgb(255 255 255 / 2%) 3px 4px), repeating-linear-gradient(90deg, transparent 0 4px, rgb(255 255 255 / 1.2%) 4px 5px);
+}
+.abh-homepage-layout .abh-home-hero > div.relative.z-10 {
+  width: min(100%, 1100px);
+  max-width: 1100px;
+  margin: 0 auto;
+  align-items: stretch;
+  justify-content: flex-end;
+}
+.abh-homepage-layout .abh-home-hero > div.relative.z-10 > div {
+  width: 100%;
+  max-width: 850px;
+  align-items: flex-start;
+  text-align: left;
+}
