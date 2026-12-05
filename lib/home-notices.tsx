@@ -8,6 +8,16 @@ import type { HomeNotice } from "@/components/page-notice-bell"
 // both pages stay in step; re-verify every date against the linked source.
 export const OFFICIAL_NOTICES: HomeNotice[] = [
   {
+    id: "dpsa-circular-44-2026-12-04",
+    variant: "info",
+    Icon: Info,
+    header: "Public Service Vacancy Circular 44 published",
+    body: "Circular 44 of 2026 was issued on 4 December. Most advertised posts close on 21 December 2026 at 16:00, and some close later in January 2027. It extends the National School of Government posts from Circular 42 to 11 December, the ORBIT TVET College posts to 28 December, and the IPID Director: Strategic Management post from Circular 43 to 21 December.",
+    closingDate: "21 Dec 2026",
+    sourceLabel: "Official DPSA Public Service Vacancy Circular 44 of 2026, 4 December 2026",
+    sourceUrl: "https://www.dpsa.gov.za/dpsa2g/documents/vacancies/2026/PSV%20CIRCULAR%2044%20of%202026.pdf",
+  },
+  {
     id: "home-affairs-smart-id-naturalised-permanent-residents-2026-12-04",
     variant: "warning",
     Icon: Buildings,
@@ -36,16 +46,6 @@ export const OFFICIAL_NOTICES: HomeNotice[] = [
     date: "Announced 2 December 2026",
     sourceLabel: "Official gov.za media statement, Department of Home Affairs, 2 December 2026",
     sourceUrl: "https://www.gov.za/news/media-statements/home-affairs-releases-map-illustrating-423-increase-smart-id-card-service-02",
-  },
-  {
-    id: "nsfas-tvet-accommodation-mop-up-2026-12-04",
-    variant: "warning",
-    Icon: Buildings,
-    header: "NSFAS TVET accommodation mop-up payments due 4 December",
-    body: "NSFAS says outstanding 2026 mop-up accommodation payments must reach all qualifying TVET accommodation providers by Friday, 4 December 2026. The NSFAS Board has asked providers not to evict students during the examination period, including students whose examinations extend beyond November.",
-    closingDate: "4 Dec 2026",
-    sourceLabel: "Official NSFAS Board media statement, 27 November 2026",
-    sourceUrl: "https://www.nsfas.org.za/content/media-releases/NSFAS_Board_Media_Statement_TVET_Payments_27_November_2026.pdf",
   },
   {
     id: "dpsa-circular-43-2026-11-27",
@@ -135,16 +135,6 @@ export const OFFICIAL_NOTICES: HomeNotice[] = [
     date: "Issued 12 November 2026",
     sourceLabel: "Official SASSA media statement, 12 November 2026",
     sourceUrl: "https://www.sassa.gov.za/documents/uploads/Media_Statement_SASSA_commends_beneficiaries_who_voluntarily_disclose_changes_in_their_financial_circumstances.pdf",
-  },
-  {
-    id: "dpsa-vacancy-circular-schedule",
-    variant: "info",
-    Icon: Info,
-    header: "Public service vacancy circulars",
-    body: "The final Public Service Vacancy Circular for 2026 is published on 4 December. The first 2027 circular follows on 15 January, so check both for new posts and their closing dates.",
-    date: "4 Dec 2026 and 15 Jan 2027",
-    sourceLabel: "Official DPSA Employment Management Circular 55 of 2026",
-    sourceUrl: "https://www.dpsa.gov.za/dpsa2g/documents/vacancies/Circular%20%2055%20of%202026.pdf",
   },
 ]
 
