@@ -18,7 +18,7 @@ export function ChristmasHat({ className }: ChristmasHatProps) {
       aria-hidden="true"
       width={208}
       height={160}
-      className={`abh-christmas-hat pointer-events-none absolute right-[-0.5%] top-[-2%] z-20 w-[51.4%] h-auto drop-shadow-[0_1px_1px_rgba(0,0,0,0.25)] ${className ?? ""}`}
+      className={`abh-christmas-hat pointer-events-none absolute right-[-4.2%] top-[0.6%] z-20 w-[51.4%] h-auto drop-shadow-[0_1px_1px_rgba(0,0,0,0.25)] ${className ?? ""}`}
     />
   )
 }
