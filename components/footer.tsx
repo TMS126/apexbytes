@@ -6,24 +6,12 @@ import { useTheme } from "next-themes"
 import Image from "next/image"
 import Link from "next/link"
 import { WhatsappLogo, EnvelopeSimple, FacebookLogo, Phone, Star } from "@phosphor-icons/react"
-import { useEffect, useState } from "react"
+import { FooterQr } from "@/components/footer/footer-qr"
+import "@/app/preview-refinements.css"
 import { BIZ, WA, FOOTER_NAV } from "@/lib/brand"
 import { ScrollBounce } from "@/components/scroll-bounce"
 import { FaqAccordion } from "@/components/footer/faq-accordion"
 import { ChristmasHat } from "@/components/christmas-hat"
-
-const QR_ASSETS = [
-  { src: "/qr1.png", platform: "contact card", reason: "save our contact details", detail: "Add ApexBytesHub to your phone" },
-  { src: "/qr2.png", platform: "Google review", reason: "leave us a review", detail: "Tell others how we helped" },
-  { src: "/qr3.png", platform: "location", reason: "find ApexBytesHub", detail: "Open our location in Maps" },
-  { src: "/qr4.png", platform: "website", reason: "visit our website", detail: "Explore ApexBytesHub online" },
-  { src: "/qr5.png", platform: "Instagram", reason: "follow us on Instagram", detail: "See our latest work and updates" },
-  { src: "/qr6.png", platform: "Facebook", reason: "visit us on Facebook", detail: "See our page and updates" },
-  { src: "/qr7.png", platform: "email", reason: "email ApexBytesHub", detail: "Start an email with us" },
-  { src: "/qr8.png", platform: "WhatsApp", reason: "chat on WhatsApp", detail: "Open a conversation with ApexBytesHub" },
-  { src: "/qr9.png", platform: "phone", reason: "call ApexBytesHub", detail: "Open your phone dialler" },
-] as const
-type QrAsset = (typeof QR_ASSETS)[number]
 
 function FooterContent() {
   const pathname = usePathname()
@@ -32,18 +20,6 @@ function FooterContent() {
   const { resolvedTheme } = useTheme()
   const mounted = useMounted()
   const showFaq = pathname !== "/contact"
-  const [qrAsset, setQrAsset] = useState<QrAsset>(QR_ASSETS[0])
-
-  useEffect(() => {
-    const frame = window.requestAnimationFrame(() => setQrAsset((current) => {
-      const candidates = QR_ASSETS.filter((asset) => asset.src !== current.src)
-      return candidates[Math.floor(Math.random() * candidates.length)] ?? QR_ASSETS[0]
-    }))
-    return () => {
-      window.cancelAnimationFrame(frame)
-    }
-  }, [pathname])
-
   return (
     <div className="border-t border-border/50 bg-background pt-16 pb-12">
       {showFaq && (
@@ -122,15 +98,7 @@ function FooterContent() {
                 <a href={`mailto:${BIZ.email}`} aria-label={`Email ${BIZ.name}`} title="Email" className="abh-footer-icon-link flex justify-center"><EnvelopeSimple weight="regular" size={25} /></a>
                 <a href={BIZ.facebookUrl} target="_blank" rel="noopener noreferrer" aria-label="Visit ApexbytesHub on Facebook" title="Facebook" className="abh-footer-icon-link flex justify-center"><FacebookLogo weight="regular" size={25} /></a>
                 <a href={`tel:${BIZ.callPhoneE164}`} aria-label={`Call ${BIZ.name}`} title="Phone" className="abh-footer-icon-link flex justify-center"><Phone weight="regular" size={25} /></a>
-                <div className="col-span-4 flex size-[220px] justify-center rounded-[14px] bg-white p-1">
-                  <span className="abh-qr-tooltip-trigger relative inline-flex size-[210px]" aria-describedby="footer-qr-tooltip">
-                    <Image src={qrAsset.src} alt={`QR code to ${qrAsset.platform} for ${BIZ.name}`} title={`QR code to ${qrAsset.platform}`} width={210} height={210} className="size-[210px] object-contain" priority={false} />
-                    <span id="footer-qr-tooltip" role="tooltip" className="abh-contact-tip abh-tooltip-surface pointer-events-none absolute left-1/2 top-[calc(100%+0.45rem)] z-20 w-max -translate-x-1/2 px-2.5 py-1.5 text-center text-[0.68rem] leading-snug">
-                      <span className="block font-medium text-foreground">Scan to {qrAsset.reason}</span>
-                      <span className="block whitespace-nowrap text-muted-foreground">{qrAsset.detail}</span>
-                    </span>
-                  </span>
-                </div>
+                <FooterQr />
               </div>
 
               {/* ── Legal row: bottom edge = QR bottom edge ── */}
