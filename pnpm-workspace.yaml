@@ -12,6 +12,8 @@ allowBuilds:
 # Keep transitive packages on patched security releases until their
 # upstream parents publish compatible ranges.
 overrides:
+  cross-spawn: 7.1.1
+  'minimatch@11.0.9': 11.0.10
   source-map-js: 1.2.2
   dompurify: 3.5.1
   js-yaml: 4.3.2
