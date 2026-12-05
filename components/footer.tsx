@@ -72,7 +72,7 @@ function FooterContent() {
                         className={`object-contain transition-[filter] duration-300 ${mounted && resolvedTheme === "dark" ? "brightness-0 invert" : ""}`}
                       />
                     </span>
-                    <ChristmasHat className="-right-[22%] -top-[16%] w-[76%]" />
+                    <ChristmasHat />
                   </span>
                   <h2 className="font-sans font-medium text-lg tracking-tight text-zinc-900 dark:text-white">
                     ApexBytesHub
