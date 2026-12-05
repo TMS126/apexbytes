@@ -142,7 +142,7 @@
     [class*="bg-white/"], [class*="bg-black/"],
     [class*="underline-offset"],
     .gallery-case-frame, .gallery-case-cta, .gallery-case-menu-btn, .gallery-case-arrow,
-    .abh-flat-control,
+    .abh-faq-trigger,
     .abh-home-hero a.abh-site-cta
   )) {
     background: transparent !important;
@@ -166,7 +166,7 @@
     [class*="bg-white/"], [class*="bg-black/"],
     [class*="underline-offset"],
     .gallery-case-frame, .gallery-case-cta, .gallery-case-menu-btn, .gallery-case-arrow,
-    .abh-flat-control,
+    .abh-faq-trigger,
     .abh-home-hero a.abh-site-cta
   )) {
     color: var(--foreground) !important;
@@ -194,7 +194,7 @@
     [class*="bg-white/"], [class*="bg-black/"],
     [class*="underline-offset"],
     .gallery-case-frame, .gallery-case-cta, .gallery-case-menu-btn, .gallery-case-arrow,
-    .abh-flat-control,
+    .abh-faq-trigger,
     .abh-home-hero a.abh-site-cta
   )):not(:disabled):not([aria-disabled="true"]):is(:hover, :focus-visible) {
     background: color-mix(in srgb, currentColor 13%, transparent) !important;
@@ -217,7 +217,7 @@
     [class*="bg-white/"], [class*="bg-black/"],
     [class*="underline-offset"],
     .gallery-case-frame, .gallery-case-cta, .gallery-case-menu-btn, .gallery-case-arrow,
-    .abh-flat-control,
+    .abh-faq-trigger,
     .abh-home-hero a.abh-site-cta
   )):not(:disabled):not([aria-disabled="true"]):active {
     background: color-mix(in srgb, currentColor 22%, transparent) !important;
@@ -263,7 +263,7 @@
     [class*="bg-white/"], [class*="bg-black/"],
     [class*="underline-offset"],
     .gallery-case-frame, .gallery-case-cta, .gallery-case-menu-btn, .gallery-case-arrow,
-    .abh-flat-control,
+    .abh-faq-trigger,
     .abh-home-hero a.abh-site-cta
   )):not(:is(.abh-wa-btn, .abh-navbar-quote-cta, .abh-service-request-cta, [href*="wa.me"], [href*="whatsapp.com"], [href*="facebook.com"], [href*="instagram.com"], [href*="linkedin.com"], [href*="youtube.com"], [href*="adobe.com"])):not(:disabled):not([aria-disabled="true"]):is(:hover, :focus-visible) {
     color: var(--hub-accent) !important;
@@ -341,7 +341,7 @@
     [class*="bg-white/"], [class*="bg-black/"],
     [class*="underline-offset"],
     .gallery-case-frame, .gallery-case-cta, .gallery-case-menu-btn, .gallery-case-arrow,
-    .abh-flat-control,
+    .abh-faq-trigger,
     .abh-home-hero a.abh-site-cta
   )) {
     padding-block: 0.5rem;

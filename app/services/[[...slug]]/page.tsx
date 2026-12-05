@@ -1,6 +1,6 @@
 
 // app/services/[[...slug]]/page.tsx
-import { redirect } from "next/navigation"
+import { notFound, redirect } from "next/navigation"
 import { Suspense } from "react"
 import type { Metadata } from "next"
 import { ServicesPage } from "@/components/services-page"
@@ -103,19 +103,19 @@ export default async function ServicesRoute({
     }
   }
 
-  // ── Validate the route shape / resolve it, or bounce safely ────────
+  // ── Validate the route shape / resolve it, or return a real 404 ─────
   // Only two slug lengths are meaningful: 1 (hub) and 3 (hub/section/
   // service). Anything else — including a 3-segment slug that doesn't
-  // resolve to a real service (stale or mistyped link) — redirects to
-  // the plain catalog instead of rendering a broken page.
+  // resolve to a real service (stale or mistyped link) — is not a page
+  // we publish, so answer with a 404 instead of a soft redirect.
   if (slug.length === 1 && !hubSlugToId(slug[0])) {
-    redirect("/services")
+    notFound()
   }
   if (slug.length === 3 && !resolveServiceRoute(slug[0], slug[1], slug[2])) {
-    redirect("/services")
+    notFound()
   }
   if (slug.length === 2 || slug.length > 3) {
-    redirect("/services")
+    notFound()
   }
 
   const resolvedService = slug.length === 3 ? resolveServiceRoute(slug[0], slug[1], slug[2]) : null

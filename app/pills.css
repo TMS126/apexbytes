@@ -99,7 +99,7 @@
    2. Resting surface
    -------------------------------------------------------------------------- */
 
-:is(button, a, [role="button"]):is([class*="rounded-full"], [data-pill]):not(:has(img)):not(:has(video)):not([class*="aspect-"]):not([class*="bg-black/"]):not(.abh-close-chip):not([aria-label^="Close"]):not([data-no-pill]):not(.abh-site-cta):not(.abh-site-cta-primary):not(.abh-site-cta-secondary):not(.abh-btn-primary):not(.abh-btn-cta):not(.abh-line-cta):not(.abh-navbar-quote-cta):not(.abh-service-request-cta):not(.abh-wa-btn):not(.abh-map-action):not(.abh-mission-cta):not(.abh-identity-btn),
+:is(button, a, [role="button"]):is([class*="rounded-full"], [data-pill]):not(:has(img)):not(:has(video)):not([class*="aspect-"]):not([class*="bg-black/"]):not(.abh-close-chip):not([aria-label^="Close"]):not([data-no-pill]):not([aria-pressed="true"]):not([aria-selected="true"]):not([data-state="active"]):not([data-state="checked"]):not(.abh-site-cta):not(.abh-site-cta-primary):not(.abh-site-cta-secondary):not(.abh-btn-primary):not(.abh-btn-cta):not(.abh-line-cta):not(.abh-navbar-quote-cta):not(.abh-service-request-cta):not(.abh-wa-btn):not(.abh-map-action):not(.abh-mission-cta):not(.abh-identity-btn),
 .abh-site-cta,
 .abh-site-cta-primary,
 .abh-site-cta-secondary,
@@ -114,7 +114,7 @@
 .abh-map-action,
 .abh-pill-action,
 .cv-secondary-button {
-  background: var(--pill-bg) !important;
+  background: transparent !important;
   background-image: none !important;
   color: var(--pill-text) !important;
   box-shadow: none !important;
@@ -194,8 +194,8 @@
    3. Hover / focus: the only place colour is allowed
    -------------------------------------------------------------------------- */
 
-:is(button, a, [role="button"]):is([class*="rounded-full"], [data-pill]):not(:has(img)):not(:has(video)):not([class*="aspect-"]):not([class*="bg-black/"]):not(.abh-close-chip):not([aria-label^="Close"]):not([data-no-pill]):not(.abh-site-cta):not(.abh-site-cta-primary):not(.abh-site-cta-secondary):not(.abh-btn-primary):not(.abh-btn-cta):not(.abh-line-cta):not(.abh-navbar-quote-cta):not(.abh-service-request-cta):not(.abh-wa-btn):not(.abh-map-action):not(.abh-mission-cta):not(.abh-identity-btn):hover,
-:is(button, a, [role="button"]):is([class*="rounded-full"], [data-pill]):not(:has(img)):not(:has(video)):not([class*="aspect-"]):not([class*="bg-black/"]):not(.abh-close-chip):not([aria-label^="Close"]):not([data-no-pill]):not(.abh-site-cta):not(.abh-site-cta-primary):not(.abh-site-cta-secondary):not(.abh-btn-primary):not(.abh-btn-cta):not(.abh-line-cta):not(.abh-navbar-quote-cta):not(.abh-service-request-cta):not(.abh-wa-btn):not(.abh-map-action):not(.abh-mission-cta):not(.abh-identity-btn):focus-visible,
+:is(button, a, [role="button"]):is([class*="rounded-full"], [data-pill]):not(:has(img)):not(:has(video)):not([class*="aspect-"]):not([class*="bg-black/"]):not(.abh-close-chip):not([aria-label^="Close"]):not([data-no-pill]):not([aria-pressed="true"]):not([aria-selected="true"]):not([data-state="active"]):not([data-state="checked"]):not(.abh-site-cta):not(.abh-site-cta-primary):not(.abh-site-cta-secondary):not(.abh-btn-primary):not(.abh-btn-cta):not(.abh-line-cta):not(.abh-navbar-quote-cta):not(.abh-service-request-cta):not(.abh-wa-btn):not(.abh-map-action):not(.abh-mission-cta):not(.abh-identity-btn):hover,
+:is(button, a, [role="button"]):is([class*="rounded-full"], [data-pill]):not(:has(img)):not(:has(video)):not([class*="aspect-"]):not([class*="bg-black/"]):not(.abh-close-chip):not([aria-label^="Close"]):not([data-no-pill]):not([aria-pressed="true"]):not([aria-selected="true"]):not([data-state="active"]):not([data-state="checked"]):not(.abh-site-cta):not(.abh-site-cta-primary):not(.abh-site-cta-secondary):not(.abh-btn-primary):not(.abh-btn-cta):not(.abh-line-cta):not(.abh-navbar-quote-cta):not(.abh-service-request-cta):not(.abh-wa-btn):not(.abh-map-action):not(.abh-mission-cta):not(.abh-identity-btn):focus-visible,
 .abh-site-cta:hover,
 .abh-site-cta:focus-visible,
 .abh-site-cta-primary:hover,
