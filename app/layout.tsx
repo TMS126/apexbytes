@@ -1,6 +1,6 @@
 // app/layout.tsx
 import type { Metadata, Viewport } from 'next'
-import { DM_Sans, Manrope } from 'next/font/google'
+import { DM_Sans } from 'next/font/google'
 import Script from 'next/script'
 import { ThemeProvider } from '@/components/theme-provider'
 import { Analytics } from '@vercel/analytics/next'
@@ -23,6 +23,7 @@ import './card-link-underline.css'
 import './gallery-case.css'
 import './chrome-buttons.css'
 import './hero-cta-rest.css'
+import './typography-unified.css'
 // Single source of truth for borders, rings and focus. Must stay last.
 import './flat-ui.css'
 
@@ -31,8 +32,7 @@ import './flat-ui.css'
 export const dynamic = 'force-dynamic'
 
 const GA_MEASUREMENT_ID = process.env.NEXT_PUBLIC_GA_ID
-const dmSans = DM_Sans({ subsets: ['latin'], variable: '--font-dm-sans', weight: ['400', '500', '600', '700'] })
-const manrope = Manrope({ subsets: ['latin'], variable: '--font-manrope', weight: ['400', '500', '600', '700', '800'] })
+const dmSans = DM_Sans({ subsets: ['latin'], variable: '--font-dm-sans', weight: ['400', '500', '600', '700', '800'] })
 
 const SITE_TITLE = `${SITE_NAME} | Print, CV & Tech Help in Bothaville`
 const SITE_DESCRIPTION = 'Printing, CV writing, graphic design, SASSA/SARS help and computer repair at Sitla Street, Mpumalanga Section, Bothaville. Friendly, fast service.'
@@ -100,7 +100,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
       lang="en"
       suppressHydrationWarning
       data-christmas={christmasHat ? 'true' : undefined}
-      className={`${dmSans.variable} ${manrope.variable}`}
+      className={dmSans.variable}
     >
       <body className="font-sans antialiased min-h-screen bg-background text-foreground transition-colors duration-300 text-base leading-relaxed">
         <a href="#main-content" className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[99999] focus:px-4 focus:py-2 focus:bg-background focus:text-brand-blue focus:font-medium focus:rounded-lg focus:shadow-lg focus:outline-none">
