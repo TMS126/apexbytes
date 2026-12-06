@@ -12,8 +12,10 @@ import { LocalBusinessJsonLd } from '@/components/ui/json-ld'
 import { FloatingSearchWidget } from '@/components/floating-search-widget'
 import { MaintenanceBanner } from '@/components/maintenance-banner'
 import { SiteScrollDownCue } from '@/components/site-scroll-down-cue'
+import { isChristmasHatSeason } from '@/lib/season'
 import { headers } from 'next/headers'
 import './globals.css'
+import './christmas-hat.css'
 import './no-borders.css'
 import './pills.css'
 import './gallery-case.css'
@@ -85,11 +87,13 @@ export const viewport: Viewport = {
 export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   const nonce = (await headers()).get('x-nonce') ?? undefined
   const isProd = process.env.NODE_ENV === 'production'
+  const christmasHat = isChristmasHatSeason()
 
   return (
     <html
       lang="en"
       suppressHydrationWarning
+      data-christmas={christmasHat ? 'true' : undefined}
       className={`${dmSans.variable} ${manrope.variable}`}
     >
       <body className="font-sans antialiased min-h-screen bg-background text-foreground transition-colors duration-300 text-base leading-relaxed">
