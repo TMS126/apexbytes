@@ -22,6 +22,7 @@ import './quote-cta-ring.css'
 import './card-link-underline.css'
 import './gallery-case.css'
 import './chrome-buttons.css'
+import './hero-cta-rest.css'
 // Single source of truth for borders, rings and focus. Must stay last.
 import './flat-ui.css'
 

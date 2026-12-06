@@ -1,0 +1,7 @@
+/* Keep hero actions visible at rest on touch screens, without changing desktop. */
+@layer base {
+  :root:root:root:root:root:root:root:root:root:root:root:root .abh-home-hero a.abh-site-cta-primary:not(:hover):not(:focus-visible),
+  :root:root:root:root:root:root:root:root:root:root:root:root .abh-home-hero a.abh-site-cta-secondary:not(:hover):not(:focus-visible) {
+    background: var(--hero-cta-rest, transparent) !important;
+  }
+}
