@@ -64,8 +64,8 @@ export function HeroSection() {
         <HeroBackdrop />
         <div className="abh-home-hero__color-wash absolute inset-0" />
       </div>
-      <div className="relative z-10 mx-auto flex w-full max-w-[1100px] flex-col items-center">
-        <div className="flex w-full max-w-[1100px] flex-col items-center text-center">
+      <div className="abh-home-hero__inner relative z-10 mx-auto flex w-full max-w-[1100px] flex-col items-center">
+        <div className="abh-home-hero__content flex w-full max-w-[1100px] flex-col items-center text-center">
           {showHolidayBanner && status && (
             <span className="sr-only">
               <WeatherIcon size={16} style={{ color: weatherIconColor }} aria-hidden="true" />
@@ -95,14 +95,14 @@ export function HeroSection() {
               <p className="mt-5 max-w-xl font-heading text-base leading-relaxed text-muted-foreground md:text-lg">Design, print &amp; tech, without the hassle.</p>
             </div>
           </div>
-          <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
+          <div className="abh-home-hero__actions mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
             <Link href="/tools/quote" className={`${heroCtaClass} abh-site-cta-primary`}>Quote</Link>
             <Link href="/services" className={`${heroCtaClass} abh-site-cta-secondary`}>Services</Link>
           </div>
           <a
             href="#core-hubs-title"
             aria-label="Explore our services"
-            className="abh-scroll-cue mt-16 inline-flex size-11 items-center justify-center rounded-full text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            className="abh-home-hero__scroll abh-scroll-cue mt-16 inline-flex size-11 items-center justify-center rounded-full text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
             <ArrowDown size={18} aria-hidden="true" />
           </a>

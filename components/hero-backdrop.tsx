@@ -64,8 +64,8 @@ function Stack({ ids, className }: { ids: number[]; className: string }) {
 export function HeroBackdrop() {
   return (
     <>
-      <Stack ids={LIGHT} className="absolute inset-0 opacity-[0.1] dark:hidden" />
-      <Stack ids={DARK} className="absolute inset-0 hidden opacity-[0.085] dark:block" />
+      <Stack ids={LIGHT} className="abh-home-hero__photo-stack absolute inset-0 dark:hidden" />
+      <Stack ids={DARK} className="abh-home-hero__photo-stack absolute inset-0 hidden dark:block" />
     </>
   )
 }
