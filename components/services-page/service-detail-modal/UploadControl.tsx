@@ -96,7 +96,7 @@ export function UploadStatus({
           </span>
           <span className="truncate text-muted-foreground dark:text-muted-foreground text-[0.94rem]">{file.name}</span>
         </span>
-        <button type="button" onClick={onClear} aria-label="Remove file" title="Remove file" className="shrink-0 opacity-60 hover:opacity-100 transition-opacity">
+        <button type="button" onClick={onClear} aria-label="Remove file" title="Remove file" className="abh-close-x-hover shrink-0 opacity-60 hover:opacity-100 transition-opacity">
           <X size={14} weight="bold" aria-hidden="true" />
         </button>
       </div>

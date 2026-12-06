@@ -286,7 +286,8 @@ export function HubModal({ hubId, onClose, onSelectService, onSwitchHub }: {
                     onClick={() => setNoticeOpen(false)}
                     aria-label="Hide turnaround notice"
                     aria-expanded={true}
-                    className="absolute top-3 right-3 w-8 h-8 rounded-full flex items-center justify-center bg-muted text-muted-foreground hover:text-foreground transition-colors duration-150"
+                    data-no-pill="true"
+                    className="abh-close-x-hover absolute top-3 right-3 w-8 h-8 rounded-full flex items-center justify-center bg-muted text-muted-foreground hover:text-foreground transition-colors duration-150"
                   >
                     <XIcon size={15} weight="bold" aria-hidden="true" />
                   </motion.button>

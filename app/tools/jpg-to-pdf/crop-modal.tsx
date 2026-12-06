@@ -320,7 +320,7 @@ const onDragRect = useCallback((e: PointerEvent) => {
 
       <div className="relative flex items-center justify-between px-4 py-3 text-white shrink-0">
         <span className="text-sm font-medium truncate">{fileName}</span>
-        <button type="button" onClick={requestClose} aria-label="Cancel crop" className="w-9 h-9 rounded-full flex items-center justify-center hover:bg-white/10">
+        <button type="button" onClick={requestClose} aria-label="Cancel crop" data-no-pill="true" className="abh-close-x-hover w-9 h-9 rounded-full flex items-center justify-center hover:bg-white/10">
           <X size={18} weight="bold" aria-hidden="true" />
         </button>
       </div>

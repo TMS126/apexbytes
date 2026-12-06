@@ -152,7 +152,7 @@ export function ChipField({ id, label, hint, placeholder, chips, required = fals
           {chips.map((chip, index) => (
             <span key={`${chip}-${index}`} className="inline-flex items-center gap-1.5 rounded-full bg-muted px-3 py-1.5 text-sm font-medium text-foreground">
               <span>{chip}</span>
-              <button type="button" aria-label={`Remove ${chip}`} onClick={() => onRemove(index)} className="flex size-5 items-center justify-center text-muted-foreground"><X size={13} weight="bold" aria-hidden="true" /></button>
+              <button type="button" aria-label={`Remove ${chip}`} onClick={() => onRemove(index)} className="abh-close-x-hover flex size-5 items-center justify-center text-muted-foreground"><X size={13} weight="bold" aria-hidden="true" /></button>
             </span>
           ))}
         </div>

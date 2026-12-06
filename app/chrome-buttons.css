@@ -572,3 +572,21 @@
   color: currentColor !important;
   flex: 0 0 auto;
 }
+
+/* Shared close-X affordance: leave controls plain at rest and use red only
+   while hovered or keyboard-focused, across dialogs, tools and dismiss chips. */
+:root:root:root:root:root:root:root:root .abh-close-x-hover {
+  transition: background-color 140ms ease, color 140ms ease;
+}
+:root:root:root:root:root:root:root:root .abh-close-x-hover:is(:hover, :focus-visible) {
+  color: #fff !important;
+  background: #dc2626 !important;
+  background-image: none !important;
+  border-color: transparent !important;
+  border-radius: 9999px !important;
+  box-shadow: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .abh-close-x-hover { transition: none !important; }
+}
