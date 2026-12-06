@@ -256,7 +256,8 @@ textarea::placeholder { color: var(--muted-foreground); opacity: 1; }
 .abh-faq-answer-wrap > .abh-faq-answer { min-height: 0; overflow: hidden; }
 .abh-faq-question { display: flex; min-width: 0; align-items: flex-start; gap: .75rem; font-size: 1.15rem; font-weight: 600; line-height: 1.35; }
 .abh-faq-number { flex: 0 0 auto; color: var(--muted-foreground); font-size: .72rem; font-weight: 500; letter-spacing: .18em; }
-.abh-faq-answer { margin: 0 .25rem 1rem; border-top: 1px solid color-mix(in srgb, var(--border) 80%, transparent); border-left: 0; border-radius: 0; background: transparent; padding: .9rem 0 .1rem; color: color-mix(in srgb, var(--foreground) 82%, transparent); font-size: 1rem; line-height: 1.65; white-space: pre-wrap; }
+.abh-faq-answer { margin: 0 .25rem; border-left: 0; border-radius: 0; background: transparent; padding: 0; color: color-mix(in srgb, var(--foreground) 82%, transparent); font-size: 1rem; line-height: 1.65; white-space: pre-wrap; transition: margin 280ms cubic-bezier(.2, 0, 0, 1), padding 280ms cubic-bezier(.2, 0, 0, 1); }
+.abh-faq-answer-wrap-open > .abh-faq-answer { margin-bottom: 1rem; border-top: 1px solid color-mix(in srgb, var(--border) 80%, transparent); padding: .9rem 0 .1rem; }
 @media (min-width: 768px) { .abh-faq-list { margin-inline: 1.5rem; } .abh-faq-answer { margin-inline: 2rem; } }
 @media (prefers-reduced-motion: reduce) {
   .abh-faq-item, .abh-faq-answer-wrap { transition: none; }
