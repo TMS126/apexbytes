@@ -7,6 +7,7 @@ import "./homepage-layout-3.css"
 import "./homepage-layout-4.css"
 import "./homepage-contrast-fixes.css"
 import "./homepage-hero-sketch.css"
+import "./homepage-windows-cards.css"
 
 import { Navbar } from "@/components/navbar"
 import { HeroSection } from "@/components/hero-section"

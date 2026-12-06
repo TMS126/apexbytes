@@ -1,0 +1,8 @@
+/* Settings Home-inspired card corners; preserve outline-only resting states. */
+.abh-homepage-layout [aria-labelledby="core-hubs-title"] ul > li,
+.abh-homepage-layout [aria-labelledby="how-it-works-title"] .abh-card,
+.abh-homepage-layout [aria-label="Key stats"] [role="list"] > div > .group,
+.abh-homepage-layout [aria-label="Why choose us"] .grid > div > div[tabindex="0"],
+.abh-homepage-layout main .abh-card {
+  border-radius: 8px !important;
+}
