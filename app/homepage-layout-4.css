@@ -33,13 +33,32 @@
   border-color: color-mix(in srgb, var(--foreground) 42%, transparent) !important;
   background: transparent !important;
 }
+.abh-homepage-layout main .abh-home-testimonials .abh-card {
+  transition: transform 220ms cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 220ms ease;
+}
+.abh-homepage-layout main .abh-home-testimonials .abh-card:hover,
+.abh-homepage-layout main .abh-home-testimonials .abh-card:focus-within {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px color-mix(in srgb, var(--foreground) 12%, transparent) !important;
+}
 .abh-homepage-layout main .abh-home-testimonials {
   padding-block: clamp(4.5rem, 9vw, 7.5rem);
 }
 .abh-homepage-layout footer [class~="rounded-[14px]"] {
   border: 1px solid var(--home-rule);
   border-radius: 0 !important;
-  background: transparent;
+}
+.abh-homepage-layout footer > div:first-child,
+.abh-homepage-layout footer .abh-footer-legal-row {
+  border-top-color: var(--home-rule) !important;
+}
+.abh-homepage-layout footer .abh-footer-qr-panel {
+  transition: transform 220ms cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 220ms ease;
+}
+.abh-homepage-layout footer .abh-footer-qr-panel:hover,
+.abh-homepage-layout footer .abh-footer-qr-panel:focus-within {
+  transform: translateY(-3px);
+  box-shadow: 0 7px 18px color-mix(in srgb, var(--foreground) 12%, transparent);
 }
 .abh-homepage-layout a:focus-visible,
 .abh-homepage-layout button:focus-visible,
@@ -48,8 +67,8 @@
 }
 @media (max-width: 760px) {
   .abh-homepage-layout .abh-home-hero {
-    min-height: 650px;
-    height: 92svh;
+    min-height: max(650px, 92svh);
+    height: auto;
     padding: calc(var(--nav-h) + 24px) 20px 130px;
   }
   .abh-homepage-layout .abh-home-hero > div.relative.z-10 { width: 100%; }
@@ -61,4 +80,10 @@
 @media (prefers-reduced-motion: reduce) {
   .abh-homepage-layout .abh-home-hero::after { opacity: 0; }
   .abh-homepage-layout [aria-labelledby="core-hubs-title"] ul > li { transition: none; }
+  .abh-homepage-layout main .abh-home-testimonials .abh-card,
+  .abh-homepage-layout footer .abh-footer-qr-panel { transition: none; }
+  .abh-homepage-layout main .abh-home-testimonials .abh-card:hover,
+  .abh-homepage-layout main .abh-home-testimonials .abh-card:focus-within,
+  .abh-homepage-layout footer .abh-footer-qr-panel:hover,
+  .abh-homepage-layout footer .abh-footer-qr-panel:focus-within { transform: none; }
 }
