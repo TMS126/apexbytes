@@ -8,6 +8,7 @@ import { WhatsappLogo, EnvelopeSimple, FacebookLogo, Phone, Star } from "@phosph
 import { BIZ, WA, FOOTER_NAV } from "@/lib/brand"
 import { ScrollBounce } from "@/components/scroll-bounce"
 import { FaqAccordion } from "@/components/footer/faq-accordion"
+import { ChristmasHat } from "@/components/christmas-hat"
 
 function FooterContent() {
   const pathname = usePathname()
@@ -31,17 +32,17 @@ function FooterContent() {
         <div className="grid grid-cols-1 gap-12 md:grid-cols-3 md:gap-16">
           <div className="flex flex-col gap-6">
             <div className="flex items-center gap-2 select-none">
-              <div
-                className="relative w-6 h-6 overflow-hidden rounded-[10px] shrink-0"
-                aria-hidden="true"
-              >
-                <Image
-                  src="/logo.png"
-                  alt=""
-                  fill
-                  className={`object-contain transition-[filter] duration-300 ${mounted && theme === "dark" ? "brightness-0 invert" : ""}`}
-                />
-              </div>
+              <span className="relative inline-flex shrink-0">
+                <span className="relative block h-6 w-6 overflow-hidden rounded-[10px]" aria-hidden="true">
+                  <Image
+                    src="/logo.png"
+                    alt=""
+                    fill
+                    className={`object-contain transition-[filter] duration-300 ${mounted && theme === "dark" ? "brightness-0 invert" : ""}`}
+                  />
+                </span>
+                <ChristmasHat />
+              </span>
               <h2 className="font-sans font-medium text-lg tracking-tight text-zinc-900 dark:text-white">
                 ApexBytesHub
               </h2>
