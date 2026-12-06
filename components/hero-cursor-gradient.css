@@ -13,11 +13,8 @@
   display: block;
   overflow: visible;
   padding: .1em .04em .2em;
-  color: transparent;
-  background-image: linear-gradient(105deg, var(--brand-blue-text) 4%, var(--brand-orange-text) 52%, var(--brand-green-text) 96%);
-  background-clip: text;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+  color: inherit;
+  -webkit-text-fill-color: currentColor;
 }
 
 .dark .abh-home-title__visual {
@@ -26,130 +23,29 @@
   --slogan-glow-green: #8dde97;
 }
 
-.abh-home-title__line {
-  display: block;
-  white-space: nowrap;
-}
-
-.abh-home-title__line + .abh-home-title__line {
-  margin-top: .04em;
-}
-
-/* A true round glyph rather than the square period in some headline fonts. */
-.abh-home-title__dot {
-  display: inline;
-  font-family: Arial, sans-serif;
-  font-size: .18em;
-  letter-spacing: 0;
-  vertical-align: .07em;
-}
+.abh-home-title__line { display: block; white-space: nowrap; }
+.abh-home-title__line + .abh-home-title__line { margin-top: .04em; }
+.abh-home-title__dot { display: inline; font-family: Arial, sans-serif; font-size: .18em; letter-spacing: 0; vertical-align: .07em; }
 
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .abh-home-title__visual {
-    background-image:
-      radial-gradient(
-        ellipse 9em 5em at var(--hero-text-pointer-x, 50%) var(--hero-text-pointer-y, 42%),
-        var(--slogan-glow-blue) 0%,
-        var(--slogan-glow-orange) 38%,
-        var(--slogan-glow-green) 66%,
-        transparent 100%
-      ),
-      linear-gradient(105deg, var(--brand-blue-text) 4%, var(--brand-orange-text) 52%, var(--brand-green-text) 96%);
+  .abh-home-title:hover .abh-home-title__visual {
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+    background-image: radial-gradient(ellipse 9em 5em at var(--hero-text-pointer-x, 50%) var(--hero-text-pointer-y, 42%), var(--slogan-glow-blue) 0%, var(--slogan-glow-orange) 38%, var(--slogan-glow-green) 66%, transparent 100%), linear-gradient(105deg, var(--brand-blue-text) 4%, var(--brand-orange-text) 52%, var(--brand-green-text) 96%);
     background-clip: text;
     -webkit-background-clip: text;
   }
 }
 
-.abh-homepage-layout .abh-home-hero__headline-row {
-  display: flex;
-  width: 100%;
-  align-items: center;
-  justify-content: center;
-  gap: clamp(1rem, 3vw, 3rem);
-}
-
-.abh-homepage-layout .abh-home-title {
-  min-width: 0;
-  margin: 0;
-  overflow: visible;
-  font-size: clamp(2.25rem, 7.5vw, 6.25rem);
-  font-weight: 800;
-  line-height: 1.04;
-  letter-spacing: -.055em;
-}
-
-.abh-homepage-layout .abh-hero-hubs {
-  position: relative;
-  flex: 0 0 210px;
-  width: 210px;
-  height: 210px;
-}
-
-.abh-homepage-layout .abh-hero-hubs__link {
-  position: absolute;
-  top: var(--hero-hub-y);
-  left: var(--hero-hub-x);
-  display: flex;
-  width: 3.25rem;
-  height: 3.25rem;
-  align-items: center;
-  justify-content: center;
-  transform: translate(-50%, -50%);
-  border-radius: 9999px;
-  color: var(--muted-foreground);
-  transition: color 240ms ease, transform 240ms ease, background-color 240ms ease;
-}
-
-.abh-homepage-layout .abh-hero-hubs__link.is-highlighted {
-  transform: translate(-50%, -50%) scale(1.18);
-  background-color: color-mix(in srgb, currentColor 9%, transparent);
-}
-
-.abh-homepage-layout .abh-hero-hubs__link:hover,
-.abh-homepage-layout .abh-hero-hubs__link:focus-visible {
-  color: var(--hero-hub-accent);
-  background-color: color-mix(in srgb, currentColor 10%, transparent);
-}
-
-.abh-homepage-layout .abh-hero-hubs__link:focus-visible {
-  outline: 3px solid var(--home-focus);
-  outline-offset: 2px;
-}
+.abh-homepage-layout .abh-home-hero__headline-row { display: flex; width: 100%; align-items: center; justify-content: center; gap: clamp(1rem, 3vw, 3rem); }
+.abh-homepage-layout .abh-home-hero__copy { min-width: 0; }
+.abh-homepage-layout .abh-home-title { min-width: 0; margin: 0; overflow: visible; font-size: clamp(2.25rem, 7.5vw, 6.25rem); font-weight: 800; line-height: 1.04; letter-spacing: -.055em; }
+.abh-homepage-layout .abh-home-hero__slideshow { position: relative; flex: 0 0 clamp(200px, 25vw, 300px); width: clamp(200px, 25vw, 300px); aspect-ratio: 1 / 1; overflow: hidden; border-radius: 1rem; }
+.abh-homepage-layout .abh-home-hero__slideshow > div { opacity: 1; }
 
 @media (max-width: 767px) {
-  .abh-homepage-layout .abh-home-hero__headline-row {
-    flex-direction: column;
-    gap: .2rem;
-  }
-
-  .abh-homepage-layout .abh-home-title {
-    max-width: 100%;
-    font-size: clamp(2rem, 8vw, 4.35rem) !important;
-  }
-
-  .abh-homepage-layout .abh-hero-hubs {
-    display: flex;
-    width: min(100%, 330px);
-    height: 3.75rem;
-    flex: 0 1 auto;
-    align-items: center;
-    justify-content: space-around;
-  }
-
-  .abh-homepage-layout .abh-hero-hubs__link {
-    position: static;
-    width: 2.75rem;
-    height: 2.75rem;
-    transform: none;
-  }
-
-  .abh-homepage-layout .abh-hero-hubs__link.is-highlighted {
-    transform: translateY(-2px) scale(1.1);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .abh-homepage-layout .abh-hero-hubs__link {
-    transition: none;
-  }
+  .abh-homepage-layout .abh-home-hero__headline-row { flex-direction: column; gap: 1.25rem; }
+  .abh-homepage-layout .abh-home-title { max-width: 100%; font-size: clamp(2rem, 8vw, 4.35rem) !important; }
+  .abh-homepage-layout .abh-home-hero__copy p { margin-left: auto; margin-right: auto; }
+  .abh-homepage-layout .abh-home-hero__slideshow { flex: none; width: min(72vw, 280px); aspect-ratio: 4 / 3; }
 }
