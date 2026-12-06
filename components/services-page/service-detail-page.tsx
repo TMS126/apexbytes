@@ -139,7 +139,7 @@ export function ServiceDetailPage({ service }: { service: SelectedService }) {
 
       {service.sectionTitle === "CV Services" && (
         <section className="mx-auto mt-6 max-w-[1080px] px-4 md:px-8" aria-labelledby="cv-writer-heading">
-          <div className="flex flex-col gap-4 rounded-[14px] border border-border bg-card p-5 sm:flex-row sm:items-center sm:justify-between md:p-6">
+          <div className="flex flex-col gap-4 rounded-lg border border-border bg-card p-5 sm:flex-row sm:items-center sm:justify-between md:p-6">
             <div className="flex items-start gap-3">
               <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-background text-muted-foreground" aria-hidden="true">
                 <ReadCvLogo size={20} />

@@ -33,7 +33,7 @@ export function HubFinderCard({ onSelectHub }: HubFinderCardProps) {
   const Icon = picked ? HUB_ICON[picked] : Compass
 
   return (
-    <div className="relative flex h-full min-h-[240px] w-full flex-col overflow-hidden rounded-[14px] bg-card p-6 text-foreground">
+    <div className="relative flex h-full min-h-[240px] w-full flex-col overflow-hidden rounded-lg bg-card p-6 text-foreground">
       <div className="mb-1 flex items-center gap-2">
         <Compass size={22} weight="bold" aria-hidden="true" className="text-muted-foreground" />
         <h3 className="font-sans text-[1.15rem] font-medium leading-tight">Not sure where to start?</h3>
@@ -81,7 +81,7 @@ export function HubFinderCard({ onSelectHub }: HubFinderCardProps) {
             <button
               type="button"
               onClick={() => onSelectHub(picked)}
-              className="inline-flex shrink-0 items-center gap-1 rounded-[14px] border border-border bg-background px-3.5 py-2 text-[0.8rem] font-semibold text-foreground transition-colors duration-150 hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-border bg-background px-3.5 py-2 text-[0.8rem] font-semibold text-foreground transition-colors duration-150 hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               style={{ borderColor: HUB_COLORS[picked].primary }}
             >
               Open

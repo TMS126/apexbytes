@@ -12,7 +12,7 @@ export function ComingSoonTool() {
       onClick={() => setOpen((value) => !value)}
       aria-describedby={open ? "coming-soon-tooltip" : undefined}
       aria-label="Coming Soon"
-      className="group flex min-h-24 w-full items-center justify-center rounded-[14px] p-5 text-center transition-transform duration-150 active:translate-y-px"
+      className="group flex min-h-24 w-full items-center justify-center rounded-lg p-5 text-center transition-transform duration-150 active:translate-y-px"
     >
       <span className="relative flex flex-col items-center gap-2">
         <span className="flex size-12 items-center justify-center text-primary transition-colors group-hover:text-foreground">

@@ -130,7 +130,7 @@ function FloatingCTAPill({ project, onClose, accent, visible = true, desktop = f
   return (
     <div className={cn(desktop ? "relative flex justify-center px-6 py-4" : "fixed inset-x-0 bottom-6 z-30 flex justify-center px-6", "pointer-events-none transition-all duration-200", visible ? "opacity-100 translate-y-0" : "pointer-events-none opacity-0 translate-y-3")} aria-hidden={!visible}>
       <div
-        className="pointer-events-auto flex w-full max-w-sm items-stretch overflow-hidden rounded-[14px] border border-border bg-card shadow-lg"
+        className="pointer-events-auto flex w-full max-w-sm items-stretch overflow-hidden rounded-lg border border-border bg-card shadow-lg"
       >
         <a
           href={`https://wa.me/${BIZ.whatsappPhoneE164.replace("+", "")}?text=${encodeURIComponent(`Hi ${BIZ.name}! I saw "${project.title}" in your gallery and I'd like something similar.`)}`}
@@ -171,7 +171,7 @@ function OtherProjectsPanel({ siblings, currentId, accent, onSelect, compact = f
       <h3 className="abh-eyebrow">Other projects</h3>
       <div className={cn("mt-4 space-y-2", compact && "max-h-[calc(100vh-13rem)] overflow-y-auto overscroll-contain pr-1")}>
         {others.map((p) => (
-          <button key={p.id} onClick={() => onSelect(p)} title={`View ${p.title}`} aria-label={`View ${p.title}`} className="group flex w-full items-center gap-3 rounded-[14px] p-2 text-left transition-colors hover:bg-zinc-100 dark:hover:bg-zinc-900 focus-visible:outline-none focus-visible:ring-2" style={{ ["--tw-ring-color" as unknown as keyof import("react").CSSProperties]: accent }}>
+          <button key={p.id} onClick={() => onSelect(p)} title={`View ${p.title}`} aria-label={`View ${p.title}`} className="group flex w-full items-center gap-3 rounded-lg p-2 text-left transition-colors hover:bg-zinc-100 dark:hover:bg-zinc-900 focus-visible:outline-none focus-visible:ring-2" style={{ ["--tw-ring-color" as unknown as keyof import("react").CSSProperties]: accent }}>
             <span className="relative h-12 w-16 shrink-0 overflow-hidden rounded-lg"><SafeImage src={p.image} alt="" accent={accent} fill sizes="64px" className="object-cover" /></span>
             <span className="min-w-0 whitespace-normal break-words text-sm font-medium text-zinc-700 dark:text-zinc-200">{p.title}</span>
           </button>
@@ -201,7 +201,7 @@ function MobileImageViewer({
   return (
     <div className="flex gap-2 px-3">
       <div
-        className="relative flex-1 aspect-[4/3] max-h-[380px] rounded-[14px] overflow-hidden cursor-zoom-in"
+        className="relative flex-1 aspect-[4/3] max-h-[380px] rounded-lg overflow-hidden cursor-zoom-in"
         onClick={() => onOpenZoom(activeIdx)}
       >
         <SafeImage
@@ -245,7 +245,7 @@ function MobileImageViewer({
               key={i}
               onClick={() => setActiveIdx(i)}
               aria-label={`Focus image ${i + 1} of ${images.length}`}
-              className="relative flex-1 min-h-0 rounded-[10px] overflow-hidden"
+              className="relative flex-1 min-h-0 rounded-lg overflow-hidden"
             >
               <SafeImage src={images[i]} alt={`Image ${i + 1} of ${images.length}`} accent={accent} fill sizes="56px" className="object-cover" />
             </button>
@@ -283,7 +283,7 @@ function DesktopImageStack({
               }
             }}
             aria-label={isActive ? `Open image ${idx + 1} of ${images.length}` : `Focus image ${idx + 1} of ${images.length}`}
-            className="group/stackimg relative w-full rounded-[14px] overflow-hidden cursor-pointer bg-zinc-100 dark:bg-zinc-900 transition-all duration-300"
+            className="group/stackimg relative w-full rounded-lg overflow-hidden cursor-pointer bg-zinc-100 dark:bg-zinc-900 transition-all duration-300"
             style={{
               flexGrow: STACK_SIZE_RATIOS[idx % STACK_SIZE_RATIOS.length],
               flexBasis: 0,
@@ -302,7 +302,7 @@ function DesktopImageStack({
                 className={cn("object-cover", !isActive && "opacity-70")}
               />
             {isActive && (
-              <div className="absolute inset-0 rounded-[14px] pointer-events-none" style={{ boxShadow: `inset 0 0 36px -14px ${accent}` }} />
+              <div className="absolute inset-0 rounded-lg pointer-events-none" style={{ boxShadow: `inset 0 0 36px -14px ${accent}` }} />
           )}
           </div>
         )
@@ -528,7 +528,7 @@ const allImages = project.images?.length > 0 ? [...project.images] : [project.im
               {beforeAfterToggle}
               {comparing && hasBA ? (
                 <div className="px-3">
-                  <div className="relative aspect-[4/3] max-h-[380px] rounded-[14px] overflow-hidden">
+                  <div className="relative aspect-[4/3] max-h-[380px] rounded-lg overflow-hidden">
                     <BeforeAfterSlider before={beforeImg!} after={afterImg!} accent={accent} />
                   </div>
                 </div>
@@ -564,7 +564,7 @@ const allImages = project.images?.length > 0 ? [...project.images] : [project.im
             <div className="relative flex-1 min-h-0 p-8">
               {beforeAfterToggle}
               {comparing && hasBA ? (
-                <div className="relative w-full h-full rounded-[14px] overflow-hidden">
+                <div className="relative w-full h-full rounded-lg overflow-hidden">
                   <BeforeAfterSlider before={beforeImg!} after={afterImg!} accent={accent} />
                 </div>
               ) : (

@@ -60,7 +60,7 @@ export function UploadStatus({
 
   if (phase === "uploading") {
     return (
-      <div className="flex flex-col gap-2 w-full px-4 py-3 rounded-[14px] bg-zinc-50 dark:bg-zinc-900">
+      <div className="flex flex-col gap-2 w-full px-4 py-3 rounded-lg bg-zinc-50 dark:bg-zinc-900">
         <div className="flex items-center justify-between text-base font-medium text-muted-foreground dark:text-muted-foreground">
           <span className="truncate">Uploading {file?.name}…</span>
           <span className="font-medium tabular-nums shrink-0 ml-2 text-zinc-700 dark:text-zinc-200">{uploadProgress}%</span>
@@ -80,13 +80,13 @@ export function UploadStatus({
 
   if (phase === "done" && file) {
     return (
-      <div className="flex items-center justify-between gap-2 w-full px-4 py-2.5 rounded-[14px] text-base font-medium" style={{ backgroundColor: `color-mix(in srgb, ${accent} 6%, transparent)`, boxShadow: "0 2px 10px -2px rgba(0,0,0,0.10), 0 1px 4px -1px rgba(0,0,0,0.06)" }}>
+      <div className="flex items-center justify-between gap-2 w-full px-4 py-2.5 rounded-lg text-base font-medium" style={{ backgroundColor: `color-mix(in srgb, ${accent} 6%, transparent)`, boxShadow: "0 2px 10px -2px rgba(0,0,0,0.10), 0 1px 4px -1px rgba(0,0,0,0.06)" }}>
         <span className="flex items-center gap-2.5 min-w-0">
           <span className="relative shrink-0">
             {previewUrl ? (
-              <img src={previewUrl} alt="" className="w-8 h-8 rounded-[8px] object-cover shrink-0 border border-zinc-200 dark:border-zinc-700" />
+              <img src={previewUrl} alt="" className="w-8 h-8 rounded-lg object-cover shrink-0 border border-zinc-200 dark:border-zinc-700" />
             ) : (
-              <div className="w-8 h-8 rounded-[8px] flex items-center justify-center shrink-0" style={{ backgroundColor: `color-mix(in srgb, ${accent} 8%, transparent)`, color: accent }}>
+              <div className="w-8 h-8 rounded-lg flex items-center justify-center shrink-0" style={{ backgroundColor: `color-mix(in srgb, ${accent} 8%, transparent)`, color: accent }}>
                 <Paperclip size={14} weight="bold" aria-hidden="true" />
               </div>
             )}

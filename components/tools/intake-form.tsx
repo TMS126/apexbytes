@@ -399,7 +399,7 @@ export function IntakeTool() {
         ))}
 
         {submitted && selected && (
-          <section id="intake-review" className="abh-card mt-8 overflow-hidden rounded-[18px] border border-border p-0 text-left shadow-[var(--shadow-card-lift)]" aria-live="polite">
+          <section id="intake-review" className="abh-card mt-8 overflow-hidden rounded-lg border border-border p-0 text-left shadow-[var(--shadow-card-lift)]" aria-live="polite">
             <div className="flex items-start gap-4 border-b border-border/70 bg-secondary/45 p-5 md:p-7" style={{ borderTopColor: theme.accent }}>
               <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-background text-foreground" style={{ color: theme.accent }} aria-hidden="true">
                 <CheckCircle size={22} weight="fill" />
@@ -411,14 +411,14 @@ export function IntakeTool() {
               </div>
             </div>
             <div className="grid gap-3 p-5 sm:grid-cols-2 md:gap-4 md:p-7">
-              <div className="rounded-[14px] border border-border/70 bg-background p-4 sm:col-span-2">
+              <div className="rounded-lg border border-border/70 bg-background p-4 sm:col-span-2">
                 <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">Selected service</p>
                 <p className="mt-1 font-heading text-xl font-semibold" style={{ color: theme.accent }}>{selected.label}</p>
                 <p className="mt-1 text-sm text-muted-foreground">{HUBS[selected.hubId].title} · {selected.sectionTitle}</p>
               </div>
               <dl className="contents">
                 {fields.map((field) => (
-                  <div key={field.id} className="min-w-0 rounded-[14px] border border-border/70 bg-background p-4">
+                  <div key={field.id} className="min-w-0 rounded-lg border border-border/70 bg-background p-4">
                     <dt className="text-[0.68rem] font-semibold uppercase tracking-[0.12em] text-muted-foreground">{field.label}</dt>
                     <dd className="mt-1 whitespace-pre-line break-words text-sm leading-relaxed text-foreground">{fieldDisplay(field, values) || "Not provided"}</dd>
                   </div>

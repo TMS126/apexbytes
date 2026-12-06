@@ -119,14 +119,14 @@ export default function JpgToPdfPage() {
                       }
                     }}
                     aria-label="Upload images: drag and drop, or press Enter to browse"
-                    className={`group relative w-full rounded-[14px] border-2 bg-card/55 transition-colors duration-200 cursor-pointer flex flex-col items-center justify-center py-20 px-6 focus:outline-none focus:ring-2 focus:ring-offset-2 ${
+                    className={`group relative w-full rounded-lg border-2 bg-card/55 transition-colors duration-200 cursor-pointer flex flex-col items-center justify-center py-20 px-6 focus:outline-none focus:ring-2 focus:ring-offset-2 ${
                       isDragging
                         ? "border-solid bg-primary/8 border-primary"
                         : "border-dashed border-border hover:border-primary/50 hover:bg-primary/3"
                     }`}
                   >
                     <div 
-                      className="w-20 h-20 rounded-[14px] flex items-center justify-center mb-6 transition-colors"
+                      className="w-20 h-20 rounded-lg flex items-center justify-center mb-6 transition-colors"
                       style={{ backgroundColor: `color-mix(in srgb, var(--secondary) 72%, transparent)`, ["--tool-accent" as string]: accentColor }}
                     >
                       <UploadSimple 
@@ -251,7 +251,7 @@ accept={ACCEPT_ATTRIBUTE}
                   {/* Add More Button */}
                   <button
                     onClick={() => inputRef.current?.click()}
-                    className="w-full mt-4 rounded-[14px] border-2 border-dashed border-border hover:border-primary/50 hover:bg-primary/3 py-8 px-4 transition-colors flex flex-col items-center justify-center gap-2"
+                    className="w-full mt-4 rounded-lg border-2 border-dashed border-border hover:border-primary/50 hover:bg-primary/3 py-8 px-4 transition-colors flex flex-col items-center justify-center gap-2"
                   >
                     <Plus size={24} className="text-muted-foreground" weight="bold" />
                     <span className="text-sm font-medium text-foreground">Add More Images</span>

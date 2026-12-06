@@ -233,7 +233,7 @@ function ContactPageInner() {
                             rel={c.href.startsWith("http") ? "noopener noreferrer" : undefined}
                             aria-label={c.title}
                             aria-describedby={`contact-tooltip-${index}`}
-                            className="abh-contact-link group flex min-h-[112px] h-full flex-col items-center justify-center gap-2 rounded-[14px] border border-transparent p-3 text-center text-muted-foreground transition-all duration-200 hover:border-foreground/30 hover:text-foreground active:scale-[0.97] sm:p-4"
+                            className="abh-contact-link group flex min-h-[112px] h-full flex-col items-center justify-center gap-2 rounded-lg border border-transparent p-3 text-center text-muted-foreground transition-all duration-200 hover:border-foreground/30 hover:text-foreground active:scale-[0.97] sm:p-4"
                           >
                             <span className="relative inline-flex items-center justify-center">
                               <Icon size={34} weight="regular" aria-hidden="true" className="text-current transition-colors duration-200" />
@@ -270,7 +270,7 @@ function ContactPageInner() {
                 </p>
 
                 <div className="mt-5 grid gap-4 border-t border-border/70 pt-5 sm:grid-cols-[180px_minmax(0,1fr)] sm:items-center sm:gap-5">
-                  <div className="flex size-[180px] items-center justify-center justify-self-center rounded-[14px] bg-white p-1 sm:justify-self-start">
+                  <div className="flex size-[180px] items-center justify-center justify-self-center rounded-lg bg-white p-1 sm:justify-self-start">
                     <Image
                       src={contactQrAsset.src}
                       alt={`QR code to ${contactQrAsset.platform} for ${BIZ.name}`}
@@ -312,8 +312,8 @@ function ContactPageInner() {
                   </div>
 
                   {cardPreviewOpen && (
-                    <div id="contact-card-preview" className="mt-4 rounded-[14px] border border-border bg-background/60 p-3">
-                      <div className="relative overflow-hidden rounded-[10px]">
+                    <div id="contact-card-preview" className="mt-4 rounded-lg border border-border bg-background/60 p-3">
+                      <div className="relative overflow-hidden rounded-lg">
                         <Image
                           src="/abbc.webp"
                           alt="ApexBytesHub business card, front and back"
@@ -356,14 +356,14 @@ function ContactPageInner() {
                     <h2 id="contact-hours-heading" className="abh-section-heading mb-1">Business hours</h2>
                     <p className="mb-4 text-sm text-muted-foreground">Walk in or message us during the hours below.</p>
                     <div className="grid gap-3">
-                      <div className="rounded-[12px] border border-border/70 bg-card/35 px-4 py-3.5">
+                      <div className="rounded-lg border border-border/70 bg-card/35 px-4 py-3.5">
                         <div className="grid gap-1.5 sm:grid-cols-[minmax(0,1fr)_minmax(13rem,auto)] sm:items-center sm:gap-6">
                           <span className="text-base font-semibold leading-snug text-foreground">{HOURS.printAndDoc.label}</span>
                           <span className="text-base leading-7 text-muted-foreground sm:text-right">{HOURS.printAndDoc.hours}</span>
                         </div>
                         <p className="mt-2 border-t border-border/60 pt-2 text-sm leading-6 text-muted-foreground">{HOURS.printAndDoc.note}</p>
                       </div>
-                      <div className="rounded-[12px] border border-border/70 bg-card/35 px-4 py-3.5">
+                      <div className="rounded-lg border border-border/70 bg-card/35 px-4 py-3.5">
                         <div className="grid gap-2 sm:grid-cols-[minmax(0,1fr)_minmax(13rem,auto)] sm:items-start sm:gap-6">
                           <span className="text-base font-semibold leading-snug text-foreground">{HOURS.techDesignEservice.label}</span>
                           <div className="space-y-1 text-base leading-7 text-muted-foreground sm:text-right">
@@ -382,7 +382,7 @@ function ContactPageInner() {
 
           <ScrollBounce delay={0.2}>
             <div className="flex flex-col gap-4">
-              <div id="contact-form" ref={formCardRef} className="abh-card flex flex-col rounded-[14px] p-8" style={SCROLL_MARGIN}>
+              <div id="contact-form" ref={formCardRef} className="abh-card flex flex-col rounded-lg p-8" style={SCROLL_MARGIN}>
               <h2 className="abh-section-heading mb-2">Send a Message</h2>
               {prefilled && (
                 <p className="flex items-center gap-1.5 text-[0.84rem] font-medium mb-4" style={{ color: greyColor }}>
@@ -409,7 +409,7 @@ function ContactPageInner() {
                         data-valid={f.validate(rawValue) || undefined}
                         aria-describedby={err ? `contact-${f.key}-error` : undefined}
                         maxLength={f.key === "name" ? 80 : 20}
-                        className="w-full rounded-[14px] bg-card px-4 py-3 text-base font-normal text-foreground transition-colors outline-none placeholder:text-muted-foreground"
+                        className="w-full rounded-lg bg-card px-4 py-3 text-base font-normal text-foreground transition-colors outline-none placeholder:text-muted-foreground"
                         onBlur={() => setTouched({ ...touched, [f.key]: true })}
                         onChange={(e) => setFormData({ ...formData, [f.key]: e.target.value })}
                       />
@@ -425,14 +425,14 @@ function ContactPageInner() {
 
                 <div className="flex flex-col">
                   <label htmlFor="contact-message" className="abh-label block mb-1.5">Your Message</label>
-                  <div className="rounded-[14px]">
+                  <div className="rounded-lg">
                     <textarea
                       id="contact-message"
                       aria-invalid={touched.message && !isMessageValid(formData.message)}
                       data-valid={isMessageValid(formData.message) || undefined}
                       aria-describedby={touched.message && !isMessageValid(formData.message) ? "contact-message-error" : undefined}
                       maxLength={1000}
-                      className="w-full rounded-[14px] bg-card px-4 py-3 text-base font-normal text-foreground transition-colors outline-none resize-none placeholder:text-muted-foreground"
+                      className="w-full rounded-lg bg-card px-4 py-3 text-base font-normal text-foreground transition-colors outline-none resize-none placeholder:text-muted-foreground"
                       rows={4}
                       value={formData.message}
                       onBlur={() => setTouched({ ...touched, message: true })}
@@ -451,12 +451,12 @@ function ContactPageInner() {
                 {submitStatus && <p role="status" className="mt-3 text-center text-sm text-muted-foreground">{submitStatus}</p>}
               </div>
               </div>
-              <div className="abh-card flex items-center justify-between gap-4 rounded-[14px] px-5 py-4">
+              <div className="abh-card flex items-center justify-between gap-4 rounded-lg px-5 py-4">
                 <p className="text-sm leading-6 text-muted-foreground">Prefer a quick conversation? Message us directly and we’ll help you choose the right service.</p>
                 <a href={waChatLink()} target="_blank" rel="noopener noreferrer" className="abh-flat-control shrink-0 text-sm font-semibold">WhatsApp us</a>
               </div>
               <ScrollBounce delay={0.1}>
-                <div className="abh-card overflow-hidden rounded-[14px]" id="contact-map" style={SCROLL_MARGIN}>
+                <div className="abh-card overflow-hidden rounded-lg" id="contact-map" style={SCROLL_MARGIN}>
                   <LocationMap />
                 </div>
               </ScrollBounce>
@@ -470,7 +470,7 @@ function ContactPageInner() {
       </div>
 
       <section className="px-4 pb-16 pt-10 md:px-8" aria-labelledby="contact-review-heading">
-        <div className="abh-card mx-auto flex max-w-[980px] flex-col items-center gap-3 rounded-[14px] p-6 text-center md:p-8">
+        <div className="abh-card mx-auto flex max-w-[980px] flex-col items-center gap-3 rounded-lg p-6 text-center md:p-8">
           <div className="flex items-center gap-1 text-[var(--brand-orange)]" aria-hidden="true">
             {Array.from({ length: 5 }).map((_, index) => (
               <Star key={index} size={17} weight="fill" />

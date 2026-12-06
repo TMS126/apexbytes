@@ -502,11 +502,11 @@ const onDragRect = useCallback((e: PointerEvent) => {
       )}
 
       <div className="relative flex items-center justify-center gap-3 px-4 py-4 pb-[calc(1rem+env(safe-area-inset-bottom))] shrink-0">
-        <button type="button" onClick={handleReset} className="flex items-center gap-1.5 px-4 py-2.5 rounded-[10px] text-sm font-medium text-white/80 hover:text-white transition-colors">
+        <button type="button" onClick={handleReset} className="flex items-center gap-1.5 px-4 py-2.5 rounded-lg text-sm font-medium text-white/80 hover:text-white transition-colors">
           <ArrowCounterClockwise size={16} weight="bold" aria-hidden="true" />
           Reset
         </button>
-        <button type="button" onClick={handleApply} className="flex items-center gap-2 px-6 py-2.5 rounded-[10px] text-sm font-medium bg-white text-zinc-900">
+        <button type="button" onClick={handleApply} className="flex items-center gap-2 px-6 py-2.5 rounded-lg text-sm font-medium bg-white text-zinc-900">
           <Check size={16} weight="bold" aria-hidden="true" />
           Apply Crop
         </button>

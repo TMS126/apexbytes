@@ -30,7 +30,7 @@ export function LegalPage({
           <p className="abh-tagline mt-3 max-w-xl">
             {BIZ.name} &mdash; Last updated {lastUpdated}
           </p>
-          <p className="mt-6 text-[1.08rem] leading-relaxed text-zinc-600 dark:text-muted-foreground p-4 rounded-[14px] bg-zinc-50 dark:bg-zinc-900 border border-zinc-100 dark:border-zinc-800">
+          <p className="mt-6 text-[1.08rem] leading-relaxed text-zinc-600 dark:text-muted-foreground p-4 rounded-lg bg-zinc-50 dark:bg-zinc-900 border border-zinc-100 dark:border-zinc-800">
             {intro}
           </p>
         </div>
@@ -54,7 +54,7 @@ export function LegalSection({ title, children }: { title: string; children: Rea
 
 export function LegalContactCard() {
   return (
-    <div className="mt-3 p-4 rounded-[14px] bg-zinc-50 dark:bg-zinc-900 border border-zinc-100 dark:border-zinc-800 space-y-1">
+    <div className="mt-3 p-4 rounded-lg bg-zinc-50 dark:bg-zinc-900 border border-zinc-100 dark:border-zinc-800 space-y-1">
       <p>
         <strong className="text-zinc-700 dark:text-zinc-300">{BIZ.name}</strong>
       </p>

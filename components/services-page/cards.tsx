@@ -32,7 +32,7 @@ export function SectionCard({
       type="button"
       onClick={onClick}
       style={{ ["--card-accent" as string]: accent }}
-      className="min-h-[190px] overflow-hidden rounded-[14px] border border-border bg-card p-6 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+      className="min-h-[190px] overflow-hidden rounded-lg border border-border bg-card p-6 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
     >
       <div className="flex items-start justify-between gap-2 mb-3">
         <h4 className="flex items-center gap-2 font-medium text-[1.08rem] text-foreground leading-tight break-words">
@@ -77,7 +77,7 @@ export function ServiceCard({
       type="button"
       onClick={onClick}
       style={{ ["--card-accent" as string]: accent, ["--hub-on" as string]: onAccent }}
-      className="group/svccard min-h-[184px] flex flex-col overflow-hidden rounded-[14px] border border-border bg-card p-5 text-left transition-[background-color,color,box-shadow,transform] duration-200 hover:bg-[var(--card-accent)] hover:text-[var(--hub-on)] hover:-translate-y-0.5 hover:shadow-[var(--shadow-card-lift)] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--card-accent)]"
+      className="group/svccard min-h-[184px] flex flex-col overflow-hidden rounded-lg border border-border bg-card p-5 text-left transition-[background-color,color,box-shadow,transform] duration-200 hover:bg-[var(--card-accent)] hover:text-[var(--hub-on)] hover:-translate-y-0.5 hover:shadow-[var(--shadow-card-lift)] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--card-accent)]"
     >
       <div className="mb-3 flex min-h-[2.6rem] items-start gap-2">
         <span className="flex min-w-0 flex-1 items-start gap-2 text-[0.98rem] font-medium leading-snug text-foreground transition-colors group-hover/svccard:text-[var(--hub-on)]">
@@ -85,7 +85,7 @@ export function ServiceCard({
           <span className="break-words">{item.name}</span>
         </span>
         {hasBulk && (
-          <span className="inline-flex h-[19px] shrink-0 items-center rounded-[16px] px-2 text-[0.58rem] font-semibold uppercase leading-none tracking-wide" style={{ backgroundColor: accent, color: onAccent }}>
+          <span className="inline-flex h-[19px] shrink-0 items-center rounded-lg px-2 text-[0.58rem] font-semibold uppercase leading-none tracking-wide" style={{ backgroundColor: accent, color: onAccent }}>
             Bulk
           </span>
         )}

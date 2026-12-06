@@ -7,7 +7,7 @@ import { sortItemsByPrice } from "@/lib/data"
 
 export function AddOnsCard() {
   return (
-    <section className="abh-pricing-addon rounded-[14px] border border-border bg-card px-5 py-6 md:px-7 md:py-7" aria-labelledby="pricing-add-ons-title">
+    <section className="abh-pricing-addon rounded-lg border border-border bg-card px-5 py-6 md:px-7 md:py-7" aria-labelledby="pricing-add-ons-title">
       <div className="mb-5 flex items-start gap-3">
         <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full" style={{ backgroundColor: `${TOKEN.orangeText}1a` }} aria-hidden="true">
           <Sparkle size={18} weight="bold" className="text-muted-foreground" aria-hidden="true" />
@@ -19,7 +19,7 @@ export function AddOnsCard() {
       </div>
       <ul className="mb-6 grid gap-3 sm:grid-cols-2">
         {sortItemsByPrice(PAID_ADD_ONS).map((addOn) => (
-          <li key={addOn.name} className="flex min-h-[104px] items-start justify-between gap-3 rounded-[14px] border border-border/60 bg-background px-4 py-3.5">
+          <li key={addOn.name} className="flex min-h-[104px] items-start justify-between gap-3 rounded-lg border border-border/60 bg-background px-4 py-3.5">
             <span className="min-w-0">
               <span className="block text-lg font-medium leading-snug text-zinc-800 dark:text-zinc-100">{addOn.name}</span>
               <span className="block text-base font-medium leading-relaxed text-muted-foreground">{addOn.desc}</span>

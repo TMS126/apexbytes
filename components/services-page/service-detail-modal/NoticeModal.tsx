@@ -66,7 +66,7 @@ export function NoticeModal({
         role="dialog"
         aria-modal="true"
         aria-label={`Notice for ${hubTitle}`}
-        className="transform-gpu will-change-transform relative w-full max-w-sm bg-[var(--surface-modal)] border border-border rounded-[14px] max-h-[80vh] flex flex-col overflow-hidden animate-in fade-in zoom-in-95 duration-200"
+        className="transform-gpu will-change-transform relative w-full max-w-sm bg-[var(--surface-modal)] border border-border rounded-lg max-h-[80vh] flex flex-col overflow-hidden animate-in fade-in zoom-in-95 duration-200"
         style={{
           transformStyle: "preserve-3d",
           boxShadow:

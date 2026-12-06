@@ -101,7 +101,7 @@ export function ReviewModal({ trigger }: { trigger?: ReactElement }) {
       <DialogContent
         showCloseButton={false}
         overlayClassName="z-[10050] bg-black/60 backdrop-blur-[2px]"
-        className="z-[10051] max-h-[90dvh] w-[calc(100%-1.5rem)] max-w-[560px] overflow-y-auto rounded-[14px] border-border bg-background p-0 shadow-[0_28px_80px_rgba(0,0,0,0.32)]"
+        className="z-[10051] max-h-[90dvh] w-[calc(100%-1.5rem)] max-w-[560px] overflow-y-auto rounded-lg border-border bg-background p-0 shadow-[0_28px_80px_rgba(0,0,0,0.32)]"
       >
         <DialogClose
           aria-label="Close review form"
@@ -203,7 +203,7 @@ export function ReviewModal({ trigger }: { trigger?: ReactElement }) {
             {error && <ErrorAlert id={errorId} variant="compact">{error}</ErrorAlert>}
 
             {sent && (
-              <div className="rounded-[14px] border border-border bg-card px-4 py-3 text-sm leading-relaxed text-foreground" role="status">
+              <div className="rounded-lg border border-border bg-card px-4 py-3 text-sm leading-relaxed text-foreground" role="status">
                 <p className="flex items-start gap-2 font-medium">
                   <CheckCircle size={18} weight="fill" className="mt-0.5 shrink-0 text-[var(--brand-green)]" aria-hidden="true" />
                   {copied ? "Your review is copied." : "Your review is ready."}

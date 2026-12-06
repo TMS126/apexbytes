@@ -287,7 +287,7 @@ function Traditional({ data }: { data: CvData }) {
         <div style={{ marginTop: 8, color: data.professionalTitle ? TEAL : GHOST, letterSpacing: "0.2em", textTransform: "uppercase", fontSize: 10, fontWeight: 600 }}>{data.professionalTitle || "Professional title"}</div>
         <div style={{ marginTop: 10, color: contact.length ? MUTED : GHOST, fontSize: 10 }}>{contact.length ? contact.join("  •  ") : "Phone  •  Email  •  Town or city"}</div>
       </div>
-      <div {...UNIT} style={{ marginTop: 18, borderRadius: 14, background: MINT, padding: "14px 18px" }}>
+      <div {...UNIT} style={{ marginTop: 18, borderRadius: "var(--ui-radius-surface)", background: MINT, padding: "14px 18px" }}>
         <SectionTitle centered>Profile</SectionTitle>
         <div style={{ color: data.profile ? INK : GHOST, whiteSpace: "pre-line" }}>{data.profile || "Your short introduction will appear here."}</div>
       </div>

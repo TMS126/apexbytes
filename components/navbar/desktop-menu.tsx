@@ -31,7 +31,7 @@ interface DesktopMenuProps {
 // ============================================================
 // Anchored under the header controls pill (top-right, where the
 // hamburger toggle lives) instead of centered like the mobile
-// full-screen overlay. Vertical list, 14px radii + the same
+// full-screen overlay. Vertical list, compact 8px radii + the same
 // --shadow-card-lift token the services/gallery cards use
 // everywhere else on the site. Hovering "Services" reveals a single
 // flyout of the five hubs; nothing nests beyond that one level.
@@ -86,7 +86,7 @@ export function DesktopMenu({
       aria-hidden={!menuOpen}
       inert={!menuOpen}
       className={cn(
-        "hidden md:block absolute right-0 top-full mt-4 min-w-[230px] rounded-[14px] border border-border/60 bg-background p-3 shadow-[var(--shadow-card-lift)] transition-all duration-200 ease-out origin-top-right",
+        "hidden md:block absolute right-0 top-full mt-4 min-w-[230px] rounded-lg border border-border/60 bg-background p-3 shadow-[var(--shadow-card-lift)] transition-all duration-200 ease-out origin-top-right",
         menuOpen ? "opacity-100 scale-100 pointer-events-auto" : "opacity-0 scale-95 pointer-events-none"
       )}
     >
@@ -160,7 +160,7 @@ export function DesktopMenu({
                     aria-label="Featured services"
                     aria-hidden={!servicesOpen}
                     className={cn(
-                    "absolute right-full top-0 mr-3 grid w-[min(360px,calc(100vw-2rem))] max-h-[min(70vh,620px)] overflow-y-auto grid-cols-2 gap-1.5 rounded-[14px] border border-border/60 bg-background p-3 shadow-[var(--shadow-card-lift)] transition-all duration-150 ease-out origin-top-right",
+                    "absolute right-full top-0 mr-3 grid w-[min(360px,calc(100vw-2rem))] max-h-[min(70vh,620px)] overflow-y-auto grid-cols-2 gap-1.5 rounded-lg border border-border/60 bg-background p-3 shadow-[var(--shadow-card-lift)] transition-all duration-150 ease-out origin-top-right",
                     servicesOpen ? "opacity-100 translate-x-0 pointer-events-auto" : "opacity-0 translate-x-1 pointer-events-none"
                   )}
                 >
@@ -176,7 +176,7 @@ export function DesktopMenu({
                         onClick={() => navigate(servicePath)}
                         aria-current={isServiceActive ? "page" : undefined}
                         style={{ color: neutralColor }}
-                        className={cn("w-full rounded-[14px] bg-card px-3 py-2.5 text-left text-sm font-medium transition-colors duration-150 hover:bg-muted", isServiceActive && "font-semibold")}
+                        className={cn("w-full rounded-lg bg-card px-3 py-2.5 text-left text-sm font-medium transition-colors duration-150 hover:bg-muted", isServiceActive && "font-semibold")}
                       >
                         <span className="block truncate">{service.name}</span>
                         <span className="mt-0.5 block truncate text-xs text-muted-foreground">{sectionTitle}</span>

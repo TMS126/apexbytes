@@ -14,7 +14,7 @@ export function ReconvertBanner({ prompt, onResolve }: { prompt: ReconvertPrompt
       <motion.div
         initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: "auto" }} exit={{ opacity: 0, height: 0 }}
         role="alertdialog" aria-label="Some images were already converted"
-        className="mt-4 rounded-[14px] border border-amber-200 dark:border-amber-900/50 bg-amber-50 dark:bg-amber-950/30 p-4 text-center overflow-hidden"
+        className="mt-4 rounded-lg border border-amber-200 dark:border-amber-900/50 bg-amber-50 dark:bg-amber-950/30 p-4 text-center overflow-hidden"
       >
         <div className="flex items-center justify-center gap-2 mb-2">
           <ArrowsClockwise weight="bold" className="w-4 h-4 text-amber-600 shrink-0" aria-hidden="true" />
@@ -23,15 +23,15 @@ export function ReconvertBanner({ prompt, onResolve }: { prompt: ReconvertPrompt
           </p>
         </div>
         <div className="flex flex-wrap justify-center gap-2 mt-3">
-          <button type="button" onClick={() => onResolve("all")} className="px-4 py-2 rounded-[10px] text-sm font-medium bg-amber-600 text-[#3f2200] hover:bg-amber-700 hover:text-[#2b1600] transition-colors">
+          <button type="button" onClick={() => onResolve("all")} className="px-4 py-2 rounded-lg text-sm font-medium bg-amber-600 text-[#3f2200] hover:bg-amber-700 hover:text-[#2b1600] transition-colors">
             Convert Again
           </button>
           {hasNew && (
-            <button type="button" onClick={() => onResolve("new-only")} className="px-4 py-2 rounded-[10px] text-sm font-medium border border-amber-300 dark:border-amber-800 text-amber-800 dark:text-amber-300 hover:bg-amber-100 dark:hover:bg-amber-900/40 transition-colors">
+            <button type="button" onClick={() => onResolve("new-only")} className="px-4 py-2 rounded-lg text-sm font-medium border border-amber-300 dark:border-amber-800 text-amber-800 dark:text-amber-300 hover:bg-amber-100 dark:hover:bg-amber-900/40 transition-colors">
               Only New Ones
             </button>
           )}
-          <button type="button" onClick={() => onResolve("cancel")} className="px-4 py-2 rounded-[10px] text-sm font-medium text-muted-foreground hover:text-zinc-700 transition-colors">
+          <button type="button" onClick={() => onResolve("cancel")} className="px-4 py-2 rounded-lg text-sm font-medium text-muted-foreground hover:text-zinc-700 transition-colors">
             Cancel
           </button>
         </div>

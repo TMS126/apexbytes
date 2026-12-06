@@ -59,7 +59,7 @@ export function ResultsPanel({
             <button
               type="button"
               onClick={() => onDownload(selectedFile)}
-              className={`${hasMany ? "" : "col-span-2 "}flex items-center justify-center gap-2 rounded-[14px] py-3 px-4 text-sm font-medium bg-muted text-foreground transition-transform active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring`}
+              className={`${hasMany ? "" : "col-span-2 "}flex items-center justify-center gap-2 rounded-lg py-3 px-4 text-sm font-medium bg-muted text-foreground transition-transform active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring`}
             >
               <DownloadSimple weight="bold" className="w-4 h-4" aria-hidden="true" />
               Download{hasMany ? " this file" : ""}
@@ -68,7 +68,7 @@ export function ResultsPanel({
               <button
                 type="button"
                 onClick={onDownloadAll}
-                className="flex items-center justify-center gap-2 rounded-[14px] py-3 px-4 text-sm font-medium bg-muted text-foreground transition-transform active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                className="flex items-center justify-center gap-2 rounded-lg py-3 px-4 text-sm font-medium bg-muted text-foreground transition-transform active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
                 <DownloadSimple weight="bold" className="w-4 h-4" aria-hidden="true" />
                 Download all
@@ -77,7 +77,7 @@ export function ResultsPanel({
             <button
               type="button"
               onClick={() => onSend(selectedFile)}
-              className="col-span-2 flex items-center justify-center gap-2 rounded-[14px] py-3 px-4 text-sm font-medium text-white transition-transform active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="col-span-2 flex items-center justify-center gap-2 rounded-lg py-3 px-4 text-sm font-medium text-white transition-transform active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               style={{ backgroundColor: accentColor }}
             >
               <PaperPlaneTilt weight="fill" className="w-4 h-4" aria-hidden="true" />

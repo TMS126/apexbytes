@@ -77,7 +77,7 @@ export function DateField({ id, label, value, onChange, required = false, mode =
     <div className={`block text-left text-sm font-medium text-foreground ${disabled ? "opacity-50" : ""}`}>
       <label htmlFor={`cv-${id}`} className="mb-2 block">{label}{required ? " *" : ""}</label>
       {disabled ? (
-        <div className="flex min-h-12 items-center px-3.5 text-sm text-muted-foreground" style={{ border: "1px solid color-mix(in srgb, var(--foreground) 22%, transparent)", borderRadius: 14 }}>Present</div>
+        <div className="flex min-h-12 items-center px-3.5 text-sm text-muted-foreground" style={{ border: "1px solid color-mix(in srgb, var(--foreground) 22%, transparent)", borderRadius: "var(--ui-radius-control)" }}>Present</div>
       ) : (
         <DatePicker id={`cv-${id}`} value={value} onChange={onChange} mode={mode} min={min} max={max} initialView={initialView} invalid={Boolean(error)} placeholder={placeholder ?? (mode === "month" ? "Choose month and year" : "Choose a date")} />
       )}

@@ -115,7 +115,7 @@ export function FilterDropdown({
                 className="relative z-50 w-[calc(100vw-2rem)] max-w-sm"
                 style={{ isolation: "isolate" }}
               >
-                <div className="flex max-w-full flex-nowrap justify-start gap-4 overflow-x-auto rounded-[14px] bg-card p-3 shadow-none">
+                <div className="flex max-w-full flex-nowrap justify-start gap-4 overflow-x-auto rounded-lg bg-card p-3 shadow-none">
                   {options.map((opt) => {
                     const accent = opt.id !== "all" ? getAccent(opt.id as HubId) : undefined
                     const isActive = activeFilter === opt.id

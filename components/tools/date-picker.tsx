@@ -158,7 +158,7 @@ export function DatePicker({
     variant === "box"
       ? {
           border: `1px solid ${invalid ? "#dc2626" : "color-mix(in srgb, var(--foreground) 22%, transparent)"}`,
-          borderRadius: 14,
+          borderRadius: "var(--ui-radius-surface)",
           background: "color-mix(in srgb, var(--background) 70%, var(--card))",
           padding: "0 0.875rem",
         }
@@ -177,7 +177,7 @@ export function DatePicker({
         aria-modal="true"
         aria-label={ariaLabel ?? (mode === "month" ? "Choose month and year" : "Choose a date")}
         tabIndex={-1}
-        className="w-full max-w-[21rem] rounded-[14px] bg-card p-4 text-card-foreground shadow-2xl outline-none"
+        className="w-full max-w-[21rem] rounded-lg bg-card p-4 text-card-foreground shadow-2xl outline-none"
         style={{ border: "1px solid var(--border)" }}
       >
         <div className="mb-3 flex items-center justify-between gap-2">

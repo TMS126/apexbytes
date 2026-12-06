@@ -236,7 +236,7 @@
   ):is(:hover, :focus-visible) {
     --chrome-fill: color-mix(in srgb, currentColor 11%, transparent);
     background: var(--chrome-fill) !important;
-    border-radius: 0.5rem;
+    border-radius: var(--ui-radius-surface);
     box-shadow: -0.4rem 0 0 var(--chrome-fill), 0.4rem 0 0 var(--chrome-fill) !important;
     transition: background-color var(--chrome-ease), box-shadow var(--chrome-ease);
   }
@@ -320,8 +320,8 @@
   /* ── 4. Capsules that adapt to their content ───────────────────────────────
      A fixed height and a 9999px radius break the moment text wraps to two
      lines. Now: the designed height becomes a MIN height so the capsule grows
-     with its text; the radius is a fixed 28px (a perfect pill for one line, a
-     softer pill for two, a rounded rectangle for more), so corners never
+     with its text; the radius uses the shared 28px pill token (a perfect capsule for one line,
+     a softer capsule for two, a rounded rectangle for more), so corners never
      squash into an oval; wrapped text is balanced. Number badges (cart
      counts, "12", "99+") grow sideways instead of overflowing their circle. */
   :root:root:root:root:root:root:root:root :is(
@@ -329,7 +329,7 @@
     a.abh-site-cta, a.abh-navbar-quote-cta, a.abh-service-request-cta, a.abh-btn-primary, a.abh-btn-cta,
     a.abh-line-cta, a.abh-wa-btn, a.abh-identity-btn, a.abh-mission-cta, a.abh-map-action, a.abh-pill-action
   ):not([class*="size-"]) {
-    border-radius: 1.75rem !important;
+    border-radius: var(--ui-radius-pill) !important;
     text-wrap: balance;
   }
   :root:root:root:root:root:root:root:root :is(a, button)[class*="rounded-full"]:not(:is(
@@ -470,7 +470,7 @@
     outline-offset: -3px;
   }
   :root:root:root:root:root:root:root:root:root:root:root:root .leaflet-control-layers {
-    border-radius: 14px !important;
+    border-radius: var(--ui-radius-surface) !important;
   }
   :root:root:root:root:root:root:root:root:root:root:root:root .leaflet-control-layers-toggle {
     display: grid;

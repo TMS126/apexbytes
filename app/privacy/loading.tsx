@@ -6,7 +6,7 @@ export default function PrivacyLoading() {
           <div className="h-6 w-16 rounded-full bg-zinc-200 dark:bg-zinc-800" />
           <div className="h-12 w-64 rounded-lg bg-zinc-200 dark:bg-zinc-800" />
           <div className="h-4 w-40 rounded bg-zinc-100 dark:bg-zinc-800" />
-          <div className="h-20 w-full rounded-[12px] bg-zinc-100 dark:bg-zinc-800 mt-4" />
+          <div className="h-20 w-full rounded-lg bg-zinc-100 dark:bg-zinc-800 mt-4" />
         </div>
         <div className="space-y-10">
           {Array.from({ length: 5 }).map((_, i) => (

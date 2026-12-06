@@ -61,7 +61,7 @@ export function CartSummaryBar({
       {/* ── Undo toast ── */}
       {undoStack && (
         <div className="sticky top-0 z-20 border-b border-border bg-card p-3">
-          <div className="flex items-center justify-between gap-3 rounded-[14px] border border-border bg-foreground p-2.5 text-background animate-in fade-in slide-in-from-top-1 duration-200">
+          <div className="flex items-center justify-between gap-3 rounded-lg border border-border bg-foreground p-2.5 text-background animate-in fade-in slide-in-from-top-1 duration-200">
             <span className="truncate text-[0.7rem] font-medium">
               {undoStack.kind === "remove" && undoStack.item
                 ? `${getDisplayName(undoStack.item.sectionTitle, undoStack.item.name)} removed`
@@ -80,7 +80,7 @@ export function CartSummaryBar({
 
       {/* ── Empty state ── */}
       {embedded && cart.length === 0 && (
-        <div className="rounded-[14px] bg-card p-5 text-center text-sm text-muted-foreground" role="status">
+        <div className="rounded-lg bg-card p-5 text-center text-sm text-muted-foreground" role="status">
           Your quote is empty. Choose a service below to add it here.
         </div>
       )}
@@ -117,7 +117,7 @@ export function CartSummaryBar({
 
             {/* ── Save form ── */}
             {showSaveForm && (
-              <div className="flex items-center gap-2 rounded-[14px] border border-border bg-muted/45 p-2 animate-in fade-in slide-in-from-top-1 duration-150">
+              <div className="flex items-center gap-2 rounded-lg border border-border bg-muted/45 p-2 animate-in fade-in slide-in-from-top-1 duration-150">
                 <label htmlFor="save-quote-name" className="sr-only">Name this quote (optional)</label>
                 <input
                   id="save-quote-name"
@@ -126,12 +126,12 @@ export function CartSummaryBar({
                   onChange={e => setSaveNameDraft(e.target.value)}
                   onKeyDown={e => { if (e.key === "Enter") confirmSaveQuote() }}
                   placeholder="Name this quote (optional)"
-                  className="min-w-0 flex-1 rounded-[14px] border border-border bg-card px-2.5 py-1.5 text-xs font-medium text-foreground outline-none focus:border-[var(--card-rule)] focus:ring-2 focus:ring-[var(--card-rule)]/20"
+                  className="min-w-0 flex-1 rounded-lg border border-border bg-card px-2.5 py-1.5 text-xs font-medium text-foreground outline-none focus:border-[var(--card-rule)] focus:ring-2 focus:ring-[var(--card-rule)]/20"
                 />
                 <button
                   type="button"
                   onClick={confirmSaveQuote}
-                  className="abh-press shrink-0 rounded-[8px] px-3 py-1.5 text-xs font-medium"
+                  className="abh-press shrink-0 rounded-lg px-3 py-1.5 text-xs font-medium"
                   style={{ backgroundColor: fabColor, color: fabTextColor }}
                 >
                   Save
@@ -143,7 +143,7 @@ export function CartSummaryBar({
             {embedded && (
               <div
                 aria-hidden="true"
-                className={cn("hidden items-center gap-x-4 rounded-[10px] bg-muted/70 px-4 py-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground md:grid", QUOTE_GRID_COLS)}
+                className={cn("hidden items-center gap-x-4 rounded-lg bg-muted/70 px-4 py-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground md:grid", QUOTE_GRID_COLS)}
               >
                 <span />
                 <span>Service</span>

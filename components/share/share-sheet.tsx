@@ -140,7 +140,7 @@ export function ShareSheet({ open, onClose, url, title, subtitle, text }: ShareS
         aria-labelledby={titleId}
         tabIndex={-1}
         data-share-sheet
-        className="abh-share-sheet relative w-full max-w-md rounded-t-[14px] bg-popover p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] text-popover-foreground shadow-[var(--shadow-card-lift)] animate-in slide-in-from-bottom-4 duration-200 sm:rounded-[14px] sm:zoom-in-95 motion-reduce:animate-none"
+        className="abh-share-sheet relative w-full max-w-md rounded-t-lg bg-popover p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] text-popover-foreground shadow-[var(--shadow-card-lift)] animate-in slide-in-from-bottom-4 duration-200 sm:rounded-lg sm:zoom-in-95 motion-reduce:animate-none"
       >
         <div className="flex items-start justify-between gap-3">
           <div className="min-w-0">

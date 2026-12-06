@@ -37,7 +37,7 @@ export function DesktopHubCard({ hubId, hub, hubHasBulk, hubHasNotice, onClick }
         ["--hub-on" as string]: HUB_ON_COLOR[hubId],
       }}
       className={cn(
-        "abh-hub-card group relative flex h-full min-h-[280px] w-full flex-col justify-end overflow-hidden rounded-[14px] border-2 border-[color-mix(in_srgb,var(--hub-fill)_48%,var(--border))] p-6 text-left",
+        "abh-hub-card group relative flex h-full min-h-[280px] w-full flex-col justify-end overflow-hidden rounded-lg border-2 border-[color-mix(in_srgb,var(--hub-fill)_48%,var(--border))] p-6 text-left",
         "bg-card text-foreground transition-[background-color,border-color,box-shadow,transform,color] duration-200 motion-reduce:transition-none",
         "hover:border-[var(--hub-fill)] hover:bg-[var(--hub-fill)] hover:text-[var(--hub-on)] hover:-translate-y-0.5 hover:shadow-[var(--shadow-card-lift)]",
         // AUDIT FIX: children flip to --hub-on on keyboard focus, so the fill must flip too

@@ -2,14 +2,10 @@
 @layer theme, base, components, utilities;
 
 /* ============================================================
-   TOKENS: 14px radii everywhere, shadows fall UNDERNEATH,
-   dark mode uses BLACK shadows (old ones used --foreground = white mist)
+   Shared corner tokens live in app/globals.css; this file only
+   normalizes borders and shadows. Dark mode uses black shadows.
    ============================================================ */
 :root {
-  --ui-radius-xs: 14px;
-  --ui-radius-sm: 14px;
-  --ui-radius-md: 14px;
-  --ui-radius-lg: 14px;
   --ui-shadow-popup: 0 18px 28px -18px rgba(15, 63, 102, 0.34), 0 4px 8px -5px rgba(15, 63, 102, 0.14);
   --ui-shadow-soft: var(--ui-shadow-popup);
   --ui-shadow-hover: var(--ui-shadow-popup);
@@ -42,7 +38,7 @@
   :root:root:root :is(input, textarea, select, [role="combobox"]):not(.abh-search-input):not(.abh-reference-search input):not([cmdk-input]) {
     border: 0 !important;
     border-bottom: 1px solid color-mix(in srgb, var(--foreground) 24%, transparent) !important;
-    border-radius: 14px !important;
+    border-radius: var(--ui-radius-control) !important;
     background: transparent !important;
     color: var(--foreground) !important;
   }
@@ -54,7 +50,7 @@
   :root:root:root button[aria-haspopup="listbox"] {
     border: 0 !important;
     border-bottom: 1px solid color-mix(in srgb, var(--foreground) 24%, transparent) !important;
-    border-radius: 14px !important;
+    border-radius: var(--ui-radius-control) !important;
     background: transparent !important;
   }
   :root:root:root button[aria-haspopup="listbox"]:focus-visible {
@@ -106,7 +102,7 @@
   /* 5. About-page style cards stay flat until an interactive card is engaged. */
   :root:root:root .abh-card-rule {
     background: var(--card) !important;
-    border-radius: 14px !important;
+    border-radius: var(--ui-radius-surface) !important;
     box-shadow: none !important;
   }
   :root:root:root .abh-card-rule:is(a, button, [role="button"], [tabindex="0"]):hover,
@@ -114,17 +110,7 @@
     box-shadow: none !important;
   }
 
-  /* 6. 14px radii for old hard-coded big radii (rounded-full pills are untouched). */
-  :root:root:root :is(
-    [class*="rounded-[20px]"],
-    [class*="rounded-[24px]"],
-    [class*="rounded-[26px]"],
-    [class*="rounded-[28px]"],
-    [class*="rounded-2xl"],
-    [class*="rounded-3xl"]
-  ) {
-    border-radius: 14px !important;
-  }
+  /* Radius values are centralized in app/globals.css. */
 
   /* 7. Eyebrows: one strong colour everywhere. */
   :root:root:root .abh-eyebrow,

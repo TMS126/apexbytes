@@ -44,9 +44,9 @@
 .abh-homepage-layout main .abh-home-testimonials {
   padding-block: clamp(4.5rem, 9vw, 7.5rem);
 }
-.abh-homepage-layout footer [class~="rounded-[14px]"] {
+.abh-homepage-layout footer [class~="rounded-lg"] {
   border: 1px solid var(--home-rule);
-  border-radius: 0 !important;
+  border-radius: var(--ui-radius-surface) !important;
 }
 .abh-homepage-layout footer > div:first-child,
 .abh-homepage-layout footer .abh-footer-legal-row {

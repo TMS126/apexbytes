@@ -78,7 +78,7 @@ export function NoticePill({
     <div className={cn("w-full flex justify-center", className)}>
       <div className={cn(
         "relative inline-flex items-center gap-2",
-        announcement ? "rounded-[14px] p-0" : "rounded-[14px] border border-border bg-[var(--notice-surface)] py-1.5 pl-2.5 pr-1.5 shadow-sm",
+        announcement ? "rounded-lg p-0" : "rounded-lg border border-border bg-[var(--notice-surface)] py-1.5 pl-2.5 pr-1.5 shadow-sm",
       )}>
         {dotVisible && <span className="absolute -right-0.5 -top-0.5 size-2.5 rounded-full bg-[var(--brand-orange)]" aria-hidden="true" />}
         <button
@@ -90,8 +90,8 @@ export function NoticePill({
           className={cn(
             "focus-visible:outline-none focus-visible:outline-none",
             announcement
-              ? "relative flex size-11 items-center justify-center rounded-[14px] text-foreground transition-colors"
-              : "flex items-center gap-2 rounded-[14px]",
+              ? "relative flex size-11 items-center justify-center rounded-lg text-foreground transition-colors"
+              : "flex items-center gap-2 rounded-lg",
           )}
         >
           {announcement ? (
@@ -146,7 +146,7 @@ export function NoticePill({
                 onClick={(event) => event.stopPropagation()}
                 onTouchStart={(event) => { swipeStart.current = event.touches[0]?.clientX ?? null }}
                 onTouchEnd={(event) => { const start = swipeStart.current; swipeStart.current = null; if (start !== null && Math.abs((event.changedTouches[0]?.clientX ?? start) - start) > 70) close() }}
-                className="transform-gpu will-change-transform relative w-full max-w-[980px] rounded-[14px] bg-[var(--surface-modal)] px-5 py-6 md:px-8 md:py-8"
+                className="transform-gpu will-change-transform relative w-full max-w-[980px] rounded-lg bg-[var(--surface-modal)] px-5 py-6 md:px-8 md:py-8"
                 style={{
                   boxShadow: "0 16px 38px -18px rgba(0,0,0,0.42), 0 5px 14px -8px rgba(0,0,0,0.24)",
                 }}

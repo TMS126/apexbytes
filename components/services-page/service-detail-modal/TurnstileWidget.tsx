@@ -50,7 +50,7 @@ const STATUS_LABEL: Record<CheckStatus, string> = {
 
 // ── Branded verification shell ─────────────────────────────────────────────
 // Cloudflare's iframe can't be restyled (cross-origin), so the site wraps it:
-// theme-matched, full width ("flexible"), 14px radius, ApexBytesHub label and a
+// theme-matched, full width ("flexible"), 8px radius, ApexBytesHub label and a
 // live status line. The Cloudflare check itself is untouched.
 export function TurnstileWidget({ siteKey, theme, resetKey, onToken }: TurnstileWidgetProps) {
   const containerRef = useRef<HTMLDivElement>(null)
@@ -125,7 +125,7 @@ export function TurnstileWidget({ siteKey, theme, resetKey, onToken }: Turnstile
         role="group"
         aria-label="Upload security check"
         data-status={status}
-        className="overflow-hidden rounded-[14px] bg-[color-mix(in_srgb,var(--foreground)_4%,transparent)]"
+        className="overflow-hidden rounded-lg bg-[color-mix(in_srgb,var(--foreground)_4%,transparent)]"
       >
         <div className="flex items-center justify-between gap-3 px-4 pt-3">
           <p className="flex items-center gap-2 text-[0.68rem] font-semibold uppercase tracking-[0.16em] text-muted-foreground">

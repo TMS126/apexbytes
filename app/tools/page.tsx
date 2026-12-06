@@ -48,7 +48,7 @@ export default function ToolsPage() {
               <ScrollBounce key={tool.id}>
                 <Link
                     href={tool.href}
-                    className="group flex min-h-32 w-full items-center justify-center rounded-[14px] bg-card/70 p-5 text-center shadow-[var(--ui-shadow-popup)] transition-transform duration-150 hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring active:translate-y-px"
+                    className="group flex min-h-32 w-full items-center justify-center rounded-lg bg-card/70 p-5 text-center shadow-[var(--ui-shadow-popup)] transition-transform duration-150 hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring active:translate-y-px"
                     aria-label={tool.name}
                   >
                     <span className="flex flex-col items-center gap-2 text-center">

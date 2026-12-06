@@ -50,7 +50,7 @@ export function CartItemCard({
         "relative shrink-0 bg-card p-3.5 space-y-2 transition-[background-color] duration-200 ease-out motion-reduce:transition-none",
         embedded
           ? cn("w-full rounded-none border-b border-border/70 md:grid md:items-center md:gap-x-4 md:gap-y-1 md:space-y-0 md:px-4", QUOTE_GRID_COLS)
-          : "w-[250px] rounded-[14px] snap-start",
+          : "w-[250px] rounded-lg snap-start",
         "focus-within:ring-1 focus-within:ring-[var(--hub-accent)]"
       )}
       style={isHighlighted ? { ["--tw-ring-color" as unknown as keyof import("react").CSSProperties]: accent } : undefined}

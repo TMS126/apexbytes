@@ -305,7 +305,7 @@ export function ServiceDetailModal({ svc, onClose }: { svc: SelectedService | nu
         role="dialog"
         aria-modal="true"
               aria-label={naturalLabel}
-        className="relative flex w-full max-w-lg flex-col overflow-hidden rounded-[14px] border border-border bg-[var(--surface-modal)] outline-none animate-in fade-in duration-150 md:max-w-2xl md:max-h-[86vh]"
+        className="relative flex w-full max-w-lg flex-col overflow-hidden rounded-lg border border-border bg-[var(--surface-modal)] outline-none animate-in fade-in duration-150 md:max-w-2xl md:max-h-[86vh]"
         style={{ boxShadow: "var(--shadow-modal)" }}
       >
 
@@ -356,7 +356,7 @@ export function ServiceDetailModal({ svc, onClose }: { svc: SelectedService | nu
               </div>
               <div className="flex flex-wrap items-center justify-center gap-2">
                 <h3 className="abh-card-heading text-[1.28rem] leading-tight">{naturalLabel}</h3>
-                {hasBulk && <span className="inline-flex h-[19px] shrink-0 items-center rounded-[16px] px-2 text-[0.58rem] font-semibold uppercase tracking-wide" style={{ backgroundColor: accent, color: HUB_ON_COLOR[svc.hubId] }}>Bulk</span>}
+                {hasBulk && <span className="inline-flex h-[19px] shrink-0 items-center rounded-lg px-2 text-[0.58rem] font-semibold uppercase tracking-wide" style={{ backgroundColor: accent, color: HUB_ON_COLOR[svc.hubId] }}>Bulk</span>}
               </div>
             </div>
             <div aria-hidden="true" />
@@ -534,7 +534,7 @@ export function ServiceDetailModal({ svc, onClose }: { svc: SelectedService | nu
               consistency. */}
           {showNsfasClosedNotice && (
             <div
-              className="flex items-start gap-2.5 px-3.5 py-3 rounded-[14px]"
+              className="flex items-start gap-2.5 px-3.5 py-3 rounded-lg"
               style={{ backgroundColor: `color-mix(in srgb, ${BRAND.orange} 7%, transparent)` }}
             >
               <WarningCircle size={16} weight="fill" className="shrink-0 mt-0.5" style={{ color: BRAND.orange }} aria-hidden="true" />

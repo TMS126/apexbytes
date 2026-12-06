@@ -37,11 +37,11 @@ export function ServicesDashboardModal({ isOpen, onClose }: ServicesDashboardMod
         onClick={onClose}
       />
 
-      <div ref={dialogRef} role="dialog" aria-modal="true" aria-label="Services dashboard" className="relative z-10 bg-background w-full h-full sm:h-[85vh] sm:max-w-[1140px] sm:rounded-[14px] shadow-[0_32px_80px_rgba(0,0,0,0.5)] overflow-hidden flex flex-col animate-in zoom-in-95 slide-in-from-bottom-10 duration-300 ease-out">
+      <div ref={dialogRef} role="dialog" aria-modal="true" aria-label="Services dashboard" className="relative z-10 bg-background w-full h-full sm:h-[85vh] sm:max-w-[1140px] sm:rounded-lg shadow-[0_32px_80px_rgba(0,0,0,0.5)] overflow-hidden flex flex-col animate-in zoom-in-95 slide-in-from-bottom-10 duration-300 ease-out">
         
         <button
           onClick={onClose}
-          className="absolute top-4 right-4 z-50 flex size-9 items-center justify-center rounded-[14px] bg-card text-foreground shadow-md transition-colors duration-200 hover:bg-muted active:scale-95"
+          className="absolute top-4 right-4 z-50 flex size-9 items-center justify-center rounded-lg bg-card text-foreground shadow-md transition-colors duration-200 hover:bg-muted active:scale-95"
           aria-label="Close Dashboard"
         >
           <X className="w-4 h-4" weight="bold" />

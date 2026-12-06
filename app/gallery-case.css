@@ -76,7 +76,7 @@
   z-index: 60;
   width: 15rem;
   padding: 0.35rem;
-  border-radius: 14px;
+  border-radius: var(--ui-radius-surface);
   background: var(--popover);
   color: var(--popover-foreground);
   box-shadow: 0 20px 44px -24px rgba(15, 23, 42, 0.42);
@@ -93,7 +93,7 @@
   gap: 0.6rem;
   padding: 0.55rem 0.6rem !important;
   border: 0 !important;
-  border-radius: 9px !important;
+  border-radius: var(--ui-radius-surface) !important;
   background: transparent !important;
   color: var(--popover-foreground) !important;
   font-size: 0.8rem !important;
@@ -210,7 +210,7 @@
 .gallery-case-section {
   padding: 1.15rem 1.2rem;
   border: 1px solid var(--border);
-  border-radius: 14px;
+  border-radius: var(--ui-radius-surface);
   background: var(--card);
 }
 
@@ -297,7 +297,7 @@
   overflow: hidden;
   padding: 0 !important;
   border: 0 !important;
-  border-radius: 14px;
+  border-radius: var(--ui-radius-surface);
   background: var(--muted);
   cursor: zoom-in;
   transition: box-shadow 240ms ease;

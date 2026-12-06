@@ -42,7 +42,7 @@ export function SavedQuotesPanel({
             {savedQuotes.map(q => {
               const t = quoteTotals(q.items)
               return (
-                <div key={q.id} className={cn("flex items-center justify-between gap-2 rounded-[14px] border border-border/60 p-2.5", GLASS.item)}>
+                <div key={q.id} className={cn("flex items-center justify-between gap-2 rounded-lg border border-border/60 p-2.5", GLASS.item)}>
                   <div className="min-w-0">
                     <p className="text-xs font-medium text-zinc-700 dark:text-zinc-300 truncate">{q.name}</p>
                     <p className="text-[0.62rem] font-medium text-muted-foreground">{t.count} item{t.count === 1 ? "" : "s"} · R{t.total}</p>

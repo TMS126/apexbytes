@@ -36,7 +36,7 @@ export function CartItemRow({
   return (
     <div
       className={cn(
-        "p-3 rounded-[14px] shadow-sm space-y-2 transition-all duration-300 ease-out motion-reduce:transition-none",
+        "p-3 rounded-lg shadow-sm space-y-2 transition-all duration-300 ease-out motion-reduce:transition-none",
         GLASS.item,
         "focus-within:ring-1 focus-within:ring-[var(--hub-accent)]"
       )}

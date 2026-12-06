@@ -48,7 +48,7 @@ export function HubCompactCard({
         aria-pressed={isSelected}
         data-hub={hubId}
         className={[
-          'relative flex h-full w-full flex-col items-start rounded-[14px] px-5 pt-6 pb-8 text-left',
+          'relative flex h-full w-full flex-col items-start rounded-lg px-5 pt-6 pb-8 text-left',
           'transition-colors duration-200 active:scale-[0.98] motion-reduce:transition-none',
           'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--hub-primary)]',
           lit ? 'bg-[color-mix(in_srgb,var(--hub-primary)_7%,transparent)]' : '',

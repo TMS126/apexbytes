@@ -160,7 +160,7 @@ export default async function MaintenancePage() {
           max-width: 130px;
           background: color-mix(in srgb, var(--card) 45%, transparent);
           border: 1px solid color-mix(in srgb, var(--foreground) 10%, transparent);
-          border-radius: 14px;
+          border-radius: var(--ui-radius-surface);
           padding: 14px 10px;
           text-align: center;
         }

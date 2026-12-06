@@ -8,7 +8,7 @@
 
    Rules:
    - Interactive pills are always 9999px, never 14px.
-   - Images, cards and other containers keep their 14px radius.
+   - Boxes use the shared 8px surface / 12px large-surface scale.
    - Hub / brand colour is a hover and focus accent, not the resting fill.
    - Pills are flat: no border, no ring, no drop shadow, no inset highlight.
    ========================================================================== */

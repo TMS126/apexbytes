@@ -84,7 +84,7 @@ export function ProjectsPopover({
         <div
           role="listbox"
           aria-label={`Projects in this hub`}
-          className="absolute right-0 top-0 z-50 w-64 abh-shadow-popover bg-white dark:bg-zinc-950 rounded-[14px] border border-zinc-100 dark:border-zinc-800 overflow-hidden animate-in fade-in zoom-in-95 duration-150"
+          className="absolute right-0 top-0 z-50 w-64 abh-shadow-popover bg-white dark:bg-zinc-950 rounded-lg border border-zinc-100 dark:border-zinc-800 overflow-hidden animate-in fade-in zoom-in-95 duration-150"
         >
           <div className="px-4 py-3 cursor-pointer" onClick={closePopover}>
             <span className="text-[0.78rem] font-medium" style={{ color: accent }}>
@@ -98,9 +98,9 @@ export function ProjectsPopover({
                 role="option"
                 aria-selected={false}
                 onClick={() => { onSelect(p); closePopover() }}
-                className="w-full flex items-center gap-3 px-3 py-2.5 rounded-[10px] hover:bg-zinc-50 dark:hover:bg-zinc-900 transition-colors text-left group/item"
+                className="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-zinc-50 dark:hover:bg-zinc-900 transition-colors text-left group/item"
               >
-                <div className="relative w-8 h-8 rounded-[8px] shrink-0 overflow-hidden border border-zinc-100 dark:border-zinc-800 bg-zinc-100 dark:bg-zinc-900">
+                <div className="relative w-8 h-8 rounded-lg shrink-0 overflow-hidden border border-zinc-100 dark:border-zinc-800 bg-zinc-100 dark:bg-zinc-900">
                   {p.image ? (
                     <Image src={p.image} alt={p.title} fill sizes="32px" className="object-cover" />
                   ) : (

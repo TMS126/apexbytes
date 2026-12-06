@@ -162,7 +162,7 @@ export function HubBrowser({
         <div
           id={`hub-panel-${openHub}`}
           className={cn(
-            "rounded-[14px] overflow-hidden",
+            "rounded-lg overflow-hidden",
             GLASS.section
           )}
         >

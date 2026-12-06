@@ -42,8 +42,8 @@ export function AboutStory({
         {/* Card minimization: kept — a media unit (photo + caption) that
             needs a solid surface against the image, not a plain info box. */}
         <ScrollBounce delay={0.18}>
-          <div className="relative max-w-[720px] mx-auto mb-14 rounded-[14px]">
-            <div className="relative aspect-[16/9] overflow-hidden rounded-t-[14px]">
+          <div className="relative max-w-[720px] mx-auto mb-14 rounded-lg">
+            <div className="relative aspect-[16/9] overflow-hidden rounded-t-lg">
               <Image
                 src="/storefront.webp"
                 alt={`${BIZ.name} storefront in Kgotsong, Bothaville`}
@@ -57,7 +57,7 @@ export function AboutStory({
                 aria-hidden="true"
               />
             </div>
-            <div className="bg-card px-6 py-3 sm:px-7 sm:py-8 md:p-8 -mt-px rounded-b-[14px]">
+            <div className="bg-card px-6 py-3 sm:px-7 sm:py-8 md:p-8 -mt-px rounded-b-lg">
               <h3 className="abh-card-heading text-xl mb-3">How It Started</h3>
               <p className="abh-body text-base leading-relaxed">
                 There was no ApexBytesHub yet — just a phone, WhatsApp, and a status update. A friend spotted a
@@ -96,7 +96,7 @@ export function AboutStory({
           </ul>
 
           <ScrollBounce delay={0.2}>
-            <div className="abh-card flex h-full flex-col rounded-[14px] p-5 md:p-6" aria-label="Business overview">
+            <div className="abh-card flex h-full flex-col rounded-lg p-5 md:p-6" aria-label="Business overview">
               <div className="flex flex-col items-center gap-2 border-b border-border pb-6 text-center">
                 <div className="group abh-icon-chip flex h-10 w-10 shrink-0 items-center justify-center bg-background text-muted-foreground transition-colors hover:text-[var(--about-accent)]" style={{ ["--about-accent" as string]: blueColor }}>
                   <UsersThree size={20} weight="regular" className="transition-colors group-hover:text-[var(--about-accent)]" />
@@ -112,7 +112,7 @@ export function AboutStory({
                   { value: <WhatsappLogo weight="regular" className="w-6 h-6" aria-hidden="true" />, label: "WhatsApp Ready" },
                   { value: <ShieldCheck weight="regular" className="w-6 h-6" aria-hidden="true" />, label: "Community Trusted" },
                 ].map((stat, index) => (
-                    <div key={index} className="group flex flex-col items-center justify-center rounded-[14px] bg-background p-5 text-center" style={{ ["--about-accent" as string]: blueColor }}>
+                    <div key={index} className="group flex flex-col items-center justify-center rounded-lg bg-background p-5 text-center" style={{ ["--about-accent" as string]: blueColor }}>
                     <div className="abh-icon-chip mb-1 flex h-9 w-9 items-center justify-center bg-background text-muted-foreground transition-colors group-hover:text-[var(--about-accent)]">{stat.value}</div>
                     <p className="abh-eyebrow text-center">{stat.label}</p>
                   </div>

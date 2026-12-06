@@ -49,7 +49,7 @@ export function HubAccordionCard({
   const total = hub.sections.reduce((n, s) => n + s.items.length, 0)
 
   return (
-    <div ref={cardRef} className="overflow-hidden rounded-[14px] bg-card transition-colors duration-200">
+    <div ref={cardRef} className="overflow-hidden rounded-lg bg-card transition-colors duration-200">
       {/* ── Header ── */}
       <button
         type="button"

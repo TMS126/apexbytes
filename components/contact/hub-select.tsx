@@ -43,7 +43,7 @@ export function HubSelect({ value, onChange, id = "contact-service" }: { value: 
         aria-haspopup="listbox"
         aria-expanded={isOpen}
         aria-label="Select a service hub"
-        className="flex w-full items-center justify-between gap-3 rounded-[14px] bg-card px-4 py-3 text-[1rem] font-medium text-foreground transition-colors outline-none"
+        className="flex w-full items-center justify-between gap-3 rounded-lg bg-card px-4 py-3 text-[1rem] font-medium text-foreground transition-colors outline-none"
         style={{
           color: value ? activeColor : placeholderColor,
         }}
@@ -59,7 +59,7 @@ export function HubSelect({ value, onChange, id = "contact-service" }: { value: 
         />
       </button>
       {isOpen && (
-        <div role="listbox" className="absolute z-50 mt-1.5 w-full overflow-hidden rounded-[14px] border border-border bg-card shadow-xl">
+        <div role="listbox" className="absolute z-50 mt-1.5 w-full overflow-hidden rounded-lg border border-border bg-card shadow-xl">
           {options.map((opt) => {
             const color = getFormHubColor(opt, isDark)
             const isHovered = hoveredOption === opt

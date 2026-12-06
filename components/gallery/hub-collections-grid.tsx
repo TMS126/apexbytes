@@ -85,7 +85,7 @@ function HubCollectionCard({
         role="button"
         tabIndex={0}
         aria-label={`Open project: ${project.title}`}
-        className="relative aspect-[4/3] cursor-pointer group rounded-[14px] overflow-hidden"
+        className="relative aspect-[4/3] cursor-pointer group rounded-lg overflow-hidden"
         onClick={handleImageClick}
         onKeyDown={(e) => {
           if ((e.key === "Enter" || e.key === " ") && e.target === e.currentTarget) {

@@ -52,7 +52,7 @@ function DirectionsButton() {
   return (
     <div className="pointer-events-none absolute inset-x-3 bottom-3 z-[1000] sm:inset-x-4 sm:bottom-4">
       <div className="mb-2 flex justify-end">
-        {message && <p role="status" className="pointer-events-auto max-w-[min(100%,28rem)] rounded-[14px] bg-card/95 px-3 py-2 text-right text-xs font-medium leading-relaxed text-muted-foreground shadow-md">{message}</p>}
+        {message && <p role="status" className="pointer-events-auto max-w-[min(100%,28rem)] rounded-lg bg-card/95 px-3 py-2 text-right text-xs font-medium leading-relaxed text-muted-foreground shadow-md">{message}</p>}
       </div>
       <div className="pointer-events-auto grid grid-cols-1 gap-2 sm:grid-cols-2">
         <button
@@ -73,7 +73,7 @@ function DirectionsButton() {
 function MapZoomControls() {
   const map = useMap()
   return (
-    <div className="abh-map-zoom-control absolute right-3 top-1/2 z-[1000] -translate-y-1/2 overflow-hidden rounded-[14px] bg-card shadow-lg" role="group" aria-label="Map zoom controls">
+    <div className="abh-map-zoom-control absolute right-3 top-1/2 z-[1000] -translate-y-1/2 overflow-hidden rounded-lg bg-card shadow-lg" role="group" aria-label="Map zoom controls">
       <button type="button" onClick={() => map.zoomIn()} title="Zoom in" aria-label="Zoom in" className="flex size-11 items-center justify-center text-xl font-medium text-foreground transition-colors hover:bg-muted">+</button>
       <button type="button" onClick={() => map.zoomOut()} title="Zoom out" aria-label="Zoom out" className="flex size-11 items-center justify-center text-xl font-medium text-foreground transition-colors hover:bg-muted">−</button>
     </div>

@@ -87,7 +87,7 @@ export function FooterQr() {
 
   return (
     <>
-      <div className="abh-footer-qr-panel col-span-4 flex size-[220px] justify-center rounded-[14px] bg-white p-1">
+      <div className="abh-footer-qr-panel col-span-4 flex size-[220px] justify-center rounded-lg bg-white p-1">
                   <button
                     ref={qrTriggerRef}
                     type="button"

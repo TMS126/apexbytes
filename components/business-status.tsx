@@ -173,11 +173,11 @@ export function BusinessStatusFull() {
     >
       <div className="mx-auto grid w-full max-w-[760px] gap-8 text-left">
         <div className="grid gap-5 sm:grid-cols-2 sm:gap-7">
-          <div className="rounded-[14px] border border-border/60 bg-card/45 p-5 shadow-sm sm:p-6">
+          <div className="rounded-lg border border-border/60 bg-card/45 p-5 shadow-sm sm:p-6">
             <p className="text-base font-semibold leading-snug text-foreground">{HOURS.printAndDoc.label}</p>
             <p className="mt-3 text-[1.08rem] leading-8 text-muted-foreground">{HOURS.printAndDoc.hours}</p>
           </div>
-          <div className="rounded-[14px] border border-border/60 bg-card/45 p-5 shadow-sm sm:p-6">
+          <div className="rounded-lg border border-border/60 bg-card/45 p-5 shadow-sm sm:p-6">
             <p className="text-base font-semibold leading-snug text-foreground">{HOURS.techDesignEservice.label}</p>
             <div className="mt-3 space-y-1.5 text-[1.08rem] leading-8 text-muted-foreground">
               {HOURS.techDesignEservice.lines.map((line) => <p key={line}>{line}</p>)}

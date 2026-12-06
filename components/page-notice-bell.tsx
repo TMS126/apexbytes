@@ -119,7 +119,7 @@ const PAGE_NOTICES: Record<Exclude<NoticePage, "home">, HomeNotice[]> = {
 function NoticeCard({ notice, onDismiss }: { notice: HomeNotice; onDismiss: (id: string) => void }) {
   const color = VARIANT_TEXT[notice.variant]
   return (
-    <article className="rounded-[14px] bg-card/55 px-4 py-3.5">
+    <article className="rounded-lg bg-card/55 px-4 py-3.5">
       <div className="flex items-start gap-3">
         <notice.Icon size={19} weight="bold" className="mt-0.5 shrink-0 text-muted-foreground" aria-hidden="true" />
         <div className="flex min-w-0 flex-col gap-1">
@@ -133,7 +133,7 @@ function NoticeCard({ notice, onDismiss }: { notice: HomeNotice; onDismiss: (id:
           {notice.closingDate && (
             <span
               tabIndex={0}
-              className="abh-closing-chip mt-1 inline-flex w-fit max-w-full rounded-[16px] px-2.5 py-1 text-xs font-semibold leading-snug break-words"
+              className="abh-closing-chip mt-1 inline-flex w-fit max-w-full rounded-lg px-2.5 py-1 text-xs font-semibold leading-snug break-words"
             >
               Closes {notice.closingDate}
             </span>
@@ -288,7 +288,7 @@ export function PageNoticeBell({ page, className }: { page: NoticePage; classNam
               aria-labelledby={titleId}
               tabIndex={-1}
               {...panelMotion}
-              className="fixed right-3 top-[calc(var(--nav-h,74px)+4.1rem)] z-[9999] max-h-[calc(100dvh-var(--nav-h,74px)-5.5rem)] w-[min(26rem,calc(100vw-1.5rem))] overflow-y-auto overscroll-contain rounded-[14px] bg-background p-4 shadow-xl outline-none md:right-5"
+              className="fixed right-3 top-[calc(var(--nav-h,74px)+4.1rem)] z-[9999] max-h-[calc(100dvh-var(--nav-h,74px)-5.5rem)] w-[min(26rem,calc(100vw-1.5rem))] overflow-y-auto overscroll-contain rounded-lg bg-background p-4 shadow-xl outline-none md:right-5"
             >
               <div className="mb-4 flex items-start justify-between gap-3">
                 <div className="min-w-0 flex-1">
@@ -308,7 +308,7 @@ export function PageNoticeBell({ page, className }: { page: NoticePage; classNam
                     type="button"
                     onClick={closeAndRestoreFocus}
                     aria-label="Close notifications"
-                    className="inline-flex size-8 shrink-0 items-center justify-center rounded-[14px] text-muted-foreground transition-colors hover:text-foreground"
+                    className="inline-flex size-8 shrink-0 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:text-foreground"
                   >
                     <span aria-hidden="true">×</span>
                   </button>

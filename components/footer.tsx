@@ -31,7 +31,7 @@ function FooterContent() {
       )}
 
       <div className="mx-4 md:mx-8">
-        <div className="mx-auto max-w-[1280px] rounded-[14px] bg-[var(--footer-bg)] px-6 py-10 md:px-10">
+        <div className="mx-auto max-w-[1280px] rounded-lg bg-[var(--footer-bg)] px-6 py-10 md:px-10">
           <ScrollBounce>
             {/* One grid for the whole footer so the QR (right column, bottom)
                 and the copyright line (bottom row) share the same bottom edge. */}
@@ -40,7 +40,7 @@ function FooterContent() {
               <div className="flex flex-col gap-6 md:col-start-1 md:row-start-1">
                 <div className="flex items-center gap-2 select-none">
                   <span className="relative inline-flex shrink-0">
-                    <span className="relative block h-6 w-6 overflow-hidden rounded-[10px]" aria-hidden="true">
+                    <span className="relative block h-6 w-6 overflow-hidden rounded-lg" aria-hidden="true">
                       <Image
                         src="/logo.png"
                         alt=""

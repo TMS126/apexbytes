@@ -58,7 +58,7 @@ const REGION_NOTE: Record<CvData["region"], string> = {
 
 function CvCard({ title, subtitle, children }: { title: string; subtitle: string; children: ReactNode }) {
   return (
-    <div className="cv-editor-card rounded-[14px] p-5 shadow-[0_8px_28px_-22px_rgba(15,23,42,.55)] md:p-7">
+    <div className="cv-editor-card rounded-lg p-5 shadow-[0_8px_28px_-22px_rgba(15,23,42,.55)] md:p-7">
       <h2 className="text-2xl font-bold">{title}</h2>
       <p className="mt-1 text-sm text-muted-foreground">{subtitle}</p>
       <div className="mt-6">{children}</div>
@@ -170,7 +170,7 @@ export function CvTool() {
                     <SelectField id="style" label="CV style" value={data.style} onChange={(value) => set("style", value as CvData["style"])} options={STYLE_OPTIONS} allowEmpty={false} />
                     <SelectField id="region" label="Where is this CV for?" value={data.region} onChange={(value) => set("region", value as CvData["region"])} options={REGION_OPTIONS} allowEmpty={false} />
                   </div>
-                  <div className="mt-5 space-y-2 rounded-[14px] bg-muted/60 p-4 text-left text-sm text-muted-foreground">
+                  <div className="mt-5 space-y-2 rounded-lg bg-muted/60 p-4 text-left text-sm text-muted-foreground">
                     <p>{STYLE_NOTE[data.style]}</p>
                     <p>{REGION_NOTE[data.region]}</p>
                   </div>
@@ -249,7 +249,7 @@ export function CvTool() {
                 <CvCard title="Work experience" subtitle="Most recent first. Add every role you want employers to see.">
                   <CheckField label="I have no work experience yet" checked={data.noExperience} onChange={(checked) => set("noExperience", checked)} />
                   {data.noExperience ? (
-                    <p className="mt-3 rounded-[14px] bg-muted/60 p-4 text-left text-sm text-muted-foreground">No problem. Your CV will lead with your education, skills and languages. You can add volunteering or short jobs later if you want.</p>
+                    <p className="mt-3 rounded-lg bg-muted/60 p-4 text-left text-sm text-muted-foreground">No problem. Your CV will lead with your education, skills and languages. You can add volunteering or short jobs later if you want.</p>
                   ) : (
                     <>
                       <div className="mt-4 space-y-5">
@@ -257,7 +257,7 @@ export function CvTool() {
                           <RoleEditor key={role.id} role={role} index={index} canRemove={data.roles.length > 1} onChange={(patch) => updateRole(role.id, patch)} onRemove={() => set("roles", data.roles.filter((item) => item.id !== role.id))} />
                         ))}
                       </div>
-                      <button type="button" onClick={() => set("roles", [...data.roles, newRole(takeId())])} className="mt-5 flex w-full items-center justify-center gap-2 rounded-[14px] border border-dashed border-[var(--brand-orange)] py-3 text-sm font-semibold text-[var(--brand-orange)]">
+                      <button type="button" onClick={() => set("roles", [...data.roles, newRole(takeId())])} className="mt-5 flex w-full items-center justify-center gap-2 rounded-lg border border-dashed border-[var(--brand-orange)] py-3 text-sm font-semibold text-[var(--brand-orange)]">
                         <Plus size={16} weight="bold" aria-hidden="true" />
                         <span>Add another role</span>
                       </button>
@@ -273,7 +273,7 @@ export function CvTool() {
                       <EducationEditor key={item.id} item={item} index={index} canRemove={data.education.length > 1} region={data.region} onChange={(patch) => updateEducation(item.id, patch)} onRemove={() => set("education", data.education.filter((entry) => entry.id !== item.id))} />
                     ))}
                   </div>
-                  <button type="button" onClick={() => set("education", [...data.education, newEducation(takeId())])} className="mt-5 flex w-full items-center justify-center gap-2 rounded-[14px] border border-dashed border-[var(--brand-orange)] py-3 text-sm font-semibold text-[var(--brand-orange)]">
+                  <button type="button" onClick={() => set("education", [...data.education, newEducation(takeId())])} className="mt-5 flex w-full items-center justify-center gap-2 rounded-lg border border-dashed border-[var(--brand-orange)] py-3 text-sm font-semibold text-[var(--brand-orange)]">
                     <Plus size={16} weight="bold" aria-hidden="true" />
                     <span>Add another qualification</span>
                   </button>
@@ -324,7 +324,7 @@ export function CvTool() {
             </FormContext.Provider>
           </section>
 
-          <aside className="cv-preview-panel hidden rounded-[14px] p-5 lg:block">
+          <aside className="cv-preview-panel hidden rounded-lg p-5 lg:block">
             <div className="mb-4 text-sm">A4 preview · updates as you type</div>
             <CvPaper data={data} />
           </aside>
