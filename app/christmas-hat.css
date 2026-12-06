@@ -1,0 +1,3 @@
+/* Show the logo's Christmas hat only during its seasonal window. */
+.abh-christmas-hat { display: none; }
+html[data-christmas="true"] .abh-christmas-hat { display: block; }
