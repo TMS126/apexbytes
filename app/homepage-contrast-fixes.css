@@ -61,11 +61,13 @@
    pointer-tracking behavior on the background. */
 .abh-homepage-layout .abh-home-hero__color-wash {
   background:
-    linear-gradient(to bottom, rgb(234 244 251 / 58%) 0%, rgb(234 244 251 / 70%) 56%, rgb(234 244 251 / 61%) 100%);
+    linear-gradient(90deg, #eaf4fb 0%, rgb(234 244 251 / 98%) 26%, rgb(234 244 251 / 85%) 43%, rgb(234 244 251 / 40%) 62%, rgb(234 244 251 / 8%) 100%),
+    linear-gradient(0deg, rgb(234 244 251 / 20%) 0%, transparent 32%, transparent 78%, rgb(234 244 251 / 22%) 100%);
 }
 .dark .abh-homepage-layout .abh-home-hero__color-wash {
   background:
-    linear-gradient(to bottom, rgb(9 26 34 / 54%) 0%, rgb(9 26 34 / 65%) 56%, rgb(9 26 34 / 57%) 100%);
+    linear-gradient(90deg, #091a22 0%, rgb(9 26 34 / 97%) 26%, rgb(9 26 34 / 83%) 44%, rgb(9 26 34 / 37%) 64%, rgb(9 26 34 / 9%) 100%),
+    linear-gradient(0deg, rgb(9 26 34 / 19%) 0%, transparent 32%, transparent 78%, rgb(9 26 34 / 20%) 100%);
 }
 
 /* Give the two-line slogan comfortable line boxes; no clipping at hover or
@@ -235,4 +237,104 @@
 .abh-homepage-layout [tabindex="0"]:focus-visible {
   outline: 3px solid var(--home-focus) !important;
   outline-offset: 3px;
+}
+
+
+/* Responsive immersive hero: the slideshow is an unframed right-side scene,
+   fading into the theme's static gradient while the original controls stay put. */
+.abh-homepage-layout .abh-home-hero {
+  height: auto;
+  min-height: max(690px, 100svh);
+  align-items: stretch;
+  justify-content: flex-start;
+  padding: calc(var(--nav-h) + 24px) max(32px, calc((100vw - 1100px) / 2)) clamp(126px, 16vh, 170px);
+}
+.abh-homepage-layout .abh-home-hero__photo-stack {
+  inset-block: 0;
+  inset-inline: auto 0;
+  width: 74%;
+  opacity: .46;
+}
+.dark .abh-homepage-layout .abh-home-hero__photo-stack { opacity: .42; }
+.abh-homepage-layout .abh-home-hero__inner {
+  width: min(100%, 1100px);
+  max-width: 1100px;
+  margin-inline: auto;
+  align-items: flex-start;
+  justify-content: center;
+}
+.abh-homepage-layout .abh-home-hero .abh-home-hero__content {
+  width: min(100%, 620px);
+  max-width: 620px;
+  align-items: flex-start;
+  text-align: left;
+}
+.abh-homepage-layout .abh-home-hero .abh-home-hero__headline-row {
+  width: 100%;
+  align-items: flex-start;
+  justify-content: flex-start;
+}
+.abh-homepage-layout .abh-home-hero__copy { width: 100%; }
+.abh-homepage-layout .abh-home-hero .abh-home-title {
+  max-width: 100%;
+  font-size: clamp(3rem, 6.5vw, 6.3rem) !important;
+  line-height: 1.04;
+  letter-spacing: -.055em;
+}
+.abh-homepage-layout .abh-home-hero .abh-home-hero__copy p {
+  max-width: 40ch;
+  margin-left: 0;
+  margin-right: 0;
+}
+.abh-homepage-layout .abh-home-hero__actions {
+  align-items: flex-start;
+  justify-content: flex-start;
+}
+.abh-homepage-layout .abh-home-hero__scroll { margin-top: 2rem; }
+
+@media (max-width: 900px) {
+  .abh-homepage-layout .abh-home-hero__photo-stack {
+    width: 100%;
+    opacity: .35;
+  }
+  .dark .abh-homepage-layout .abh-home-hero__photo-stack { opacity: .32; }
+  .abh-homepage-layout .abh-home-hero__color-wash {
+    background:
+      linear-gradient(90deg, #eaf4fb 0%, rgb(234 244 251 / 97%) 28%, rgb(234 244 251 / 84%) 52%, rgb(234 244 251 / 45%) 78%, rgb(234 244 251 / 18%) 100%),
+      linear-gradient(0deg, rgb(234 244 251 / 13%) 0%, transparent 34%, transparent 76%, rgb(234 244 251 / 22%) 100%);
+  }
+  .dark .abh-homepage-layout .abh-home-hero__color-wash {
+    background:
+      linear-gradient(90deg, #091a22 0%, rgb(9 26 34 / 96%) 28%, rgb(9 26 34 / 82%) 52%, rgb(9 26 34 / 42%) 78%, rgb(9 26 34 / 17%) 100%),
+      linear-gradient(0deg, rgb(9 26 34 / 13%) 0%, transparent 34%, transparent 76%, rgb(9 26 34 / 20%) 100%);
+  }
+  .abh-homepage-layout .abh-home-hero .abh-home-hero__content {
+    width: 100%;
+    max-width: 620px;
+  }
+  .abh-homepage-layout .abh-home-hero .abh-home-title {
+    font-size: clamp(2.2rem, 10.2vw, 3.75rem) !important;
+    letter-spacing: -.05em;
+  }
+}
+
+@media (max-width: 760px) {
+  .abh-homepage-layout .abh-home-hero {
+    min-height: max(690px, 100svh);
+    height: auto;
+    padding: calc(var(--nav-h) + 24px) clamp(18px, 6vw, 24px) 156px;
+  }
+  .abh-homepage-layout .abh-home-hero__inner,
+  .abh-homepage-layout .abh-home-hero .abh-home-hero__content {
+    width: 100%;
+    max-width: none;
+  }
+  .abh-homepage-layout .abh-home-hero .abh-home-hero__headline-row { gap: 0; }
+  .abh-homepage-layout .abh-home-hero .abh-home-hero__copy p { max-width: 38ch; }
+  .abh-homepage-layout .abh-home-hero__actions {
+    width: 100%;
+    align-items: stretch;
+    margin-top: 1.5rem;
+  }
+  .abh-homepage-layout .abh-home-hero__scroll { margin-top: 1.5rem; }
 }
