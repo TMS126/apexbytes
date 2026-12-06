@@ -63,7 +63,7 @@ function ProjectCard({
   const shareUrl = typeof window !== "undefined" ? `${window.location.origin}/gallery/${p.id}` : `/gallery/${p.id}`
   return (
     <div className="flex flex-col">
-      <div className="group relative aspect-[4/3] overflow-hidden rounded-lg bg-zinc-100 dark:bg-zinc-900">
+      <div className="group relative aspect-[4/3] overflow-hidden rounded-lg bg-muted">
         <Link
           href={`/gallery/${p.id}`}
           aria-label={`View ${p.title}`}
@@ -89,7 +89,7 @@ function ProjectCard({
       </div>
 
       <Link href={`/gallery/${p.id}`} className="mt-3 min-w-0 text-left px-0.5 active:scale-[0.99] transition-transform duration-150">
-        <span className="block text-base md:text-lg font-medium text-zinc-800 dark:text-zinc-100 truncate leading-tight">{p.title}</span>
+        <span className="block text-base md:text-lg font-medium text-foreground truncate leading-tight">{p.title}</span>
         <span className="mt-1 block text-xs md:text-sm uppercase tracking-[0.14em] text-muted-foreground">{p.tag}</span>
       </Link>
     </div>
@@ -198,7 +198,7 @@ function GalleryPageInner() {
               onClick={handleSurprise}
               aria-label="Surprise me with a random project"
               className={cn(
-                "flex min-h-9 shrink-0 items-center gap-2 rounded-full bg-zinc-100 px-3.5 py-2 text-[0.82rem] font-medium whitespace-nowrap text-muted-foreground transition-colors duration-200 hover:text-foreground active:scale-95 group/surprise dark:bg-zinc-800 dark:text-muted-foreground dark:hover:text-foreground",
+                "flex min-h-9 shrink-0 items-center gap-2 rounded-full bg-muted px-3.5 py-2 text-[0.82rem] font-medium whitespace-nowrap text-muted-foreground transition-colors duration-200 hover:text-foreground active:scale-95 group/surprise dark:bg-secondary dark:text-muted-foreground dark:hover:text-foreground",
                 surpriseFlash && "scale-90 opacity-60",
               )}
             >

@@ -209,7 +209,7 @@ export default function PricingPage({ nonce }: { nonce?: string }) {
                   <div className="no-print flex justify-center">
                     <button
                       onClick={toggleAll}
-                      className="flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-medium border border-zinc-200 dark:border-zinc-800 text-muted-foreground dark:text-muted-foreground bg-white dark:bg-zinc-900 transition-colors duration-200 active:scale-95"
+                      className="flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-medium border border-border/70 dark:border-border/70 text-muted-foreground dark:text-muted-foreground bg-white dark:bg-card transition-colors duration-200 active:scale-95"
                     >
                       {allOpen ? 'Collapse all' : 'Expand all'}
                     </button>
@@ -225,7 +225,7 @@ export default function PricingPage({ nonce }: { nonce?: string }) {
                   <div className="text-center py-12">
                     <p className="abh-body mb-4">
                       No results for{' '}
-                      <span className="font-medium text-zinc-700 dark:text-zinc-300">
+                      <span className="font-medium text-muted-foreground dark:text-muted-foreground">
                         &quot;{query}&quot;
                       </span>
                     </p>

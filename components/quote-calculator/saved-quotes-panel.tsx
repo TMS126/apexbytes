@@ -31,7 +31,7 @@ export function SavedQuotesPanel({
         onClick={() => setShowSavedList(v => !v)}
         aria-expanded={showSavedList}
         aria-controls="saved-quotes-panel"
-        className="w-full flex items-center justify-between gap-2 text-[0.65rem] font-medium uppercase tracking-widest text-muted-foreground dark:text-zinc-300 px-1 mb-2"
+        className="w-full flex items-center justify-between gap-2 text-[0.65rem] font-medium uppercase tracking-widest text-muted-foreground dark:text-muted-foreground px-1 mb-2"
       >
         <span className="flex items-center gap-1.5"><BookmarkSimple size={13} weight="bold" aria-hidden="true" /> Saved Quotes ({savedQuotes.length})</span>
         <CaretDown size={12} className={cn("transition-transform duration-200", showSavedList ? "rotate-180" : "rotate-0")} aria-hidden="true" />
@@ -44,7 +44,7 @@ export function SavedQuotesPanel({
               return (
                 <div key={q.id} className={cn("flex items-center justify-between gap-2 rounded-lg border border-border/60 p-2.5", GLASS.item)}>
                   <div className="min-w-0">
-                    <p className="text-xs font-medium text-zinc-700 dark:text-zinc-300 truncate">{q.name}</p>
+                    <p className="text-xs font-medium text-muted-foreground dark:text-muted-foreground truncate">{q.name}</p>
                     <p className="text-[0.62rem] font-medium text-muted-foreground">{t.count} item{t.count === 1 ? "" : "s"} · R{t.total}</p>
                   </div>
                   <div className="flex items-center gap-1.5 shrink-0">

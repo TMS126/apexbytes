@@ -12,7 +12,7 @@ export function TermsPage() {
       intro={
         <>
           These Terms & Service Policies set out the rules that apply when you use{" "}
-          <strong className="text-zinc-800 dark:text-zinc-200">{BIZ.name}</strong>&apos;s print, document, design,
+          <strong className="text-foreground dark:text-foreground">{BIZ.name}</strong>&apos;s print, document, design,
           e-service, and tech services — including payments, turnaround times, and responsibilities. By requesting or
           using a service, you agree to the terms below. They should be read together with our{" "}
           <Link href="/privacy" className="text-brand-blue underline underline-offset-2">
@@ -27,7 +27,7 @@ export function TermsPage() {
           <ul className="space-y-2 list-disc list-inside pl-1">
             {section.points.map((point) => (
               <li key={point.label}>
-                <strong className="text-zinc-700 dark:text-zinc-300">{point.label}:</strong> {point.text}
+                <strong className="text-muted-foreground dark:text-muted-foreground">{point.label}:</strong> {point.text}
               </li>
             ))}
           </ul>

@@ -44,7 +44,7 @@ export function CartItemRow({
     >
       <div className="flex items-center justify-between gap-2">
         <div className="min-w-0">
-          <p className="text-sm font-medium text-zinc-800 dark:text-zinc-200 truncate">{displayName}</p>
+          <p className="text-sm font-medium text-foreground dark:text-foreground truncate">{displayName}</p>
           <p className="text-xs font-medium mt-0.5" style={{ color: accent }}>{hubLabel}</p>
         </div>
         <button onClick={() => onRemove(item.id)} aria-label={`Remove ${displayName} from quote`} className="text-muted-foreground hover:text-red-500 shrink-0 transition-colors duration-150">
@@ -53,7 +53,7 @@ export function CartItemRow({
       </div>
       <div className="flex items-center gap-2 text-sm">
         {discounted && <span className="text-red-400 line-through">R{item.unitPrice}{item.unit ? `/${item.unit}` : ""}</span>}
-        <span className="font-medium text-zinc-700 dark:text-zinc-200" style={{ color: discounted ? accent : undefined }}>R{effRate}{item.unit ? `/${item.unit}` : ""}</span>
+        <span className="font-medium text-muted-foreground dark:text-foreground" style={{ color: discounted ? accent : undefined }}>R{effRate}{item.unit ? `/${item.unit}` : ""}</span>
       </div>
       <div className="flex items-center justify-between gap-3">
         <div className={cn("flex items-center rounded-full overflow-hidden", GLASS.btn)}>
@@ -76,7 +76,7 @@ export function CartItemRow({
             onBlur={() => onQtyBlur(item.id, item.qty)}
             placeholder="1"
             aria-label={`Quantity for ${displayName}`}
-            className="w-9 h-11 text-center text-xs font-medium bg-transparent border-none outline-none text-zinc-900 dark:text-zinc-100 [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
+            className="w-9 h-11 text-center text-xs font-medium bg-transparent border-none outline-none text-foreground dark:text-foreground [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
           />
           <button
             onClick={() => onClickStep(item.id, 1)}
@@ -90,7 +90,7 @@ export function CartItemRow({
             <Plus size={14} weight="bold" aria-hidden="true" />
           </button>
         </div>
-        <span className="text-sm font-medium text-zinc-900 dark:text-zinc-50">R{lineTotal}</span>
+        <span className="text-sm font-medium text-foreground dark:text-foreground">R{lineTotal}</span>
       </div>
 
       {/* ── Bulk progress chip: dots only when target ≤ 10 (per confirmed decision) ── */}

@@ -1,16 +1,22 @@
 /* Homepage-only Eloqwnt-inspired treatment. This layer changes presentation only;
    all section components, links, controls and their behavior remain untouched. */
 .abh-homepage-layout {
-  --home-paper: #f5f5f2;
-  --home-ink: #25283e;
-  --home-rule: color-mix(in srgb, var(--foreground) 16%, transparent);
+  --home-paper: var(--palette-page);
+  --home-ink: var(--palette-ink);
+  --home-muted: var(--palette-muted);
+  --home-link: var(--palette-blue-dark);
+  --home-focus: var(--palette-focus);
+  --home-rule: var(--palette-rule);
   background: var(--home-paper);
   color: var(--home-ink);
 }
 .dark .abh-homepage-layout {
-  --home-paper: var(--background);
-  --home-ink: var(--foreground);
-  --home-rule: color-mix(in srgb, var(--foreground) 24%, transparent);
+  --home-paper: var(--palette-page);
+  --home-ink: var(--palette-ink);
+  --home-muted: var(--palette-muted);
+  --home-link: var(--palette-blue-dark);
+  --home-focus: var(--palette-focus);
+  --home-rule: var(--palette-rule);
   background: var(--background);
   color: var(--foreground);
 }

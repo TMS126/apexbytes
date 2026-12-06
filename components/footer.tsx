@@ -50,18 +50,18 @@ function FooterContent() {
                     </span>
                     <ChristmasHat />
                   </span>
-                  <h2 className="font-sans font-medium text-lg tracking-tight text-zinc-900 dark:text-white">
+                  <h2 className="font-sans font-medium text-lg tracking-tight text-foreground dark:text-white">
                     ApexBytesHub
                   </h2>
                 </div>
-                <p className="text-base leading-relaxed text-zinc-600 dark:text-muted-foreground max-w-xs">
+                <p className="text-base leading-relaxed text-muted-foreground dark:text-muted-foreground max-w-xs">
                   {BIZ.hubCount} hubs and {BIZ.serviceCount} services, all in one friendly place.
                 </p>
                 <a
                   href={BIZ.googleReviewUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="abh-review-link inline-flex w-fit items-center gap-2 text-sm font-medium text-zinc-600 transition-colors dark:text-zinc-300"
+                  className="abh-review-link inline-flex w-fit items-center gap-2 text-sm font-medium text-muted-foreground transition-colors dark:text-muted-foreground"
                 >
                   <Star size={15} weight="fill" className="text-[var(--brand-orange)]" aria-hidden="true" />
                   Leave a <span className="abh-google-word transition-colors">Google</span> review
@@ -80,7 +80,7 @@ function FooterContent() {
                           href={page.path}
                           aria-current={isActive ? "page" : undefined}
                           className={`inline-block text-base hover:font-bold ${
-                            isActive ? "font-bold text-zinc-900 dark:text-white" : "font-medium text-zinc-600 dark:text-zinc-300"
+                            isActive ? "font-bold text-foreground dark:text-white" : "font-medium text-muted-foreground dark:text-muted-foreground"
                           }`}
                         >
                           {page.label}
@@ -114,7 +114,7 @@ function FooterContent() {
                   <Link href="/terms" prefetch className="abh-flat-control -my-2 px-1 py-2 text-[0.78rem] font-medium leading-none text-muted-foreground transition-colors hover:text-brand-blue">
                     Terms
                   </Link>
-                  <span className="leading-none text-zinc-200 dark:text-zinc-700" aria-hidden="true">·</span>
+                  <span className="leading-none text-muted-foreground/40 dark:text-muted-foreground" aria-hidden="true">·</span>
                   <Link href="/privacy" prefetch className="abh-flat-control -my-2 px-1 py-2 text-[0.78rem] font-medium leading-none text-muted-foreground transition-colors hover:text-brand-blue">
                     Privacy Policy
                   </Link>

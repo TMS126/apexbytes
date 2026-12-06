@@ -209,7 +209,7 @@ function SwipeCarousel({
             style={{ width: i === active ? "18px" : "6px", backgroundColor: i === active ? accent : undefined }}
           >
             <span
-              className={i === active ? "sr-only" : "block h-1.5 w-1.5 rounded-full bg-zinc-300 dark:bg-zinc-700"}
+              className={i === active ? "sr-only" : "block h-1.5 w-1.5 rounded-full bg-border dark:bg-secondary"}
               aria-hidden="true"
             />
           </button>

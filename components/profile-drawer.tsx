@@ -158,7 +158,7 @@ export function ProfileDrawer({ open, onClose }: ProfileDrawerProps) {
                 {BIZ.address}
               </p>
 
-              <p className="text-sm font-medium text-zinc-600 dark:text-muted-foreground leading-relaxed mb-8 text-center">
+              <p className="text-sm font-medium text-muted-foreground dark:text-muted-foreground leading-relaxed mb-8 text-center">
                 {FOUNDER_BIO}
               </p>
 

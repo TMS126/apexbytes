@@ -15,7 +15,7 @@ const TEAM = [
 
 export function AboutTeam({ blueColor }: { blueColor: string }) {
   return (
-    <section className="px-4 md:px-8 py-14 md:py-16 border-t border-zinc-100 dark:border-zinc-800/60" aria-labelledby="team-title">
+    <section className="px-4 md:px-8 py-14 md:py-16 border-t border-border/70" aria-labelledby="team-title">
       <div className="max-w-[680px] mx-auto">
         <ScrollBounce>
           <div className="text-center mb-6">
@@ -32,7 +32,7 @@ export function AboutTeam({ blueColor }: { blueColor: string }) {
               href={`https://wa.me/${BIZ.whatsappPhoneE164.replace("+", "")}?text=${encodeURIComponent(`Hi ${BIZ.name}! I'd like to get in touch.`)}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="abh-underline-button group text-[0.88rem] font-medium text-muted-foreground transition-colors hover:text-brand-blue dark:hover:text-brand-orange"
+              className="abh-underline-button group text-[0.88rem] font-medium text-muted-foreground transition-colors hover:text-[var(--link-foreground)]"
             >
               <WhatsappLogo size={16} weight="regular" className="text-current" aria-hidden="true" />
               Chat with the team on WhatsApp
@@ -49,7 +49,7 @@ export function AboutTeam({ blueColor }: { blueColor: string }) {
                 </div>
                 <div className="min-w-0">
                   <h3 className="abh-card-heading text-base truncate">{member.name}</h3>
-                  <p className="abh-eyebrow mt-1 text-[#0f172a] dark:text-white">{member.role}</p>
+                  <p className="abh-eyebrow mt-1 text-muted-foreground">{member.role}</p>
                   <p className="abh-body text-sm mt-2 leading-relaxed">{member.note}</p>
                 </div>
               </li>

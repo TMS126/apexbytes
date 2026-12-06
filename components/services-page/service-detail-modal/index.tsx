@@ -322,7 +322,7 @@ export function ServiceDetailModal({ svc, onClose }: { svc: SelectedService | nu
             aria-label="View helpful tips"
             title="View helpful tips"
             className={cn(
-              "w-9 h-9 rounded-full flex items-center justify-center text-muted-foreground dark:text-muted-foreground hover:text-zinc-600 dark:hover:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors duration-150 active:scale-95",
+              "w-9 h-9 rounded-full flex items-center justify-center text-muted-foreground dark:text-muted-foreground hover:text-muted-foreground dark:hover:text-muted-foreground hover:bg-muted dark:hover:bg-secondary transition-colors duration-150 active:scale-95",
               ICON_BTN_FOCUS
             )}
           >
@@ -337,7 +337,7 @@ export function ServiceDetailModal({ svc, onClose }: { svc: SelectedService | nu
             aria-label="Close"
             title="Close service details"
             className={cn(
-              "w-9 h-9 rounded-full flex items-center justify-center bg-zinc-100 dark:bg-zinc-800 text-muted-foreground dark:text-muted-foreground hover:text-zinc-800 dark:hover:text-zinc-200 transition-colors duration-150 active:scale-95",
+              "w-9 h-9 rounded-full flex items-center justify-center bg-muted dark:bg-secondary text-muted-foreground dark:text-muted-foreground hover:text-foreground dark:hover:text-foreground transition-colors duration-150 active:scale-95",
               ICON_BTN_FOCUS
             )}
           >
@@ -362,7 +362,7 @@ export function ServiceDetailModal({ svc, onClose }: { svc: SelectedService | nu
             <div aria-hidden="true" />
           </div>
 
-          <div className="h-px bg-zinc-100 dark:bg-zinc-800 mb-4" />
+          <div className="h-px bg-muted dark:bg-secondary mb-4" />
 
           <div className={cn(HEADER_GRID, "items-start")}>
             <div aria-hidden="true" />
@@ -386,7 +386,7 @@ export function ServiceDetailModal({ svc, onClose }: { svc: SelectedService | nu
         <div className="shrink-0 px-6 pt-1">
           <div className={cn(HEADER_GRID, "items-center")}>
             <div aria-hidden="true" />
-            <div role="tablist" aria-label="Service info sections" className="flex items-center justify-center gap-6 border-b border-zinc-100 dark:border-zinc-800">
+            <div role="tablist" aria-label="Service info sections" className="flex items-center justify-center gap-6 border-b border-border/70 dark:border-border/70">
               {tabs.map((t) => {
                 const isActive = tab === t
                 const label = t === "bring" ? "Needs" : "Description"
@@ -402,7 +402,7 @@ export function ServiceDetailModal({ svc, onClose }: { svc: SelectedService | nu
                     onClick={() => setTab(t)}
                     className={cn(
                       "py-2.5 text-[0.95rem] font-medium uppercase tracking-wider transition-colors duration-200 border-b-2 -mb-px focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--surface-modal)]",
-                      isActive ? "border-current" : "border-transparent text-muted-foreground dark:text-muted-foreground hover:text-zinc-600 dark:hover:text-zinc-300"
+                      isActive ? "border-current" : "border-transparent text-muted-foreground dark:text-muted-foreground hover:text-muted-foreground dark:hover:text-muted-foreground"
                     )}
                     style={isActive ? { color: accent } : undefined}
                   >
@@ -457,7 +457,7 @@ export function ServiceDetailModal({ svc, onClose }: { svc: SelectedService | nu
         </div>
 
         {/* ══════════════════ FOOTER ══════════════════ */}
-        <div className="shrink-0 space-y-2 border-t border-zinc-100 px-5 pb-4 pt-2.5 dark:border-zinc-800">
+        <div className="shrink-0 space-y-2 border-t border-border/70 px-5 pb-4 pt-2.5 dark:border-border/70">
           <input ref={fileRef} type="file" accept={HUB_ACCEPT[svc.hubId]} onChange={handleFilePick} className="hidden" />
 
           {TURNSTILE_SITE_KEY ? (

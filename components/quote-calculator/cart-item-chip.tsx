@@ -43,7 +43,7 @@ export function CartItemChip({
       }}
     >
       <div className="flex min-w-0 flex-1 flex-col leading-tight">
-        <span className="flex items-center gap-1.5 text-[0.7rem] font-medium text-zinc-800 dark:text-zinc-200 truncate"><span aria-hidden="true" className="size-1.5 shrink-0 rounded-full" style={{ backgroundColor: accent }} />{displayName}</span>
+        <span className="flex items-center gap-1.5 text-[0.7rem] font-medium text-foreground dark:text-foreground truncate"><span aria-hidden="true" className="size-1.5 shrink-0 rounded-full" style={{ backgroundColor: accent }} />{displayName}</span>
         <span className="text-[0.64rem] font-medium" style={{ color: accent }}>R{lineTotal}</span>
       </div>
 
@@ -59,7 +59,7 @@ export function CartItemChip({
         >
           <Minus size={11} weight="bold" aria-hidden="true" />
         </button>
-        <span className="min-w-7 px-1.5 text-center text-[0.68rem] font-medium tabular-nums text-zinc-800 dark:text-zinc-100" aria-label={`Quantity ${qty}`}>{qty}</span>
+        <span className="min-w-7 px-1.5 text-center text-[0.68rem] font-medium tabular-nums text-foreground dark:text-foreground" aria-label={`Quantity ${qty}`}>{qty}</span>
         <button
           onClick={() => onClickStep(item.id, 1)}
           onPointerDown={() => onPressStart(item.id, 1)}

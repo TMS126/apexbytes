@@ -30,12 +30,12 @@ export function LegalPage({
           <p className="abh-tagline mt-3 max-w-xl">
             {BIZ.name} &mdash; Last updated {lastUpdated}
           </p>
-          <p className="mt-6 text-[1.08rem] leading-relaxed text-zinc-600 dark:text-muted-foreground p-4 rounded-lg bg-zinc-50 dark:bg-zinc-900 border border-zinc-100 dark:border-zinc-800">
+          <p className="mt-6 text-[1.08rem] leading-relaxed text-muted-foreground p-4 rounded-lg bg-card border border-border">
             {intro}
           </p>
         </div>
 
-        <div className="space-y-10 text-[1.08rem] text-zinc-600 dark:text-muted-foreground leading-relaxed">
+        <div className="space-y-10 text-[1.08rem] text-muted-foreground leading-relaxed">
           {children}
         </div>
       </div>
@@ -46,7 +46,7 @@ export function LegalPage({
 export function LegalSection({ title, children }: { title: string; children: ReactNode }) {
   return (
     <section>
-      <h2 className="font-medium text-xl text-zinc-900 dark:text-zinc-50 mb-3">{title}</h2>
+      <h2 className="font-medium text-xl text-foreground mb-3">{title}</h2>
       {children}
     </section>
   )
@@ -54,26 +54,26 @@ export function LegalSection({ title, children }: { title: string; children: Rea
 
 export function LegalContactCard() {
   return (
-    <div className="mt-3 p-4 rounded-lg bg-zinc-50 dark:bg-zinc-900 border border-zinc-100 dark:border-zinc-800 space-y-1">
+    <div className="mt-3 p-4 rounded-lg bg-card border border-border space-y-1">
       <p>
-        <strong className="text-zinc-700 dark:text-zinc-300">{BIZ.name}</strong>
+        <strong className="text-foreground">{BIZ.name}</strong>
       </p>
       <p>{BIZ.addressFull}</p>
       <p>
         Email:{" "}
-        <a href={`mailto:${BIZ.email}`} className="text-brand-blue underline underline-offset-2">
+        <a href={`mailto:${BIZ.email}`} className="text-[var(--link-foreground)] underline underline-offset-2">
           {BIZ.email}
         </a>
       </p>
       <p>
         Phone:{" "}
-        <a href={`tel:${BIZ.callPhoneE164}`} className="text-brand-blue underline underline-offset-2">
+        <a href={`tel:${BIZ.callPhoneE164}`} className="text-[var(--link-foreground)] underline underline-offset-2">
           {BIZ.callPhone}
         </a>
       </p>
       <p>
         WhatsApp:{" "}
-        <a href={waChatLink()} className="text-brand-blue underline underline-offset-2">
+        <a href={waChatLink()} className="text-[var(--link-foreground)] underline underline-offset-2">
           {BIZ.whatsappPhone}
         </a>
       </p>

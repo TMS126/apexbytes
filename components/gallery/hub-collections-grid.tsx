@@ -150,7 +150,7 @@ function HubCollectionCard({
 
       {/* Minimal work caption — the image remains the primary surface. */}
       <button onClick={() => onSelectHub(hubId)} className="w-full flex items-center justify-between pt-2 pb-1 text-left">
-        <h3 className="font-sans font-medium text-xl text-zinc-900 dark:text-zinc-50">{HUBS[hubId].title}</h3>
+        <h3 className="font-sans font-medium text-xl text-foreground dark:text-foreground">{HUBS[hubId].title}</h3>
         <span className="flex items-center gap-1 text-sm font-medium" style={{ color: accent }}>
           <Stack size={14} weight="fill" aria-hidden="true" />
           {projects.length}
@@ -200,7 +200,7 @@ export function HubCollectionsGrid({
 
       {!expanded && remaining > 0 && (
         <div className="flex justify-center mt-6">
-          <button onClick={() => setExpanded(true)} className="px-5 py-2.5 rounded-full text-base font-medium bg-zinc-100 dark:bg-zinc-900 text-zinc-600 dark:text-zinc-300 hover:bg-zinc-200 dark:hover:bg-zinc-800 transition-colors">
+          <button onClick={() => setExpanded(true)} className="px-5 py-2.5 rounded-full text-base font-medium bg-muted dark:bg-card text-muted-foreground dark:text-muted-foreground hover:bg-secondary dark:hover:bg-secondary transition-colors">
             {remaining}+ more
           </button>
         </div>

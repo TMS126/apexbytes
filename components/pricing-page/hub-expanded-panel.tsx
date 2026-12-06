@@ -58,7 +58,7 @@ export function HubExpandedPanel({
                     style={{ backgroundColor: hubColor, opacity: 0.5 }}
                     aria-hidden="true"
                   />
-                  <span className="text-[0.95rem] text-zinc-600 dark:text-zinc-300">{s.title}</span>
+                  <span className="text-[0.95rem] text-muted-foreground dark:text-muted-foreground">{s.title}</span>
                 </li>
               ))}
             </ul>
@@ -73,7 +73,7 @@ export function HubExpandedPanel({
           </div>
 
           {/* ── Right: services list ── */}
-          <div className="max-h-[460px] divide-y divide-zinc-100 overflow-y-auto dark:divide-zinc-800">
+          <div className="max-h-[460px] divide-y divide-border/70 overflow-y-auto dark:divide-border/70">
             {hub.sections.map(section => (
               <div key={section.title} className="px-6 py-4">
                 <SectionHeader title={section.title} color={hubColor} />

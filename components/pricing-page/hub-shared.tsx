@@ -39,7 +39,7 @@ export function hubTextColor(hubId: HubId, isDark: boolean): string {
 export function SectionHeader({ title, color }: { title: string; color: string }) {
   return (
     <div className="mb-2.5">
-      <p className="text-sm font-medium uppercase tracking-widest text-zinc-600 dark:text-zinc-200">
+      <p className="text-sm font-medium uppercase tracking-widest text-muted-foreground dark:text-foreground">
         {title}
       </p>
       <span
@@ -75,9 +75,9 @@ export function ServiceRow({
   const added = justAdded === key
 
   return (
-    <div className="flex items-center justify-between gap-4 py-3.5 group border-b border-zinc-50 dark:border-zinc-800/50 last:border-0">
+    <div className="flex items-center justify-between gap-4 py-3.5 group border-b border-border/70 dark:border-border/50 last:border-0">
       <div className="flex items-center gap-2 min-w-0">
-        <span className="text-[1.05rem] text-zinc-700 dark:text-zinc-300 truncate">
+        <span className="text-[1.05rem] text-muted-foreground dark:text-muted-foreground truncate">
           {item.name}
         </span>
         {isBulk && (

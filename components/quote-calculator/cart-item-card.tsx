@@ -65,7 +65,7 @@ export function CartItemCard({
           <Basket size={18} weight="bold" />
         </span>
         <div className={cn("min-w-0 flex-1", embedded && "md:col-start-2 md:row-start-1")}>
-          <p className="break-words text-base font-medium leading-tight text-zinc-800 dark:text-zinc-200">{displayName}</p>
+          <p className="break-words text-base font-medium leading-tight text-foreground dark:text-foreground">{displayName}</p>
           <p className="mt-0.5 text-sm font-medium" style={{ color: accent }}>{hubLabel}</p>
         </div>
         <button
@@ -81,7 +81,7 @@ export function CartItemCard({
       {/* ── Unit price ── */}
       <div className={cn("flex items-center gap-2 text-base", embedded && "md:col-start-3 md:row-start-1 md:block md:text-sm")}>
         {discounted && <span className="text-red-400 line-through">R{item.unitPrice}{item.unit ? `/${item.unit}` : ""}</span>}
-        <span className="font-medium text-zinc-700 dark:text-zinc-200" style={{ color: discounted ? accent : undefined }}>R{effRate}{item.unit ? `/${item.unit}` : ""}</span>
+        <span className="font-medium text-muted-foreground dark:text-foreground" style={{ color: discounted ? accent : undefined }}>R{effRate}{item.unit ? `/${item.unit}` : ""}</span>
       </div>
 
       {/* ── Quantity (+ line total on mobile) ── */}
@@ -106,7 +106,7 @@ export function CartItemCard({
             min={1}
             value={qty}
             onChange={(event) => onSetQty?.(item.id, Math.max(1, Number(event.target.value) || 1))}
-            className="abh-quote-quantity-input w-8 border-0 border-b border-foreground/20 bg-transparent p-0 text-center text-base font-medium text-zinc-800 outline-none dark:text-zinc-100"
+            className="abh-quote-quantity-input w-8 border-0 border-b border-foreground/20 bg-transparent p-0 text-center text-base font-medium text-foreground outline-none dark:text-foreground"
           />
           <button
             type="button"
@@ -121,12 +121,12 @@ export function CartItemCard({
             <Plus size={13} weight="bold" aria-hidden="true" />
           </button>
         </div>
-        <span className={cn("text-base font-medium text-zinc-900 dark:text-zinc-50", embedded && "md:hidden")}>R{lineTotal}</span>
+        <span className={cn("text-base font-medium text-foreground dark:text-foreground", embedded && "md:hidden")}>R{lineTotal}</span>
       </div>
 
       {/* ── Line total (desktop column) ── */}
       {embedded && (
-        <span className="hidden text-right text-base font-medium tabular-nums text-zinc-900 dark:text-zinc-50 md:col-start-5 md:row-start-1 md:block">R{lineTotal}</span>
+        <span className="hidden text-right text-base font-medium tabular-nums text-foreground dark:text-foreground md:col-start-5 md:row-start-1 md:block">R{lineTotal}</span>
       )}
 
       {/* ── Bulk progress + hint ── */}

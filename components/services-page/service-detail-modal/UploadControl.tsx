@@ -60,19 +60,19 @@ export function UploadStatus({
 
   if (phase === "uploading") {
     return (
-      <div className="flex flex-col gap-2 w-full px-4 py-3 rounded-lg bg-zinc-50 dark:bg-zinc-900">
+      <div className="flex flex-col gap-2 w-full px-4 py-3 rounded-lg bg-muted dark:bg-card">
         <div className="flex items-center justify-between text-base font-medium text-muted-foreground dark:text-muted-foreground">
           <span className="truncate">Uploading {file?.name}…</span>
-          <span className="font-medium tabular-nums shrink-0 ml-2 text-zinc-700 dark:text-zinc-200">{uploadProgress}%</span>
+          <span className="font-medium tabular-nums shrink-0 ml-2 text-muted-foreground dark:text-foreground">{uploadProgress}%</span>
         </div>
-        <div className="relative w-full h-2 rounded-full overflow-hidden bg-zinc-200 dark:bg-zinc-800">
+        <div className="relative w-full h-2 rounded-full overflow-hidden bg-secondary dark:bg-secondary">
           <div
             className="absolute inset-0"
             style={{
               background: `linear-gradient(90deg, ${BRAND.blue} 0%, ${BRAND.blue} 70%, ${BRAND.green} 70%, ${BRAND.green} 92%, ${BRAND.orange} 92%, ${BRAND.orange} 100%)`,
             }}
           />
-          <div className="absolute inset-y-0 right-0 bg-zinc-200 dark:bg-zinc-800 transition-[width] duration-150 ease-out" style={{ width: `${100 - uploadProgress}%` }} />
+          <div className="absolute inset-y-0 right-0 bg-secondary dark:bg-secondary transition-[width] duration-150 ease-out" style={{ width: `${100 - uploadProgress}%` }} />
         </div>
       </div>
     )
@@ -84,7 +84,7 @@ export function UploadStatus({
         <span className="flex items-center gap-2.5 min-w-0">
           <span className="relative shrink-0">
             {previewUrl ? (
-              <img src={previewUrl} alt="" className="w-8 h-8 rounded-lg object-cover shrink-0 border border-zinc-200 dark:border-zinc-700" />
+              <img src={previewUrl} alt="" className="w-8 h-8 rounded-lg object-cover shrink-0 border border-border/70 dark:border-border/70" />
             ) : (
               <div className="w-8 h-8 rounded-lg flex items-center justify-center shrink-0" style={{ backgroundColor: `color-mix(in srgb, ${accent} 8%, transparent)`, color: accent }}>
                 <Paperclip size={14} weight="bold" aria-hidden="true" />
@@ -94,7 +94,7 @@ export function UploadStatus({
               <CheckCircle size={9} weight="fill" color="#fff" aria-hidden="true" />
             </span>
           </span>
-          <span className="truncate text-zinc-700 dark:text-zinc-300 text-[0.94rem]">{file.name}</span>
+          <span className="truncate text-muted-foreground dark:text-muted-foreground text-[0.94rem]">{file.name}</span>
         </span>
         <button type="button" onClick={onClear} aria-label="Remove file" title="Remove file" className="shrink-0 opacity-60 hover:opacity-100 transition-opacity">
           <X size={14} weight="bold" aria-hidden="true" />

@@ -31,7 +31,7 @@ export function ReconvertBanner({ prompt, onResolve }: { prompt: ReconvertPrompt
               Only New Ones
             </button>
           )}
-          <button type="button" onClick={() => onResolve("cancel")} className="px-4 py-2 rounded-lg text-sm font-medium text-muted-foreground hover:text-zinc-700 transition-colors">
+          <button type="button" onClick={() => onResolve("cancel")} className="px-4 py-2 rounded-lg text-sm font-medium text-muted-foreground hover:text-muted-foreground transition-colors">
             Cancel
           </button>
         </div>

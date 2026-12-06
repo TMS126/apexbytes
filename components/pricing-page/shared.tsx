@@ -8,7 +8,7 @@ import { SealPercent, FilePdf, DownloadSimple } from '@phosphor-icons/react'
 export function BulkBadge() {
   return (
     <span
-      className="inline-flex items-center gap-1 text-[0.68rem] font-medium uppercase tracking-wide px-2 py-0.5 rounded-full text-zinc-600 dark:text-zinc-300 border border-zinc-200 dark:border-zinc-700"
+      className="inline-flex items-center gap-1 text-[0.68rem] font-medium uppercase tracking-wide px-2 py-0.5 rounded-full text-muted-foreground dark:text-muted-foreground border border-border/70 dark:border-border/70"
       aria-label="Bulk pricing available"
     >
       <SealPercent size={11} weight="fill" aria-hidden="true" />

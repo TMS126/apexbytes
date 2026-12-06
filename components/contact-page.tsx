@@ -11,6 +11,7 @@ import { useSearchParams } from "next/navigation"
 import { useTheme } from "next-themes"
 import { DownloadSimple, AddressBook, Clock, Sparkle, WhatsappLogo, FacebookLogo, Phone, EnvelopeSimple, Copy, Check, ClipboardText, ReadCvLogo, Star, X } from "@phosphor-icons/react"
 import { BRAND, BIZ, CONTACT_LINKS, HOURS, waChatLink } from "@/lib/brand"
+import { SITE_QR } from "@/lib/site-qr"
 import { cn } from "@/lib/utils"
 import { ScrollBounce } from "@/components/scroll-bounce"
 import { FORM_HUB_KEYS, CONTACT_GREY, downloadBusinessVCard } from "@/lib/contact-data"
@@ -33,18 +34,6 @@ const GRID_CONTACT_LINKS = [
   { title: "Facebook", value: "ApexBytesHub", href: BIZ.facebookUrl },
 ]
 const SCROLL_MARGIN = { scrollMarginTop: "calc(var(--nav-h, 74px) + 1rem)" }
-const CONTACT_QR_ASSETS = [
-  { src: "/qr1.png", platform: "contact card", reason: "save our contact details", detail: "Add ApexBytesHub to your phone" },
-  { src: "/qr2.png", platform: "Google review", reason: "leave us a review", detail: "Tell others how we helped" },
-  { src: "/qr3.png", platform: "location", reason: "find ApexBytesHub", detail: "Open our location in Maps" },
-  { src: "/qr4.png", platform: "website", reason: "visit our website", detail: "Explore ApexBytesHub online" },
-  { src: "/qr5.png", platform: "Instagram", reason: "follow us on Instagram", detail: "See our latest work and updates" },
-  { src: "/qr6.png", platform: "Facebook", reason: "visit us on Facebook", detail: "See our page and updates" },
-  { src: "/qr7.png", platform: "email", reason: "email ApexBytesHub", detail: "Start an email with us" },
-  { src: "/qr8.png", platform: "WhatsApp", reason: "chat on WhatsApp", detail: "Open a conversation with ApexBytesHub" },
-  { src: "/qr9.png", platform: "phone", reason: "call ApexBytesHub", detail: "Open your phone dialler" },
-] as const
-type ContactQrAsset = (typeof CONTACT_QR_ASSETS)[number]
 
 const LocationMap = dynamic(
   () => import("@/components/contact/location-map").then((module) => module.LocationMap),
@@ -64,6 +53,7 @@ function ContactPageInner() {
   const mounted = useMounted()
   const isDark = mounted && resolvedTheme === "dark"
   const greyColor = isDark ? CONTACT_GREY.dark : CONTACT_GREY.light
+  const contactQrAsset = SITE_QR
 
   const [formData, setFormData] = useState({ name: "", phone: "", service: "", message: "" })
   const [touched, setTouched] = useState<Record<string, boolean>>({})
@@ -72,17 +62,8 @@ function ContactPageInner() {
   const [prefilled, setPrefilled] = useState(false)
   const [copiedTitle, setCopiedTitle] = useState<string | null>(null)
   const [cardPreviewPinned, setCardPreviewPinned] = useState(false)
-  const [contactQrAsset, setContactQrAsset] = useState<ContactQrAsset>(CONTACT_QR_ASSETS[0])
   const formCardRef = useRef<HTMLDivElement>(null)
   const cardPreviewOpen = cardPreviewPinned
-
-  useEffect(() => {
-    const frame = window.requestAnimationFrame(() => setContactQrAsset((current) => {
-      const candidates = CONTACT_QR_ASSETS.filter((asset) => asset.src !== current.src)
-      return candidates[Math.floor(Math.random() * candidates.length)] ?? CONTACT_QR_ASSETS[0]
-    }))
-    return () => window.cancelAnimationFrame(frame)
-  }, [])
 
   useEffect(() => {
     const serviceParam = searchParams.get("service")
@@ -253,7 +234,7 @@ function ContactPageInner() {
                             <button
                               onClick={(e) => { e.preventDefault(); e.stopPropagation(); handleCopy(c.title, c.value) }}
                               aria-label={justCopied ? `${c.title} copied` : `Copy ${c.title.toLowerCase()}`}
-                              className="absolute top-2 right-2 w-6 h-6 rounded-full flex items-center justify-center bg-zinc-100 dark:bg-zinc-800 text-muted-foreground hover:text-zinc-700 dark:hover:text-zinc-200 transition-all active:scale-90"
+                              className="absolute top-2 right-2 w-6 h-6 rounded-full flex items-center justify-center bg-muted dark:bg-secondary text-muted-foreground hover:text-foreground transition-all active:scale-90"
                             >
                               {justCopied ? <Check size={12} weight="bold" style={{ color: BRAND.green }} /> : <Copy size={12} weight="bold" />}
                             </button>
@@ -269,15 +250,15 @@ function ContactPageInner() {
                   We usually reply within 15–30 minutes during business hours
                 </p>
 
-                <div className="mt-5 grid gap-4 border-t border-border/70 pt-5 sm:grid-cols-[180px_minmax(0,1fr)] sm:items-center sm:gap-5">
-                  <div className="flex size-[180px] items-center justify-center justify-self-center rounded-lg bg-white p-1 sm:justify-self-start">
+                <div className="mt-5 grid gap-4 border-t border-border/70 pt-5 sm:grid-cols-[220px_minmax(0,1fr)] sm:items-center sm:gap-5">
+                  <div className="abh-qr-panel size-[220px] justify-self-center sm:justify-self-start" data-keep-border>
                     <Image
                       src={contactQrAsset.src}
                       alt={`QR code to ${contactQrAsset.platform} for ${BIZ.name}`}
                       title={`Scan to ${contactQrAsset.reason}`}
-                      width={170}
-                      height={170}
-                      className="size-[170px] object-contain"
+                      width={210}
+                      height={210}
+                      className="size-[210px] object-contain"
                     />
                   </div>
                   <div className="min-w-0 text-center sm:text-left">
@@ -286,7 +267,7 @@ function ContactPageInner() {
                   </div>
                 </div>
 
-                <div className="mt-4 border-t border-zinc-100 pt-4 dark:border-zinc-800">
+                <div className="mt-4 border-t border-border/70 pt-4">
                   <div className="flex items-center justify-between gap-4">
                     <div className="flex items-center gap-3 min-w-0">
                       <AddressBook size={20} weight="regular" aria-hidden="true" style={{ color: greyColor }} />
@@ -296,7 +277,7 @@ function ContactPageInner() {
                           onClick={() => setCardPreviewPinned((current) => !current)}
                           aria-expanded={cardPreviewOpen}
                           aria-controls="contact-card-preview"
-                          className="abh-flat-control text-left text-lg font-normal text-zinc-800 dark:text-zinc-200"
+                          className="abh-flat-control text-left text-lg font-normal text-foreground"
                         >
                           Save Our Contact
                         </button>

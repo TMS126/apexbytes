@@ -24,7 +24,7 @@ export function AboutStory({
       <div className="max-w-[980px] mx-auto">
         <ScrollBounce delay={0.15}>
           <div className="mb-10 text-center max-w-[720px] mx-auto">
-            <p className="font-sans font-medium text-xl md:text-2xl leading-snug text-zinc-700 dark:text-zinc-300">
+            <p className="font-sans font-medium text-xl md:text-2xl leading-snug text-muted-foreground">
               &quot;Not everyone is tech-savvy — and that&apos;s exactly why we&apos;re here.&quot;
             </p>
             <p className="abh-body mt-4 text-base max-w-lg mx-auto text-center">

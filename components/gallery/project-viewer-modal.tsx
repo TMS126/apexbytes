@@ -45,7 +45,7 @@ function ExpandableText({ text, accent }: { text: string; accent: string }) {
     <div className="relative">
       <p
         className={cn(
-          "text-base text-zinc-700 dark:text-zinc-200 leading-relaxed font-medium",
+          "text-base text-muted-foreground dark:text-foreground leading-relaxed font-medium",
           false
         )}
       >
@@ -171,9 +171,9 @@ function OtherProjectsPanel({ siblings, currentId, accent, onSelect, compact = f
       <h3 className="abh-eyebrow">Other projects</h3>
       <div className={cn("mt-4 space-y-2", compact && "max-h-[calc(100vh-13rem)] overflow-y-auto overscroll-contain pr-1")}>
         {others.map((p) => (
-          <button key={p.id} onClick={() => onSelect(p)} title={`View ${p.title}`} aria-label={`View ${p.title}`} className="group flex w-full items-center gap-3 rounded-lg p-2 text-left transition-colors hover:bg-zinc-100 dark:hover:bg-zinc-900 focus-visible:outline-none focus-visible:ring-2" style={{ ["--tw-ring-color" as unknown as keyof import("react").CSSProperties]: accent }}>
+          <button key={p.id} onClick={() => onSelect(p)} title={`View ${p.title}`} aria-label={`View ${p.title}`} className="group flex w-full items-center gap-3 rounded-lg p-2 text-left transition-colors hover:bg-muted dark:hover:bg-card focus-visible:outline-none focus-visible:ring-2" style={{ ["--tw-ring-color" as unknown as keyof import("react").CSSProperties]: accent }}>
             <span className="relative h-12 w-16 shrink-0 overflow-hidden rounded-lg"><SafeImage src={p.image} alt="" accent={accent} fill sizes="64px" className="object-cover" /></span>
-            <span className="min-w-0 whitespace-normal break-words text-sm font-medium text-zinc-700 dark:text-zinc-200">{p.title}</span>
+            <span className="min-w-0 whitespace-normal break-words text-sm font-medium text-muted-foreground dark:text-foreground">{p.title}</span>
           </button>
         ))}
       </div>
@@ -283,7 +283,7 @@ function DesktopImageStack({
               }
             }}
             aria-label={isActive ? `Open image ${idx + 1} of ${images.length}` : `Focus image ${idx + 1} of ${images.length}`}
-            className="group/stackimg relative w-full rounded-lg overflow-hidden cursor-pointer bg-zinc-100 dark:bg-zinc-900 transition-all duration-300"
+            className="group/stackimg relative w-full rounded-lg overflow-hidden cursor-pointer bg-muted dark:bg-card transition-all duration-300"
             style={{
               flexGrow: STACK_SIZE_RATIOS[idx % STACK_SIZE_RATIOS.length],
               flexBasis: 0,
@@ -321,7 +321,7 @@ function ProjectHeader({ project, accent, onClose }: { project: ProjectData; acc
           <HubIcon id={project.hub as HubId} size={13} color={accent} />
           <span className="abh-eyebrow">{hubLabelFor(project.hub as HubId)}</span>
         </div>
-        <h2 id="project-viewer-title" className="mt-2 max-w-[34rem] text-2xl font-medium leading-tight text-zinc-900 dark:text-zinc-50 md:text-4xl">{project.title}</h2>
+        <h2 id="project-viewer-title" className="mt-2 max-w-[34rem] text-2xl font-medium leading-tight text-foreground dark:text-foreground md:text-4xl">{project.title}</h2>
         <p className="mt-3 max-w-[40rem] text-base leading-7 text-muted-foreground">{project.shortDesc}</p>
         <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-[0.72rem] font-medium uppercase tracking-[0.16em] text-muted-foreground">
           <span>{project.tag}</span>
@@ -375,7 +375,7 @@ function DesktopActionRow({
             <button
               onClick={onPrevProject}
               aria-label="Previous project"
-              className="w-6 h-6 rounded-full flex items-center justify-center text-muted-foreground dark:text-muted-foreground hover:text-zinc-700 dark:hover:text-zinc-200 transition-colors active:scale-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-1"
+              className="w-6 h-6 rounded-full flex items-center justify-center text-muted-foreground dark:text-muted-foreground hover:text-muted-foreground dark:hover:text-foreground transition-colors active:scale-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-1"
             >
               <CaretLeft size={13} weight="bold" />
             </button>
@@ -385,7 +385,7 @@ function DesktopActionRow({
             <button
               onClick={onNextProject}
               aria-label="Next project"
-              className="w-6 h-6 rounded-full flex items-center justify-center text-muted-foreground dark:text-muted-foreground hover:text-zinc-700 dark:hover:text-zinc-200 transition-colors active:scale-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-1"
+              className="w-6 h-6 rounded-full flex items-center justify-center text-muted-foreground dark:text-muted-foreground hover:text-muted-foreground dark:hover:text-foreground transition-colors active:scale-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-1"
             >
               <CaretRight size={13} weight="bold" />
             </button>
@@ -405,7 +405,7 @@ function MobileProjectNavPill({ currentIdx, siblingCount, onPrev, onNext }: {
   if (siblingCount <= 1) return null
   return (
     <div className="flex items-center justify-center px-3 pt-2">
-      <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-zinc-100 dark:bg-zinc-900">
+      <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-muted dark:bg-card">
         <button onClick={onPrev} aria-label="Previous project" className="w-6 h-6 rounded-full flex items-center justify-center text-muted-foreground dark:text-muted-foreground active:scale-90">
           <CaretLeft size={12} weight="bold" />
         </button>

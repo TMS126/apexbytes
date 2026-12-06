@@ -16,14 +16,14 @@ function CompactTestimonials() {
               className="abh-card abh-card-rule flex h-full min-w-0 flex-col items-center p-5 text-center"
             >
               <Quotes size={16} weight="regular" className="mb-2 text-muted-foreground" aria-hidden="true" />
-              <p className="text-[0.92rem] font-normal text-zinc-600 dark:text-zinc-300 leading-relaxed mb-3">{r.quote}</p>
+              <p className="text-[0.92rem] font-normal text-muted-foreground leading-relaxed mb-3">{r.quote}</p>
               <div className="abh-icon-chip flex h-12 w-12 items-center justify-center mb-1.5 bg-background text-muted-foreground dark:text-muted-foreground" aria-hidden="true">
                 <UserCircle size={30} weight="regular" />
               </div>
               <p className="abh-card-heading text-[0.9rem] truncate max-w-full">{r.name}</p>
               <div className="flex items-center gap-0.5 mt-1">
                 {Array.from({ length: 5 }).map((_, si) => (
-                  <Star key={si} size={11} weight="regular" className={si < r.rating ? "text-muted-foreground dark:text-muted-foreground" : "text-zinc-200 dark:text-zinc-700"} />
+                  <Star key={si} size={11} weight="regular" className={si < r.rating ? "text-muted-foreground" : "text-border"} />
                 ))}
               </div>
             </li>
@@ -36,7 +36,7 @@ function CompactTestimonials() {
 
 export function AboutTestimonials() {
   return (
-    <section className="py-14 md:py-16 px-4 md:px-8 border-t border-zinc-100 dark:border-zinc-800/60" aria-labelledby="about-testimonials-title">
+    <section className="py-14 md:py-16 px-4 md:px-8 border-t border-border/70" aria-labelledby="about-testimonials-title">
       <div className="max-w-[980px] mx-auto">
         <ScrollBounce>
           <div className="text-center mb-10">

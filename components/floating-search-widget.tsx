@@ -309,7 +309,7 @@ onClick={isOpen ? handleClose : handleOpen}
               <div className="abh-reference-search-results animate-in fade-in slide-in-from-top-1 duration-150 ease-out motion-reduce:animate-none">
                 <div className="max-h-[55vh] overflow-y-auto p-2">
                   {results.length > 0 ? (
-                    <div className="divide-y divide-zinc-100 dark:divide-white/10">
+                    <div className="divide-y divide-border/70 dark:divide-white/10">
                       {results.map((s, idx) => (
                         <button
                           key={`${s.hubId}-${s.name}-${idx}`}

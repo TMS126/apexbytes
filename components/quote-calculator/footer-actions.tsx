@@ -76,7 +76,7 @@ export function FooterActions({ hasItems, totalSavings, total, itemCount, fabCol
           onClick={onClose}
           aria-label="Close quotation calculator"
           title="Close quotation calculator"
-          className={cn("abh-press abh-icon-chip size-9 rounded-full flex items-center justify-center text-muted-foreground hover:text-zinc-800 dark:hover:text-zinc-200 transition-all duration-150", GLASS.btn)}
+          className={cn("abh-press abh-icon-chip size-9 rounded-full flex items-center justify-center text-muted-foreground hover:text-foreground dark:hover:text-foreground transition-all duration-150", GLASS.btn)}
         >
           <X size={18} weight="bold" aria-hidden="true" />
         </button>

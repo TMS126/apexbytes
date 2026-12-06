@@ -117,7 +117,7 @@ export function HubModal({ hubId, onClose, onSelectService, onSwitchHub }: {
           <div className="relative px-6 pb-5 pt-7 text-center md:px-8 md:pt-8">
             <div className="flex min-w-0 flex-col items-center gap-3">
               <HubIcon id={hubId} size={42} color={accent} />
-              <h2 className="font-heading text-3xl font-semibold tracking-tight text-zinc-900 dark:text-zinc-50 sm:text-4xl">
+              <h2 className="font-heading text-3xl font-semibold tracking-tight text-foreground dark:text-foreground sm:text-4xl">
                 {hub.title}
               </h2>
             </div>
@@ -142,7 +142,7 @@ export function HubModal({ hubId, onClose, onSelectService, onSwitchHub }: {
           </div>
 
           {/* ── Service sections as a compact accordion ── */}
-          <div aria-label="Service categories" className="space-y-1 border-b border-zinc-100 px-5 pb-3 dark:border-zinc-800 md:px-8">
+          <div aria-label="Service categories" className="space-y-1 border-b border-border/70 px-5 pb-3 dark:border-border/70 md:px-8">
             {hub.sections.map((section, sIdx) => {
               const isOpen = openSectionIdx === sIdx
               const hasBulk = sectionHasBulk(hubId, section.title, section.items)
@@ -208,7 +208,7 @@ export function HubModal({ hubId, onClose, onSelectService, onSwitchHub }: {
                         turnaround: getTurnaround(activeSection.title, item.name),
                         tips: item.tips ? [...item.tips] : undefined,
                       })}
-                      className="flex min-w-0 flex-1 items-center gap-2 rounded-lg px-2 py-1.5 text-left text-[1.02rem] font-medium text-zinc-700 dark:text-zinc-200"
+                      className="flex min-w-0 flex-1 items-center gap-2 rounded-lg px-2 py-1.5 text-left text-[1.02rem] font-medium text-muted-foreground dark:text-foreground"
                     >
                       {itemHasBulk(hubId, activeSection.title, item.name) && (
                         <span className="inline-flex h-[19px] shrink-0 items-center rounded-lg px-2 text-[0.58rem] font-semibold uppercase tracking-wide" style={{ backgroundColor: accent, color: HUB_ON_COLOR[hubId] }}>
@@ -247,7 +247,7 @@ export function HubModal({ hubId, onClose, onSelectService, onSwitchHub }: {
             at the panel's top-right when opening, and smoothly reforms
             it back into the ℹ️ pill on close. */}
         {hubDisclaimer && (
-          <div className="relative shrink-0 border-t border-zinc-100 dark:border-zinc-800 bg-[var(--surface-modal)]">
+          <div className="relative shrink-0 border-t border-border/70 dark:border-border/70 bg-[var(--surface-modal)]">
             <AnimatePresence initial={false} mode="popLayout">
               {!noticeOpen ? (
                 <motion.div
@@ -324,7 +324,7 @@ export function HubModal({ hubId, onClose, onSelectService, onSwitchHub }: {
                   onClick={() => onSwitchHub(id)}
                   aria-label={`Switch to ${HUBS[id].title}`}
                   title={HUBS[id].title}
-                  className="group/otherhub shrink-0 w-11 h-11 flex items-center justify-center rounded-lg bg-white dark:bg-zinc-900 border border-zinc-100 dark:border-zinc-800 text-muted-foreground dark:text-muted-foreground hover:text-[var(--hub-accent)] transition-all duration-150 active:scale-95"
+                  className="group/otherhub shrink-0 w-11 h-11 flex items-center justify-center rounded-lg bg-white dark:bg-card border border-border/70 dark:border-border/70 text-muted-foreground dark:text-muted-foreground hover:text-[var(--hub-accent)] transition-all duration-150 active:scale-95"
                   style={{ ["--hub-accent" as unknown as keyof import("react").CSSProperties]: otherAccent }}
                 >
                   <HubIcon id={id} size={18} color="currentColor" />

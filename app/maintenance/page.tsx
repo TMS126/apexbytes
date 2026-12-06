@@ -1,7 +1,4 @@
 import { headers } from 'next/headers'
-import { DM_Sans } from 'next/font/google'
-
-const dmSans = DM_Sans({ subsets: ['latin'], weight: ['400', '500', '600', '700', '800'], display: 'swap' })
 
 export default async function MaintenancePage() {
   const nonce = (await headers()).get('x-nonce') ?? undefined
@@ -12,13 +9,14 @@ export default async function MaintenancePage() {
         * { box-sizing: border-box; margin: 0; padding: 0; }
 
         body {
-          font-family: ${dmSans.style.fontFamily}, sans-serif;
-          background: var(--brand-dark-100);
+          font-family: var(--font-dm-sans), sans-serif;
+          background: linear-gradient(135deg, var(--maintenance-bg-start), var(--maintenance-bg-end));
           min-height: 100dvh;
           display: flex;
           align-items: center;
           justify-content: center;
-          overflow: hidden;
+          overflow-x: hidden;
+          overflow-y: auto;
         }
 
         .page {
@@ -104,7 +102,7 @@ export default async function MaintenancePage() {
         }
         .badge-text {
           color: var(--brand-light-blue);
-          font-size: 0.72rem;
+          font-size: 0.78rem;
           font-weight: 500;
           letter-spacing: 0.12em;
           text-transform: uppercase;
@@ -116,7 +114,7 @@ export default async function MaintenancePage() {
         }
 
         h1 {
-          font-family: ${dmSans.style.fontFamily}, sans-serif;
+          font-family: var(--font-dm-sans), sans-serif;
           max-width: 16ch;
           margin: 0 auto 14px;
           font-weight: 500;
@@ -129,14 +127,14 @@ export default async function MaintenancePage() {
 
         .sub {
           color: var(--brand-neutral-300);
-          font-size: 0.93rem;
+          font-size: 1rem;
           font-weight: 400;
           line-height: 1.65;
           margin-bottom: 6px;
         }
         .location {
-          color: var(--brand-neutral-400);
-          font-size: 0.78rem;
+          color: var(--brand-light-blue);
+          font-size: 0.9rem;
           font-weight: 500;
           margin-bottom: 32px;
           letter-spacing: 0.04em;
@@ -169,8 +167,8 @@ export default async function MaintenancePage() {
           margin-bottom: 6px;
         }
         .card-label {
-          color: var(--brand-neutral-400);
-          font-size: 0.6rem;
+          color: var(--brand-light-blue);
+          font-size: 0.72rem;
           font-weight: 500;
           text-transform: uppercase;
           letter-spacing: 0.1em;
@@ -178,13 +176,13 @@ export default async function MaintenancePage() {
         }
         .card-value {
           color: var(--brand-light-blue);
-          font-size: 0.75rem;
+          font-size: 0.85rem;
           font-weight: 500;
         }
 
         .wa-prompt {
-          color: var(--brand-neutral-400);
-          font-size: 0.78rem;
+          color: var(--brand-light-blue);
+          font-size: 0.9rem;
           font-weight: 400;
           margin-bottom: 14px;
         }
@@ -237,8 +235,8 @@ export default async function MaintenancePage() {
         }
 
         .footer {
-          color: var(--brand-neutral-500);
-          font-size: 0.65rem;
+          color: var(--brand-light-blue);
+          font-size: 0.75rem;
           font-weight: 500;
           letter-spacing: 0.08em;
         }

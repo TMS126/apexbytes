@@ -116,7 +116,7 @@ export function NoticePill({
             onClick={onDismiss}
             aria-label={`Dismiss: ${collapsedLabel}`}
             title={`Dismiss: ${collapsedLabel}`}
-            className="w-8 h-8 rounded-full flex items-center justify-center text-muted-foreground hover:text-zinc-600 dark:hover:text-zinc-300 transition-colors focus-visible:outline-none focus-visible:outline-none"
+            className="w-8 h-8 rounded-full flex items-center justify-center text-muted-foreground hover:text-muted-foreground dark:hover:text-muted-foreground transition-colors focus-visible:outline-none focus-visible:outline-none"
           >
             <X size={13} weight="bold" aria-hidden="true" />
           </button>
@@ -155,7 +155,7 @@ export function NoticePill({
                   <h2 className="abh-section-heading mb-3 text-left text-2xl sm:text-3xl">{expandedLabel}</h2>
                   <div className="abh-divider !mx-0 !my-0" />
                 </div>
-                <div className="abh-body mx-auto w-full max-w-[720px] text-[1.12rem] leading-8 text-zinc-700 dark:text-zinc-200">
+                <div className="abh-body mx-auto w-full max-w-[720px] text-[1.12rem] leading-8 text-muted-foreground dark:text-foreground">
                   {children}
                 </div>
                 <button type="button" onClick={close} aria-label="Close notice" title="Close notice" className="absolute right-3 top-3 flex h-8 w-8 items-center justify-center rounded-full text-muted-foreground transition-opacity hover:opacity-70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">

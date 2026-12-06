@@ -55,14 +55,14 @@ export function HubAccordionCard({
         type="button"
         onClick={onToggle}
         aria-expanded={isOpen}
-        className="flex w-full items-center justify-between gap-3 px-4 py-4 text-left transition-colors duration-200 hover:bg-zinc-50 dark:hover:bg-zinc-800/40"
+        className="flex w-full items-center justify-between gap-3 px-4 py-4 text-left transition-colors duration-200 hover:bg-muted dark:hover:bg-secondary/40"
       >
         <div className="flex min-w-0 items-center gap-3">
           <span className="text-muted-foreground" style={isOpen ? { color: hubColor } : undefined}>
             <HubIcon id={hubId} size={18} color="currentColor" />
           </span>
           <div className="min-w-0">
-            <p className="truncate text-lg font-medium text-zinc-900 dark:text-white">{hub.title}</p>
+            <p className="truncate text-lg font-medium text-foreground dark:text-white">{hub.title}</p>
             <p className="mt-0.5 text-[0.95rem] text-muted-foreground" style={isOpen ? { color: hubColor } : undefined}>
               <span className="font-medium">{total} services</span>
               {hubHasBulk ? ' · Bulk deals available' : ''}
@@ -85,8 +85,8 @@ export function HubAccordionCard({
       >
         <div className="min-h-0 overflow-hidden">
           {hasOpened && (
-            <div className="border-t border-zinc-100 dark:border-zinc-800">
-              <div className="divide-y divide-zinc-100 dark:divide-zinc-800">
+            <div className="border-t border-border/70 dark:border-border/70">
+              <div className="divide-y divide-border/70 dark:divide-border/70">
                 {hub.sections.map(section => (
                   <div key={section.title} className="px-4 py-3">
                     <SectionHeader title={section.title} color={hubColor} />

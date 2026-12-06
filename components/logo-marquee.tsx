@@ -190,7 +190,7 @@ export function LogoMarquee() {
                       <Image src={logo.src} alt={logo.name} fill sizes="176px" className="object-contain" draggable={false} />
                     </div>
                   ) : (
-                    // FIX: was `text-zinc-400 dark:text-zinc-600` — zinc-600
+                    // FIX: was `text-muted-foreground dark:text-muted-foreground` — zinc-600
                     // is itself a *dark* grey, so on the site's near-black
                     // dark background it nearly disappeared. Swapped to the
                     // theme-aware `text-muted-foreground` token (already

@@ -44,21 +44,9 @@
 .abh-homepage-layout main .abh-home-testimonials {
   padding-block: clamp(4.5rem, 9vw, 7.5rem);
 }
-.abh-homepage-layout footer [class~="rounded-lg"] {
-  border: 1px solid var(--home-rule);
-  border-radius: var(--ui-radius-surface) !important;
-}
 .abh-homepage-layout footer > div:first-child,
 .abh-homepage-layout footer .abh-footer-legal-row {
   border-top-color: var(--home-rule) !important;
-}
-.abh-homepage-layout footer .abh-footer-qr-panel {
-  transition: transform 220ms cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 220ms ease;
-}
-.abh-homepage-layout footer .abh-footer-qr-panel:hover,
-.abh-homepage-layout footer .abh-footer-qr-panel:focus-within {
-  transform: translateY(-3px);
-  box-shadow: 0 7px 18px color-mix(in srgb, var(--foreground) 12%, transparent);
 }
 .abh-homepage-layout a:focus-visible,
 .abh-homepage-layout button:focus-visible,
@@ -80,10 +68,5 @@
 @media (prefers-reduced-motion: reduce) {
   .abh-homepage-layout .abh-home-hero::after { opacity: 0; }
   .abh-homepage-layout [aria-labelledby="core-hubs-title"] ul > li { transition: none; }
-  .abh-homepage-layout main .abh-home-testimonials .abh-card,
-  .abh-homepage-layout footer .abh-footer-qr-panel { transition: none; }
-  .abh-homepage-layout main .abh-home-testimonials .abh-card:hover,
-  .abh-homepage-layout main .abh-home-testimonials .abh-card:focus-within,
-  .abh-homepage-layout footer .abh-footer-qr-panel:hover,
-  .abh-homepage-layout footer .abh-footer-qr-panel:focus-within { transform: none; }
+  .abh-homepage-layout main .abh-home-testimonials .abh-card { transition: none; }
 }

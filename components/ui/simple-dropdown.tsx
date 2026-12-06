@@ -68,7 +68,7 @@ export function SimpleDropdown({
         onClick={() => setOpen((o) => !o)}
         aria-haspopup="listbox"
         aria-expanded={open}
-        className="flex min-h-12 max-w-full items-center gap-3 rounded-lg border border-zinc-200 bg-white px-4 py-2.5 text-sm font-medium text-zinc-700 transition-colors hover:border-zinc-300 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:border-zinc-700"
+        className="flex min-h-12 max-w-full items-center gap-3 rounded-lg border border-border/70 bg-white px-4 py-2.5 text-sm font-medium text-muted-foreground transition-colors hover:border-border/70 dark:border-border/70 dark:bg-card dark:text-muted-foreground dark:hover:border-border/70"
       >
         <span className="shrink-0 font-medium text-muted-foreground">{label}:</span>
         <span className="min-w-0 truncate">{current?.label}</span>
@@ -81,7 +81,7 @@ export function SimpleDropdown({
           <ul
             role="listbox"
             style={{ position: "fixed", top: rect.top, left: rect.left, minWidth: rect.width }}
-            className="z-[9999] w-max max-w-[min(220px,calc(100vw-1rem))] rounded-lg border border-zinc-100 bg-white p-2 shadow-xl dark:border-zinc-800 dark:bg-zinc-950"
+            className="z-[9999] w-max max-w-[min(220px,calc(100vw-1rem))] rounded-lg border border-border/70 bg-card p-2 shadow-xl"
           >
             {options.map((opt) => (
               <li key={opt.value}>
@@ -90,7 +90,7 @@ export function SimpleDropdown({
                   role="option"
                   aria-selected={opt.value === value}
                   onClick={() => { onChange(opt.value); setOpen(false) }}
-                  className="flex min-h-10 w-full items-center justify-between gap-3 rounded-lg px-3.5 py-2.5 text-left text-sm font-medium text-zinc-700 hover:bg-zinc-50 dark:text-zinc-300 dark:hover:bg-zinc-900"
+                  className="flex min-h-10 w-full items-center justify-between gap-3 rounded-lg px-3.5 py-2.5 text-left text-sm font-medium text-muted-foreground hover:bg-muted dark:text-muted-foreground dark:hover:bg-card"
                 >
                   {opt.label}
                   {opt.value === value && <Check weight="bold" className="w-4 h-4" style={{ color: accentColor }} aria-hidden="true" />}

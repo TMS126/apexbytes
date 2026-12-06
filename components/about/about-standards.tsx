@@ -7,7 +7,7 @@ import { renderIcon } from "@/components/about/about-icons"
 
 export function AboutStandards() {
   return (
-    <section className="py-14 md:py-16 px-4 md:px-8 bg-zinc-50/60 dark:bg-zinc-900/20 border-t border-zinc-100 dark:border-zinc-800/60" aria-labelledby="standards-title">
+    <section className="py-14 md:py-16 px-4 md:px-8 bg-background border-t border-border/70" aria-labelledby="standards-title">
       <div className="max-w-[980px] mx-auto">
         <ScrollBounce>
           <div className="text-center mb-10">

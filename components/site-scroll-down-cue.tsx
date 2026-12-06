@@ -63,11 +63,12 @@ export function SiteScrollDownCue() {
       data-no-lift="true"
       aria-label="Scroll to bottom"
       title="Scroll to bottom"
-      onClick={() =>
-        window.scrollTo({ top: document.documentElement.scrollHeight, behavior: "smooth" })
-      }
+      onClick={() => {
+        const behavior = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"
+        window.scrollTo({ top: document.documentElement.scrollHeight, behavior })
+      }}
       className={cn(
-        "abh-fixed-scroll-cue fixed right-4 z-[9991] flex size-11 items-center justify-center rounded-full bg-zinc-950 text-white shadow-md transition-[opacity,transform,background-color] duration-200 hover:bg-zinc-800 dark:bg-zinc-50 dark:text-zinc-950 dark:hover:bg-zinc-200 md:right-6",
+        "abh-fixed-scroll-cue fixed right-4 z-[9991] flex size-11 items-center justify-center rounded-full bg-transparent text-muted-foreground shadow-none transition-[opacity,transform,background-color,color] duration-200 hover:bg-secondary hover:text-foreground motion-reduce:transition-none motion-reduce:transform-none md:right-6",
         bottomClass,
         visible
           ? "pointer-events-auto translate-y-0 opacity-100"

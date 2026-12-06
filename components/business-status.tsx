@@ -37,7 +37,7 @@ function deriveHubStatuses(status: BusinessStatus): { printDoc: HubStatus; techE
 // that's gone too — this is now a plain flex row, flush at the same left
 // edge as "Current Status" above it.
 function StatusLine({ status }: { status: HubStatus }) {
-  const dotColor = status.open ? "bg-green-500 animate-pulse" : "bg-zinc-400 dark:bg-zinc-500"
+  const dotColor = status.open ? "bg-green-500 animate-pulse" : "bg-border dark:bg-muted0"
   return (
     <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-5 gap-y-1.5 text-base text-muted-foreground dark:text-muted-foreground">
       <div className="flex min-w-0 items-center gap-2">
@@ -112,7 +112,7 @@ export function BusinessStatusNavbar() {
           <div className="flex items-center gap-1 px-2 py-0.5 rounded-full border text-[0.74rem] font-medium whitespace-nowrap bg-green-50 dark:bg-green-950/40 border-green-200 dark:border-green-800 text-green-700 dark:text-green-400">
             <span className="w-1.5 h-1.5 rounded-full shrink-0 bg-green-500 animate-pulse" />
             <span className="font-medium">{printDoc.label}</span>
-            <span className="font-medium text-zinc-700 dark:text-zinc-200">Open</span>
+            <span className="font-medium text-muted-foreground dark:text-foreground">Open</span>
             <span className="opacity-40">·</span>
             <span>{printDoc.nextEvent}</span>
           </div>
@@ -129,7 +129,7 @@ export function BusinessStatusNavbar() {
           <div className="flex items-center gap-1 px-2 py-0.5 rounded-full border text-[0.74rem] font-medium whitespace-nowrap bg-green-50 dark:bg-green-950/40 border-green-200 dark:border-green-800 text-green-700 dark:text-green-400">
             <span className="w-1.5 h-1.5 rounded-full shrink-0 bg-green-500 animate-pulse" />
             <span className="font-medium">{techEtc.label}</span>
-            <span className="font-medium text-zinc-700 dark:text-zinc-200">Open</span>
+            <span className="font-medium text-muted-foreground dark:text-foreground">Open</span>
             <span className="opacity-40">·</span>
             <span>{techEtc.nextEvent}</span>
           </div>

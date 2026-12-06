@@ -1,13 +1,13 @@
 /* Homepage-only contrast and layout corrections. Keep this stylesheet scoped
    to the root wrapper so shared routes and interactive mechanics stay intact. */
 .abh-homepage-layout {
-  --home-paper: #eaf4fb;
-  --home-ink: #182a3d;
-  --home-muted: #42566b;
-  --home-link: #0f3f66;
-  --home-focus: #0f3f66;
-  --home-rule: #71889a;
-  --nav-acrylic-tint: rgb(234 244 251 / 94%);
+  --home-paper: var(--palette-page);
+  --home-ink: var(--palette-ink);
+  --home-muted: var(--palette-muted);
+  --home-link: var(--palette-blue-dark);
+  --home-focus: var(--palette-focus);
+  --home-rule: var(--palette-rule);
+  --nav-acrylic-tint: color-mix(in srgb, var(--home-paper) 94%, transparent);
   --foreground: var(--home-ink);
   --muted-foreground: var(--home-muted);
   --ring: var(--home-focus);
@@ -16,13 +16,8 @@
 }
 
 .dark .abh-homepage-layout {
-  --home-paper: #111827;
-  --home-ink: #f1f1ec;
-  --home-muted: #d4dfe3;
-  --home-link: #d9eefa;
-  --home-focus: #d9eefa;
-  --home-rule: #667680;
-  --nav-acrylic-tint: rgb(9 26 34 / 94%);
+  --home-hero-base: #091a22;
+  --nav-acrylic-tint: color-mix(in srgb, var(--home-hero-base) 94%, transparent);
   --foreground: var(--home-ink);
   --muted-foreground: var(--home-muted);
   --ring: var(--home-focus);
@@ -33,23 +28,23 @@
 /* Static, restrained brand-color ambience over the light-blue / navy hero.
    Pointer movement is deliberately reserved for the slogan glyphs. */
 .abh-homepage-layout .abh-home-hero {
-  --background: #eaf4fb;
-  --foreground: #182a3d;
-  --muted-foreground: #42566b;
-  --ring: #0f3f66;
-  color: #182a3d;
+  --background: var(--home-paper);
+  --foreground: var(--home-ink);
+  --muted-foreground: var(--home-muted);
+  --ring: var(--home-link);
+  color: var(--home-ink);
   background:
     radial-gradient(ellipse 30% 34% at 77% 21%, rgb(249 115 22 / 10%), transparent 100%),
     radial-gradient(ellipse 35% 40% at 14% 80%, rgb(34 197 94 / 8%), transparent 100%),
     radial-gradient(ellipse 42% 45% at 52% 45%, rgb(59 130 246 / 9%), transparent 100%),
-    linear-gradient(125deg, #e4f1fa 0%, #edf7fc 54%, #eaf4fb 100%);
+    linear-gradient(125deg, #e4f1fa 0%, #edf7fc 54%, var(--home-paper) 100%);
 }
 .dark .abh-homepage-layout .abh-home-hero {
-  --background: #091a22;
-  --foreground: #f1f1ec;
-  --muted-foreground: #d4dfe3;
-  --ring: #d9eefa;
-  color: #f1f1ec;
+  --background: var(--home-hero-base);
+  --foreground: var(--home-ink);
+  --muted-foreground: var(--home-muted);
+  --ring: var(--home-link);
+  color: var(--home-ink);
   background:
     radial-gradient(ellipse 31% 36% at 77% 23%, rgb(249 115 22 / 15%), transparent 100%),
     radial-gradient(ellipse 37% 41% at 15% 82%, rgb(34 197 94 / 13%), transparent 100%),
@@ -61,13 +56,13 @@
    pointer-tracking behavior on the background. */
 .abh-homepage-layout .abh-home-hero__color-wash {
   background:
-    linear-gradient(90deg, #eaf4fb 0%, rgb(234 244 251 / 98%) 26%, rgb(234 244 251 / 85%) 43%, rgb(234 244 251 / 40%) 62%, rgb(234 244 251 / 8%) 100%),
-    linear-gradient(0deg, rgb(234 244 251 / 20%) 0%, transparent 32%, transparent 78%, rgb(234 244 251 / 22%) 100%);
+    linear-gradient(90deg, var(--home-paper) 0%, color-mix(in srgb, var(--home-paper) 98%, transparent) 26%, color-mix(in srgb, var(--home-paper) 85%, transparent) 43%, color-mix(in srgb, var(--home-paper) 40%, transparent) 62%, color-mix(in srgb, var(--home-paper) 8%, transparent) 100%),
+    linear-gradient(0deg, color-mix(in srgb, var(--home-paper) 20%, transparent) 0%, transparent 32%, transparent 78%, color-mix(in srgb, var(--home-paper) 22%, transparent) 100%);
 }
 .dark .abh-homepage-layout .abh-home-hero__color-wash {
   background:
-    linear-gradient(90deg, #091a22 0%, rgb(9 26 34 / 97%) 26%, rgb(9 26 34 / 83%) 44%, rgb(9 26 34 / 37%) 64%, rgb(9 26 34 / 9%) 100%),
-    linear-gradient(0deg, rgb(9 26 34 / 19%) 0%, transparent 32%, transparent 78%, rgb(9 26 34 / 20%) 100%);
+    linear-gradient(90deg, var(--home-hero-base) 0%, color-mix(in srgb, var(--home-hero-base) 97%, transparent) 26%, color-mix(in srgb, var(--home-hero-base) 83%, transparent) 44%, color-mix(in srgb, var(--home-hero-base) 37%, transparent) 64%, color-mix(in srgb, var(--home-hero-base) 9%, transparent) 100%),
+    linear-gradient(0deg, color-mix(in srgb, var(--home-hero-base) 19%, transparent) 0%, transparent 32%, transparent 78%, color-mix(in srgb, var(--home-hero-base) 20%, transparent) 100%);
 }
 
 /* Give the two-line slogan comfortable line boxes; no clipping at hover or
@@ -79,107 +74,107 @@
 }
 
 .abh-homepage-layout .abh-home-hero > div.relative.z-10 > div > p:first-of-type {
-  color: #42566b;
+  color: var(--home-muted);
 }
 .abh-homepage-layout .abh-home-hero > div.relative.z-10 > div > p:nth-of-type(2) {
-  color: #42566b;
+  color: var(--home-muted);
 }
 .dark .abh-homepage-layout .abh-home-hero > div.relative.z-10 > div > p:first-of-type,
 .dark .abh-homepage-layout .abh-home-hero > div.relative.z-10 > div > p:nth-of-type(2) {
-  color: #d4dfe3;
+  color: var(--home-muted);
 }
 
 .abh-homepage-layout .abh-home-hero .abh-site-cta,
 .abh-homepage-layout .abh-home-hero .abh-site-cta:hover,
 .abh-homepage-layout .abh-home-hero .abh-site-cta:focus-visible {
-  border-bottom-color: #0f3f66 !important;
-  color: #182a3d !important;
+  border-bottom-color: var(--home-link) !important;
+  color: var(--home-ink) !important;
 }
 .dark .abh-homepage-layout .abh-home-hero .abh-site-cta,
 .dark .abh-homepage-layout .abh-home-hero .abh-site-cta:hover,
 .dark .abh-homepage-layout .abh-home-hero .abh-site-cta:focus-visible {
-  border-bottom-color: #d9eefa !important;
-  color: #f1f1ec !important;
+  border-bottom-color: var(--home-link) !important;
+  color: var(--home-ink) !important;
 }
 .abh-homepage-layout .abh-home-hero .abh-site-cta:hover,
 .abh-homepage-layout .abh-home-hero .abh-site-cta:focus-visible {
-  color: #0f3f66 !important;
+  color: var(--home-link) !important;
   border-bottom-width: 3px !important;
 }
 .dark .abh-homepage-layout .abh-home-hero .abh-site-cta:hover,
 .dark .abh-homepage-layout .abh-home-hero .abh-site-cta:focus-visible {
-  color: #d9eefa !important;
+  color: var(--home-link) !important;
   border-bottom-width: 3px !important;
 }
 .abh-homepage-layout .abh-home-hero .abh-scroll-cue {
-  border-color: #0f3f66 !important;
-  color: #182a3d;
+  border-color: var(--home-link) !important;
+  color: var(--home-ink);
 }
 .dark .abh-homepage-layout .abh-home-hero .abh-scroll-cue {
-  border-color: #d9eefa !important;
-  color: #f1f1ec;
+  border-color: var(--home-link) !important;
+  color: var(--home-ink);
 }
 
 .abh-homepage-layout .abh-home-marquee {
   border-color: rgb(15 63 102 / 42%);
-  color: #182a3d;
+  color: var(--home-ink);
 }
 .abh-homepage-layout .abh-home-marquee::before,
 .abh-homepage-layout .abh-home-marquee::after {
-  background: linear-gradient(to right, #eaf4fb, transparent);
+  background: linear-gradient(to right, var(--home-paper), transparent);
 }
-.abh-homepage-layout .abh-home-marquee span { color: #182a3d; }
+.abh-homepage-layout .abh-home-marquee span { color: var(--home-ink); }
 .abh-homepage-layout .abh-home-marquee button {
-  border-color: #0f3f66 !important;
-  background: #eaf4fb !important;
-  color: #182a3d !important;
+  border-color: var(--home-link) !important;
+  background: var(--home-paper) !important;
+  color: var(--home-ink) !important;
 }
 .dark .abh-homepage-layout .abh-home-marquee {
-  border-color: rgb(217 238 250 / 48%);
-  color: #f1f1ec;
+  border-color: color-mix(in srgb, var(--home-link) 48%, transparent);
+  color: var(--home-ink);
 }
 .dark .abh-homepage-layout .abh-home-marquee::before,
 .dark .abh-homepage-layout .abh-home-marquee::after {
-  background: linear-gradient(to right, #091a22, transparent);
+  background: linear-gradient(to right, var(--home-hero-base), transparent);
 }
-.dark .abh-homepage-layout .abh-home-marquee span { color: #f1f1ec; }
+.dark .abh-homepage-layout .abh-home-marquee span { color: var(--home-ink); }
 .dark .abh-homepage-layout .abh-home-marquee button {
-  border-color: #d9eefa !important;
-  background: #091a22 !important;
-  color: #f1f1ec !important;
+  border-color: var(--home-link) !important;
+  background: var(--home-hero-base) !important;
+  color: var(--home-ink) !important;
 }
 
 /* Set the homepage header's theme colors while preserving its existing pill
    geometry, scroll states, mobile order, menus and pointer behavior. */
 .abh-homepage-layout .abh-site-header[data-nav-scrolled="false"] {
-  --background: #eaf4fb;
-  --foreground: #182a3d;
-  --muted-foreground: #42566b;
-  --border: #71889a;
-  --line-rule: #0f3f66;
-  color: #182a3d;
+  --background: var(--home-paper);
+  --foreground: var(--home-ink);
+  --muted-foreground: var(--home-muted);
+  --border: var(--home-rule);
+  --line-rule: var(--home-link);
+  color: var(--home-ink);
 }
 .dark .abh-homepage-layout .abh-site-header[data-nav-scrolled="false"] {
-  --background: #091a22;
-  --foreground: #f1f1ec;
-  --muted-foreground: #d4dfe3;
-  --border: #667680;
-  --line-rule: #d9eefa;
-  color: #f1f1ec;
+  --background: var(--home-hero-base);
+  --foreground: var(--home-ink);
+  --muted-foreground: var(--home-muted);
+  --border: var(--home-rule);
+  --line-rule: var(--home-link);
+  color: var(--home-ink);
 }
 .abh-homepage-layout .abh-site-header[data-nav-scrolled="true"] {
-  --background: #eaf4fb;
-  --foreground: #182a3d;
-  --muted-foreground: #42566b;
-  --border: #71889a;
-  color: #182a3d;
+  --background: var(--home-paper);
+  --foreground: var(--home-ink);
+  --muted-foreground: var(--home-muted);
+  --border: var(--home-rule);
+  color: var(--home-ink);
 }
 .dark .abh-homepage-layout .abh-site-header[data-nav-scrolled="true"] {
-  --background: #111827;
-  --foreground: #f1f1ec;
-  --muted-foreground: #d4dfe3;
-  --border: #667680;
-  color: #f1f1ec;
+  --background: var(--home-paper);
+  --foreground: var(--home-ink);
+  --muted-foreground: var(--home-muted);
+  --border: var(--home-rule);
+  color: var(--home-ink);
 }
 .abh-homepage-layout .abh-site-header::before,
 .abh-homepage-layout .abh-nav-capsule::before,
@@ -300,13 +295,13 @@
   .dark .abh-homepage-layout .abh-home-hero__photo-stack { opacity: .32; }
   .abh-homepage-layout .abh-home-hero__color-wash {
     background:
-      linear-gradient(90deg, #eaf4fb 0%, rgb(234 244 251 / 97%) 28%, rgb(234 244 251 / 84%) 52%, rgb(234 244 251 / 45%) 78%, rgb(234 244 251 / 18%) 100%),
-      linear-gradient(0deg, rgb(234 244 251 / 13%) 0%, transparent 34%, transparent 76%, rgb(234 244 251 / 22%) 100%);
+      linear-gradient(90deg, var(--home-paper) 0%, color-mix(in srgb, var(--home-paper) 97%, transparent) 28%, color-mix(in srgb, var(--home-paper) 84%, transparent) 52%, color-mix(in srgb, var(--home-paper) 45%, transparent) 78%, color-mix(in srgb, var(--home-paper) 18%, transparent) 100%),
+      linear-gradient(0deg, color-mix(in srgb, var(--home-paper) 13%, transparent) 0%, transparent 34%, transparent 76%, color-mix(in srgb, var(--home-paper) 22%, transparent) 100%);
   }
   .dark .abh-homepage-layout .abh-home-hero__color-wash {
     background:
-      linear-gradient(90deg, #091a22 0%, rgb(9 26 34 / 96%) 28%, rgb(9 26 34 / 82%) 52%, rgb(9 26 34 / 42%) 78%, rgb(9 26 34 / 17%) 100%),
-      linear-gradient(0deg, rgb(9 26 34 / 13%) 0%, transparent 34%, transparent 76%, rgb(9 26 34 / 20%) 100%);
+      linear-gradient(90deg, var(--home-hero-base) 0%, color-mix(in srgb, var(--home-hero-base) 96%, transparent) 28%, color-mix(in srgb, var(--home-hero-base) 82%, transparent) 52%, color-mix(in srgb, var(--home-hero-base) 42%, transparent) 78%, color-mix(in srgb, var(--home-hero-base) 17%, transparent) 100%),
+      linear-gradient(0deg, color-mix(in srgb, var(--home-hero-base) 13%, transparent) 0%, transparent 34%, transparent 76%, color-mix(in srgb, var(--home-hero-base) 20%, transparent) 100%);
   }
   .abh-homepage-layout .abh-home-hero > div.relative.z-10 > .abh-home-hero__content {
     width: 100%;
@@ -345,10 +340,10 @@
   .abh-homepage-layout .abh-home-hero__photo-stack { opacity: .82; }
   .dark .abh-homepage-layout .abh-home-hero__photo-stack { opacity: .72; }
   .abh-homepage-layout .abh-home-hero__color-wash {
-    background: linear-gradient(180deg, rgb(234 244 251 / 88%) 0%, rgb(234 244 251 / 78%) 32%, rgb(234 244 251 / 35%) 68%, rgb(234 244 251 / 65%) 100%);
+    background: linear-gradient(180deg, color-mix(in srgb, var(--home-paper) 88%, transparent) 0%, color-mix(in srgb, var(--home-paper) 78%, transparent) 32%, color-mix(in srgb, var(--home-paper) 35%, transparent) 68%, color-mix(in srgb, var(--home-paper) 65%, transparent) 100%);
   }
   .dark .abh-homepage-layout .abh-home-hero__color-wash {
-    background: linear-gradient(180deg, rgb(9 26 34 / 90%) 0%, rgb(9 26 34 / 82%) 32%, rgb(9 26 34 / 43%) 68%, rgb(9 26 34 / 72%) 100%);
+    background: linear-gradient(180deg, color-mix(in srgb, var(--home-hero-base) 90%, transparent) 0%, color-mix(in srgb, var(--home-hero-base) 82%, transparent) 32%, color-mix(in srgb, var(--home-hero-base) 43%, transparent) 68%, color-mix(in srgb, var(--home-hero-base) 72%, transparent) 100%);
   }
   .abh-homepage-layout .abh-home-hero__actions {
     flex-direction: row;

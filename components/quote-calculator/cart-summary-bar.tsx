@@ -93,13 +93,13 @@ export function CartSummaryBar({
               <span className="text-sm font-semibold uppercase tracking-widest text-muted-foreground">
                 Your Quote · {itemCount} item{itemCount === 1 ? "" : "s"} · R{total}
               </span>
-              <div className="flex shrink-0 items-center gap-1 rounded-full bg-zinc-100/80 p-1 dark:bg-white/5">
+              <div className="flex shrink-0 items-center gap-1 rounded-full bg-muted/80 p-1 dark:bg-white/5">
                 <button
                   type="button"
                   onClick={() => setShowSaveForm(v => !v)}
                   aria-label="Save quote"
                   title="Save quote"
-                  className="abh-press abh-icon-chip flex h-7 w-7 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-white hover:text-zinc-800 dark:text-zinc-300 dark:hover:bg-white/10 dark:hover:text-zinc-100"
+                  className="abh-press abh-icon-chip flex h-7 w-7 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-white hover:text-foreground dark:text-muted-foreground dark:hover:bg-white/10 dark:hover:text-foreground"
                 >
                   <FloppyDisk size={14} weight="bold" aria-hidden="true" />
                 </button>
@@ -108,7 +108,7 @@ export function CartSummaryBar({
                   onClick={clearCart}
                   aria-label="Clear quote"
                   title="Clear quote"
-                  className="abh-press abh-icon-chip flex h-7 w-7 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-white hover:text-red-500 dark:text-zinc-300 dark:hover:bg-white/10"
+                  className="abh-press abh-icon-chip flex h-7 w-7 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-white hover:text-red-500 dark:text-muted-foreground dark:hover:bg-white/10"
                 >
                   <Trash size={14} weight="bold" aria-hidden="true" />
                 </button>

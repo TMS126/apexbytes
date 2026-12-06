@@ -66,7 +66,7 @@ function CountBadge({
   return (
     <span
       className={cn(
-        "abh-badge-circle absolute font-medium border border-white dark:border-zinc-900 leading-none",
+        "abh-badge-circle absolute font-medium border border-white dark:border-border/70 leading-none",
         big ? "top-1 right-1 w-[26px] h-[26px] text-[0.72rem]" : "top-1 right-1 w-[22px] h-[22px] text-[0.66rem]"
       )}
       style={{ backgroundColor: solidAccent, color: onSolid }}
@@ -166,7 +166,7 @@ export function HubBrowser({
             GLASS.section
           )}
         >
-          <div className="flex items-center justify-between px-3 py-2.5 border-b border-zinc-100 dark:border-white/10">
+          <div className="flex items-center justify-between px-3 py-2.5 border-b border-border/70 dark:border-white/10">
             <span className="flex items-center gap-2">
               <span className="text-[0.95rem] font-medium" style={{ color: getAccent(openHub) }}>
                 {activeHub.title}
@@ -175,7 +175,7 @@ export function HubBrowser({
             <button
               onClick={() => setOpenHub(null)}
               aria-label="Collapse hub"
-              className="w-6 h-6 rounded-full flex items-center justify-center text-muted-foreground hover:text-zinc-800 dark:hover:text-zinc-200 transition-colors duration-150"
+              className="w-6 h-6 rounded-full flex items-center justify-center text-muted-foreground hover:text-foreground dark:hover:text-foreground transition-colors duration-150"
             >
               <CaretDown size={13} className="rotate-180" aria-hidden="true" />
             </button>
@@ -202,7 +202,7 @@ export function HubBrowser({
                       aria-controls={sectionPanelId}
                       style={{ ["--hub-accent" as unknown as string]: accent }}
                       className={cn(
-                        "group w-full flex items-center justify-between pl-5 pr-3 py-2.5 min-h-[2.75rem] transition-colors duration-150 hover:bg-zinc-100/70 dark:hover:bg-white/5",
+                        "group w-full flex items-center justify-between pl-5 pr-3 py-2.5 min-h-[2.75rem] transition-colors duration-150 hover:bg-muted/70 dark:hover:bg-white/5",
                         isSectionOpen && "bg-[color-mix(in_srgb,var(--hub-accent)_7%,transparent)]"
                       )}
                     >
@@ -280,7 +280,7 @@ export function HubBrowser({
                               >
                                 <div className="min-w-0 flex-1">
                                   <p className={cn(
-                                    "break-words text-[0.88rem] text-zinc-700 dark:text-zinc-300",
+                                    "break-words text-[0.88rem] text-muted-foreground dark:text-muted-foreground",
                                     itemQty > 0 ? "font-semibold" : "font-medium"
                                   )}>
                                     <span className="inline-flex flex-wrap items-center gap-1.5">{itemQty > 0 && <span aria-hidden="true" className="size-1.5 shrink-0 rounded-full" style={{ backgroundColor: accent }} />}{getDisplayName(section.title, item.name)}{hasBulk && <span className="abh-calc-bulk-label inline-flex shrink-0 items-center whitespace-nowrap rounded-full px-1.5 py-0.5 text-[0.55rem] font-semibold uppercase tracking-wide">Bulk</span>}</span>

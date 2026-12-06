@@ -70,7 +70,7 @@ export function HubCompactCard({
         <ul className="mb-3 space-y-1">
           {hub.previews.slice(0, 3).map(p => (
             <li key={p} className="flex items-center gap-1.5">
-              <span className="size-1 shrink-0 rounded-full bg-zinc-300 dark:bg-zinc-600" aria-hidden="true" />
+              <span className="size-1 shrink-0 rounded-full bg-border dark:bg-border" aria-hidden="true" />
               <span className="text-[0.95rem] text-muted-foreground">{p}</span>
             </li>
           ))}

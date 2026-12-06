@@ -89,7 +89,7 @@ export function FilterDropdown({
               "text-[0.94rem] font-medium whitespace-nowrap transition-all duration-150 active:scale-95",
               "shadow-none",
               "outline-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2",
-              "text-zinc-700 dark:text-zinc-200"
+              "text-muted-foreground dark:text-foreground"
             )}
             aria-label={`Current filter: ${displayedLabel}. Open hub filters`}
             title={displayedLabel}

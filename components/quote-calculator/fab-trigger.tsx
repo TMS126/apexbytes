@@ -45,7 +45,7 @@ export function FabTrigger({
             ))}
           </span>
         )}
-        <span className="text-xs font-medium text-zinc-700 dark:text-zinc-200">R{total}</span>
+        <span className="text-xs font-medium text-muted-foreground dark:text-foreground">R{total}</span>
         <span className="text-[0.6rem] font-medium uppercase tracking-widest text-muted-foreground">View quote</span>
       </button>
 
