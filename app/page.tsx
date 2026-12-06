@@ -5,6 +5,7 @@ import "./homepage-layout-1.css"
 import "./homepage-layout-2.css"
 import "./homepage-layout-3.css"
 import "./homepage-layout-4.css"
+import "./homepage-contrast-fixes.css"
 
 import { Navbar } from "@/components/navbar"
 import { HeroSection } from "@/components/hero-section"
