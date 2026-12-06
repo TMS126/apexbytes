@@ -8,7 +8,6 @@ import { WEATHER_THEME } from "@/lib/brand"
 import { getBusinessStatus, type BusinessStatus } from "@/lib/sa-time"
 import { getWeatherSnapshot, type WeatherCategory } from "@/lib/weather"
 import { HomeServiceMarquee } from "@/components/home-service-marquee"
-import { HeroBackdrop } from "@/components/hero-backdrop"
 import "./hero-cursor-gradient.css"
 
 const WEATHER_ICON_MAP: Record<WeatherCategory, { Icon: typeof Sun; color: string }> = {
@@ -60,12 +59,11 @@ export function HeroSection() {
       aria-label="Hero"
       className="abh-home-hero relative flex min-h-[100svh] w-full items-center justify-center overflow-hidden px-4 pb-20 pt-[calc(var(--nav-h)+24px)] md:px-8 md:pb-24"
     >
-      <div aria-hidden="true" className="absolute inset-0 z-0">
-        <HeroBackdrop />
+      <div aria-hidden="true" className="abh-home-hero__backdrop absolute inset-0 z-0">
         <div className="abh-home-hero__color-wash absolute inset-0" />
       </div>
-      <div className="abh-home-hero__inner relative z-10 mx-auto flex w-full max-w-[1100px] flex-col items-center">
-        <div className="abh-home-hero__content flex w-full max-w-[1100px] flex-col items-center text-center">
+      <div className="abh-home-hero__inner relative z-10 mx-auto flex w-full max-w-[1100px] items-center">
+        <div className="abh-home-hero__content flex w-full flex-col items-start text-left">
           {showHolidayBanner && status && (
             <span className="sr-only">
               <WeatherIcon size={16} style={{ color: weatherIconColor }} aria-hidden="true" />
@@ -88,24 +86,30 @@ export function HeroSection() {
               >
                 <span className="sr-only">Design. Print. Upgrade.</span>
                 <span aria-hidden="true" className="abh-home-title__visual">
-                  <span className="abh-home-title__line">Design<span className="abh-home-title__dot">●</span>{" "}Print<span className="abh-home-title__dot">●</span></span>
-                  <span className="abh-home-title__line">Upgrade<span className="abh-home-title__dot">●</span></span>
+                  <span className="abh-home-title__line">Design. Print.</span>
+                  <span className="abh-home-title__line">Upgrade.</span>
                 </span>
               </h1>
               <p className="mt-5 max-w-xl font-heading text-base leading-relaxed text-muted-foreground md:text-lg">Design, print &amp; tech, without the hassle.</p>
+              <div className="abh-home-hero__actions mt-8 flex w-full items-center justify-start gap-3 sm:flex-row">
+                <Link href="/tools/quote" className={`${heroCtaClass} abh-site-cta-primary`}>Quote</Link>
+                <Link href="/services" className={`${heroCtaClass} abh-site-cta-secondary`}>Services</Link>
+              </div>
+              <a
+                href="#core-hubs-title"
+                aria-label="Explore our services"
+                className="abh-home-hero__scroll abh-scroll-cue mt-16 inline-flex size-11 items-center justify-center rounded-full text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              >
+                <ArrowDown size={18} aria-hidden="true" />
+              </a>
             </div>
           </div>
-          <div className="abh-home-hero__actions mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
-            <Link href="/tools/quote" className={`${heroCtaClass} abh-site-cta-primary`}>Quote</Link>
-            <Link href="/services" className={`${heroCtaClass} abh-site-cta-secondary`}>Services</Link>
-          </div>
-          <a
-            href="#core-hubs-title"
-            aria-label="Explore our services"
-            className="abh-home-hero__scroll abh-scroll-cue mt-16 inline-flex size-11 items-center justify-center rounded-full text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-          >
-            <ArrowDown size={18} aria-hidden="true" />
-          </a>
+        </div>
+        <div className="abh-home-hero__art" aria-hidden="true">
+          <span className="abh-home-hero__art-shape abh-home-hero__art-shape--one" />
+          <span className="abh-home-hero__art-shape abh-home-hero__art-shape--two" />
+          <span className="abh-home-hero__art-shape abh-home-hero__art-shape--three" />
+          <span className="abh-home-hero__art-lines" />
         </div>
       </div>
       <div className="absolute inset-x-0 bottom-5 md:bottom-8">
