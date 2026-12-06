@@ -40,12 +40,9 @@
 .abh-homepage-layout .abh-home-hero__headline-row { display: flex; width: 100%; align-items: center; justify-content: center; gap: clamp(1rem, 3vw, 3rem); }
 .abh-homepage-layout .abh-home-hero__copy { min-width: 0; }
 .abh-homepage-layout .abh-home-title { min-width: 0; margin: 0; overflow: visible; font-size: clamp(2.25rem, 7.5vw, 6.25rem); font-weight: 800; line-height: 1.04; letter-spacing: -.055em; }
-.abh-homepage-layout .abh-home-hero__slideshow { position: relative; flex: 0 0 clamp(200px, 25vw, 300px); width: clamp(200px, 25vw, 300px); aspect-ratio: 1 / 1; overflow: hidden; border-radius: 1rem; }
-.abh-homepage-layout .abh-home-hero__slideshow > div { opacity: 1; }
 
 @media (max-width: 767px) {
   .abh-homepage-layout .abh-home-hero__headline-row { flex-direction: column; gap: 1.25rem; }
   .abh-homepage-layout .abh-home-title { max-width: 100%; font-size: clamp(2rem, 8vw, 4.35rem) !important; }
   .abh-homepage-layout .abh-home-hero__copy p { margin-left: auto; margin-right: auto; }
-  .abh-homepage-layout .abh-home-hero__slideshow { flex: none; width: min(72vw, 280px); aspect-ratio: 4 / 3; }
 }

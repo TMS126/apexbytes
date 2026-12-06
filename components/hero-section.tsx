@@ -61,6 +61,7 @@ export function HeroSection() {
       className="abh-home-hero relative flex min-h-[100svh] w-full items-center justify-center overflow-hidden px-4 pb-20 pt-[calc(var(--nav-h)+24px)] md:px-8 md:pb-24"
     >
       <div aria-hidden="true" className="absolute inset-0 z-0">
+        <HeroBackdrop />
         <div className="abh-home-hero__color-wash absolute inset-0" />
       </div>
       <div className="relative z-10 mx-auto flex w-full max-w-[1100px] flex-col items-center">
@@ -92,9 +93,6 @@ export function HeroSection() {
                 </span>
               </h1>
               <p className="mt-5 max-w-xl font-heading text-base leading-relaxed text-muted-foreground md:text-lg">Design, print &amp; tech, without the hassle.</p>
-            </div>
-            <div aria-hidden="true" className="abh-home-hero__slideshow">
-              <HeroBackdrop />
             </div>
           </div>
           <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
