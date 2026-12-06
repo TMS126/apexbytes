@@ -172,7 +172,7 @@ export function ServiceDetailPage({ service }: { service: SelectedService }) {
           <ReviewModal
             trigger={(
               <button type="button" className="abh-site-cta-secondary inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold">
-                <Star size={16} weight="fill" aria-hidden="true" />
+                <Star size={16} weight="regular" aria-hidden="true" />
                 Leave a review
               </button>
             )}

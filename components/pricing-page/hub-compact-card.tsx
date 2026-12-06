@@ -84,7 +84,7 @@ export function HubCompactCard({
         <span className="text-xs font-medium text-muted-foreground">{total} services</span>
         {hubHasBulk && (
           <span className="inline-flex items-center gap-0.5 text-xs text-muted-foreground">
-            <SealPercent size={10} weight="fill" aria-hidden="true" />
+            <SealPercent size={10} weight="regular" aria-hidden="true" />
             Bulk
           </span>
         )}
@@ -109,7 +109,7 @@ export function HubCompactCard({
         aria-label={`Download ${hub.title} pricing PDF`}
         className="absolute right-3 top-3 flex size-8 items-center justify-center rounded-full text-muted-foreground opacity-0 transition-opacity duration-150 hover:bg-[color-mix(in_srgb,var(--hub-primary)_14%,transparent)] hover:text-[var(--hub-primary)] focus-visible:opacity-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--hub-primary)] group-hover/hub:opacity-100"
       >
-        <DownloadSimple size={16} weight="bold" aria-hidden="true" />
+        <DownloadSimple size={16} weight="regular" aria-hidden="true" />
       </button>
     </div>
   )

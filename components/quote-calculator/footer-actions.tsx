@@ -37,7 +37,7 @@ export function FooterActions({ hasItems, totalSavings, total, itemCount, fabCol
               </div>
               {totalSavings > 0 && (
                 <div className="mt-0.5 flex items-center gap-1 text-xs font-medium text-emerald-600 dark:text-emerald-400">
-                  <SealPercent size={12} weight="fill" aria-hidden="true" />
+                  <SealPercent size={12} weight="regular" aria-hidden="true" />
                   Saving R{totalSavings} with bulk pricing
                 </div>
               )}
@@ -49,7 +49,7 @@ export function FooterActions({ hasItems, totalSavings, total, itemCount, fabCol
               aria-label="View quote as PDF"
               title="View quote as PDF"
             >
-              <Eye size={17} weight="bold" aria-hidden="true" /><span className="hidden sm:inline">View</span>
+              <Eye size={17} weight="regular" aria-hidden="true" /><span className="hidden sm:inline">View</span>
             </button>
             <button
               onClick={onExportPdf}
@@ -57,14 +57,14 @@ export function FooterActions({ hasItems, totalSavings, total, itemCount, fabCol
               aria-label="Download quote as PDF"
               title="Download quote as PDF"
             >
-              <FilePdf size={17} weight="bold" aria-hidden="true" /><span className="hidden sm:inline">PDF</span>
+              <FilePdf size={17} weight="regular" aria-hidden="true" /><span className="hidden sm:inline">PDF</span>
             </button>
             <button
               onClick={onSendQuote}
               className="abh-press flex items-center justify-center gap-1.5 rounded-full px-4 py-2.5 text-sm font-semibold text-[var(--on-whatsapp)] transition-transform duration-150"
               style={{ backgroundColor: "var(--brand-whatsapp)" }}
             >
-              <WhatsappLogo size={18} weight="fill" aria-hidden="true" /> <span>Send</span>
+              <WhatsappLogo size={18} weight="regular" aria-hidden="true" /> <span>Send</span>
             </button>
             </div>
           </div>
@@ -78,7 +78,7 @@ export function FooterActions({ hasItems, totalSavings, total, itemCount, fabCol
           title="Close quotation calculator"
           className={cn("abh-press abh-icon-chip size-9 rounded-full flex items-center justify-center text-muted-foreground hover:text-foreground dark:hover:text-foreground transition-all duration-150", GLASS.btn)}
         >
-          <X size={18} weight="bold" aria-hidden="true" />
+          <X size={18} weight="regular" aria-hidden="true" />
         </button>
       </div>}
     </>

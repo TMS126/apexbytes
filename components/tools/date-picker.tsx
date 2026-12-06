@@ -188,7 +188,7 @@ export function DatePicker({
             onClick={() => (mode === "month" ? shiftYear(-1) : shiftMonth(-1))}
             className="flex size-9 shrink-0 items-center justify-center text-foreground"
           >
-            <CaretLeft size={18} weight="bold" aria-hidden="true" />
+            <CaretLeft size={18} weight="regular" aria-hidden="true" />
           </button>
           <div className="flex min-w-0 flex-1 items-center justify-center gap-2">
             {mode === "day" && (
@@ -221,7 +221,7 @@ export function DatePicker({
             onClick={() => (mode === "month" ? shiftYear(1) : shiftMonth(1))}
             className="flex size-9 shrink-0 items-center justify-center text-foreground"
           >
-            <CaretRight size={18} weight="bold" aria-hidden="true" />
+            <CaretRight size={18} weight="regular" aria-hidden="true" />
           </button>
         </div>
 

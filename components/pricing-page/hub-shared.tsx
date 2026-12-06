@@ -85,7 +85,7 @@ export function ServiceRow({
             className="inline-flex items-center gap-0.5 text-xs font-medium px-1.5 py-0.5 rounded-full shrink-0 transition-colors duration-200"
             style={{ backgroundColor: `color-mix(in srgb, ${accent} 8%, transparent)`, color: accent }}
           >
-            <SealPercent size={9} weight="fill" aria-hidden="true" />
+            <SealPercent size={9} weight="regular" aria-hidden="true" />
             Bulk
           </span>
         )}
@@ -111,8 +111,8 @@ export function ServiceRow({
           }}
         >
           {added
-            ? <Check size={11} weight="bold" aria-hidden="true" />
-            : <Plus size={11} weight="bold" aria-hidden="true" />
+            ? <Check size={11} weight="regular" aria-hidden="true" />
+            : <Plus size={11} weight="regular" aria-hidden="true" />
           }
         </button>
       </div>

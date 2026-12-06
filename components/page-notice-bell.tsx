@@ -121,7 +121,7 @@ function NoticeCard({ notice, onDismiss }: { notice: HomeNotice; onDismiss: (id:
   return (
     <article className="rounded-lg bg-card/55 px-4 py-3.5">
       <div className="flex items-start gap-3">
-        <notice.Icon size={19} weight="bold" className="mt-0.5 shrink-0 text-muted-foreground" aria-hidden="true" />
+        <notice.Icon size={19} weight="regular" className="mt-0.5 shrink-0 text-muted-foreground" aria-hidden="true" />
         <div className="flex min-w-0 flex-col gap-1">
           <h3 className="text-sm font-semibold uppercase tracking-[0.12em]" style={{ color }}>
             {notice.header}

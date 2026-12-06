@@ -62,7 +62,7 @@ export function CartItemCard({
           className={cn("mt-0.5 flex shrink-0 items-center justify-center", embedded && "md:col-start-1 md:row-start-1 md:mt-0 md:justify-self-center")}
           style={{ color: accent }}
         >
-          <Basket size={18} weight="bold" />
+          <Basket size={18} weight="regular" />
         </span>
         <div className={cn("min-w-0 flex-1", embedded && "md:col-start-2 md:row-start-1")}>
           <p className="break-words text-base font-medium leading-tight text-foreground dark:text-foreground">{displayName}</p>
@@ -74,7 +74,7 @@ export function CartItemCard({
           aria-label={`Remove ${displayName} from quote`}
           className={cn("abh-press shrink-0 text-muted-foreground transition-colors duration-150 hover:text-red-500", embedded && "md:col-start-6 md:row-start-1 md:justify-self-center")}
         >
-          <Trash size={14} weight="bold" aria-hidden="true" />
+          <Trash size={14} weight="regular" aria-hidden="true" />
         </button>
       </div>
 
@@ -97,7 +97,7 @@ export function CartItemCard({
             aria-label={`Decrease quantity for ${displayName}`}
             className="abh-press flex h-9 w-9 touch-none select-none items-center justify-center transition-colors duration-150 active:bg-black/10 dark:active:bg-white/20"
           >
-            <Minus size={13} weight="bold" aria-hidden="true" />
+            <Minus size={13} weight="regular" aria-hidden="true" />
           </button>
           <input
             aria-label={`Quantity for ${displayName}`}
@@ -118,7 +118,7 @@ export function CartItemCard({
             aria-label={`Increase quantity for ${displayName}`}
             className="abh-press flex h-9 w-9 touch-none select-none items-center justify-center transition-colors duration-150 active:bg-black/10 dark:active:bg-white/20"
           >
-            <Plus size={13} weight="bold" aria-hidden="true" />
+            <Plus size={13} weight="regular" aria-hidden="true" />
           </button>
         </div>
         <span className={cn("text-base font-medium text-foreground dark:text-foreground", embedded && "md:hidden")}>R{lineTotal}</span>

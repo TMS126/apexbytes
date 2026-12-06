@@ -32,7 +32,7 @@ export function ToolHelpAccordion({ title = "Tool help", items }: { title?: stri
                   <span>{item.question}</span>
                   <CaretDown
                     size={17}
-                    weight="bold"
+                    weight="regular"
                     aria-hidden="true"
                     className={`shrink-0 text-muted-foreground transition-transform duration-200 ${isOpen ? "rotate-180" : ""}`}
                   />

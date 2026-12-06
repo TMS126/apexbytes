@@ -63,7 +63,7 @@ function FooterContent() {
                   rel="noopener noreferrer"
                   className="abh-review-link inline-flex w-fit items-center gap-2 text-sm font-medium text-muted-foreground transition-colors dark:text-muted-foreground"
                 >
-                  <Star size={15} weight="fill" className="text-[var(--brand-orange)]" aria-hidden="true" />
+                  <Star size={15} weight="regular" className="text-[var(--brand-orange)]" aria-hidden="true" />
                   Leave a <span className="abh-google-word transition-colors">Google</span> review
                 </a>
               </div>

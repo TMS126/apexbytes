@@ -36,7 +36,7 @@ export function ResultsPanel({
       {convertedFiles.length > 0 && (
         <motion.div role="status" aria-live="polite" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 8 }} className="mt-8 abh-card p-6 text-center">
           <div className="flex items-center justify-center gap-2 mb-1">
-            <CheckCircle weight="fill" className="w-5 h-5 text-green-600 shrink-0" aria-hidden="true" />
+            <CheckCircle weight="regular" className="w-5 h-5 text-green-600 shrink-0" aria-hidden="true" />
             <span className="text-sm font-medium text-green-700 dark:text-green-300">
               {convertedFiles.length} file{hasMany ? "s" : ""} converted
             </span>
@@ -44,7 +44,7 @@ export function ResultsPanel({
           {/* Real measured size of the actual output — not an estimate. */}
           <p className="text-xs text-muted-foreground mb-1">Actual size: {formatBytes(totalActualBytes)}</p>
           <div className="flex items-center justify-center gap-1.5 text-xs text-muted-foreground mb-6">
-            <DownloadSimple size={13} weight="bold" aria-hidden="true" />
+            <DownloadSimple size={13} weight="regular" aria-hidden="true" />
             Download started — use the buttons below if your browser blocked it
           </div>
 
@@ -61,7 +61,7 @@ export function ResultsPanel({
               onClick={() => onDownload(selectedFile)}
               className={`${hasMany ? "" : "col-span-2 "}flex items-center justify-center gap-2 rounded-lg py-3 px-4 text-sm font-medium bg-muted text-foreground transition-transform active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring`}
             >
-              <DownloadSimple weight="bold" className="w-4 h-4" aria-hidden="true" />
+              <DownloadSimple weight="regular" className="w-4 h-4" aria-hidden="true" />
               Download{hasMany ? " this file" : ""}
             </button>
             {hasMany && (
@@ -70,7 +70,7 @@ export function ResultsPanel({
                 onClick={onDownloadAll}
                 className="flex items-center justify-center gap-2 rounded-lg py-3 px-4 text-sm font-medium bg-muted text-foreground transition-transform active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
-                <DownloadSimple weight="bold" className="w-4 h-4" aria-hidden="true" />
+                <DownloadSimple weight="regular" className="w-4 h-4" aria-hidden="true" />
                 Download all
               </button>
             )}
@@ -80,7 +80,7 @@ export function ResultsPanel({
               className="col-span-2 flex items-center justify-center gap-2 rounded-lg py-3 px-4 text-sm font-medium text-white transition-transform active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               style={{ backgroundColor: accentColor }}
             >
-              <PaperPlaneTilt weight="fill" className="w-4 h-4" aria-hidden="true" />
+              <PaperPlaneTilt weight="regular" className="w-4 h-4" aria-hidden="true" />
               Send to ApexBytesHub
             </button>
           </div>

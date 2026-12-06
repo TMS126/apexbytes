@@ -97,7 +97,7 @@ export function FilterDropdown({
           >
             <span className="sr-only">Current filter: {displayedLabel}</span>
             <HubFilterIcon id={activeOption.id} size={40} weight="regular" />
-            <CaretDown size={18} weight="bold" aria-hidden="true" className="transition-transform duration-200 shrink-0" />
+            <CaretDown size={18} weight="regular" aria-hidden="true" className="transition-transform duration-200 shrink-0" />
           </button>
         )}
 

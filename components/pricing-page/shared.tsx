@@ -11,7 +11,7 @@ export function BulkBadge() {
       className="inline-flex items-center gap-1 text-[0.68rem] font-medium uppercase tracking-wide px-2 py-0.5 rounded-full text-muted-foreground dark:text-muted-foreground border border-border/70 dark:border-border/70"
       aria-label="Bulk pricing available"
     >
-      <SealPercent size={11} weight="fill" aria-hidden="true" />
+      <SealPercent size={11} weight="regular" aria-hidden="true" />
       Bulk
     </span>
   )
@@ -48,12 +48,12 @@ export function PdfPillButton({
       <span className="relative inline-flex shrink-0" style={{ width: iconSize, height: iconSize }} aria-hidden="true">
         <FilePdf
           size={iconSize}
-          weight="fill"
+          weight="regular"
           className="absolute inset-0 transition-opacity duration-150 group-hover/pdf:opacity-0 group-focus-visible/pdf:opacity-0 motion-reduce:transition-none"
         />
         <DownloadSimple
           size={iconSize}
-          weight="bold"
+          weight="regular"
           className="absolute inset-0 opacity-0 transition-opacity duration-150 group-hover/pdf:opacity-100 group-focus-visible/pdf:opacity-100 motion-reduce:transition-none"
         />
       </span>

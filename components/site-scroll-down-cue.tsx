@@ -75,7 +75,7 @@ export function SiteScrollDownCue() {
           : "pointer-events-none translate-y-3 opacity-0"
       )}
     >
-      <ArrowDown size={20} weight="bold" aria-hidden="true" />
+      <ArrowDown size={20} weight="regular" aria-hidden="true" />
     </button>
   )
 }

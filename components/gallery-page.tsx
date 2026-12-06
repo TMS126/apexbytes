@@ -202,7 +202,7 @@ function GalleryPageInner() {
                 surpriseFlash && "scale-90 opacity-60",
               )}
             >
-              <Shuffle size={13} weight="bold" className="transition-transform duration-300 group-hover/surprise:rotate-180" aria-hidden="true" />
+              <Shuffle size={13} weight="regular" className="transition-transform duration-300 group-hover/surprise:rotate-180" aria-hidden="true" />
               Pick for me
             </button>
           </div>

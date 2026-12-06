@@ -402,7 +402,7 @@ export function IntakeTool() {
           <section id="intake-review" className="abh-card mt-8 overflow-hidden rounded-lg border border-border p-0 text-left shadow-[var(--shadow-card-lift)]" aria-live="polite">
             <div className="flex items-start gap-4 border-b border-border/70 bg-secondary/45 p-5 md:p-7" style={{ borderTopColor: theme.accent }}>
               <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-background text-foreground" style={{ color: theme.accent }} aria-hidden="true">
-                <CheckCircle size={22} weight="fill" />
+                <CheckCircle size={22} weight="regular" />
               </span>
               <div>
                 <p className="text-xs font-semibold uppercase tracking-[0.16em] text-muted-foreground">Final check</p>

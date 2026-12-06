@@ -111,7 +111,7 @@ export default async function ProjectPage({ params }: Props) {
                   <ReviewModal
                     trigger={(
                       <button type="button" className="gallery-case-cta" data-pill>
-                        <Star size={15} weight="fill" aria-hidden="true" />
+                        <Star size={15} weight="regular" aria-hidden="true" />
                         Leave a review
                       </button>
                     )}

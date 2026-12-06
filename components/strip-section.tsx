@@ -111,7 +111,7 @@ export function CtaBar({
             onClick={onButtonClick}
             className="abh-wa-btn text-lg px-8 py-4 shadow-xl active:scale-95"
           >
-            <WhatsappLogo weight="fill" className="w-6 h-6 shrink-0" aria-hidden="true" />
+            <WhatsappLogo weight="regular" className="w-6 h-6 shrink-0" aria-hidden="true" />
             {buttonText}
           </a>
         </div>

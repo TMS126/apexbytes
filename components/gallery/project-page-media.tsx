@@ -124,7 +124,7 @@ export function ProjectPageMedia({ title, images }: { title: string; images: rea
               disabled={index === 0}
               aria-label="Previous image"
             >
-              <CaretLeft size={17} weight="bold" aria-hidden="true" />
+              <CaretLeft size={17} weight="regular" aria-hidden="true" />
             </button>
             <button
               type="button"
@@ -133,7 +133,7 @@ export function ProjectPageMedia({ title, images }: { title: string; images: rea
               disabled={index === count - 1}
               aria-label="Next image"
             >
-              <CaretRight size={17} weight="bold" aria-hidden="true" />
+              <CaretRight size={17} weight="regular" aria-hidden="true" />
             </button>
           </>
         )}

@@ -92,7 +92,7 @@ export function ReviewModal({ trigger }: { trigger?: ReactElement }) {
       <DialogTrigger asChild>
         {trigger ?? (
           <button type="button" className="abh-site-cta inline-flex h-12 w-[190px] shrink-0 items-center justify-center gap-2 px-5 text-sm font-medium">
-            <Star size={17} weight="fill" aria-hidden="true" />
+            <Star size={17} weight="regular" aria-hidden="true" />
             Leave a review
           </button>
         )}
@@ -107,7 +107,7 @@ export function ReviewModal({ trigger }: { trigger?: ReactElement }) {
           aria-label="Close review form"
           className="abh-close-chip absolute right-4 top-4 z-10 flex size-8 items-center justify-center rounded-full"
         >
-          <X size={15} weight="bold" aria-hidden="true" />
+          <X size={15} weight="regular" aria-hidden="true" />
         </DialogClose>
 
         <div className="p-5 pr-14 sm:p-7 sm:pr-16">
@@ -205,7 +205,7 @@ export function ReviewModal({ trigger }: { trigger?: ReactElement }) {
             {sent && (
               <div className="rounded-lg border border-border bg-card px-4 py-3 text-sm leading-relaxed text-foreground" role="status">
                 <p className="flex items-start gap-2 font-medium">
-                  <CheckCircle size={18} weight="fill" className="mt-0.5 shrink-0 text-[var(--brand-green)]" aria-hidden="true" />
+                  <CheckCircle size={18} weight="regular" className="mt-0.5 shrink-0 text-[var(--brand-green)]" aria-hidden="true" />
                   {copied ? "Your review is copied." : "Your review is ready."}
                 </p>
                 <p className="mt-1.5 text-muted-foreground">
@@ -219,7 +219,7 @@ export function ReviewModal({ trigger }: { trigger?: ReactElement }) {
                 type="submit"
                 className="abh-site-cta inline-flex min-h-11 items-center justify-center gap-2 px-5 py-2.5 text-sm font-medium"
               >
-                <GoogleLogo size={17} weight="bold" aria-hidden="true" />
+                <GoogleLogo size={17} weight="regular" aria-hidden="true" />
                 {sent ? "Copy again" : "Copy review & open Google"}
               </button>
               <a

@@ -59,7 +59,7 @@ export function MaintenanceBanner() {
         data-no-lift="true"
         className="abh-close-chip abh-maintenance-close-chip absolute right-3 top-3 flex size-8 items-center justify-center rounded-full bg-red-600 text-white shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
       >
-        <X size={15} weight="bold" />
+        <X size={15} weight="regular" />
       </button>
       <div className="flex items-start gap-3 pr-9">
         <Wrench size={18} weight="regular" className="mt-0.5 shrink-0 opacity-90" aria-hidden="true" />

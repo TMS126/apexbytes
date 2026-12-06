@@ -93,7 +93,7 @@ export function SimpleDropdown({
                   className="flex min-h-10 w-full items-center justify-between gap-3 rounded-lg px-3.5 py-2.5 text-left text-sm font-medium text-muted-foreground hover:bg-muted dark:text-muted-foreground dark:hover:bg-card"
                 >
                   {opt.label}
-                  {opt.value === value && <Check weight="bold" className="w-4 h-4" style={{ color: accentColor }} aria-hidden="true" />}
+                  {opt.value === value && <Check weight="regular" className="w-4 h-4" style={{ color: accentColor }} aria-hidden="true" />}
                 </button>
               </li>
             ))}

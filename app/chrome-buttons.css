@@ -590,3 +590,13 @@
 @media (prefers-reduced-motion: reduce) {
   .abh-close-x-hover { transition: none !important; }
 }
+
+/* Phosphor icons stay regular at rest and fill only when their interactive
+   control is engaged. The 256px viewBox is Phosphor's shared SVG signature;
+   it avoids changing decorative/custom SVG artwork elsewhere on the site. */
+:root:root:root:root:root:root:root:root :is(
+  button, a, [role="button"], .group
+):is(:hover, :focus-visible) svg[viewBox="0 0 256 256"] * {
+  fill: currentColor !important;
+  stroke: currentColor !important;
+}

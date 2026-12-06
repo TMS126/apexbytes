@@ -171,23 +171,23 @@ export function ShareSheet({ open, onClose, url, title, subtitle, text }: ShareS
         {/* ── Channels ── */}
         <div className="mt-3 grid grid-cols-2 items-stretch gap-2">
           <a href={whatsappHref} target="_blank" rel="noopener noreferrer" onClick={closeSheet} className={rowClass}>
-            <WhatsappLogo size={18} weight="fill" aria-hidden="true" />
+            <WhatsappLogo size={18} weight="regular" aria-hidden="true" />
             Share on WhatsApp
           </a>
           <a href={facebookHref} target="_blank" rel="noopener noreferrer" onClick={closeSheet} className={rowClass}>
-            <FacebookLogo size={17} weight="fill" aria-hidden="true" />
+            <FacebookLogo size={17} weight="regular" aria-hidden="true" />
             Facebook
           </a>
           <a href={twitterHref} target="_blank" rel="noopener noreferrer" onClick={closeSheet} className={rowClass}>
-            <TwitterLogo size={17} weight="fill" aria-hidden="true" />
+            <TwitterLogo size={17} weight="regular" aria-hidden="true" />
             X / Twitter
           </a>
           <a href={linkedinHref} target="_blank" rel="noopener noreferrer" onClick={closeSheet} className={rowClass}>
-            <LinkedinLogo size={17} weight="fill" aria-hidden="true" />
+            <LinkedinLogo size={17} weight="regular" aria-hidden="true" />
             LinkedIn
           </a>
           <a href={telegramHref} target="_blank" rel="noopener noreferrer" onClick={closeSheet} className={rowClass}>
-            <TelegramLogo size={17} weight="fill" aria-hidden="true" />
+            <TelegramLogo size={17} weight="regular" aria-hidden="true" />
             Telegram
           </a>
           <a href={emailHref} onClick={closeSheet} className={rowClass}>
@@ -195,7 +195,7 @@ export function ShareSheet({ open, onClose, url, title, subtitle, text }: ShareS
             Email
           </a>
           <button type="button" onClick={() => void copyLink()} className={rowClass}>
-            {status === "copied" ? <Check size={16} weight="bold" aria-hidden="true" /> : <Copy size={16} aria-hidden="true" />}
+            {status === "copied" ? <Check size={16} weight="regular" aria-hidden="true" /> : <Copy size={16} aria-hidden="true" />}
             {status === "copied" ? "Copied" : "Copy link"}
           </button>
         </div>

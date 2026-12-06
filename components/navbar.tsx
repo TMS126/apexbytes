@@ -205,7 +205,7 @@ export function Navbar() {
                     >
                       {item.label}
                     </Link>
-                    {submenu && <CaretDown size={12} weight="bold" aria-hidden="true" className={cn("transition-transform", activeSubmenu === item.id && "rotate-180")} />}
+                    {submenu && <CaretDown size={12} weight="regular" aria-hidden="true" className={cn("transition-transform", activeSubmenu === item.id && "rotate-180")} />}
                     {submenu && activeSubmenu === item.id && (
                       <div
                         className={cn("abh-navbar-submenu absolute left-1/2 top-full z-50 mt-3 -translate-x-1/2 p-5 shadow-xl", item.id === "services" ? "w-[min(1120px,calc(100vw-3rem))]" : "flex w-[min(280px,calc(100vw-3rem))] flex-col gap-1")}
@@ -249,7 +249,7 @@ export function Navbar() {
                                 className="abh-link-underline inline-flex items-center gap-1.5 text-sm font-semibold text-foreground"
                               >
                                 View all services
-                                <ArrowRight size={14} weight="bold" aria-hidden="true" />
+                                <ArrowRight size={14} weight="regular" aria-hidden="true" />
                               </Link>
                             </div>
                           </>
@@ -335,7 +335,7 @@ export function Navbar() {
 
               <div className="order-3 hidden items-center gap-5 xl:flex">
                 <button type="button" onClick={handleThemeToggle} className="flex size-9 items-center justify-center text-muted-foreground transition-colors hover:text-foreground" aria-label="Toggle theme">
-                  {mounted && (theme === "dark" ? <Moon size={18} weight="fill" /> : <Sun size={18} weight="fill" />)}
+                  {mounted && (theme === "dark" ? <Moon size={18} weight="regular" /> : <Sun size={18} weight="regular" />)}
                 </button>
                 <NavQuoteCta pathname={pathname} />              </div>
             </div>

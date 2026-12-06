@@ -98,7 +98,7 @@ export function HubExpandedPanel({
         {/* ── Shared footer ── */}
         <div className="flex items-center justify-between gap-4 border-t border-border px-6 py-3.5">
           <div className="flex min-w-0 items-start gap-2">
-            <Clock size={13} weight="bold" className="mt-0.5 shrink-0 text-muted-foreground" aria-hidden="true" />
+            <Clock size={13} weight="regular" className="mt-0.5 shrink-0 text-muted-foreground" aria-hidden="true" />
             <div className="min-w-0">
               <span className="text-sm font-medium" style={{ color: hubColor }}>{turnaround.label}</span>
               <span className="ml-1.5 text-sm text-muted-foreground">{turnaround.detail}</span>

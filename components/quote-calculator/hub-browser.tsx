@@ -144,7 +144,7 @@ export function HubBrowser({
                         style={{ color: "var(--bulk-ribbon-text)" }}
                         aria-label={`${hub.title} has bulk pricing services`}
                       >
-                        <Tag size={8} weight="fill" aria-hidden="true" /> Bulk
+                        <Tag size={8} weight="regular" aria-hidden="true" /> Bulk
                       </span>
                     )}
                   </span>
@@ -224,7 +224,7 @@ export function HubBrowser({
                             className="abh-calc-bulk-label inline-flex shrink-0 items-center gap-0.5 rounded-full px-2 py-1 text-[0.58rem] font-medium"
                             aria-label="Bulk pricing available in this section"
                           >
-                            <Tag size={9} weight="fill" aria-hidden="true" /> Bulk
+                            <Tag size={9} weight="regular" aria-hidden="true" /> Bulk
                           </span>
                         )}
 
@@ -233,13 +233,13 @@ export function HubBrowser({
                             className="abh-badge-circle w-6 h-6 gap-0.5 text-[0.6rem] font-medium bg-secondary text-muted-foreground transition-colors duration-150 group-hover:[color:var(--hub-accent)]"
                             aria-label={`${secSub.count} item${secSub.count === 1 ? "" : "s"} in cart from ${section.title}`}
                           >
-                            <ShoppingBagOpen size={10} weight="fill" aria-hidden="true" />
+                            <ShoppingBagOpen size={10} weight="regular" aria-hidden="true" />
                             {secSub.count}
                           </span>
                         )}
                       </span>
                       <span className="flex items-center gap-2">
-                        {isSectionOpen && <CheckCircle size={15} weight="fill" style={{ color: solidAccent }} aria-label="Selected section" />}
+                        {isSectionOpen && <CheckCircle size={15} weight="regular" style={{ color: solidAccent }} aria-label="Selected section" />}
                         <CaretDown
                           size={14}
                           className={cn(
@@ -294,7 +294,7 @@ export function HubBrowser({
                                     disabled={itemQty < 1}
                                     aria-label={`Decrease quantity for ${item.name}`}
                                     className="flex h-8 w-8 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-background hover:text-foreground disabled:opacity-35"
-                                  ><Minus size={13} weight="bold" aria-hidden="true" /></button>
+                                  ><Minus size={13} weight="regular" aria-hidden="true" /></button>
                                   <input
                                     aria-label={`Quantity for ${item.name}`}
                                     inputMode="numeric"
@@ -309,7 +309,7 @@ export function HubBrowser({
                                     aria-label={`Increase quantity for ${item.name}`}
                                     style={{ ["--hub-accent" as unknown as string]: solidAccent, ["--hub-on-accent" as unknown as string]: onSolid }}
                                     className="flex h-8 w-8 items-center justify-center rounded-full text-foreground transition-colors hover:bg-[var(--hub-accent)] hover:text-[var(--hub-on-accent)]"
-                                  ><Plus size={13} weight="bold" aria-hidden="true" /></button>
+                                  ><Plus size={13} weight="regular" aria-hidden="true" /></button>
                                 </div>
                               </div>
                             </div>

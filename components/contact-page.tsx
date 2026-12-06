@@ -236,7 +236,7 @@ function ContactPageInner() {
                               aria-label={justCopied ? `${c.title} copied` : `Copy ${c.title.toLowerCase()}`}
                               className="absolute top-2 right-2 w-6 h-6 rounded-full flex items-center justify-center bg-muted dark:bg-secondary text-muted-foreground hover:text-foreground transition-all active:scale-90"
                             >
-                              {justCopied ? <Check size={12} weight="bold" style={{ color: BRAND.green }} /> : <Copy size={12} weight="bold" />}
+                              {justCopied ? <Check size={12} weight="regular" style={{ color: BRAND.green }} /> : <Copy size={12} weight="regular" />}
                             </button>
                           )}
                         </div>
@@ -246,7 +246,7 @@ function ContactPageInner() {
                 </div>
 
                 <p className="abh-muted flex items-center justify-center gap-1.5 mt-4 text-sm">
-                  <Clock size={13} weight="bold" aria-hidden="true" />
+                  <Clock size={13} weight="regular" aria-hidden="true" />
                   We usually reply within 15–30 minutes during business hours
                 </p>
 
@@ -286,7 +286,7 @@ function ContactPageInner() {
                     </div>
                     {!cardPreviewOpen && (
                       <button onClick={handleVCard} aria-label={vcardDone ? "Contact saved" : "Download contact card"} className="abh-btn-primary shrink-0 px-4 py-2.5 font-medium">
-                        <DownloadSimple size={16} weight="bold" aria-hidden="true" />
+                        <DownloadSimple size={16} weight="regular" aria-hidden="true" />
                         <span className="abh-action-underline">{vcardDone ? "Saved!" : "Download"}</span>
                       </button>
                     )}
@@ -311,7 +311,7 @@ function ContactPageInner() {
                           aria-label="Close contact card preview"
                           className="abh-close-chip absolute right-2 top-2 flex size-8 items-center justify-center rounded-full bg-background/90 text-foreground"
                         >
-                          <X size={14} weight="bold" aria-hidden="true" />
+                          <X size={14} weight="regular" aria-hidden="true" />
                         </button>
                       </div>
                       <div className="mt-3 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
@@ -319,7 +319,7 @@ function ContactPageInner() {
                           Front and back of our card. The vCard saves the current phone, email and address to your contacts.
                         </p>
                         <button onClick={handleVCard} aria-label={vcardDone ? "Contact saved" : "Download contact card"} className="abh-btn-primary shrink-0 px-4 py-2.5 font-medium">
-                          <DownloadSimple size={16} weight="bold" aria-hidden="true" />
+                          <DownloadSimple size={16} weight="regular" aria-hidden="true" />
                           <span className="abh-action-underline">{vcardDone ? "Saved!" : "Download contact"}</span>
                         </button>
                       </div>
@@ -426,7 +426,7 @@ function ContactPageInner() {
                 </div>
 
                 <button onClick={handleSubmit} disabled={!isFormValid} className="abh-wa-btn mt-2 w-full py-4 disabled:opacity-50 shadow-lg">
-                  <WhatsappLogo size={18} weight="fill" aria-hidden="true" />
+                  <WhatsappLogo size={18} weight="regular" aria-hidden="true" />
                   Send via WhatsApp
                 </button>
                 {submitStatus && <p role="status" className="mt-3 text-center text-sm text-muted-foreground">{submitStatus}</p>}
@@ -454,7 +454,7 @@ function ContactPageInner() {
         <div className="abh-card mx-auto flex max-w-[980px] flex-col items-center gap-3 rounded-lg p-6 text-center md:p-8">
           <div className="flex items-center gap-1 text-[var(--brand-orange)]" aria-hidden="true">
             {Array.from({ length: 5 }).map((_, index) => (
-              <Star key={index} size={17} weight="fill" />
+              <Star key={index} size={17} weight="regular" />
             ))}
           </div>
           <h2 id="contact-review-heading" className="font-heading text-2xl font-medium tracking-tight text-foreground">
@@ -466,7 +466,7 @@ function ContactPageInner() {
           <ReviewModal
             trigger={
               <button type="button" className="abh-site-cta mt-1 inline-flex min-h-11 items-center justify-center gap-2 px-5 py-2.5 text-sm font-medium">
-                <Star size={17} weight="fill" aria-hidden="true" />
+                <Star size={17} weight="regular" aria-hidden="true" />
                 Leave a review
               </button>
             }
@@ -476,7 +476,7 @@ function ContactPageInner() {
 
       <div className="md:hidden fixed bottom-0 inset-x-0 z-[9985] px-4 pb-4 pt-2 bg-gradient-to-t from-background via-background to-transparent">
         <a href={waChatLink()} target="_blank" rel="noopener noreferrer" className="abh-wa-btn w-full py-3.5 shadow-lg">
-          <WhatsappLogo size={20} weight="fill" aria-hidden="true" />
+          <WhatsappLogo size={20} weight="regular" aria-hidden="true" />
           Chat on WhatsApp
         </a>
       </div>

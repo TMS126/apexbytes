@@ -38,7 +38,7 @@ export function ErrorAlert({
         className
       )}
     >
-      {!hideIcon && <WarningCircle weight="fill" aria-hidden="true" className="abh-error-alert-icon" />}
+      {!hideIcon && <WarningCircle weight="regular" aria-hidden="true" className="abh-error-alert-icon" />}
       <div className="abh-error-alert-body">{children}</div>
     </div>
   )

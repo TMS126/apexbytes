@@ -51,7 +51,7 @@ function Stars({ rating, color }: { rating: number; color: string }) {
         <Star
           key={i}
           size={13}
-          weight="fill"
+          weight="regular"
           style={{ ["--testimonial-accent" as string]: color }}
           className={i < rating ? "text-muted-foreground transition-colors group-hover:text-[var(--testimonial-accent)]" : "text-muted-foreground/40 dark:text-muted-foreground"}
           aria-hidden="true"
@@ -107,7 +107,7 @@ export function TestimonialsSection({
             return (
               <ScrollBounce key={review.name + index} delay={index * 0.08} className="h-full">
                 <article className="group abh-card flex h-full min-h-[360px] flex-col items-center justify-center overflow-hidden px-7 py-8 text-center" style={{ ["--testimonial-accent" as string]: accent }}>
-                  <Quotes size={22} weight="fill" className="mb-4 shrink-0 text-muted-foreground opacity-50 transition-colors group-hover:text-[var(--testimonial-accent)]" aria-hidden="true" />
+                  <Quotes size={22} weight="regular" className="mb-4 shrink-0 text-muted-foreground opacity-50 transition-colors group-hover:text-[var(--testimonial-accent)]" aria-hidden="true" />
                   <p className="mb-6 max-w-[32ch] text-[1.05rem] font-medium leading-relaxed text-muted-foreground dark:text-muted-foreground">{review.quote}</p>
                   <div className="mt-auto flex flex-col items-center">
                     <div className="mb-2 flex h-10 w-10 items-center justify-center rounded-full text-[0.9rem] font-medium text-white" style={{ backgroundColor: solid }}>
@@ -133,7 +133,7 @@ export function TestimonialsSection({
             rel="noopener noreferrer"
             className="abh-wa-btn inline-flex h-12 w-[190px] shrink-0 items-center justify-center gap-2 px-5 text-sm font-medium"
           >
-            <WhatsappLogo size={17} weight="fill" aria-hidden="true" />
+            <WhatsappLogo size={17} weight="regular" aria-hidden="true" />
             Share on WhatsApp
           </a>
         </div>

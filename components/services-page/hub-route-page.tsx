@@ -30,7 +30,7 @@ export function ServiceHubRoutePage({ hubId }: { hubId: HubId }) {
           </Link>
         </div>
         <span className="mb-5 inline-flex items-center text-[var(--accent-l)] dark:text-[var(--accent-d)]" title={`${hub.title} icon`} aria-label={hub.title}>
-          <HubIcon id={hubId} size={34} color="currentColor" weight="fill" />
+          <HubIcon id={hubId} size={34} color="currentColor" weight="regular" />
         </span>
         <h1 className="abh-page-title mb-5">{hub.title}</h1>
         <p className="abh-tagline max-w-2xl text-base md:text-lg">{hub.desc}</p>

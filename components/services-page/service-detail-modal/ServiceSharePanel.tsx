@@ -28,7 +28,7 @@ export function ServiceSharePanel({ serviceName, price, shareUrl }: ServiceShare
         title="Share this service"
         className="flex size-9 items-center justify-center rounded-full bg-secondary text-foreground transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
       >
-        <ShareNetwork size={16} weight="bold" aria-hidden="true" />
+        <ShareNetwork size={16} weight="regular" aria-hidden="true" />
       </button>
       <ShareSheet
         open={open}

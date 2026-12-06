@@ -75,7 +75,7 @@ focus-visible:border-[var(--hub-accent)]
         {hubHasNotice && (
           <WarningCircle
             size={18}
-            weight="fill"
+            weight="regular"
             aria-label="Notice for some services in this hub"
             style={{ color: TOKEN.warningBg }}
           />

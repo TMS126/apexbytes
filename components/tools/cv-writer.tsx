@@ -258,7 +258,7 @@ export function CvTool() {
                         ))}
                       </div>
                       <button type="button" onClick={() => set("roles", [...data.roles, newRole(takeId())])} className="mt-5 flex w-full items-center justify-center gap-2 rounded-lg border border-dashed border-[var(--brand-orange)] py-3 text-sm font-semibold text-[var(--brand-orange)]">
-                        <Plus size={16} weight="bold" aria-hidden="true" />
+                        <Plus size={16} weight="regular" aria-hidden="true" />
                         <span>Add another role</span>
                       </button>
                     </>
@@ -274,7 +274,7 @@ export function CvTool() {
                     ))}
                   </div>
                   <button type="button" onClick={() => set("education", [...data.education, newEducation(takeId())])} className="mt-5 flex w-full items-center justify-center gap-2 rounded-lg border border-dashed border-[var(--brand-orange)] py-3 text-sm font-semibold text-[var(--brand-orange)]">
-                    <Plus size={16} weight="bold" aria-hidden="true" />
+                    <Plus size={16} weight="regular" aria-hidden="true" />
                     <span>Add another qualification</span>
                   </button>
                 </CvCard>
@@ -294,7 +294,7 @@ export function CvTool() {
                             <RefereeEditor key={item.id} item={item} index={index} onChange={(patch) => updateReferee(item.id, patch)} onRemove={() => set("referees", data.referees.filter((entry) => entry.id !== item.id))} />
                           ))}
                           <button type="button" onClick={() => set("referees", [...data.referees, newReferee(takeId())])} className="flex w-full items-center justify-center gap-2 rounded-full border border-dashed border-[var(--brand-orange)] py-3 text-sm font-semibold text-[var(--brand-orange)]">
-                            <Plus size={16} weight="bold" aria-hidden="true" />
+                            <Plus size={16} weight="regular" aria-hidden="true" />
                             <span>Add a referee</span>
                           </button>
                         </div>

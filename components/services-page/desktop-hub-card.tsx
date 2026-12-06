@@ -68,7 +68,7 @@ export function DesktopHubCard({ hubId, hub, hubHasBulk, hubHasNotice, onClick }
               role="img"
               aria-label="Notice for some services in this hub"
             >
-              <WarningCircle size={16} weight="fill" aria-hidden="true" />
+              <WarningCircle size={16} weight="regular" aria-hidden="true" />
             </span>
           )}
           {hubHasBulk && (
@@ -92,7 +92,7 @@ export function DesktopHubCard({ hubId, hub, hubHasBulk, hubHasNotice, onClick }
           <span className="abh-card-link">Explore</span>
           <ArrowUpRight
             size={14}
-            weight="bold"
+            weight="regular"
             aria-hidden="true"
             className="transition-transform duration-200 group-hover:translate-x-0.5 motion-reduce:transition-none"
           />

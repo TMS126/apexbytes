@@ -28,7 +28,7 @@ export function ShareButton({ url, title, text }: { url: string; title: string; 
         className="flex size-9 shrink-0 items-center justify-center rounded-full text-foreground transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         style={{ backgroundColor: "color-mix(in srgb, var(--foreground) 8%, transparent)" }}
       >
-        <ShareNetwork size={16} weight="bold" aria-hidden="true" />
+        <ShareNetwork size={16} weight="regular" aria-hidden="true" />
       </button>
       <ShareSheet
         open={open}

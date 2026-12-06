@@ -88,7 +88,7 @@ export default function JpgToPdfPage() {
             <ToolBackLink />
             
             <div className="flex justify-center mb-5">
-              <FilePdf weight="fill" size={40} className="text-muted-foreground" aria-hidden="true" />
+              <FilePdf weight="regular" size={40} className="text-muted-foreground" aria-hidden="true" />
             </div>
             
             <h1 className="abh-page-title mb-3">
@@ -130,7 +130,7 @@ export default function JpgToPdfPage() {
                       style={{ backgroundColor: `color-mix(in srgb, var(--secondary) 72%, transparent)`, ["--tool-accent" as string]: accentColor }}
                     >
                       <UploadSimple 
-                        weight="bold" 
+                        weight="regular"
                         size={40}
                         className="text-muted-foreground transition-colors group-hover:text-[var(--tool-accent)]"
                         aria-hidden="true" 
@@ -253,7 +253,7 @@ accept={ACCEPT_ATTRIBUTE}
                     onClick={() => inputRef.current?.click()}
                     className="w-full mt-4 rounded-lg border-2 border-dashed border-border hover:border-primary/50 hover:bg-primary/3 py-8 px-4 transition-colors flex flex-col items-center justify-center gap-2"
                   >
-                    <Plus size={24} className="text-muted-foreground" weight="bold" />
+                    <Plus size={24} className="text-muted-foreground" weight="regular" />
                     <span className="text-sm font-medium text-foreground">Add More Images</span>
                     <span className="text-xs text-muted-foreground">Add up to {20 - t.images.length} more</span>
                   </button>
@@ -292,7 +292,7 @@ accept={ACCEPT_ATTRIBUTE}
                     data-pill
                     className="inline-flex items-center justify-center gap-2 rounded-full font-semibold py-3.5 px-12 text-white transition-all active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed"
                   >
-                    <Download size={20} weight="bold" />
+                    <Download size={20} weight="regular" />
                     <span className="abh-action-underline">{t.isConverting ? `Converting… ${t.progress}%` : "Download PDF"}</span>
                   </button>
                   <span className="sr-only" aria-live="polite">

@@ -53,7 +53,7 @@ export function SectionCard({
         </span>
         <CaretRight
           size={15}
-          weight="bold"
+          weight="regular"
           style={{ color: accent }}
           aria-hidden="true"
         />
@@ -99,7 +99,7 @@ export function ServiceCard({
         <span className="abh-card-link">View details</span>
         <ArrowRight
           size={11}
-          weight="bold"
+          weight="regular"
           aria-hidden="true"
           className="transition-transform duration-200 group-hover/svccard:translate-x-0.5"
         />

@@ -125,7 +125,7 @@ export function TheNakedTradersZAReveal({
                 aria-label="Close logo thumbnail"
                 className="abh-close-chip flex size-7 items-center justify-center rounded-full"
               >
-                <X size={12} weight="bold" aria-hidden="true" />
+                <X size={12} weight="regular" aria-hidden="true" />
               </button>
             </span>
           </span>

@@ -72,7 +72,7 @@ export function CartSummaryBar({
               onClick={undoRemove}
               className="abh-press flex shrink-0 items-center gap-1.5 rounded-full bg-white/15 px-2.5 py-1 text-[0.65rem] font-medium uppercase tracking-wider transition-colors hover:bg-white/25 dark:bg-black/10 dark:hover:bg-black/20"
             >
-              <ArrowCounterClockwise size={12} weight="bold" aria-hidden="true" /> Undo
+              <ArrowCounterClockwise size={12} weight="regular" aria-hidden="true" /> Undo
             </button>
           </div>
         </div>
@@ -101,7 +101,7 @@ export function CartSummaryBar({
                   title="Save quote"
                   className="abh-press abh-icon-chip flex h-7 w-7 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-white hover:text-foreground dark:text-muted-foreground dark:hover:bg-white/10 dark:hover:text-foreground"
                 >
-                  <FloppyDisk size={14} weight="bold" aria-hidden="true" />
+                  <FloppyDisk size={14} weight="regular" aria-hidden="true" />
                 </button>
                 <button
                   type="button"
@@ -110,7 +110,7 @@ export function CartSummaryBar({
                   title="Clear quote"
                   className="abh-press abh-icon-chip flex h-7 w-7 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-white hover:text-red-500 dark:text-muted-foreground dark:hover:bg-white/10"
                 >
-                  <Trash size={14} weight="bold" aria-hidden="true" />
+                  <Trash size={14} weight="regular" aria-hidden="true" />
                 </button>
               </div>
             </div>

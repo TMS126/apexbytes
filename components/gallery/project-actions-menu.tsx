@@ -117,13 +117,13 @@ export function ProjectActionsMenu({
         aria-controls={open ? panelId : undefined}
         onClick={() => setOpen((current) => !current)}
       >
-        <DotsThree size={20} weight="bold" aria-hidden="true" />
+        <DotsThree size={20} weight="regular" aria-hidden="true" />
       </button>
 
       {open && (
         <div id={panelId} className="gallery-case-menu-panel" role="menu" aria-label="Project actions">
           <button type="button" role="menuitem" className="gallery-case-menu-item" onClick={openShare}>
-            <ShareNetwork size={16} weight="bold" aria-hidden="true" />
+            <ShareNetwork size={16} weight="regular" aria-hidden="true" />
             <span>Share project</span>
           </button>
 
@@ -135,12 +135,12 @@ export function ProjectActionsMenu({
           <div className="gallery-case-menu-sep" role="separator" />
 
           <Link href="/gallery" role="menuitem" className="gallery-case-menu-item">
-            <ArrowLeft size={16} weight="bold" aria-hidden="true" />
+            <ArrowLeft size={16} weight="regular" aria-hidden="true" />
             <span>All projects</span>
           </Link>
 
           <Link href={inquireHref} role="menuitem" className="gallery-case-menu-item">
-            <ArrowUpRight size={16} weight="bold" aria-hidden="true" />
+            <ArrowUpRight size={16} weight="regular" aria-hidden="true" />
             <span>Enquire about a similar project</span>
           </Link>
 
@@ -155,7 +155,7 @@ export function ProjectActionsMenu({
                   role="menuitem"
                   className="gallery-case-menu-item"
                 >
-                  <LinkSimple size={16} weight="bold" aria-hidden="true" />
+                  <LinkSimple size={16} weight="regular" aria-hidden="true" />
                   <span className="gallery-case-menu-link">{sibling.title}</span>
                 </Link>
               ))}
