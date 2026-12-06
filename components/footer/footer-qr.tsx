@@ -13,12 +13,8 @@ export function FooterQr() {
   const [qrTooltipFocused, setQrTooltipFocused] = useState(false)
   const [qrTooltipPinned, setQrTooltipPinned] = useState(false)
   const [qrTooltipPosition, setQrTooltipPosition] = useState<{ left: number; top: number } | null>(null)
-  const [tooltipPortal, setTooltipPortal] = useState<HTMLElement | null>(null)
   const qrTooltipOpen = qrTooltipHovered || qrTooltipFocused || qrTooltipPinned
-
-  useEffect(() => {
-    setTooltipPortal(document.body)
-  }, [])
+  const tooltipPortal = qrTooltipOpen && typeof document !== "undefined" ? document.body : null
 
   useEffect(() => {
     const trigger = qrTriggerRef.current
