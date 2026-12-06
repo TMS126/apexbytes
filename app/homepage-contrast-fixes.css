@@ -30,8 +30,8 @@
   color: var(--home-ink);
 }
 
-/* The hero keeps its existing imagery, copy, CTAs and proportions. A pale,
-   non-animated gradient makes the light theme read as a light-blue opening. */
+/* Static, restrained brand-color ambience over the light-blue / navy hero.
+   Pointer movement is deliberately reserved for the slogan glyphs. */
 .abh-homepage-layout .abh-home-hero {
   --background: #eaf4fb;
   --foreground: #182a3d;
@@ -39,8 +39,9 @@
   --ring: #0f3f66;
   color: #182a3d;
   background:
-    radial-gradient(ellipse at 68% 28%, #f8fcff 0%, transparent 48%),
-    radial-gradient(ellipse at 13% 82%, #d5eafa 0%, transparent 48%),
+    radial-gradient(ellipse 30% 34% at 77% 21%, rgb(249 115 22 / 10%), transparent 100%),
+    radial-gradient(ellipse 35% 40% at 14% 80%, rgb(34 197 94 / 8%), transparent 100%),
+    radial-gradient(ellipse 42% 45% at 52% 45%, rgb(59 130 246 / 9%), transparent 100%),
     linear-gradient(125deg, #e4f1fa 0%, #edf7fc 54%, #eaf4fb 100%);
 }
 .dark .abh-homepage-layout .abh-home-hero {
@@ -50,39 +51,29 @@
   --ring: #d9eefa;
   color: #f1f1ec;
   background:
-    radial-gradient(ellipse at 65% 34%, rgb(50 114 141 / 54%), transparent 48%),
-    radial-gradient(ellipse at 15% 85%, rgb(16 71 93 / 53%), transparent 45%),
+    radial-gradient(ellipse 31% 36% at 77% 23%, rgb(249 115 22 / 15%), transparent 100%),
+    radial-gradient(ellipse 37% 41% at 15% 82%, rgb(34 197 94 / 13%), transparent 100%),
+    radial-gradient(ellipse 43% 48% at 52% 45%, rgb(59 130 246 / 16%), transparent 100%),
     linear-gradient(125deg, #06131b, #0b202b 62%, #091820);
 }
 
-/* The existing backdrop remains visible beneath the color wash. Its lower,
-   near-opaque stops protect text over either image without animating opacity. */
-.abh-homepage-layout .abh-home-hero > div[aria-hidden="true"] > div[class*="bg-gradient-to-b"] {
-  background-image: linear-gradient(
-    to bottom,
-    rgb(234 244 251 / 90%) 0%,
-    rgb(234 244 251 / 96%) 58%,
-    #eaf4fb 100%
-  ) !important;
+/* A static transparent wash keeps the rotating scenery soft, without any
+   pointer-tracking behavior on the background. */
+.abh-homepage-layout .abh-home-hero__color-wash {
+  background:
+    linear-gradient(to bottom, rgb(234 244 251 / 58%) 0%, rgb(234 244 251 / 70%) 56%, rgb(234 244 251 / 61%) 100%);
 }
-.dark .abh-homepage-layout .abh-home-hero > div[aria-hidden="true"] > div[class*="bg-gradient-to-b"] {
-  background-image: linear-gradient(
-    to bottom,
-    rgb(9 26 34 / 90%) 0%,
-    rgb(9 26 34 / 96%) 58%,
-    #091a22 100%
-  ) !important;
+.dark .abh-homepage-layout .abh-home-hero__color-wash {
+  background:
+    linear-gradient(to bottom, rgb(9 26 34 / 54%) 0%, rgb(9 26 34 / 65%) 56%, rgb(9 26 34 / 57%) 100%);
 }
 
-/* Give descenders room during the separate slogan hover treatment; never clip
-   the text span or impose hover movement/opacity on it. */
+/* Give the two-line slogan comfortable line boxes; no clipping at hover or
+   narrow widths, including descenders and its attached punctuation. */
 .abh-homepage-layout .abh-home-title,
-.abh-homepage-layout .abh-home-title__text {
+.abh-homepage-layout .abh-home-title__visual {
   overflow: visible;
-  line-height: 1.08;
-}
-.abh-homepage-layout .abh-home-title {
-  padding-block: .08em .18em;
+  line-height: 1.04;
 }
 
 .abh-homepage-layout .abh-home-hero > div.relative.z-10 > div > p:first-of-type {
