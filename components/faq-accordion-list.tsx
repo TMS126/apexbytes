@@ -38,7 +38,7 @@ export function FAQAccordionList({ idPrefix, defaultOpenIndex = null }: FAQAccor
                 {isOpen ? <Minus size={20} weight="regular" /> : <Plus size={20} weight="regular" />}
               </span>
             </button>
-            <div id={answerId} role="region" aria-label={faq.question} aria-hidden={!isOpen} inert={!isOpen} className={isOpen ? "block" : "hidden"}>
+            <div id={answerId} role="region" aria-label={faq.question} aria-hidden={!isOpen} inert={!isOpen} className={isOpen ? "abh-faq-answer-wrap abh-faq-answer-wrap-open" : "abh-faq-answer-wrap"}>
               <div className="abh-faq-answer">{faq.answer}</div>
             </div>
           </div>

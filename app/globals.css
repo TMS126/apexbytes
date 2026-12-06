@@ -243,6 +243,7 @@ textarea::placeholder { color: var(--muted-foreground); opacity: 1; }
 /* Shared FAQ language: a quiet divided list with plain text answers. */
 .abh-faq-list { margin-inline: .5rem; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
 .abh-faq-item + .abh-faq-item { border-top: 1px solid var(--border); }
+.abh-faq-item { margin: 0; border: 1px solid transparent; border-radius: 1rem; padding-inline: 0; transition: margin 260ms ease, padding 260ms ease, border-color 180ms ease, background-color 180ms ease, box-shadow 260ms ease; }
 .abh-faq-trigger { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.25rem 0; text-align: left; color: var(--foreground); background: transparent !important; background-image: none !important; }
 .abh-faq-trigger:hover { background: transparent !important; background-image: none !important; }
 .abh-faq-trigger:focus-visible { outline: 2px solid var(--ring); outline-offset: 4px; }
@@ -250,10 +251,16 @@ textarea::placeholder { color: var(--muted-foreground); opacity: 1; }
 .abh-faq-item-open + .abh-faq-item { border-top: 0; }
 .abh-faq-item-open .abh-faq-trigger { padding-block: 1rem; }
 .abh-faq-toggle-icon { display: inline-flex; flex: 0 0 auto; align-items: center; justify-content: center; pointer-events: none; }
+.abh-faq-answer-wrap { display: grid; grid-template-rows: 0fr; opacity: 0; overflow: hidden; transition: grid-template-rows 280ms cubic-bezier(.2, 0, 0, 1), opacity 180ms ease; }
+.abh-faq-answer-wrap-open { grid-template-rows: 1fr; opacity: 1; }
+.abh-faq-answer-wrap > .abh-faq-answer { min-height: 0; overflow: hidden; }
 .abh-faq-question { display: flex; min-width: 0; align-items: flex-start; gap: .75rem; font-size: 1.15rem; font-weight: 600; line-height: 1.35; }
 .abh-faq-number { flex: 0 0 auto; color: var(--muted-foreground); font-size: .72rem; font-weight: 500; letter-spacing: .18em; }
 .abh-faq-answer { margin: 0 .25rem 1rem; border-top: 1px solid color-mix(in srgb, var(--border) 80%, transparent); border-left: 0; border-radius: 0; background: transparent; padding: .9rem 0 .1rem; color: color-mix(in srgb, var(--foreground) 82%, transparent); font-size: 1rem; line-height: 1.65; white-space: pre-wrap; }
 @media (min-width: 768px) { .abh-faq-list { margin-inline: 1.5rem; } .abh-faq-answer { margin-inline: 2rem; } }
+@media (prefers-reduced-motion: reduce) {
+  .abh-faq-item, .abh-faq-answer-wrap { transition: none; }
+}
 
 /* Gallery filters use the existing accent rule; FAQs deliberately do not. */
 .abh-gallery-filter:hover .abh-gallery-filter-rule,
