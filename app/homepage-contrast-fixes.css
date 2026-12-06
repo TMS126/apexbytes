@@ -1,0 +1,247 @@
+/* Homepage-only contrast and layout corrections. Keep this stylesheet scoped
+   to the root wrapper so shared routes and interactive mechanics stay intact. */
+.abh-homepage-layout {
+  --home-paper: #eaf4fb;
+  --home-ink: #182a3d;
+  --home-muted: #42566b;
+  --home-link: #0f3f66;
+  --home-focus: #0f3f66;
+  --home-rule: #71889a;
+  --nav-acrylic-tint: rgb(234 244 251 / 94%);
+  --foreground: var(--home-ink);
+  --muted-foreground: var(--home-muted);
+  --ring: var(--home-focus);
+  background: var(--home-paper);
+  color: var(--home-ink);
+}
+
+.dark .abh-homepage-layout {
+  --home-paper: #111827;
+  --home-ink: #f1f1ec;
+  --home-muted: #d4dfe3;
+  --home-link: #d9eefa;
+  --home-focus: #d9eefa;
+  --home-rule: #667680;
+  --nav-acrylic-tint: rgb(9 26 34 / 94%);
+  --foreground: var(--home-ink);
+  --muted-foreground: var(--home-muted);
+  --ring: var(--home-focus);
+  background: var(--home-paper);
+  color: var(--home-ink);
+}
+
+/* The hero keeps its existing imagery, copy, CTAs and proportions. A pale,
+   non-animated gradient makes the light theme read as a light-blue opening. */
+.abh-homepage-layout .abh-home-hero {
+  --background: #eaf4fb;
+  --foreground: #182a3d;
+  --muted-foreground: #42566b;
+  --ring: #0f3f66;
+  color: #182a3d;
+  background:
+    radial-gradient(ellipse at 68% 28%, #f8fcff 0%, transparent 48%),
+    radial-gradient(ellipse at 13% 82%, #d5eafa 0%, transparent 48%),
+    linear-gradient(125deg, #e4f1fa 0%, #edf7fc 54%, #eaf4fb 100%);
+}
+.dark .abh-homepage-layout .abh-home-hero {
+  --background: #091a22;
+  --foreground: #f1f1ec;
+  --muted-foreground: #d4dfe3;
+  --ring: #d9eefa;
+  color: #f1f1ec;
+  background:
+    radial-gradient(ellipse at 65% 34%, rgb(50 114 141 / 54%), transparent 48%),
+    radial-gradient(ellipse at 15% 85%, rgb(16 71 93 / 53%), transparent 45%),
+    linear-gradient(125deg, #06131b, #0b202b 62%, #091820);
+}
+
+/* The existing backdrop remains visible beneath the color wash. Its lower,
+   near-opaque stops protect text over either image without animating opacity. */
+.abh-homepage-layout .abh-home-hero > div[aria-hidden="true"] > div[class*="bg-gradient-to-b"] {
+  background-image: linear-gradient(
+    to bottom,
+    rgb(234 244 251 / 90%) 0%,
+    rgb(234 244 251 / 96%) 58%,
+    #eaf4fb 100%
+  ) !important;
+}
+.dark .abh-homepage-layout .abh-home-hero > div[aria-hidden="true"] > div[class*="bg-gradient-to-b"] {
+  background-image: linear-gradient(
+    to bottom,
+    rgb(9 26 34 / 90%) 0%,
+    rgb(9 26 34 / 96%) 58%,
+    #091a22 100%
+  ) !important;
+}
+
+/* Give descenders room during the separate slogan hover treatment; never clip
+   the text span or impose hover movement/opacity on it. */
+.abh-homepage-layout .abh-home-title,
+.abh-homepage-layout .abh-home-title__text {
+  overflow: visible;
+  line-height: 1.08;
+}
+.abh-homepage-layout .abh-home-title {
+  padding-block: .08em .18em;
+}
+
+.abh-homepage-layout .abh-home-hero > div.relative.z-10 > div > p:first-of-type {
+  color: #42566b;
+}
+.abh-homepage-layout .abh-home-hero > div.relative.z-10 > div > p:nth-of-type(2) {
+  color: #42566b;
+}
+.dark .abh-homepage-layout .abh-home-hero > div.relative.z-10 > div > p:first-of-type,
+.dark .abh-homepage-layout .abh-home-hero > div.relative.z-10 > div > p:nth-of-type(2) {
+  color: #d4dfe3;
+}
+
+.abh-homepage-layout .abh-home-hero .abh-site-cta,
+.abh-homepage-layout .abh-home-hero .abh-site-cta:hover,
+.abh-homepage-layout .abh-home-hero .abh-site-cta:focus-visible {
+  border-bottom-color: #0f3f66 !important;
+  color: #182a3d !important;
+}
+.dark .abh-homepage-layout .abh-home-hero .abh-site-cta,
+.dark .abh-homepage-layout .abh-home-hero .abh-site-cta:hover,
+.dark .abh-homepage-layout .abh-home-hero .abh-site-cta:focus-visible {
+  border-bottom-color: #d9eefa !important;
+  color: #f1f1ec !important;
+}
+.abh-homepage-layout .abh-home-hero .abh-site-cta:hover,
+.abh-homepage-layout .abh-home-hero .abh-site-cta:focus-visible {
+  color: #0f3f66 !important;
+  border-bottom-width: 3px !important;
+}
+.dark .abh-homepage-layout .abh-home-hero .abh-site-cta:hover,
+.dark .abh-homepage-layout .abh-home-hero .abh-site-cta:focus-visible {
+  color: #d9eefa !important;
+  border-bottom-width: 3px !important;
+}
+.abh-homepage-layout .abh-home-hero .abh-scroll-cue {
+  border-color: #0f3f66 !important;
+  color: #182a3d;
+}
+.dark .abh-homepage-layout .abh-home-hero .abh-scroll-cue {
+  border-color: #d9eefa !important;
+  color: #f1f1ec;
+}
+
+.abh-homepage-layout .abh-home-marquee {
+  border-color: rgb(15 63 102 / 42%);
+  color: #182a3d;
+}
+.abh-homepage-layout .abh-home-marquee::before,
+.abh-homepage-layout .abh-home-marquee::after {
+  background: linear-gradient(to right, #eaf4fb, transparent);
+}
+.abh-homepage-layout .abh-home-marquee span { color: #182a3d; }
+.abh-homepage-layout .abh-home-marquee button {
+  border-color: #0f3f66 !important;
+  background: #eaf4fb !important;
+  color: #182a3d !important;
+}
+.dark .abh-homepage-layout .abh-home-marquee {
+  border-color: rgb(217 238 250 / 48%);
+  color: #f1f1ec;
+}
+.dark .abh-homepage-layout .abh-home-marquee::before,
+.dark .abh-homepage-layout .abh-home-marquee::after {
+  background: linear-gradient(to right, #091a22, transparent);
+}
+.dark .abh-homepage-layout .abh-home-marquee span { color: #f1f1ec; }
+.dark .abh-homepage-layout .abh-home-marquee button {
+  border-color: #d9eefa !important;
+  background: #091a22 !important;
+  color: #f1f1ec !important;
+}
+
+/* Set the homepage header's theme colors while preserving its existing pill
+   geometry, scroll states, mobile order, menus and pointer behavior. */
+.abh-homepage-layout .abh-site-header[data-nav-scrolled="false"] {
+  --background: #eaf4fb;
+  --foreground: #182a3d;
+  --muted-foreground: #42566b;
+  --border: #71889a;
+  --line-rule: #0f3f66;
+  color: #182a3d;
+}
+.dark .abh-homepage-layout .abh-site-header[data-nav-scrolled="false"] {
+  --background: #091a22;
+  --foreground: #f1f1ec;
+  --muted-foreground: #d4dfe3;
+  --border: #667680;
+  --line-rule: #d9eefa;
+  color: #f1f1ec;
+}
+.abh-homepage-layout .abh-site-header[data-nav-scrolled="true"] {
+  --background: #eaf4fb;
+  --foreground: #182a3d;
+  --muted-foreground: #42566b;
+  --border: #71889a;
+  color: #182a3d;
+}
+.dark .abh-homepage-layout .abh-site-header[data-nav-scrolled="true"] {
+  --background: #111827;
+  --foreground: #f1f1ec;
+  --muted-foreground: #d4dfe3;
+  --border: #667680;
+  color: #f1f1ec;
+}
+.abh-homepage-layout .abh-site-header::before,
+.abh-homepage-layout .abh-nav-capsule::before,
+.abh-homepage-layout .abh-mobile-nav {
+  background: var(--nav-acrylic-tint) !important;
+}
+.abh-homepage-layout .abh-site-header[data-nav-scrolled="false"] img[alt="ApexBytesHub home"] {
+  filter: brightness(0) !important;
+}
+.dark .abh-homepage-layout .abh-site-header[data-nav-scrolled="false"] img[alt="ApexBytesHub home"] {
+  filter: brightness(0) invert(1) !important;
+}
+
+/* Hub links stay in their original DOM/mobile order. On desktop only, place
+   the linked icon/titles at the card's right edge beside left-aligned copy. */
+@media (min-width: 761px) {
+  .abh-homepage-layout [aria-labelledby="core-hubs-title"] ul > li > div > div.grid {
+    grid-template-columns: minmax(0, 1fr) minmax(190px, 240px) !important;
+  }
+  .abh-homepage-layout [aria-labelledby="core-hubs-title"] ul > li > div > div.grid > a[class~="group/hub-icon"] {
+    grid-column: 2;
+    grid-row: 1;
+    text-align: right;
+  }
+  .abh-homepage-layout [aria-labelledby="core-hubs-title"] ul > li > div > div.grid > div {
+    grid-column: 1;
+    grid-row: 1;
+  }
+}
+
+.abh-homepage-layout [aria-labelledby="core-hubs-title"] a[class~="group/cta"]:hover,
+.abh-homepage-layout [aria-labelledby="core-hubs-title"] a[class~="group/cta"]:focus-visible {
+  color: var(--home-link) !important;
+}
+
+.abh-homepage-layout [aria-labelledby="core-hubs-title"] ul > li,
+.abh-homepage-layout [aria-labelledby="how-it-works-title"] .abh-card,
+.abh-homepage-layout [aria-label="Key stats"] [role="list"] > div > .group,
+.abh-homepage-layout main .abh-card {
+  border-color: var(--home-rule) !important;
+}
+.abh-homepage-layout [aria-labelledby="core-hubs-title"] ul > li:hover,
+.abh-homepage-layout [aria-labelledby="core-hubs-title"] ul > li:focus-within,
+.abh-homepage-layout [aria-labelledby="how-it-works-title"] .abh-card:hover,
+.abh-homepage-layout [aria-labelledby="how-it-works-title"] .abh-card:focus-within,
+.abh-homepage-layout [aria-label="Key stats"] [role="list"] > div > .group:hover,
+.abh-homepage-layout [aria-label="Key stats"] [role="list"] > div > .group:focus-visible,
+.abh-homepage-layout main .abh-card:hover,
+.abh-homepage-layout main .abh-card:focus-within {
+  border-color: var(--home-link) !important;
+}
+
+.abh-homepage-layout a:focus-visible,
+.abh-homepage-layout button:focus-visible,
+.abh-homepage-layout [tabindex="0"]:focus-visible {
+  outline: 3px solid var(--home-focus) !important;
+  outline-offset: 3px;
+}
