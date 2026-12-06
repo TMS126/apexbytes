@@ -1,8 +1,7 @@
 import { headers } from 'next/headers'
-import { DM_Sans, Manrope } from 'next/font/google'
+import { DM_Sans } from 'next/font/google'
 
-const dmSans = DM_Sans({ subsets: ['latin'], weight: ['400', '500', '600', '700'], display: 'swap' })
-const manrope = Manrope({ subsets: ['latin'], weight: ['500', '600', '700', '800'], display: 'swap' })
+const dmSans = DM_Sans({ subsets: ['latin'], weight: ['400', '500', '600', '700', '800'], display: 'swap' })
 
 export default async function MaintenancePage() {
   const nonce = (await headers()).get('x-nonce') ?? undefined
@@ -117,7 +116,7 @@ export default async function MaintenancePage() {
         }
 
         h1 {
-          font-family: ${manrope.style.fontFamily}, sans-serif;
+          font-family: ${dmSans.style.fontFamily}, sans-serif;
           max-width: 16ch;
           margin: 0 auto 14px;
           font-weight: 500;
