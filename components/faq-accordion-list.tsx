@@ -2,7 +2,7 @@
 
 import "@/app/faq-improvements.css"
 import { Minus, Plus } from "@phosphor-icons/react"
-import { FAQS } from "@/lib/brand"
+import { FAQS } from "@/lib/faq-content"
 import { useState } from "react"
 
 interface FAQAccordionListProps {
