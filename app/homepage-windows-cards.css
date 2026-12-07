@@ -6,3 +6,39 @@
 .abh-homepage-layout main .abh-card {
   border-radius: var(--ui-radius-surface) !important;
 }
+
+/* Match the testimonial lift without a permanent card fill. */
+.abh-homepage-layout [aria-labelledby="core-hubs-title"] ul > li,
+.abh-homepage-layout [aria-labelledby="how-it-works-title"] .abh-card,
+.abh-homepage-layout [aria-label="Key stats"] [role="list"] > div > .group,
+.abh-homepage-layout [aria-label="Why choose us"] .grid > div > div[tabindex="0"] {
+  background: transparent !important;
+  transition: transform 220ms cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 220ms ease, border-color 220ms ease;
+}
+@media (hover: hover) {
+  .abh-homepage-layout [aria-labelledby="core-hubs-title"] ul > li:hover,
+  .abh-homepage-layout [aria-labelledby="how-it-works-title"] .abh-card:hover,
+  .abh-homepage-layout [aria-label="Key stats"] [role="list"] > div > .group:hover,
+  .abh-homepage-layout [aria-label="Why choose us"] .grid > div > div[tabindex="0"]:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px color-mix(in srgb, var(--foreground) 12%, transparent) !important;
+  }
+}
+.abh-homepage-layout [aria-labelledby="core-hubs-title"] ul > li:focus-within,
+.abh-homepage-layout [aria-labelledby="how-it-works-title"] .abh-card:focus-within,
+.abh-homepage-layout [aria-label="Key stats"] [role="list"] > div > .group:focus-visible,
+.abh-homepage-layout [aria-label="Why choose us"] .grid > div > div[tabindex="0"]:focus-visible {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px color-mix(in srgb, var(--foreground) 12%, transparent) !important;
+}
+.abh-homepage-layout [aria-labelledby="core-hubs-title"] a.group\/hub-icon:focus-visible { outline: 2px solid var(--ring) !important; outline-offset: -3px; }
+@media (prefers-reduced-motion: reduce) {
+  .abh-homepage-layout [aria-labelledby="core-hubs-title"] ul > li,
+  .abh-homepage-layout [aria-labelledby="how-it-works-title"] .abh-card,
+  .abh-homepage-layout [aria-label="Key stats"] [role="list"] > div > .group,
+  .abh-homepage-layout [aria-label="Why choose us"] .grid > div > div[tabindex="0"] { transition: none; }
+  .abh-homepage-layout [aria-labelledby="core-hubs-title"] ul > li:is(:hover, :focus-within),
+  .abh-homepage-layout [aria-labelledby="how-it-works-title"] .abh-card:is(:hover, :focus-within),
+  .abh-homepage-layout [aria-label="Key stats"] [role="list"] > div > .group:is(:hover, :focus-visible),
+  .abh-homepage-layout [aria-label="Why choose us"] .grid > div > div[tabindex="0"]:is(:hover, :focus-visible) { transform: none; }
+}

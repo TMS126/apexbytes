@@ -1,0 +1,14 @@
+/* Shared FAQ: clear, consistently aligned questions on every page. */
+.abh-faq-list { display: grid; gap: .75rem; margin-inline: 0; border: 0; }
+.abh-faq-item { border: 1px solid var(--border); border-radius: var(--ui-radius-surface); background: transparent; transition: background-color 180ms ease, border-color 180ms ease; }
+.abh-faq-item:hover, .abh-faq-item:focus-within { background: color-mix(in srgb, var(--foreground) 4%, transparent); border-color: color-mix(in srgb, var(--foreground) 25%, transparent); }
+.abh-faq-heading { margin: 0; }
+.abh-faq-trigger { display: flex; width: 100%; min-height: 64px; align-items: center; justify-content: space-between; gap: 1rem; padding: 1rem 1.125rem; text-align: left; color: var(--foreground); background: transparent !important; background-image: none !important; }
+.abh-faq-trigger > svg { flex: 0 0 auto; }
+.abh-faq-trigger:focus-visible { outline: 2px solid var(--ring) !important; outline-offset: -3px; }
+.abh-faq-question { display: flex; min-width: 0; align-items: baseline; gap: .75rem; font-size: 1.05rem; font-weight: 600; line-height: 1.4; }
+.abh-faq-number { flex: 0 0 auto; color: var(--muted-foreground); font-size: .72rem; font-weight: 500; letter-spacing: .12em; }
+.abh-faq-answer { margin: 0; padding: 0 1.125rem 1.125rem 3rem; color: color-mix(in srgb, var(--foreground) 82%, transparent); font-size: 1rem; line-height: 1.65; white-space: pre-wrap; overflow-wrap: anywhere; }
+@media (max-width: 420px) { .abh-faq-trigger { padding-inline: .875rem; } .abh-faq-answer { padding-left: 2.75rem; padding-right: .875rem; } }
+@media (prefers-reduced-motion: reduce) { .abh-faq-item { transition: none; } }
+
