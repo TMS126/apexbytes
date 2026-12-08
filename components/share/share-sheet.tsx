@@ -4,7 +4,7 @@
 // ── Imports ────────────────────────────────────────────────────────────────
 import { useEffect, useId, useMemo, useRef, useState, useSyncExternalStore } from "react"
 import { createPortal } from "react-dom"
-import { Check, Copy, EnvelopeSimple, FacebookLogo, LinkedinLogo, ShareNetwork, TelegramLogo, TwitterLogo, WhatsappLogo, X } from "@phosphor-icons/react"
+import { EnvelopeSimple, FacebookLogo, LinkedinLogo, ShareNetwork, TelegramLogo, TwitterLogo, WhatsappLogo, X } from "@phosphor-icons/react"
 import { useFocusTrap } from "@/components/services-page/shared"
 
 // ── Types ──────────────────────────────────────────────────────────────────
@@ -27,10 +27,8 @@ const useIsClient = () => useSyncExternalStore(subscribe, () => true, () => fals
 // ScrollBounce stacking contexts and the gallery viewer can never cover it.
 export function ShareSheet({ open, onClose, url, title, subtitle, text }: ShareSheetProps) {
   const mounted = useIsClient()
-  const [status, setStatus] = useState<"" | "copied" | "failed">("")
+  const [nativeShareUnavailable, setNativeShareUnavailable] = useState(false)
   const panelRef = useRef<HTMLDivElement>(null)
-  const inputRef = useRef<HTMLInputElement>(null)
-  const timerRef = useRef<ReturnType<typeof setTimeout> | undefined>(undefined)
   const titleId = useId()
 
   const href = useMemo(() => {
@@ -68,39 +66,10 @@ export function ShareSheet({ open, onClose, url, title, subtitle, text }: ShareS
     }
   }, [open])
 
-  useEffect(() => () => clearTimeout(timerRef.current), [])
-
-  // ── Actions ──
-  const flash = (next: "copied" | "failed") => {
-    setStatus(next)
-    clearTimeout(timerRef.current)
-    timerRef.current = setTimeout(() => setStatus(""), 2000)
-  }
-
-  const copyLink = async () => {
-    try {
-      if (typeof navigator !== "undefined" && navigator.clipboard?.writeText) {
-        await navigator.clipboard.writeText(href)
-        flash("copied")
-        return
-      }
-    } catch {
-      // Continue to the legacy selection fallback below. Clipboard access is
-      // unavailable in some embedded browsers and on non-secure origins.
-    }
-
-    const input = inputRef.current
-    input?.focus()
-    input?.select()
-    const copied = typeof document !== "undefined" && typeof document.execCommand === "function"
-      ? document.execCommand("copy")
-      : false
-    flash(copied ? "copied" : "failed")
-  }
-
+  // ── Native share only ──
   const nativeShare = async () => {
     if (typeof navigator === "undefined" || typeof navigator.share !== "function") {
-      await copyLink()
+      setNativeShareUnavailable(true)
       return
     }
 
@@ -109,29 +78,13 @@ export function ShareSheet({ open, onClose, url, title, subtitle, text }: ShareS
 
     try {
       await navigator.share(shareData)
-      setStatus("")
-      onClose()
-      return
-    } catch (error) {
-      // Cancelling the OS sheet is not a failure and should not overwrite the
-      // panel state. This is common on iOS Safari and Android Chrome.
-      if (isDismissal(error)) return
-    }
-
-    // A few implementations reject title/text but accept a URL-only payload.
-    try {
-      await navigator.share({ url: href })
-      setStatus("")
+      setNativeShareUnavailable(false)
       onClose()
       return
     } catch (error) {
       if (isDismissal(error)) return
+      setNativeShareUnavailable(true)
     }
-
-    // Desktop browsers, Firefox, older Safari and embedded webviews commonly
-    // have no usable native target. Keep the user in this panel and provide a
-    // reliable copy fallback instead of showing a misleading hard failure.
-    await copyLink()
   }
 
   if (!open || !mounted) return null
@@ -144,7 +97,7 @@ export function ShareSheet({ open, onClose, url, title, subtitle, text }: ShareS
   const emailHref = `mailto:?subject=${encodeURIComponent(`${title} | ApexBytesHub`)}&body=${encodeURIComponent(`${message}\n\n${href}`)}`
   const rowClass = "abh-share-action grid h-11 w-full min-w-0 grid-cols-[1.25rem_minmax(0,1fr)] items-center gap-2 rounded-full px-3 text-center text-sm font-semibold"
   const closeSheet = () => {
-    setStatus("")
+    setNativeShareUnavailable(false)
     onClose()
   }
 
@@ -191,16 +144,6 @@ export function ShareSheet({ open, onClose, url, title, subtitle, text }: ShareS
           </button>
         </div>
 
-        {/* ── Link preview (tap to select) ── */}
-        <input
-          ref={inputRef}
-          readOnly
-          value={href}
-          aria-label="Link to share"
-          onFocus={(event) => event.currentTarget.select()}
-          className="mt-4 h-10 w-full truncate rounded-full bg-muted px-4 text-xs text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-        />
-
         {/* ── Channels ── */}
         <div className="mt-3 grid grid-cols-2 items-stretch gap-2">
           <a href={whatsappHref} target="_blank" rel="noopener noreferrer" onClick={closeSheet} className={rowClass}>
@@ -227,10 +170,6 @@ export function ShareSheet({ open, onClose, url, title, subtitle, text }: ShareS
             <EnvelopeSimple size={17} aria-hidden="true" />
             Email
           </a>
-          <button type="button" onClick={() => void copyLink()} className={rowClass}>
-            {status === "copied" ? <Check size={16} weight="bold" aria-hidden="true" /> : <Copy size={16} aria-hidden="true" />}
-            {status === "copied" ? "Copied" : "Copy link"}
-          </button>
         </div>
 
         <button type="button" onClick={() => void nativeShare()} className="abh-share-action abh-share-more-action mx-auto mt-3 inline-flex h-11 min-w-40 items-center justify-center gap-2 rounded-full px-5 text-sm font-semibold">
@@ -239,8 +178,7 @@ export function ShareSheet({ open, onClose, url, title, subtitle, text }: ShareS
         </button>
 
         <p role="status" aria-live="polite" className="mt-3 min-h-4 text-center text-xs text-muted-foreground">
-          {status === "copied" && "Link copied to your clipboard."}
-          {status === "failed" && "Couldn’t complete that action — the link is selected above."}
+          {nativeShareUnavailable && "Native sharing is not available in this browser."}
         </p>
       </div>
     </div>,

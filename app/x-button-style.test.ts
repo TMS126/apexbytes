@@ -30,6 +30,7 @@ describe("X-button red hover-chip contract", () => {
     expect(closeStyles).toContain(".abh-close-x-hover")
     expect(closeStyles).toContain(".abh-notice-dismiss")
     expect(closeStyles).toContain(".abh-dismiss-action")
+    expect(closeStyles).toContain(":not(.abh-share-backdrop)")
     expect(closeStyles).toContain('[data-slot="dialog-close"]')
     expect(closeStyles).toContain('button[aria-label^="Close"]')
     expect(closeStyles).toContain('button[aria-label^="Cancel"]')

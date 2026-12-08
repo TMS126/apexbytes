@@ -72,7 +72,7 @@
   }
 
   /* Every X/close/remove control uses the same red chip on hover and focus. */
-  :root:root:root :is(.abh-close-chip, .abh-close-x-hover, .abh-notice-dismiss, .abh-dismiss-action, [data-slot="dialog-close"], button[aria-label^="Close"], button[aria-label^="Cancel"], button[aria-label^="Dismiss"], button[aria-label^="Remove"], button[aria-label^="Delete"], button[aria-label^="Clear"]):not(.abh-close-backdrop):is(:hover, :focus-visible) {
+  :root:root:root :is(.abh-close-chip, .abh-close-x-hover, .abh-notice-dismiss, .abh-dismiss-action, [data-slot="dialog-close"], button[aria-label^="Close"], button[aria-label^="Cancel"], button[aria-label^="Dismiss"], button[aria-label^="Remove"], button[aria-label^="Delete"], button[aria-label^="Clear"]):not(.abh-close-backdrop):not(.abh-share-backdrop):is(:hover, :focus-visible) {
     border: 0 !important;
     border-radius: 9999px !important;
     background: #dc2626 !important;
