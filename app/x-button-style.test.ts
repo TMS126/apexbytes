@@ -5,6 +5,7 @@ import { relative, resolve } from "node:path"
 const repoRoot = resolve(__dirname, "..")
 const closeStyles = readFileSync(resolve(repoRoot, "app/no-borders.css"), "utf8")
 const flatUiStyles = readFileSync(resolve(repoRoot, "app/flat-ui.css"), "utf8")
+const chromeStyles = readFileSync(resolve(repoRoot, "app/chrome-buttons.css"), "utf8")
 const sourceRoots = ["app", "components"]
 const sourceFiles = sourceRoots.flatMap((root) => walkTsxFiles(resolve(repoRoot, root)))
 
@@ -40,6 +41,15 @@ describe("X-button red hover-chip contract", () => {
     expect(closeStyles).toContain('button[aria-label^="Remove"]')
     expect(closeStyles).toContain('button[aria-label^="Delete"]')
     expect(closeStyles).toContain('button[aria-label^="Clear"]')
+  })
+
+  it("excludes close controls from generic rest, hover and active backgrounds", () => {
+    const exclusions = ':not(.abh-close-chip):not(.abh-close-x-hover):not(.abh-notice-dismiss):not(.abh-dismiss-action)'
+    expect(chromeStyles.split(exclusions)).toHaveLength(4)
+  })
+
+  it("preserves calculator bulk badge backgrounds", () => {
+    expect(closeStyles).toContain(':not(.abh-calc-bulk-label)')
   })
 
   it("covers every JSX button that renders an X or close glyph", () => {
