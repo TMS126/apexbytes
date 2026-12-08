@@ -178,6 +178,10 @@
   font-weight: 500 !important;
 }
 
+.abh-intake-review-actions :is(.abh-site-cta, .abh-wa-btn) {
+  font-size: inherit !important;
+}
+
 .abh-btn-primary,
 .abh-btn-cta,
 .abh-line-cta,

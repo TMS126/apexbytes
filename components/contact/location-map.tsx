@@ -83,7 +83,7 @@ function MapZoomControls() {
 export function LocationMap() {
   return (
     <div
-      className="relative min-h-[360px] w-full overflow-hidden bg-muted dark:bg-card"
+      className="abh-contact-map relative min-h-[360px] w-full overflow-hidden bg-muted dark:bg-card"
       role="region"
       aria-label={`Interactive map showing ${BIZ.name} at ${BIZ.address}`}
     >

@@ -426,12 +426,12 @@ export function IntakeTool() {
               </dl>
             </div>
             <div className="border-t border-border/70 bg-secondary/25 p-5 md:p-7">
-            <div className="grid grid-cols-2 items-stretch gap-2 sm:flex sm:flex-wrap sm:justify-center sm:gap-3">
-              <button type="button" data-no-lift onClick={() => void downloadPdf()} disabled={busy !== null} className="abh-site-cta inline-flex min-h-11 w-full min-w-0 items-center justify-center gap-1.5 px-2 py-2 text-center text-[0.78rem] font-medium leading-tight disabled:opacity-60 sm:w-auto sm:gap-2 sm:px-4 sm:py-2.5 sm:text-sm" aria-label="Download fillable PDF">
+            <div className="abh-intake-review-actions grid grid-cols-2 items-stretch gap-2 text-[0.78rem] sm:flex sm:flex-wrap sm:justify-center sm:gap-3 sm:text-sm">
+              <button type="button" data-no-lift onClick={() => void downloadPdf()} disabled={busy !== null} className="abh-site-cta inline-flex min-h-11 w-full min-w-0 items-center justify-center gap-1.5 px-2 py-2 text-center font-medium leading-tight disabled:opacity-60 sm:w-auto sm:gap-2 sm:px-4 sm:py-2.5" aria-label="Download fillable PDF">
                 <DownloadSimple size={16} className="shrink-0 sm:size-[17px]" aria-hidden="true" />
                 <span className="text-center">{busy === "download" ? "Preparing…" : <><span className="sm:hidden">Download PDF</span><span className="hidden sm:inline">Download fillable PDF</span></>}</span>
               </button>
-              <a href={whatsappHref} target="_blank" rel="noopener noreferrer" className="abh-wa-btn inline-flex min-h-11 w-full min-w-0 items-center justify-center gap-1.5 px-2 py-2 text-center text-[0.78rem] font-medium leading-tight sm:w-auto sm:gap-2 sm:px-4 sm:py-2.5 sm:text-sm" aria-label="Send details to ApexBytesHub on WhatsApp">
+              <a href={whatsappHref} target="_blank" rel="noopener noreferrer" className="abh-wa-btn inline-flex min-h-11 w-full min-w-0 items-center justify-center gap-1.5 px-2 py-2 text-center font-medium leading-tight sm:w-auto sm:gap-2 sm:px-4 sm:py-2.5" aria-label="Send details to ApexBytesHub on WhatsApp">
                 <PaperPlaneTilt size={16} className="shrink-0 sm:size-[17px]" aria-hidden="true" />
                 <span className="text-center">Send to ApexBytesHub</span>
               </a>

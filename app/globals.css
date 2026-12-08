@@ -883,6 +883,13 @@ code, pre, kbd, samp, .abh-mono {
 }
 }
 
+.abh-contact-map .leaflet-container,
+.abh-contact-map .leaflet-control,
+.abh-contact-map .leaflet-popup-content,
+.abh-contact-map .leaflet-tooltip {
+  font-family: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
+}
+
 .skip-to-content {
   position: absolute;
   top: -100%;
@@ -1277,7 +1284,8 @@ body:has([role="dialog"]:not([aria-hidden="true"])) .abh-page-notice-bell {
     min-height: auto;
     padding: 1.5rem 1rem 2.25rem;
   }
-  .abh-tool-hero .abh-page-title {
+  .abh-tool-hero .abh-page-title,
+  .abh-tool-page-title {
     max-width: 24ch;
     font-size: clamp(2rem, 4vw, 3rem);
   }
@@ -1325,7 +1333,7 @@ body:has([role="dialog"]:not([aria-hidden="true"])) .abh-page-notice-bell {
   .abh-section-heading {
     @apply font-heading font-normal leading-tight;
     color: var(--title-color);
-    font-size: clamp(2rem, 3.4vw, 3.25rem) !important;
+    font-size: clamp(2rem, 3.4vw, 3.25rem);
     letter-spacing: -0.045em;
     margin-top: 0;
     text-wrap: balance;

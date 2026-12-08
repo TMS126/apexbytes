@@ -196,7 +196,7 @@ function ContactPageInner() {
             <ScrollBounce>
               <div className="abh-card p-6">
                 <div className="text-center mb-5">
-                  <h2 className="abh-section-heading mb-1">Get In Touch</h2>
+                  <h2 className="abh-card-heading mb-1">Get In Touch</h2>
                   <p className="abh-body">WhatsApp, call, email or visit us at {BIZ.address}.</p>
                 </div>
 
@@ -334,7 +334,7 @@ function ContactPageInner() {
                 <div className="flex items-start gap-3">
                   <Clock size={22} weight="regular" className="mt-0.5 shrink-0 text-muted-foreground" aria-hidden="true" />
                   <div className="min-w-0 flex-1">
-                    <h2 id="contact-hours-heading" className="abh-section-heading mb-1">Business hours</h2>
+                    <h2 id="contact-hours-heading" className="abh-card-heading mb-1">Business hours</h2>
                     <p className="mb-4 text-sm text-muted-foreground">Walk in or message us during the hours below.</p>
                     <div className="grid gap-3">
                       <div className="rounded-lg border border-border/70 bg-card/35 px-4 py-3.5">
@@ -364,7 +364,7 @@ function ContactPageInner() {
           <ScrollBounce delay={0.2}>
             <div className="flex flex-col gap-4">
               <div id="contact-form" ref={formCardRef} className="abh-card flex flex-col rounded-lg p-8" style={SCROLL_MARGIN}>
-              <h2 className="abh-section-heading mb-2">Send a Message</h2>
+              <h2 className="abh-card-heading mb-2">Send a Message</h2>
               {prefilled && (
                 <p className="flex items-center gap-1.5 text-[0.84rem] font-medium mb-4" style={{ color: greyColor }}>
                   <Sparkle size={14} weight="regular" aria-hidden="true" />

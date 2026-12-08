@@ -82,8 +82,8 @@ focus-visible:border-[var(--hub-accent)]
         )}
       </div>
 
-      <h3 className="mb-2 break-words font-heading text-[1.2rem] font-semibold leading-tight text-foreground transition-colors group-hover:text-[var(--hub-on)] group-focus-visible:text-[var(--hub-on)]">{hub.title}</h3>
-      <p className="flex-1 text-[1.125rem] leading-7 text-muted-foreground transition-colors group-hover:text-[var(--hub-on)]/85 group-focus-visible:text-[var(--hub-on)]/85">{hub.desc}</p>
+      <h3 className="mb-2 break-words font-heading text-[1.2rem] font-medium leading-tight text-foreground transition-colors group-hover:text-[var(--hub-on)] group-focus-visible:text-[var(--hub-on)]">{hub.title}</h3>
+      <p className="flex-1 text-[1.125rem] leading-snug text-muted-foreground transition-colors group-hover:text-[var(--hub-on)]/85 group-focus-visible:text-[var(--hub-on)]/85">{hub.desc}</p>
 
       <div className="flex items-center justify-between mt-3">
         {hubHasBulk ? <BulkPill /> : <span aria-hidden="true" />}
