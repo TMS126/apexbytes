@@ -58,7 +58,7 @@
     box-shadow: 0 2px 0 -1px var(--line-rule) !important;
   }
 
-  :root:root:root :where(span, div, button, a):not(.abh-service-request-cta):not(.abh-bulk-label):not(.abh-close-chip):not(.abh-fixed-scroll-cue):not(.gallery-case-menu-btn):not(.gallery-case-arrow):not(.gallery-case-dot):not([data-pill]):not(button[class*="rounded-full"]):not(a[class*="rounded-full"]):not([aria-label^="Close"]):not(:is(.abh-site-cta, .abh-btn-primary, .abh-btn-cta, .abh-line-cta, .abh-wa-btn, .abh-navbar-quote-cta, .abh-map-action, .abh-pill-action, .cv-secondary-button, .abh-identity-btn, .abh-mission-cta)):has(> svg:only-child) {
+  :root:root:root :where(span, div, button, a):not(.abh-service-request-cta):not(.abh-bulk-label):not(.abh-close-chip):not(.abh-close-x-hover):not(.abh-fixed-scroll-cue):not(.gallery-case-menu-btn):not(.gallery-case-arrow):not(.gallery-case-dot):not([data-pill]):not(button[class*="rounded-full"]):not(a[class*="rounded-full"]):not([aria-label^="Close"]):not([aria-label^="Cancel"]):not([aria-label^="Dismiss"]):not([aria-label^="Remove"]):not([aria-label^="Delete"]):not([aria-label="Clear quote"]):not([data-slot="dialog-close"]):not(:is(.abh-site-cta, .abh-btn-primary, .abh-btn-cta, .abh-line-cta, .abh-wa-btn, .abh-navbar-quote-cta, .abh-map-action, .abh-pill-action, .cv-secondary-button, .abh-identity-btn, .abh-mission-cta)):has(> svg:only-child) {
     border: 0 !important;
     background: transparent !important;
     box-shadow: none !important;
@@ -69,6 +69,15 @@
   }
   :root:root:root button.abh-circle-button:not([data-hover-border]) {
     border-radius: 9999px !important;
+  }
+
+  /* Every X/close/remove control uses the same red chip on hover and focus. */
+  :root:root:root :is(.abh-close-chip, .abh-close-x-hover, [data-slot="dialog-close"], button[aria-label^="Close"], button[aria-label^="Cancel"], button[aria-label^="Dismiss"], button[aria-label^="Remove"], button[aria-label^="Delete"], button[aria-label="Clear quote"]):not(.abh-close-backdrop):is(:hover, :focus-visible) {
+    border: 0 !important;
+    border-radius: 9999px !important;
+    background: #dc2626 !important;
+    color: #fff !important;
+    box-shadow: 0 4px 12px color-mix(in srgb, #dc2626 35%, transparent) !important;
   }
 
   /* 2. Ring utilities are switched off centrally in app/flat-ui.css. */
