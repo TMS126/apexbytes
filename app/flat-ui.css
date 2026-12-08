@@ -67,6 +67,20 @@
   [data-keep-border],
   .abh-card,
   .abh-bordered-card,
+  .abh-hub-card,
+  .abh-service-card,
+  .abh-service-info-card,
+  .abh-card-rule,
+  .abh-shadow-card,
+  .abh-shadow-contact-card,
+  .abh-shadow-project-card,
+  .abh-shadow-nested-group,
+  .abh-shadow-nested-item,
+  .abh-shadow-tile,
+  .abh-shadow-elevated,
+  .abh-qr-panel,
+  .abh-footer-qr-panel,
+  [data-card],
   .border-dashed,
   .animate-spin,
   [class*="animate-spin"],
@@ -119,7 +133,32 @@
    surface itself is interactive. This mirrors the homepage testimonials
    without turning every content block into a filled tile. */
 .abh-card,
-.abh-bordered-card {
+.abh-bordered-card,
+.abh-hub-card,
+.abh-service-card,
+.abh-service-info-card,
+.abh-card-rule,
+.abh-shadow-card,
+.abh-shadow-contact-card,
+.abh-shadow-project-card,
+.abh-shadow-nested-group,
+.abh-shadow-nested-item,
+.abh-shadow-tile,
+.abh-shadow-elevated,
+.abh-qr-panel,
+.abh-footer-qr-panel,
+.abh-modal-surface,
+.abh-faq-item,
+.gallery-case-frame {
+  border: 1px solid var(--card-rule, var(--line-rule)) !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  transition: transform 220ms cubic-bezier(0.2, 0.7, 0.2, 1),
+    border-color 180ms ease, background-color 180ms ease, box-shadow 220ms ease;
+}
+
+[data-card] {
   border: 1px solid var(--card-rule, var(--line-rule)) !important;
   border-radius: 0 !important;
   background: transparent !important;
@@ -131,7 +170,24 @@
 /* Some legacy button policies reset border shorthand/style with !important.
    Keep the editorial card contract explicit for interactive button surfaces. */
 :root:root .abh-card,
-:root:root .abh-bordered-card {
+:root:root .abh-bordered-card,
+:root:root .abh-hub-card,
+:root:root .abh-service-card,
+:root:root .abh-service-info-card,
+:root:root .abh-card-rule,
+:root:root .abh-shadow-card,
+:root:root .abh-shadow-contact-card,
+:root:root .abh-shadow-project-card,
+:root:root .abh-shadow-nested-group,
+:root:root .abh-shadow-nested-item,
+:root:root .abh-shadow-tile,
+:root:root .abh-shadow-elevated,
+:root:root .abh-qr-panel,
+:root:root .abh-footer-qr-panel,
+:root:root [data-card],
+:root:root .abh-modal-surface,
+:root:root .abh-faq-item,
+:root:root .gallery-case-frame {
   border-style: solid !important;
   border-width: 1px !important;
   border-color: var(--card-rule, var(--line-rule)) !important;
@@ -142,7 +198,67 @@
 .abh-card.abh-interactive-card:focus-within,
 .abh-bordered-card.abh-interactive-card:hover,
 .abh-bordered-card.abh-interactive-card:focus-visible,
-.abh-bordered-card.abh-interactive-card:focus-within {
+.abh-bordered-card.abh-interactive-card:focus-within,
+.abh-hub-card.abh-interactive-card:hover,
+.abh-hub-card.abh-interactive-card:focus-visible,
+.abh-hub-card.abh-interactive-card:focus-within,
+.abh-service-card.abh-interactive-card:hover,
+.abh-service-card.abh-interactive-card:focus-visible,
+.abh-service-card.abh-interactive-card:focus-within,
+.abh-service-info-card.abh-interactive-card:hover,
+.abh-service-info-card.abh-interactive-card:focus-visible,
+.abh-service-info-card.abh-interactive-card:focus-within,
+.abh-shadow-card.abh-interactive-card:hover,
+.abh-shadow-card.abh-interactive-card:focus-visible,
+.abh-shadow-card.abh-interactive-card:focus-within,
+.abh-shadow-contact-card.abh-interactive-card:hover,
+.abh-shadow-contact-card.abh-interactive-card:focus-visible,
+.abh-shadow-contact-card.abh-interactive-card:focus-within,
+.abh-shadow-project-card.abh-interactive-card:hover,
+.abh-shadow-project-card.abh-interactive-card:focus-visible,
+.abh-shadow-project-card.abh-interactive-card:focus-within,
+[data-card].abh-interactive-card:hover,
+[data-card].abh-interactive-card:focus-visible,
+[data-card].abh-interactive-card:focus-within {
+  border-color: color-mix(in srgb, var(--foreground) 42%, transparent) !important;
+  background: color-mix(in srgb, var(--card) 34%, transparent) !important;
+  box-shadow: var(--shadow-card-lift) !important;
+  transform: translateY(-4px);
+}
+
+.abh-modal-surface:is(:hover, :focus-within),
+.abh-faq-item:is(:hover, :focus-within),
+.gallery-case-frame:is(:hover, :focus-visible) {
+  border-color: color-mix(in srgb, var(--foreground) 42%, transparent) !important;
+  background: color-mix(in srgb, var(--card) 34%, transparent) !important;
+  box-shadow: var(--shadow-card-lift) !important;
+  transform: translateY(-4px);
+}
+
+/* Older card components do not all carry .abh-interactive-card. Their direct
+   links/buttons and keyboard focus states still follow the same contract. */
+:is(
+  .abh-card,
+  .abh-bordered-card,
+  .abh-hub-card,
+  .abh-service-card,
+  .abh-service-info-card,
+  .abh-shadow-card,
+  .abh-shadow-contact-card,
+  .abh-shadow-project-card,
+  [data-card]
+):is(a, button, [role="button"], [tabindex="0"]):is(:hover, :focus-visible),
+:is(
+  .abh-card,
+  .abh-bordered-card,
+  .abh-hub-card,
+  .abh-service-card,
+  .abh-service-info-card,
+  .abh-shadow-card,
+  .abh-shadow-contact-card,
+  .abh-shadow-project-card,
+  [data-card]
+):focus-within {
   border-color: color-mix(in srgb, var(--foreground) 42%, transparent) !important;
   background: color-mix(in srgb, var(--card) 34%, transparent) !important;
   box-shadow: var(--shadow-card-lift) !important;
@@ -151,13 +267,48 @@
 
 @media (prefers-reduced-motion: reduce) {
   .abh-card,
-  .abh-bordered-card { transition: none; }
+  .abh-bordered-card,
+  .abh-hub-card,
+  .abh-service-card,
+  .abh-service-info-card,
+  .abh-card-rule,
+  .abh-shadow-card,
+  .abh-shadow-contact-card,
+  .abh-shadow-project-card,
+  .abh-shadow-nested-group,
+  .abh-shadow-nested-item,
+  .abh-shadow-tile,
+  .abh-shadow-elevated,
+  .abh-qr-panel,
+  .abh-footer-qr-panel,
+  [data-card] { transition: none; }
   .abh-card.abh-interactive-card:hover,
   .abh-card.abh-interactive-card:focus-visible,
   .abh-card.abh-interactive-card:focus-within,
   .abh-bordered-card.abh-interactive-card:hover,
   .abh-bordered-card.abh-interactive-card:focus-visible,
-  .abh-bordered-card.abh-interactive-card:focus-within { transform: none; }
+  .abh-bordered-card.abh-interactive-card:focus-within,
+  .abh-hub-card.abh-interactive-card:hover,
+  .abh-hub-card.abh-interactive-card:focus-visible,
+  .abh-hub-card.abh-interactive-card:focus-within,
+  .abh-service-card.abh-interactive-card:hover,
+  .abh-service-card.abh-interactive-card:focus-visible,
+  .abh-service-card.abh-interactive-card:focus-within,
+  .abh-service-info-card.abh-interactive-card:hover,
+  .abh-service-info-card.abh-interactive-card:focus-visible,
+  .abh-service-info-card.abh-interactive-card:focus-within,
+  .abh-shadow-card.abh-interactive-card:hover,
+  .abh-shadow-card.abh-interactive-card:focus-visible,
+  .abh-shadow-card.abh-interactive-card:focus-within,
+  .abh-shadow-contact-card.abh-interactive-card:hover,
+  .abh-shadow-contact-card.abh-interactive-card:focus-visible,
+  .abh-shadow-contact-card.abh-interactive-card:focus-within,
+  .abh-shadow-project-card.abh-interactive-card:hover,
+  .abh-shadow-project-card.abh-interactive-card:focus-visible,
+  .abh-shadow-project-card.abh-interactive-card:focus-within,
+  [data-card].abh-interactive-card:hover,
+  [data-card].abh-interactive-card:focus-visible,
+  [data-card].abh-interactive-card:focus-within { transform: none; }
 }
 
 /* 6. Close icons: plain at rest, red only while hovered, focused or pressed. */
