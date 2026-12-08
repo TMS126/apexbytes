@@ -356,7 +356,7 @@ input, button, textarea, select { font: inherit; max-width: 100%; }
   /* Shared rules and focus colors match the homepage's quiet blue-gray treatment. */
   --line-rule: var(--palette-rule);
   --line-rule-soft: color-mix(in srgb, var(--line-rule) 70%, transparent);
-  --card-rule: color-mix(in srgb, var(--line-rule) 52%, transparent);
+  --card-rule: color-mix(in srgb, var(--line-rule) 78%, transparent);
   --form-rule: var(--palette-focus);
   --brand-adobe-pdf-red: #EC1C24;
 

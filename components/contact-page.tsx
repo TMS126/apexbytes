@@ -214,7 +214,8 @@ function ContactPageInner() {
                             rel={c.href.startsWith("http") ? "noopener noreferrer" : undefined}
                             aria-label={c.title}
                             aria-describedby={`contact-tooltip-${index}`}
-                            className="abh-contact-link group flex min-h-[112px] h-full flex-col items-center justify-center gap-2 rounded-lg border border-transparent p-3 text-center text-muted-foreground transition-all duration-200 hover:border-foreground/30 hover:text-foreground active:scale-[0.97] sm:p-4"
+                            data-card
+                            className="abh-contact-link abh-interactive-card group flex min-h-[112px] h-full flex-col items-center justify-center gap-2 rounded-lg p-3 text-center text-muted-foreground transition-all duration-200 hover:text-foreground active:scale-[0.97] sm:p-4"
                           >
                             <span className="relative inline-flex items-center justify-center">
                               <Icon size={34} weight="regular" aria-hidden="true" className="text-current transition-colors duration-200" />
