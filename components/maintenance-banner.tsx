@@ -57,7 +57,7 @@ export function MaintenanceBanner() {
         onClick={handleDismiss}
         aria-label="Dismiss notice"
         data-no-lift="true"
-        className="abh-close-chip abh-maintenance-close-chip absolute right-3 top-3 flex size-8 items-center justify-center rounded-full bg-red-600 text-white shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+        className="abh-close-chip absolute right-3 top-3 flex size-8 items-center justify-center rounded-full bg-red-600 text-white shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
       >
         <X size={15} weight="bold" />
       </button>

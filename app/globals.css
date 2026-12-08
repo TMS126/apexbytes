@@ -98,20 +98,11 @@ html[data-scroll-locked] body { overflow: hidden; }
 }
 
 /* The maintenance notice is bottom-fixed, so it must never reserve space
-   above the page or push the fixed navbar down. Its dismiss control is a
-   persistent red chip, not a hover-only affordance. */
+   above the page or push the fixed navbar down. Its dismiss control follows
+   the shared plain-at-rest, red-on-hover close treatment. */
 .banner-active {
   --banner-h: 0px;
   --nav-h: 74px;
-}
-.abh-maintenance-close-chip {
-  background: #dc2626 !important;
-  color: #fff !important;
-}
-.abh-maintenance-close-chip:hover,
-.abh-maintenance-close-chip:focus-visible {
-  background: #b91c1c !important;
-  color: #fff !important;
 }
 
 .dark .abh-gallery-viewer[role="dialog"] {
@@ -1003,24 +994,6 @@ select:focus, select:focus-visible {
 
 button, a, [role="button"] {
   -webkit-tap-highlight-color: transparent;
-}
-
-:root:root .abh-close-chip,
-:root:root button[aria-label^="Close"]:not(.abh-close-backdrop) {
-  border: 0 !important;
-  border-radius: 9999px !important;
-  background: rgba(127, 127, 127, 0.2) !important;
-  box-shadow: none !important;
-  transition: background-color 140ms ease, color 140ms ease, transform 140ms ease;
-}
-:root:root .abh-close-chip:hover,
-:root:root .abh-close-chip:focus-visible,
-:root:root button[aria-label^="Close"]:not(.abh-close-backdrop):hover,
-:root:root button[aria-label^="Close"]:not(.abh-close-backdrop):focus-visible {
-  color: #fff !important;
-  background: #dc2626 !important;
-  border-radius: 9999px !important;
-  box-shadow: none !important;
 }
 
 @keyframes float { 0%,100%{transform:translateY(0)}50%{transform:translateY(-20px)} }
