@@ -28,19 +28,22 @@ describe("X-button red hover-chip contract", () => {
     expect(closeStyles).toContain("border-radius: 9999px !important")
     expect(closeStyles).toContain(".abh-close-chip")
     expect(closeStyles).toContain(".abh-close-x-hover")
+    expect(closeStyles).toContain(".abh-notice-dismiss")
+    expect(closeStyles).toContain(".abh-dismiss-action")
     expect(closeStyles).toContain('[data-slot="dialog-close"]')
     expect(closeStyles).toContain('button[aria-label^="Close"]')
     expect(closeStyles).toContain('button[aria-label^="Cancel"]')
     expect(closeStyles).toContain('button[aria-label^="Dismiss"]')
     expect(closeStyles).toContain('button[aria-label^="Remove"]')
     expect(closeStyles).toContain('button[aria-label^="Delete"]')
+    expect(closeStyles).toContain('button[aria-label^="Clear"]')
   })
 
   it("covers every JSX button that renders an X or close glyph", () => {
     const uncovered: string[] = []
     const controlPattern = /<(?:button|DialogClose|DialogPrimitive\.Close)\b[\s\S]*?<\/(?:button|DialogClose|DialogPrimitive\.Close)>/g
     const xPattern = /<(?:X|XIcon)\b|>×</
-    const coveragePattern = /abh-close-(?:chip|x-hover)|data-slot=["']dialog-close|aria-label\s*=\s*(?:["'][^"']*(?:Close|Cancel|Dismiss|Remove|Delete)|\{[^}]*?(?:Close|Cancel|Dismiss|Remove|Delete))/i
+    const coveragePattern = /abh-(?:close-(?:chip|x-hover)|notice-dismiss|dismiss-action)|data-slot=["']dialog-close|aria-label\s*=\s*(?:["'][^"']*(?:Close|Cancel|Dismiss|Remove|Delete|Clear)|\{[^}]*?(?:Close|Cancel|Dismiss|Remove|Delete|Clear))/i
 
     for (const file of sourceFiles) {
       const source = readFileSync(file, "utf8")

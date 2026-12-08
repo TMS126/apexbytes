@@ -185,7 +185,7 @@ export function ShareSheet({ open, onClose, url, title, subtitle, text }: ShareS
             type="button"
             onClick={closeSheet}
             aria-label="Close share panel"
-            className="flex size-9 shrink-0 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            className="abh-close-chip flex size-9 shrink-0 items-center justify-center rounded-full text-muted-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
             <X size={16} aria-hidden="true" />
           </button>

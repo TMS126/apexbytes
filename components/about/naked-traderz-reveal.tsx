@@ -155,7 +155,7 @@ export function TheNakedTradersZAReveal({
                 type="button"
                 onClick={closeModal}
                 aria-label="Close logo preview"
-                className="abh-close-chip flex size-9 items-center justify-center rounded-full bg-muted text-muted-foreground transition-colors hover:bg-muted/80 hover:text-foreground outline-none focus-visible:ring-2"
+                className="abh-close-chip flex size-9 items-center justify-center rounded-full bg-muted text-muted-foreground transition-colors outline-none focus-visible:ring-2"
                 style={{ ["--tw-ring-color" as string]: accentColor }}
               >
                 <X size={16} weight="regular" aria-hidden="true" />

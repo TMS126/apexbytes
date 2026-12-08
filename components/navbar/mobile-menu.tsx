@@ -205,7 +205,7 @@ export function MobileMenu({ menuOpen, setMenuOpen, pathname }: MobileMenuProps)
               {resolvedTheme === "dark" ? <Sun size={19} weight="regular" aria-hidden="true" /> : <Moon size={19} weight="regular" aria-hidden="true" />}
             </button>
               <NavQuoteCta pathname={pathname} />
-            <button type="button" onClick={close} tabIndex={menuOpen ? 0 : -1} aria-label="Close menu" className="flex size-11 items-center justify-center rounded-full text-foreground transition-[background-color,transform] duration-160 hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring active:scale-[0.94] motion-reduce:transition-none">
+            <button type="button" onClick={close} tabIndex={menuOpen ? 0 : -1} aria-label="Close menu" className="abh-close-chip flex size-11 items-center justify-center rounded-full text-foreground transition-[background-color,transform] duration-160 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring active:scale-[0.94] motion-reduce:transition-none">
               <X size={28} weight="regular" aria-hidden="true" />
             </button>
           </div>
