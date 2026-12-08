@@ -369,3 +369,12 @@
   border: 1px solid var(--border) !important;
   border-radius: var(--ui-radius-surface) !important;
 }
+
+/* Close controls must override the base-layer generic button styling. */
+@layer base {
+  :root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root :is(button[aria-label="Dismiss notice"], button[aria-label="Close notifications"]):is(:hover, :focus-visible, :active) {
+    color: #fff !important;
+    background: #dc2626 !important;
+    background-image: none !important;
+  }
+}
