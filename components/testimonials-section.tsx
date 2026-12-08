@@ -106,7 +106,7 @@ export function TestimonialsSection({
             const solid = solidFor(review)
             return (
               <ScrollBounce key={review.name + index} delay={index * 0.08} className="h-full">
-                <article className="group abh-card flex h-full min-h-[360px] flex-col items-center justify-center overflow-hidden px-7 py-8 text-center" style={{ ["--testimonial-accent" as string]: accent }}>
+                <article className="group abh-card abh-interactive-card flex h-full min-h-[360px] flex-col items-center justify-center overflow-hidden px-7 py-8 text-center" style={{ ["--testimonial-accent" as string]: accent }}>
                   <Quotes size={22} weight="fill" className="mb-4 shrink-0 text-muted-foreground opacity-50 transition-colors group-hover:text-[var(--testimonial-accent)]" aria-hidden="true" />
                   <p className="mb-6 max-w-[32ch] text-[1.05rem] font-medium leading-relaxed text-muted-foreground dark:text-muted-foreground">{review.quote}</p>
                   <div className="mt-auto flex flex-col items-center">

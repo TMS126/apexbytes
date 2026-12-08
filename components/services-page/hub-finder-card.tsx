@@ -33,7 +33,7 @@ export function HubFinderCard({ onSelectHub }: HubFinderCardProps) {
   const Icon = picked ? HUB_ICON[picked] : Compass
 
   return (
-    <div className="relative flex h-full min-h-[240px] w-full flex-col overflow-hidden rounded-lg bg-card p-6 text-foreground">
+    <div className="abh-bordered-card relative flex h-full min-h-[240px] w-full flex-col overflow-hidden p-6 text-foreground">
       <div className="mb-1 flex items-center gap-2">
         <Compass size={22} weight="bold" aria-hidden="true" className="text-muted-foreground" />
         <h3 className="font-sans text-[1.15rem] font-medium leading-tight">Not sure where to start?</h3>

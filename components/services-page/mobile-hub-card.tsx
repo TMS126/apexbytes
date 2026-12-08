@@ -59,17 +59,13 @@ export function MobileHubCard({
       data-hub={hubId}
       data-hover-border
       style={{ ["--hub-accent" as string]: accent, ["--hub-on" as string]: HUB_ON_COLOR[hubId] } as CSSProperties}
-      className="abh-hub-card group relative flex min-h-[170px] w-full flex-col overflow-hidden rounded-lg border border-border bg-card/60 p-5 text-left text-foreground transition-[background-color,border-color,box-shadow,transform,color] duration-200 active:scale-[0.98] transform-gpu hover:border-[var(--hub-accent)] hover:bg-[var(--hub-accent)] hover:text-[var(--hub-on)] hover:-translate-y-0.5 hover:shadow-[var(--shadow-card-lift)]
-focus-visible:border-[var(--hub-accent)] 
-      focus-visible:bg-[var(--hub-accent)] 
-      focus-visible:text-[var(--hub-on)] focus-visible:-translate-y-0.5 focus-visible:shadow-[var(--shadow-card-lift)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--hub-accent)]
-      sm:min-h-[184px] sm:p-6"
+      className="abh-hub-card abh-bordered-card abh-interactive-card group relative flex min-h-[170px] w-full flex-col overflow-hidden p-5 text-left text-foreground active:scale-[0.98] transform-gpu hover:border-[var(--hub-accent)] focus-visible:border-[var(--hub-accent)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--hub-accent)] sm:min-h-[184px] sm:p-6"
     >
       <div className="flex items-start justify-between mb-5">
         <Icon
           size={36}
           weight="regular"
-          className="text-muted-foreground transition-colors duration-150 group-hover:text-[var(--hub-on)] group-focus-visible:text-[var(--hub-on)]"
+          className="text-muted-foreground transition-colors duration-150 group-hover:text-[var(--hub-accent)] group-focus-visible:text-[var(--hub-accent)]"
           aria-hidden="true"
         />
         {hubHasNotice && (
@@ -82,15 +78,15 @@ focus-visible:border-[var(--hub-accent)]
         )}
       </div>
 
-      <h3 className="mb-2 break-words font-heading text-[1.2rem] font-medium leading-tight text-foreground transition-colors group-hover:text-[var(--hub-on)] group-focus-visible:text-[var(--hub-on)]">{hub.title}</h3>
-      <p className="flex-1 text-[1.125rem] leading-snug text-muted-foreground transition-colors group-hover:text-[var(--hub-on)]/85 group-focus-visible:text-[var(--hub-on)]/85">{hub.desc}</p>
+      <h3 className="mb-2 break-words font-heading text-[1.2rem] font-medium leading-tight text-foreground">{hub.title}</h3>
+      <p className="flex-1 text-[1.125rem] leading-snug text-muted-foreground">{hub.desc}</p>
 
       <div className="flex items-center justify-between mt-3">
         {hubHasBulk ? <BulkPill /> : <span aria-hidden="true" />}
         <ArrowUpRight
           size={16}
           weight="regular"
-          className="text-muted-foreground transition-colors duration-150 group-hover:text-[var(--hub-on)] group-focus-visible:text-[var(--hub-on)]"
+          className="text-muted-foreground transition-colors duration-150 group-hover:text-[var(--hub-accent)] group-focus-visible:text-[var(--hub-accent)]"
           aria-hidden="true"
         />
       </div>

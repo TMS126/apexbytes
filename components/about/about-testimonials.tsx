@@ -13,7 +13,7 @@ function CompactTestimonials() {
         return (
           <ScrollBounce key={r.name + i} delay={i * 0.1} className="h-full">
             <li
-              className="abh-card abh-card-rule flex h-full min-w-0 flex-col items-center p-5 text-center"
+              className="abh-card abh-card-rule abh-interactive-card flex h-full min-w-0 flex-col items-center p-5 text-center"
             >
               <Quotes size={16} weight="regular" className="mb-2 text-muted-foreground" aria-hidden="true" />
               <p className="text-[0.92rem] font-normal text-muted-foreground leading-relaxed mb-3">{r.quote}</p>

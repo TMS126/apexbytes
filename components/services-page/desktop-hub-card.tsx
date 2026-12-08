@@ -37,12 +37,9 @@ export function DesktopHubCard({ hubId, hub, hubHasBulk, hubHasNotice, onClick }
         ["--hub-on" as string]: HUB_ON_COLOR[hubId],
       }}
       className={cn(
-        "abh-hub-card group relative flex h-full min-h-[280px] w-full flex-col justify-end overflow-hidden rounded-lg border-2 border-[color-mix(in_srgb,var(--hub-fill)_48%,var(--border))] p-6 text-left",
-        "bg-card text-foreground transition-[background-color,border-color,box-shadow,transform,color] duration-200 motion-reduce:transition-none",
-        "hover:border-[var(--hub-fill)] hover:bg-[var(--hub-fill)] hover:text-[var(--hub-on)] hover:-translate-y-0.5 hover:shadow-[var(--shadow-card-lift)]",
-        // AUDIT FIX: children flip to --hub-on on keyboard focus, so the fill must flip too
-        "focus-visible:border-[var(--hub-fill)] focus-visible:bg-[var(--hub-fill)] focus-visible:text-[var(--hub-on)] focus-visible:-translate-y-0.5 focus-visible:shadow-[var(--shadow-card-lift)]",
-        "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--hub-fill)]"
+        "abh-hub-card abh-bordered-card abh-interactive-card group relative flex h-full min-h-[280px] w-full flex-col justify-end overflow-hidden p-6 text-left",
+        "bg-card text-foreground",
+        "hover:border-[var(--hub-fill)] focus-visible:border-[var(--hub-fill)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--hub-fill)]"
       )}
     >
       {/* ── Icon, cropped by the right edge ── */}
@@ -53,8 +50,8 @@ export function DesktopHubCard({ hubId, hub, hubHasBulk, hubHasNotice, onClick }
         className={cn(
           "pointer-events-none absolute -right-10 top-1/2 -translate-y-[58%] transform-gpu",
           "text-muted-foreground/20 transition-[color,transform] duration-300 motion-reduce:transition-none",
-          "group-hover:-translate-x-1 group-hover:text-[var(--hub-on)]/20",
-          "group-focus-visible:-translate-x-1 group-focus-visible:text-[var(--hub-on)]/20"
+          "group-hover:-translate-x-1 group-hover:text-[var(--hub-fill)]/25",
+          "group-focus-visible:-translate-x-1 group-focus-visible:text-[var(--hub-fill)]/25"
         )}
       />
 
@@ -84,8 +81,8 @@ export function DesktopHubCard({ hubId, hub, hubHasBulk, hubHasNotice, onClick }
 
       {/* ── Copy ── */}
       <div className="relative z-10 max-w-[62%]">
-        <h3 className="mb-1.5 break-words font-heading text-[1.3rem] font-medium leading-tight transition-colors group-hover:text-[var(--hub-on)] group-focus-visible:text-[var(--hub-on)]">{hub.title}</h3>
-        <p className="mb-4 text-[1.125rem] leading-snug text-muted-foreground transition-colors duration-200 group-hover:text-[var(--hub-on)]/85 group-focus-visible:text-[var(--hub-on)]/85 motion-reduce:transition-none">
+        <h3 className="mb-1.5 break-words font-heading text-[1.3rem] font-medium leading-tight">{hub.title}</h3>
+        <p className="mb-4 text-[1.125rem] leading-snug text-muted-foreground">
           {hub.desc}
         </p>
         <span className="inline-flex items-center gap-1 text-[0.82rem] font-medium">

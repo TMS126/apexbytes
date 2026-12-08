@@ -109,7 +109,7 @@ export function ServiceDetailPage({ service }: { service: SelectedService }) {
       </div>
 
       <div id="service-details" className="mx-auto grid max-w-[1080px] scroll-mt-24 gap-5 px-4 md:grid-cols-2 md:px-8">
-        <section className="abh-service-info-card abh-card-rule p-6 md:p-8" aria-labelledby="service-requirements">
+        <section className="abh-service-info-card abh-card-rule abh-bordered-card p-6 md:p-8" aria-labelledby="service-requirements">
           <p className="abh-eyebrow mb-3">Before you visit</p>
           <h2 id="service-requirements" className="font-heading text-2xl font-medium tracking-tight text-foreground">What to bring</h2>
           <ul className="mt-6 flex flex-col gap-3">
@@ -122,7 +122,7 @@ export function ServiceDetailPage({ service }: { service: SelectedService }) {
           </ul>
         </section>
 
-        <section className="abh-service-info-card abh-card-rule p-6 md:p-8" aria-labelledby="service-overview">
+        <section className="abh-service-info-card abh-card-rule abh-bordered-card p-6 md:p-8" aria-labelledby="service-overview">
           <p className="abh-eyebrow mb-3">Service overview</p>
           <h2 id="service-overview" className="font-heading text-2xl font-medium tracking-tight text-foreground">How it works</h2>
           <p className="mt-6 text-sm leading-relaxed text-muted-foreground">{getHowItWorks(service)}</p>
@@ -139,7 +139,7 @@ export function ServiceDetailPage({ service }: { service: SelectedService }) {
 
       {service.sectionTitle === "CV Services" && (
         <section className="mx-auto mt-6 max-w-[1080px] px-4 md:px-8" aria-labelledby="cv-writer-heading">
-          <div className="flex flex-col gap-4 rounded-lg border border-border bg-card p-5 sm:flex-row sm:items-center sm:justify-between md:p-6">
+          <div className="abh-bordered-card flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:justify-between md:p-6">
             <div className="flex items-start gap-3">
               <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-background text-muted-foreground" aria-hidden="true">
                 <ReadCvLogo size={20} />

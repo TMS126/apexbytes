@@ -416,7 +416,7 @@
     table, thead, tbody, tfoot, tr, th, td,
     [role="checkbox"], [role="switch"], [role="radio"],
     [aria-selected="true"], [data-state="active"], [aria-current="page"],
-    [class*="animate-spin"], [data-keep-border]
+    [class*="animate-spin"], [data-keep-border], .abh-card, .abh-bordered-card
   )) {
     border-color: transparent !important;
   }
