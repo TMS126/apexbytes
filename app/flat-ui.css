@@ -347,9 +347,10 @@
   }
 }
 
-/* These two card families are intentionally outlined at rest. The visible
-   border color is centralized with the rest of the design tokens. */
+/* Match the FAQ reference treatment exactly: an explicit 1px solid border at
+   rest, using the same --border token rather than only setting border-color. */
 .abh-homepage-layout [aria-labelledby="core-hubs-title"] a.abh-hub-card:not(:hover):not(:focus-visible):not(:focus-within),
 .abh-contact-link:not(:hover):not(:focus-visible):not(:focus-within) {
-  border-color: var(--card-border-visible, var(--line-rule)) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: var(--ui-radius-surface) !important;
 }
