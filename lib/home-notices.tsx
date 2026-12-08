@@ -8,6 +8,26 @@ import type { HomeNotice } from "@/components/page-notice-bell"
 // both pages stay in step; re-verify every date against the linked source.
 export const OFFICIAL_NOTICES: HomeNotice[] = [
   {
+    id: "sars-facial-biometric-verification-2026-12-07",
+    variant: "warning",
+    Icon: Megaphone,
+    header: "Facial verification for some SARS eFiling profiles",
+    body: "SARS is rolling out facial biometric verification in batches for eFiling and MobiApp. Only affected taxpayers, including profiles flagged after digital fraud or compromise, will be prompted to complete a live facial check. You get three attempts; after a third failure the profile is blocked for five minutes, with five minutes added for each further failure. Use a SARS branch kiosk if you have no camera, then confirm your security contact and banking details to restore access.",
+    date: "From 7 Dec 2026",
+    sourceLabel: "Official SARS latest news announcement, 7 December 2026",
+    sourceUrl: "https://www.sars.gov.za/latest-news/facial-biometric-verification-strengthens-protection-of-taxpayer-profiles/",
+  },
+  {
+    id: "sars-vat-dispute-menu-2026-12-07",
+    variant: "info",
+    Icon: Info,
+    header: "VAT disputes move to a dedicated eFiling menu",
+    body: "VAT disputes now have a dedicated Capture VAT Dispute menu on SARS eFiling, separate from other tax types. Vendors can object and appeal when a Request for Remission on late-payment interest is refused or partly allowed. Disputes filed after the prescribed period need late-submission reasons and a completed Request for Late Submission before they can proceed.",
+    date: "From 7 Dec 2026",
+    sourceLabel: "Official SARS latest news announcement, 7 December 2026",
+    sourceUrl: "https://www.sars.gov.za/latest-news/vat-dispute-enhancements/",
+  },
+  {
     id: "dpsa-circular-44-2026-12-04",
     variant: "info",
     Icon: Info,
@@ -66,16 +86,6 @@ export const OFFICIAL_NOTICES: HomeNotice[] = [
     closingDate: "11 Dec 2026",
     sourceLabel: "Official Public Service Vacancy Circular 43 of 2026 (gov.za)",
     sourceUrl: "https://www.gov.za/sites/default/files/PUBLIC%20SERVICE%20VACANCY%20CIRCULAR%20%2043%20OF%202026%5B84%5D.pdf",
-  },
-  {
-    id: "gpw-amended-deadline-2026-12-07",
-    variant: "warning",
-    Icon: Buildings,
-    header: "Two GPW vacancies now close 7 December",
-    body: "Government Printing Works posts GPW26/011 (Chief Director: Business Development) and GPW26/012 (Director: Strategic Sourcing and Asset Management) now close on 7 December 2026: 16:00 for walk-in applications and 23:59 online. The circular does not state a time zone.",
-    closingDate: "7 Dec 2026",
-    sourceLabel: "Official Public Service Vacancy Circular 42 of 2026 (gov.za)",
-    sourceUrl: "https://www.gov.za/sites/default/files/PUBLIC%20SERVICE%20VACANCY%20CIRCULAR%2042%20.pdf",
   },
   {
     id: "nsfas-2027-appeals-status",
