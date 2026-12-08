@@ -23,18 +23,30 @@
   line-height: 1.7;
 }
 
-/* Hub/service links remain transparent at rest and become clearer only through
-   outline/rule changes on hover or keyboard focus—never a colored card fill. */
+/* Hub rows match the reference deployment: visible outline at rest, with the
+   inner link kept transparent and unboxed. */
 .abh-homepage-layout #core-hubs-title + * { color: var(--muted-foreground); }
 .abh-homepage-layout [aria-labelledby="core-hubs-title"] ul > li {
-  border: 0 !important;
+  border: 1px solid var(--home-rule) !important;
   padding: 0 clamp(.25rem, 1vw, 1rem);
+  transition: border-color 180ms ease;
+}
+.abh-homepage-layout [aria-labelledby="core-hubs-title"] ul > li:hover,
+.abh-homepage-layout [aria-labelledby="core-hubs-title"] ul > li:focus-within {
+  border-color: color-mix(in srgb, var(--foreground) 42%, transparent) !important;
 }
 .abh-homepage-layout [aria-labelledby="core-hubs-title"] a.group\/hub-icon,
 .abh-homepage-layout [aria-labelledby="core-hubs-title"] a.group\/hub-icon:hover,
 .abh-homepage-layout [aria-labelledby="core-hubs-title"] a.group\/hub-icon:focus-visible {
-  border-radius: var(--ui-radius-surface) !important;
+  border-radius: 0 !important;
   background: transparent !important;
+}
+.abh-homepage-layout [aria-labelledby="core-hubs-title"] a.group\/hub-icon {
+  border: 0 !important;
+}
+.abh-homepage-layout [aria-labelledby="core-hubs-title"] a.group\/hub-icon:hover,
+.abh-homepage-layout [aria-labelledby="core-hubs-title"] a.group\/hub-icon:focus-visible {
+  border: 0 !important;
 }
 .abh-homepage-layout [aria-labelledby="how-it-works-title"] .abh-card,
 .abh-homepage-layout [aria-label="Key stats"] [role="list"] > div > .group,

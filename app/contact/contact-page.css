@@ -1,0 +1,32 @@
+/* Keep Contact surfaces visually consistent with the FAQ cards and homepage hub rows. */
+@layer base {
+  .abh-contact-page .abh-card,
+  .abh-contact-page .abh-contact-link,
+  .abh-contact-page [data-card] {
+    border: 1px solid var(--line-rule) !important;
+    border-style: solid !important;
+    border-width: 1px !important;
+    border-color: var(--line-rule) !important;
+  }
+
+  :root:root:root .abh-contact-page .abh-contact-link:not(:hover):not(:focus-visible):not(:focus-within) {
+    border-radius: var(--ui-radius-surface) !important;
+    border-style: solid !important;
+    border-width: 1px !important;
+    border-color: var(--line-rule) !important;
+    border-image: none !important;
+  }
+
+  .abh-contact-page .abh-contact-link {
+    position: relative;
+  }
+
+  .abh-contact-page .abh-contact-link:not(:hover):not(:focus-visible):not(:focus-within)::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border: 1px solid var(--line-rule);
+    border-radius: var(--ui-radius-surface);
+    pointer-events: none;
+  }
+}
