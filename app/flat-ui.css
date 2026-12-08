@@ -319,7 +319,7 @@
 /* 6. Close icons: plain at rest, red only while hovered, focused or pressed. */
 :root:root:root .abh-close-chip,
 :root:root:root .abh-close-x-hover,
-:root:root:root button[aria-label^="Close"]:not(.abh-close-backdrop) {
+:root:root:root button[aria-label^="Close"]:not(.abh-close-backdrop):not(.abh-share-backdrop) {
   border: 0 !important;
   border-radius: 9999px !important;
   background: transparent !important;
@@ -330,7 +330,7 @@
 
 :root:root:root .abh-close-chip:is(:hover, :focus-visible, :active),
 :root:root:root .abh-close-x-hover:is(:hover, :focus-visible, :active),
-:root:root:root button[aria-label^="Close"]:not(.abh-close-backdrop):is(:hover, :focus-visible, :active) {
+:root:root:root button[aria-label^="Close"]:not(.abh-close-backdrop):not(.abh-share-backdrop):is(:hover, :focus-visible, :active) {
   color: #fff !important;
   background: #dc2626 !important;
   background-image: none !important;
@@ -342,7 +342,7 @@
 @media (prefers-reduced-motion: reduce) {
   :root:root:root .abh-close-chip,
   :root:root:root .abh-close-x-hover,
-  :root:root:root button[aria-label^="Close"]:not(.abh-close-backdrop) {
+  :root:root:root button[aria-label^="Close"]:not(.abh-close-backdrop):not(.abh-share-backdrop) {
     transition: none !important;
   }
 }

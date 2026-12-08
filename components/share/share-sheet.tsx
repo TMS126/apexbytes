@@ -83,7 +83,14 @@ export function ShareSheet({ open, onClose, url, title, subtitle, text }: ShareS
       return
     } catch (error) {
       if (isDismissal(error)) return
-      setNativeShareUnavailable(true)
+    }
+
+    try {
+      await navigator.share({ url: href })
+      setNativeShareUnavailable(false)
+      onClose()
+    } catch (error) {
+      if (!isDismissal(error)) setNativeShareUnavailable(true)
     }
   }
 

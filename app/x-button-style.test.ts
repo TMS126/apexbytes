@@ -4,6 +4,7 @@ import { relative, resolve } from "node:path"
 
 const repoRoot = resolve(__dirname, "..")
 const closeStyles = readFileSync(resolve(repoRoot, "app/no-borders.css"), "utf8")
+const flatUiStyles = readFileSync(resolve(repoRoot, "app/flat-ui.css"), "utf8")
 const sourceRoots = ["app", "components"]
 const sourceFiles = sourceRoots.flatMap((root) => walkTsxFiles(resolve(repoRoot, root)))
 
@@ -31,6 +32,7 @@ describe("X-button red hover-chip contract", () => {
     expect(closeStyles).toContain(".abh-notice-dismiss")
     expect(closeStyles).toContain(".abh-dismiss-action")
     expect(closeStyles).toContain(":not(.abh-share-backdrop)")
+    expect(flatUiStyles).toContain(":not(.abh-share-backdrop)")
     expect(closeStyles).toContain('[data-slot="dialog-close"]')
     expect(closeStyles).toContain('button[aria-label^="Close"]')
     expect(closeStyles).toContain('button[aria-label^="Cancel"]')
