@@ -143,3 +143,8 @@
     transition: none !important;
   }
 }
+
+/* Keep the banner and notification close icons legible on red. */
+:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root :is(button[aria-label="Dismiss notice"], button[aria-label="Close notifications"]):is(:hover, :focus-visible, :active) {
+  color: #fff !important;
+}
