@@ -160,7 +160,7 @@ function ContactPageInner() {
 
       <ScrollBounce delay={0.06}>
         <section className="px-4 md:px-8 pb-10" aria-labelledby="contact-quick-start">
-          <div className="max-w-[980px] mx-auto flex flex-col gap-4 border-y border-border/70 py-5 md:flex-row md:items-center md:justify-between">
+          <div className="abh-card max-w-[980px] mx-auto flex flex-col gap-4 p-5 md:flex-row md:items-center md:justify-between">
             <div className="flex items-start gap-3">
               <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-muted text-muted-foreground" aria-hidden="true">
                 <ClipboardText size={20} />
@@ -188,8 +188,8 @@ function ContactPageInner() {
       </ScrollBounce>
 
       <section className="px-4 md:px-8 pb-16">
-        <div className="max-w-[980px] mx-auto grid md:grid-cols-2 gap-10 items-stretch">
-          <div className="flex flex-col gap-6">
+        <div className="max-w-[980px] mx-auto grid grid-cols-1 items-start gap-6 lg:grid-cols-2 lg:gap-8">
+          <div className="grid min-w-0 gap-6">
 
             {/* Card minimization: kept — one of the page's three
                 structural panels forming the layout, not a lone singleton. */}
@@ -200,14 +200,14 @@ function ContactPageInner() {
                   <p className="abh-body">WhatsApp, call, email or visit us at {BIZ.address}.</p>
                 </div>
 
-                <div className="flex w-full flex-wrap items-stretch justify-center gap-2 sm:gap-3">
+                <div className="grid w-full grid-cols-2 items-stretch gap-2 sm:grid-cols-4 sm:gap-3">
                   {GRID_CONTACT_LINKS.map((c, index) => {
                     const Icon = CONTACT_ICONS[c.title] ?? Phone
                     const isCopyable = COPYABLE_TITLES.has(c.title)
                     const justCopied = copiedTitle === c.title
                     return (
                       <ScrollBounce key={c.title} delay={index * 0.08}>
-                        <div className="relative h-full min-w-0 flex-1">
+                        <div className="relative h-full min-w-0">
                           <a
                             href={c.href}
                             target={c.href.startsWith("http") ? "_blank" : undefined}
@@ -362,7 +362,7 @@ function ContactPageInner() {
           </div>
 
           <ScrollBounce delay={0.2}>
-            <div className="flex flex-col gap-4">
+            <div className="grid min-w-0 gap-4">
               <div id="contact-form" ref={formCardRef} className="abh-card flex flex-col rounded-lg p-8" style={SCROLL_MARGIN}>
               <h2 className="abh-card-heading mb-2">Send a Message</h2>
               {prefilled && (

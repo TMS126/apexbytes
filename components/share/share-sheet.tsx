@@ -79,26 +79,59 @@ export function ShareSheet({ open, onClose, url, title, subtitle, text }: ShareS
 
   const copyLink = async () => {
     try {
-      await navigator.clipboard.writeText(href)
-      flash("copied")
+      if (typeof navigator !== "undefined" && navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(href)
+        flash("copied")
+        return
+      }
     } catch {
-      inputRef.current?.select()
-      flash("failed")
+      // Continue to the legacy selection fallback below. Clipboard access is
+      // unavailable in some embedded browsers and on non-secure origins.
     }
+
+    const input = inputRef.current
+    input?.focus()
+    input?.select()
+    const copied = typeof document !== "undefined" && typeof document.execCommand === "function"
+      ? document.execCommand("copy")
+      : false
+    flash(copied ? "copied" : "failed")
   }
 
   const nativeShare = async () => {
-    if (typeof navigator.share !== "function") {
-      flash("failed")
+    if (typeof navigator === "undefined" || typeof navigator.share !== "function") {
+      await copyLink()
       return
     }
+
+    const shareData = { title: `${title} | ApexBytesHub`, text: message, url: href }
+    const isDismissal = (error: unknown) => error instanceof DOMException && error.name === "AbortError"
+
     try {
-      await navigator.share({ title: `${title} | ApexBytesHub`, text: message, url: href })
+      await navigator.share(shareData)
       setStatus("")
       onClose()
-    } catch {
-      // Dismissed native sheet — keep ours open.
+      return
+    } catch (error) {
+      // Cancelling the OS sheet is not a failure and should not overwrite the
+      // panel state. This is common on iOS Safari and Android Chrome.
+      if (isDismissal(error)) return
     }
+
+    // A few implementations reject title/text but accept a URL-only payload.
+    try {
+      await navigator.share({ url: href })
+      setStatus("")
+      onClose()
+      return
+    } catch (error) {
+      if (isDismissal(error)) return
+    }
+
+    // Desktop browsers, Firefox, older Safari and embedded webviews commonly
+    // have no usable native target. Keep the user in this panel and provide a
+    // reliable copy fallback instead of showing a misleading hard failure.
+    await copyLink()
   }
 
   if (!open || !mounted) return null
