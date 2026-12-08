@@ -151,7 +151,7 @@
 .abh-faq-item,
 .gallery-case-frame {
   border: 1px solid var(--card-rule, var(--line-rule)) !important;
-  border-radius: 0 !important;
+  border-radius: var(--ui-radius-surface) !important;
   background: transparent !important;
   box-shadow: none !important;
   transition: transform 220ms cubic-bezier(0.2, 0.7, 0.2, 1),
@@ -160,7 +160,7 @@
 
 [data-card] {
   border: 1px solid var(--card-rule, var(--line-rule)) !important;
-  border-radius: 0 !important;
+  border-radius: var(--ui-radius-surface) !important;
   background: transparent !important;
   box-shadow: none !important;
   transition: transform 220ms cubic-bezier(0.2, 0.7, 0.2, 1),
