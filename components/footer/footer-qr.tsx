@@ -52,8 +52,18 @@ export function FooterQr() {
       setQrTooltipPinned(false)
       qrTriggerRef.current?.blur()
     }
+    const dismissOnEscape = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return
+      setQrTooltipHovered(false)
+      setQrTooltipFocused(false)
+      setQrTooltipPinned(false)
+    }
     document.addEventListener("pointerdown", dismissOutside)
-    return () => document.removeEventListener("pointerdown", dismissOutside)
+    document.addEventListener("keydown", dismissOnEscape)
+    return () => {
+      document.removeEventListener("pointerdown", dismissOutside)
+      document.removeEventListener("keydown", dismissOnEscape)
+    }
   }, [qrTooltipOpen])
 
   return (
@@ -72,13 +82,7 @@ export function FooterQr() {
                     onBlur={() => setQrTooltipFocused(false)}
                     onPointerEnter={(event) => { if (event.pointerType !== "touch") setQrTooltipHovered(true) }}
                     onPointerLeave={(event) => { if (event.pointerType !== "touch") setQrTooltipHovered(false) }}
-                    onKeyDown={(event) => {
-                      lastPointerWasTouch.current = false
-                      if (event.key === "Escape") {
-                        setQrTooltipPinned(false)
-                        event.currentTarget.blur()
-                      }
-                    }}
+                    onKeyDown={() => { lastPointerWasTouch.current = false }}
                   >
                     <Image src={SITE_QR.src} alt={`QR code to ${SITE_QR.platform} for ${BIZ.name}`} width={210} height={210} className="size-[210px] object-contain" priority={false} />
                   </button>

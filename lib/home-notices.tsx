@@ -58,16 +58,6 @@ export const OFFICIAL_NOTICES: HomeNotice[] = [
     sourceUrl: "https://www.gov.za/sites/default/files/PUBLIC%20SERVICE%20VACANCY%20CIRCULAR%20%2043%20OF%202026%5B84%5D.pdf",
   },
   {
-    id: "gpw-amended-deadline-2026-12-07",
-    variant: "warning",
-    Icon: Buildings,
-    header: "Two GPW vacancies now close 7 December",
-    body: "Government Printing Works posts GPW26/011 (Chief Director: Business Development) and GPW26/012 (Director: Strategic Sourcing and Asset Management) now close on 7 December 2026: 16:00 for walk-in applications and 23:59 online. The circular does not state a time zone.",
-    closingDate: "7 Dec 2026",
-    sourceLabel: "Official Public Service Vacancy Circular 42 of 2026 (gov.za)",
-    sourceUrl: "https://www.gov.za/sites/default/files/PUBLIC%20SERVICE%20VACANCY%20CIRCULAR%2042%20.pdf",
-  },
-  {
     id: "nsfas-2027-appeals-status",
     variant: "warning",
     Icon: Buildings,
