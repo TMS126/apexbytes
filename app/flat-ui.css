@@ -147,10 +147,11 @@
 .abh-shadow-elevated,
 .abh-qr-panel,
 .abh-footer-qr-panel,
+.abh-contact-link,
 .abh-modal-surface,
 .abh-faq-item,
 .gallery-case-frame {
-  border: 1px solid var(--card-rule, var(--line-rule)) !important;
+  border: 1px solid var(--line-rule) !important;
   border-radius: var(--ui-radius-surface) !important;
   background: transparent !important;
   box-shadow: none !important;
@@ -159,7 +160,7 @@
 }
 
 [data-card] {
-  border: 1px solid var(--card-rule, var(--line-rule)) !important;
+  border: 1px solid var(--line-rule) !important;
   border-radius: var(--ui-radius-surface) !important;
   background: transparent !important;
   box-shadow: none !important;
@@ -184,13 +185,14 @@
 :root:root .abh-shadow-elevated,
 :root:root .abh-qr-panel,
 :root:root .abh-footer-qr-panel,
+:root:root .abh-contact-link,
 :root:root [data-card],
 :root:root .abh-modal-surface,
 :root:root .abh-faq-item,
 :root:root .gallery-case-frame {
   border-style: solid !important;
   border-width: 1px !important;
-  border-color: var(--card-rule, var(--line-rule)) !important;
+  border-color: var(--line-rule) !important;
 }
 
 .abh-card.abh-interactive-card:hover,
@@ -246,6 +248,7 @@
   .abh-shadow-card,
   .abh-shadow-contact-card,
   .abh-shadow-project-card,
+  .abh-contact-link,
   [data-card]
 ):is(a, button, [role="button"], [tabindex="0"]):is(:hover, :focus-visible),
 :is(
@@ -257,6 +260,7 @@
   .abh-shadow-card,
   .abh-shadow-contact-card,
   .abh-shadow-project-card,
+  .abh-contact-link,
   [data-card]
 ):focus-within {
   border-color: color-mix(in srgb, var(--foreground) 42%, transparent) !important;
@@ -281,6 +285,7 @@
   .abh-shadow-elevated,
   .abh-qr-panel,
   .abh-footer-qr-panel,
+  .abh-contact-link,
   [data-card] { transition: none; }
   .abh-card.abh-interactive-card:hover,
   .abh-card.abh-interactive-card:focus-visible,

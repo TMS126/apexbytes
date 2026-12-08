@@ -357,7 +357,7 @@ input, button, textarea, select { font: inherit; max-width: 100%; }
   --line-rule: var(--palette-rule);
   --line-rule-soft: color-mix(in srgb, var(--line-rule) 70%, transparent);
   --card-rule: color-mix(in srgb, var(--line-rule) 78%, transparent);
-  --card-border-visible: color-mix(in srgb, var(--line-rule) 58%, var(--background));
+  --card-border-visible: var(--line-rule);
   --form-rule: var(--palette-focus);
   --brand-adobe-pdf-red: #EC1C24;
 
