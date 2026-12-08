@@ -347,9 +347,24 @@
   }
 }
 
-/* Match the FAQ reference treatment exactly: an explicit 1px solid border at
-   rest, using the same --border token rather than only setting border-color. */
-.abh-homepage-layout [aria-labelledby="core-hubs-title"] a.abh-hub-card:not(:hover):not(:focus-visible):not(:focus-within),
+/* Match the comparison deployment: the homepage outline belongs to each
+   hub row, while the inner link remains an unboxed interactive surface. */
+.abh-homepage-layout [aria-labelledby="core-hubs-title"] ul > li {
+  border: 1px solid var(--home-rule, var(--border)) !important;
+  border-radius: 0 !important;
+  padding: 0 clamp(.25rem, 1vw, 1rem);
+  transition: border-color 180ms ease;
+}
+.abh-homepage-layout [aria-labelledby="core-hubs-title"] ul > li:hover,
+.abh-homepage-layout [aria-labelledby="core-hubs-title"] ul > li:focus-within {
+  border-color: color-mix(in srgb, var(--foreground) 42%, transparent) !important;
+}
+.abh-homepage-layout [aria-labelledby="core-hubs-title"] a.abh-hub-card {
+  border: 0 !important;
+  border-radius: 0 !important;
+}
+
+/* Contact tiles use the same explicit FAQ-style outline at rest. */
 .abh-contact-link:not(:hover):not(:focus-visible):not(:focus-within) {
   border: 1px solid var(--border) !important;
   border-radius: var(--ui-radius-surface) !important;
