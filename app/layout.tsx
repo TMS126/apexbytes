@@ -36,7 +36,7 @@ export const dynamic = 'force-dynamic'
 const GA_MEASUREMENT_ID = process.env.NEXT_PUBLIC_GA_ID
 const dmSans = DM_Sans({ subsets: ['latin'], variable: '--font-dm-sans', weight: ['400', '500', '600', '700', '800'] })
 
-const SITE_TITLE = `${SITE_NAME} | Print, CV & Tech Help in Bothaville`
+const SITE_TITLE = `${SITE_NAME} | Print, CV & Tech Services`
 const SITE_DESCRIPTION = 'Printing, CV writing, graphic design, SASSA/SARS help and computer repair at Sitla Street, Mpumalanga Section, Bothaville. Friendly, fast service.'
 const GOOGLE_VERIFICATION = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION
 const BING_VERIFICATION = process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION
