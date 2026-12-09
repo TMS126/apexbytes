@@ -88,6 +88,7 @@ export function InlineSearchBar({ onSelect }: { onSelect: (svc: SelectedService)
         id="inline-search-input"
         label="Find a service"
         placeholder=""
+        className="abh-services-search"
         value={query}
         expanded={expanded}
         onChange={(v) => { setQuery(v); setFocused(true) }}

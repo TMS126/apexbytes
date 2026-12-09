@@ -47,7 +47,7 @@ export function ExpandingSearch({
         data-hover-border=""
         className={cn(
           "abh-expanding-search-shell flex h-12 min-h-12 items-center overflow-hidden bg-transparent transition-[width,border-color] duration-200 ease-out motion-reduce:transition-none",
-          expanded ? "w-full gap-2 px-1" : "mx-auto w-10 justify-center",
+          expanded ? "is-expanded w-full gap-2 px-1" : "mx-auto w-10 justify-center",
         )}
       >
         <button
@@ -56,7 +56,7 @@ export function ExpandingSearch({
           aria-label={expanded ? `Close ${label.toLowerCase()} search` : label}
           aria-expanded={expanded}
           aria-controls={id}
-          className="flex size-10 shrink-0 items-center justify-center rounded-full text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
+          className="flex size-10 shrink-0 items-center justify-center rounded-full p-0 text-muted-foreground leading-none transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
         >
           <MagnifyingGlass size={18} weight="regular" aria-hidden="true" />
         </button>

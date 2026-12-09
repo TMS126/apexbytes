@@ -169,6 +169,21 @@ html[data-scroll-locked] body { overflow: hidden; }
 .abh-expanding-search-shell:focus-within {
   border-color: var(--line-rule);
 }
+.abh-services-search .abh-expanding-search-shell > button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 !important;
+  line-height: 0;
+}
+.abh-services-search .abh-expanding-search-shell.is-expanded .abh-search-input,
+.abh-services-search .abh-expanding-search-shell.is-expanded .abh-search-input:focus,
+.abh-services-search .abh-expanding-search-shell.is-expanded .abh-search-input:focus-visible {
+  border: 1px solid var(--line-rule) !important;
+  border-radius: var(--ui-radius-control) !important;
+  padding-inline: .75rem !important;
+  min-height: 2.25rem;
+}
 .abh-expanding-search-shell .abh-search-input,
 .abh-expanding-search-shell .abh-search-input:focus,
 .abh-expanding-search-shell .abh-search-input:focus-visible {
