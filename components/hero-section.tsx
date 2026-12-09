@@ -8,6 +8,7 @@ import { WEATHER_THEME } from "@/lib/brand"
 import { getBusinessStatus, type BusinessStatus } from "@/lib/sa-time"
 import { getWeatherSnapshot, type WeatherCategory } from "@/lib/weather"
 import { HomeServiceMarquee } from "@/components/home-service-marquee"
+import { HeroBackdrop } from "@/components/hero-backdrop"
 import "./hero-cursor-gradient.css"
 
 const WEATHER_ICON_MAP: Record<WeatherCategory, { Icon: typeof Sun; color: string }> = {
@@ -57,9 +58,10 @@ export function HeroSection() {
   return (
     <section
       aria-label="Hero"
-      className="abh-home-hero relative flex min-h-[100svh] w-full items-center justify-center overflow-hidden px-4 pb-20 pt-[calc(var(--nav-h)+24px)] md:px-8 md:pb-24"
+      className="abh-home-hero relative flex min-h-[100svh] w-full flex-col items-center justify-center overflow-hidden px-4 pb-20 pt-[calc(var(--nav-h)+24px)] md:px-8 md:pb-24"
     >
       <div aria-hidden="true" className="abh-home-hero__backdrop absolute inset-0 z-0">
+        <HeroBackdrop />
         <div className="abh-home-hero__color-wash absolute inset-0" />
       </div>
       <div className="abh-home-hero__inner relative z-10 mx-auto flex w-full max-w-[1100px] items-center">
@@ -96,23 +98,17 @@ export function HeroSection() {
                 <Link href="/tools/quote" className={`${heroCtaClass} abh-site-cta-primary`}>Quote</Link>
                 <Link href="/services" className={`${heroCtaClass} abh-site-cta-secondary`}>Services</Link>
               </div>
-              <a
-                href="#core-hubs-title"
-                aria-label="Explore our services"
-                className="abh-home-hero__scroll abh-scroll-cue mx-auto mt-16 flex size-11 items-center justify-center rounded-full text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-              >
-                <ArrowDown size={18} aria-hidden="true" />
-              </a>
             </div>
           </div>
         </div>
-        <div className="abh-home-hero__art" aria-hidden="true">
-          <span className="abh-home-hero__art-shape abh-home-hero__art-shape--one" />
-          <span className="abh-home-hero__art-shape abh-home-hero__art-shape--two" />
-          <span className="abh-home-hero__art-shape abh-home-hero__art-shape--three" />
-          <span className="abh-home-hero__art-lines" />
-        </div>
       </div>
+      <a
+        href="#core-hubs-title"
+        aria-label="Explore our services"
+        className="abh-home-hero__scroll abh-scroll-cue mx-auto mt-8 flex size-11 items-center justify-center rounded-full text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+      >
+        <ArrowDown size={18} aria-hidden="true" />
+      </a>
       <div className="absolute inset-x-0 bottom-5 md:bottom-8">
         <HomeServiceMarquee />
       </div>

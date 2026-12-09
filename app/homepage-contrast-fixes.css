@@ -255,9 +255,12 @@
 .abh-homepage-layout .abh-home-hero__copy { width: 100%; }
 .abh-homepage-layout .abh-home-hero .abh-home-title {
   max-width: 100%;
-  font-size: clamp(3rem, 6.5vw, 6.3rem) !important;
+  font-size: clamp(3.5rem, 8vw, 7.5rem) !important;
   line-height: 1.04;
   letter-spacing: -.055em;
+}
+:root:root:root .abh-homepage-layout .abh-home-hero .abh-home-title {
+  font-size: clamp(3.5rem, 8vw, 7.5rem) !important;
 }
 .abh-homepage-layout .abh-home-hero .abh-home-hero__copy p {
   max-width: 40ch;
@@ -268,7 +271,11 @@
   align-items: flex-start;
   justify-content: flex-start;
 }
-.abh-homepage-layout .abh-home-hero__scroll { margin-top: 2rem; }
+.abh-homepage-layout .abh-home-hero__scroll {
+  position: relative;
+  left: calc((100vw - 100%) / 2);
+  margin-top: 2rem;
+}
 
 @media (max-width: 900px) {
   .abh-homepage-layout .abh-home-hero__photo-stack {
@@ -291,8 +298,11 @@
     max-width: 620px;
   }
   .abh-homepage-layout .abh-home-hero .abh-home-title {
-    font-size: clamp(2.2rem, 10.2vw, 3.75rem) !important;
+    font-size: clamp(2.4rem, 12vw, 4.5rem) !important;
     letter-spacing: -.05em;
+  }
+  :root:root:root .abh-homepage-layout .abh-home-hero .abh-home-title {
+    font-size: clamp(2.4rem, 12vw, 4.5rem) !important;
   }
 }
 
