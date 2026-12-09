@@ -68,10 +68,10 @@ function FooterContent() {
                 </a>
               </div>
 
-              {/* ── Quick links (centred) ── */}
-              <nav className="flex flex-col items-center text-center md:col-start-2 md:row-start-1" aria-label="Footer navigation">
+              {/* ── Quick links (centered on mobile, left-aligned on desktop) ── */}
+              <nav className="flex flex-col items-center text-center md:col-start-2 md:row-start-1 md:items-start md:text-left" aria-label="Footer navigation">
                 <h3 className="mb-5 text-[0.84rem] font-medium uppercase tracking-widest text-muted-foreground">Quick Links</h3>
-                <ul className="flex flex-col items-center gap-3">
+                <ul className="flex flex-col items-center gap-3 md:items-start">
                   {FOOTER_NAV.map((page) => {
                     const isActive = pathname === page.path || pathname.startsWith(`${page.path}/`)
                     return (
