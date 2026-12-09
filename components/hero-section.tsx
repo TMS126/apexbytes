@@ -98,7 +98,7 @@ export function HeroSection() {
               <a
                 href="#core-hubs-title"
                 aria-label="Explore our services"
-                className="abh-home-hero__scroll abh-scroll-cue mt-16 inline-flex size-11 items-center justify-center rounded-full text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                className="abh-home-hero__scroll abh-scroll-cue mx-auto mt-16 flex size-11 items-center justify-center rounded-full text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
                 <ArrowDown size={18} aria-hidden="true" />
               </a>
