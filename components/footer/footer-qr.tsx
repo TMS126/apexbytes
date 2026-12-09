@@ -5,6 +5,8 @@ import Image from "next/image"
 import { BIZ } from "@/lib/brand"
 import { SITE_QR } from "@/lib/site-qr"
 
+const FOOTER_QR_ASSETS = Array.from({ length: 9 }, (_, index) => `/qr${index + 1}.png`)
+
 export function FooterQr() {
   const qrTriggerRef = useRef<HTMLButtonElement>(null)
   const lastPointerWasTouch = useRef(false)
@@ -13,8 +15,17 @@ export function FooterQr() {
   const [qrTooltipFocused, setQrTooltipFocused] = useState(false)
   const [qrTooltipPinned, setQrTooltipPinned] = useState(false)
   const [qrTooltipPosition, setQrTooltipPosition] = useState<{ left: number; top: number } | null>(null)
+  const [qrAsset, setQrAsset] = useState(FOOTER_QR_ASSETS[0])
   const qrTooltipOpen = qrTooltipHovered || qrTooltipFocused || qrTooltipPinned
   const tooltipPortal = qrTooltipOpen && typeof document !== "undefined" ? document.body : null
+
+  useEffect(() => {
+    const randomIndex = Math.floor(Math.random() * FOOTER_QR_ASSETS.length)
+    const frame = requestAnimationFrame(() => {
+      setQrAsset(FOOTER_QR_ASSETS[randomIndex] ?? FOOTER_QR_ASSETS[0])
+    })
+    return () => cancelAnimationFrame(frame)
+  }, [])
 
   useEffect(() => {
     const trigger = qrTriggerRef.current
@@ -84,7 +95,7 @@ export function FooterQr() {
                     onPointerLeave={(event) => { if (event.pointerType !== "touch") setQrTooltipHovered(false) }}
                     onKeyDown={() => { lastPointerWasTouch.current = false }}
                   >
-                    <Image src={SITE_QR.src} alt={`QR code to ${SITE_QR.platform} for ${BIZ.name}`} width={210} height={210} className="size-[210px] object-contain" priority={false} />
+                    <Image src={qrAsset} alt={`QR code for ${BIZ.name}`} width={210} height={210} className="size-[210px] object-contain" priority={false} />
                   </button>
                 </div>
       {tooltipPortal && createPortal(
