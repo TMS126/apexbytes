@@ -407,7 +407,7 @@
   :root:root:root:root:root:root:root:root .abh-hub-card {
     --hub-on: var(--foreground) !important;
   }
-  :root:root:root:root:root:root:root:root .abh-hub-card:is(:hover, :focus-visible) {
+  :root:root:root:root:root:root:root:root .abh-hub-card:not(.abh-home-card-link):is(:hover, :focus-visible) {
     background: color-mix(in srgb, var(--hub-fill, var(--hub-accent)) 9%, var(--card)) !important;
     color: var(--foreground) !important;
     box-shadow: var(--shadow-card-lift) !important;

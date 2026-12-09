@@ -210,23 +210,6 @@
   color: var(--home-link) !important;
 }
 
-.abh-homepage-layout [aria-labelledby="core-hubs-title"] ul > li,
-.abh-homepage-layout [aria-labelledby="how-it-works-title"] .abh-card,
-.abh-homepage-layout [aria-label="Key stats"] [role="list"] > div > .group,
-.abh-homepage-layout main .abh-card {
-  border-color: var(--home-rule) !important;
-}
-.abh-homepage-layout [aria-labelledby="core-hubs-title"] ul > li:hover,
-.abh-homepage-layout [aria-labelledby="core-hubs-title"] ul > li:focus-within,
-.abh-homepage-layout [aria-labelledby="how-it-works-title"] .abh-card:hover,
-.abh-homepage-layout [aria-labelledby="how-it-works-title"] .abh-card:focus-within,
-.abh-homepage-layout [aria-label="Key stats"] [role="list"] > div > .group:hover,
-.abh-homepage-layout [aria-label="Key stats"] [role="list"] > div > .group:focus-visible,
-.abh-homepage-layout main .abh-card:hover,
-.abh-homepage-layout main .abh-card:focus-within {
-  border-color: var(--home-link) !important;
-}
-
 .abh-homepage-layout a:focus-visible,
 .abh-homepage-layout button:focus-visible,
 .abh-homepage-layout [tabindex="0"]:focus-visible {

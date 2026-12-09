@@ -37,7 +37,7 @@ function StripCard({ item }: { item: (typeof STRIP_ITEMS)[number] }) {
     <div
       tabIndex={0}
       aria-label={item.title}
-      className="relative h-full py-3 pl-2 pr-4 transition-colors duration-300 focus-visible:outline-none"
+      className="abh-home-card relative h-full py-3 pl-2 pr-4 transition-colors duration-300 focus-visible:outline-none"
     >
       <div className="relative z-10">
         <div className="mb-5 flex h-9 w-9 items-center justify-center rounded-xl bg-transparent text-foreground">
