@@ -1123,21 +1123,6 @@ button, a, [role="button"] {
     min-height: 100%;
   }
 
-  .abh-service-request-cta {
-    background: var(--foreground);
-    color: var(--background);
-  }
-  .abh-service-request-cta:hover,
-  .abh-service-request-cta:focus-visible {
-    background: var(--brand-blue);
-    color: #fff;
-  }
-  .dark .abh-service-request-cta:hover,
-  .dark .abh-service-request-cta:focus-visible {
-    background: var(--brand-orange);
-    color: #171717;
-  }
-
   .abh-site-cta {
     display: inline-flex;
     align-items: center;
@@ -1899,25 +1884,6 @@ input:focus, textarea:focus, select:focus,
   backdrop-filter: blur(18px) saturate(140%);
 }
 .abh-mega-backdrop { background: rgb(0 0 0 / 0.34); }
-.abh-navbar-quote-cta {
-  background: var(--brand-orange) !important;
-  color: var(--on-brand-orange) !important;
-  box-shadow: var(--shadow-action-brand);
-}
-.dark .abh-navbar-quote-cta {
-  background: var(--brand-blue) !important;
-  color: var(--on-brand-blue) !important;
-}
-.dark .abh-navbar-quote-cta:hover,
-.dark .abh-navbar-quote-cta:focus-visible {
-  background: var(--brand-blue-mid) !important;
-  color: #25283E !important;
-}
-.abh-navbar-quote-cta:hover,
-.abh-navbar-quote-cta:focus-visible {
-  transform: translateY(-2px);
-  color: var(--on-brand-blue) !important;
-}
   .abh-mobile-nav {
   background: color-mix(in srgb, var(--background) 76%, transparent) !important;
   -webkit-backdrop-filter: blur(14px) saturate(135%);

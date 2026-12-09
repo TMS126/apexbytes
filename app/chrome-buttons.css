@@ -148,6 +148,7 @@
     [class*="underline-offset"],
     .gallery-case-frame, .gallery-case-cta, .gallery-case-menu-btn, .gallery-case-arrow,
     .abh-faq-trigger,
+    .abh-navbar-quote-cta, .abh-service-request-cta,
     .abh-home-hero a.abh-site-cta
   )):not(.abh-close-chip):not(.abh-close-x-hover):not(.abh-notice-dismiss):not(.abh-dismiss-action):not([data-slot="dialog-close"]):not([aria-label^="Close"]):not([aria-label^="Cancel"]):not([aria-label^="Dismiss"]):not([aria-label^="Remove"]):not([aria-label^="Delete"]):not([aria-label^="Clear"]) {
     background: transparent !important;
@@ -182,8 +183,9 @@
     color: var(--foreground) !important;
   }
 
-  /* Get a Quote keeps its accent text (blue in light, orange in dark) at rest, as asked. */
+  /* Quote CTAs stay plain at rest and use their accessible accent pair on hover. */
   :root:root:root:root:root:root:root:root:root:root:root:root :is(.abh-navbar-quote-cta, .abh-service-request-cta) {
+    background: transparent !important;
     color: var(--accent-quote) !important;
   }
 
@@ -210,6 +212,7 @@
     [class*="underline-offset"],
     .gallery-case-frame, .gallery-case-cta, .gallery-case-menu-btn, .gallery-case-arrow,
     .abh-faq-trigger,
+    .abh-navbar-quote-cta, .abh-service-request-cta,
     .abh-home-hero a.abh-site-cta
   )):not(.abh-close-chip):not(.abh-close-x-hover):not(.abh-notice-dismiss):not(.abh-dismiss-action):not([data-slot="dialog-close"]):not([aria-label^="Close"]):not([aria-label^="Cancel"]):not([aria-label^="Dismiss"]):not([aria-label^="Remove"]):not([aria-label^="Delete"]):not([aria-label^="Clear"]):not(:disabled):not([aria-disabled="true"]):is(:hover, :focus-visible) {
     background: color-mix(in srgb, currentColor 13%, transparent) !important;
@@ -238,6 +241,7 @@
     [class*="underline-offset"],
     .gallery-case-frame, .gallery-case-cta, .gallery-case-menu-btn, .gallery-case-arrow,
     .abh-faq-trigger,
+    .abh-navbar-quote-cta, .abh-service-request-cta,
     .abh-home-hero a.abh-site-cta
   )):not(.abh-close-chip):not(.abh-close-x-hover):not(.abh-notice-dismiss):not(.abh-dismiss-action):not([data-slot="dialog-close"]):not([aria-label^="Close"]):not([aria-label^="Cancel"]):not([aria-label^="Dismiss"]):not([aria-label^="Remove"]):not([aria-label^="Delete"]):not([aria-label^="Clear"]):not(:disabled):not([aria-disabled="true"]):active {
     background: color-mix(in srgb, currentColor 22%, transparent) !important;
