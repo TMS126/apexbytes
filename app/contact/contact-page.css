@@ -1,32 +1,33 @@
-/* Keep Contact surfaces visually consistent with the FAQ cards and homepage hub rows. */
+/* Contact containers stay outlined at rest; interactive tiles follow flat-ui hover states. */
 @layer base {
-  .abh-contact-page .abh-card,
-  .abh-contact-page .abh-contact-link,
-  .abh-contact-page [data-card] {
+  .abh-contact-page .abh-card {
     border: 1px solid var(--line-rule) !important;
     border-style: solid !important;
     border-width: 1px !important;
     border-color: var(--line-rule) !important;
   }
+}
 
-  :root:root:root .abh-contact-page .abh-contact-link:not(:hover):not(:focus-visible):not(:focus-within) {
-    border-radius: var(--ui-radius-surface) !important;
-    border-style: solid !important;
-    border-width: 1px !important;
-    border-color: var(--line-rule) !important;
-    border-image: none !important;
-  }
+/* Contact page grid geometry: equal action tiles and aligned hours value columns. */
+.abh-contact-method-grid > * {
+  height: 100%;
+  min-width: 0;
+}
 
-  .abh-contact-page .abh-contact-link {
-    position: relative;
-  }
+.abh-contact-method-grid > * > div {
+  height: 100%;
+  min-width: 0;
+}
 
-  .abh-contact-page .abh-contact-link:not(:hover):not(:focus-visible):not(:focus-within)::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border: 1px solid var(--line-rule);
-    border-radius: var(--ui-radius-surface);
-    pointer-events: none;
+.abh-contact-method-grid > * > div > a {
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+}
+
+/* Keep the label/value columns on one shared axis without squeezing at tablet widths. */
+@media (min-width: 64rem) {
+  .abh-contact-hours-axis {
+    grid-template-columns: minmax(0, 1fr) 14rem;
   }
 }

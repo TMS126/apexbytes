@@ -188,25 +188,25 @@ function ContactPageInner() {
       </ScrollBounce>
 
       <section className="px-4 md:px-8 pb-16">
-        <div className="max-w-[980px] mx-auto grid grid-cols-1 items-start gap-6 lg:grid-cols-2 lg:gap-8">
-          <div className="grid min-w-0 gap-6">
+        <div className="max-w-[980px] mx-auto grid grid-cols-1 items-stretch gap-6 lg:grid-cols-2 lg:gap-8">
+          <div className="grid min-w-0 content-start gap-6">
 
             {/* Card minimization: kept — one of the page's three
                 structural panels forming the layout, not a lone singleton. */}
-            <ScrollBounce>
+            <ScrollBounce className="h-full">
               <div className="abh-card p-6">
                 <div className="text-center mb-5">
                   <h2 className="abh-card-heading mb-1">Get In Touch</h2>
                   <p className="abh-body">WhatsApp, call, email or visit us at {BIZ.address}.</p>
                 </div>
 
-                <div className="grid w-full grid-cols-2 items-stretch gap-2 sm:grid-cols-4 sm:gap-3">
+                <div className="abh-contact-method-grid grid w-full grid-cols-2 items-stretch gap-2 sm:grid-cols-4 sm:gap-3">
                   {GRID_CONTACT_LINKS.map((c, index) => {
                     const Icon = CONTACT_ICONS[c.title] ?? Phone
                     const isCopyable = COPYABLE_TITLES.has(c.title)
                     const justCopied = copiedTitle === c.title
                     return (
-                      <ScrollBounce key={c.title} delay={index * 0.08}>
+                      <ScrollBounce key={c.title} delay={index * 0.08} className="h-full">
                         <div className="relative h-full min-w-0">
                           <a
                             href={c.href}
@@ -330,7 +330,7 @@ function ContactPageInner() {
               </div>
             </ScrollBounce>
 
-            <ScrollBounce delay={0.06}>
+            <ScrollBounce delay={0.06} className="h-full">
               <section id="contact-hours" className="abh-card p-6" style={SCROLL_MARGIN} aria-labelledby="contact-hours-heading">
                 <div className="flex items-start gap-3">
                   <Clock size={22} weight="regular" className="mt-0.5 shrink-0 text-muted-foreground" aria-hidden="true" />
@@ -339,16 +339,16 @@ function ContactPageInner() {
                     <p className="mb-4 text-sm text-muted-foreground">Walk in or message us during the hours below.</p>
                     <div className="grid gap-3">
                       <div className="rounded-lg border border-border/70 bg-card/35 px-4 py-3.5">
-                        <div className="grid gap-1.5 sm:grid-cols-[minmax(0,1fr)_minmax(13rem,auto)] sm:items-center sm:gap-6">
+                        <div className="abh-contact-hours-axis grid gap-1.5 lg:items-center lg:gap-6">
                           <span className="text-base font-semibold leading-snug text-foreground">{HOURS.printAndDoc.label}</span>
-                          <span className="text-base leading-7 text-muted-foreground sm:text-right">{HOURS.printAndDoc.hours}</span>
+                          <span className="text-base leading-7 text-muted-foreground lg:text-right">{HOURS.printAndDoc.hours}</span>
                         </div>
                         <p className="mt-2 border-t border-border/60 pt-2 text-sm leading-6 text-muted-foreground">{HOURS.printAndDoc.note}</p>
                       </div>
                       <div className="rounded-lg border border-border/70 bg-card/35 px-4 py-3.5">
-                        <div className="grid gap-2 sm:grid-cols-[minmax(0,1fr)_minmax(13rem,auto)] sm:items-start sm:gap-6">
+                        <div className="abh-contact-hours-axis grid gap-2 lg:items-start lg:gap-6">
                           <span className="text-base font-semibold leading-snug text-foreground">{HOURS.techDesignEservice.label}</span>
-                          <div className="space-y-1 text-base leading-7 text-muted-foreground sm:text-right">
+                          <div className="space-y-1 text-base leading-7 text-muted-foreground lg:text-right">
                             {HOURS.techDesignEservice.lines.map((line) => <p key={line}>{line}</p>)}
                           </div>
                         </div>
@@ -362,8 +362,8 @@ function ContactPageInner() {
 
           </div>
 
-          <ScrollBounce delay={0.2}>
-            <div className="grid min-w-0 gap-4">
+          <ScrollBounce delay={0.2} className="h-full min-w-0">
+            <div className="grid min-w-0 content-start gap-6">
               <div id="contact-form" ref={formCardRef} className="abh-card flex flex-col rounded-lg p-8" style={SCROLL_MARGIN}>
               <h2 className="abh-card-heading mb-2">Send a Message</h2>
               {prefilled && (

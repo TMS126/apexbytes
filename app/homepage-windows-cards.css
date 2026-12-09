@@ -1,6 +1,6 @@
-/* Shared homepage card contract: transparent, visibly bordered at rest; tinted and gently lifted on hover. */
+/* Homepage cards stay transparent at rest; the outline appears only on interaction. */
 :root:root:root:root:root:root:root:root .abh-homepage-layout .abh-home-card {
-  border: 1px solid var(--home-rule) !important;
+  border: 1px solid transparent !important;
   border-radius: var(--ui-radius-surface) !important;
   background: transparent !important;
   background-image: none !important;
