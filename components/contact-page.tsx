@@ -252,7 +252,7 @@ function ContactPageInner() {
                 </p>
 
                 <div className="mt-5 grid gap-4 border-t border-border/70 pt-5 sm:grid-cols-[220px_minmax(0,1fr)] sm:items-center sm:gap-5">
-                  <div className="abh-qr-panel size-[220px] justify-self-center sm:justify-self-start" data-keep-border>
+                  <div className="abh-qr-panel size-[220px] justify-self-center sm:justify-self-start">
                     <Image
                       src={contactQrAsset.src}
                       alt={`QR code to ${contactQrAsset.platform} for ${BIZ.name}`}

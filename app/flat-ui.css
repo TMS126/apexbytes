@@ -78,8 +78,6 @@
   .abh-shadow-nested-item,
   .abh-shadow-tile,
   .abh-shadow-elevated,
-  .abh-qr-panel,
-  .abh-footer-qr-panel,
   [data-card],
   .border-dashed,
   .animate-spin,
@@ -144,8 +142,6 @@
 .abh-shadow-nested-item,
 .abh-shadow-tile,
 .abh-shadow-elevated,
-.abh-qr-panel,
-.abh-footer-qr-panel,
 .abh-contact-link,
 .abh-modal-surface,
 .abh-faq-item,
@@ -182,8 +178,6 @@
 :root:root .abh-shadow-nested-item,
 :root:root .abh-shadow-tile,
 :root:root .abh-shadow-elevated,
-:root:root .abh-qr-panel,
-:root:root .abh-footer-qr-panel,
 :root:root .abh-contact-link,
 :root:root [data-card],
 :root:root .abh-modal-surface,
@@ -268,6 +262,48 @@
   transform: translateY(-4px);
 }
 
+/* One interaction contract for card-like content site-wide. Structural
+   containers without these markers keep their resting outlines. */
+@layer base {
+:root:root:root:root:root:root:root:root :is(
+  .abh-interactive-card,
+  .abh-home-card,
+  [data-card],
+  .abh-faq-item,
+  .gallery-case-frame
+):not(.abh-home-card-link):not(.abh-qr-panel):not(.abh-footer-qr-panel) {
+  border: 1px solid transparent !important;
+  border-radius: var(--ui-radius-surface) !important;
+  background: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  transform: none !important;
+  transition: border-color 180ms ease, background-color 180ms ease,
+    transform 180ms ease, box-shadow 220ms ease;
+}
+
+:root:root:root:root:root:root:root:root :is(
+  .abh-interactive-card,
+  .abh-home-card,
+  [data-card],
+  .abh-faq-item,
+  .gallery-case-frame
+):not(.abh-home-card-link):not(.abh-qr-panel):not(.abh-footer-qr-panel):is(
+  :hover, :focus-visible, :focus-within, :active
+) {
+  border-color: var(
+    --abh-card-hover-border,
+    var(--card-accent, var(--hub-fill, var(--hub-accent, color-mix(in srgb, var(--foreground) 42%, transparent))))
+  ) !important;
+  background: var(
+    --abh-card-hover-fill,
+    color-mix(in srgb, var(--card-accent, var(--hub-fill, var(--hub-accent, var(--foreground)))) 8%, var(--card))
+  ) !important;
+  box-shadow: var(--shadow-card-lift) !important;
+  transform: translateY(-2px) !important;
+}
+}
+
 @media (prefers-reduced-motion: reduce) {
   .abh-card,
   .abh-bordered-card,
@@ -282,9 +318,10 @@
   .abh-shadow-nested-item,
   .abh-shadow-tile,
   .abh-shadow-elevated,
-  .abh-qr-panel,
-  .abh-footer-qr-panel,
   .abh-contact-link,
+  .abh-home-card,
+  .abh-faq-item,
+  .gallery-case-frame,
   [data-card] { transition: none; }
   .abh-card.abh-interactive-card:hover,
   .abh-card.abh-interactive-card:focus-visible,
@@ -313,6 +350,16 @@
   [data-card].abh-interactive-card:hover,
   [data-card].abh-interactive-card:focus-visible,
   [data-card].abh-interactive-card:focus-within { transform: none; }
+
+  :root:root:root:root:root:root:root:root :is(
+    .abh-interactive-card,
+    .abh-home-card,
+    [data-card],
+    .abh-faq-item,
+    .gallery-case-frame
+  ):not(.abh-home-card-link):not(.abh-qr-panel):not(.abh-footer-qr-panel):is(
+    :hover, :focus-visible, :focus-within, :active
+  ) { transform: none !important; }
 }
 
 /* 6. Close icons: plain at rest, red only while hovered, focused or pressed. */
@@ -346,20 +393,19 @@
   }
 }
 
-/* Hub-row inset is layout-only; homepage-windows-cards.css owns its border state. */
+/* Hub-row inset is layout-only; the shared card contract owns its hover border. */
 .abh-homepage-layout [aria-labelledby="core-hubs-title"] ul > li {
   padding: 0 clamp(.25rem, 1vw, 1rem);
 }
 
-/* Contact action tiles keep layout-stable transparent borders until interaction. */
-.abh-contact-link:not(:hover):not(:focus-visible):not(:focus-within) {
-  border: 1px solid transparent !important;
-  border-radius: var(--ui-radius-surface) !important;
-}
-
-.abh-contact-link[data-card]:is(:hover, :focus-visible, :focus-within) {
+/* QR images retain a clean white field but never receive a surrounding border or lift. */
+:root:root:root:root:root:root:root:root:root:root:root:root .abh-qr-panel,
+:root:root:root:root:root:root:root:root:root:root:root:root .abh-footer-qr-panel {
+  border: 0 !important;
+  border-width: 0 !important;
+  border-color: transparent !important;
   box-shadow: none !important;
-  transform: translateY(-2px) !important;
+  transform: none !important;
 }
 
 /* Close controls must override the base-layer generic button styling. */

@@ -1,23 +1,10 @@
-/* Homepage cards stay transparent at rest; the outline appears only on interaction. */
+/* Home cards use the site-wide interactive-card contract with the home accent. */
 :root:root:root:root:root:root:root:root .abh-homepage-layout .abh-home-card {
-  border: 1px solid transparent !important;
-  border-radius: var(--ui-radius-surface) !important;
-  background: transparent !important;
-  background-image: none !important;
-  box-shadow: none !important;
-  transform: none !important;
-  transition: border-color 180ms ease, background-color 180ms ease, transform 180ms ease;
+  --abh-card-hover-border: var(--home-link);
+  --abh-card-hover-fill: color-mix(in srgb, var(--home-link) 8%, var(--home-paper));
 }
 
-:root:root:root:root:root:root:root:root .abh-homepage-layout .abh-home-card:is(:hover, :focus-visible, :focus-within, :active) {
-  border-color: var(--home-link) !important;
-  background: color-mix(in srgb, var(--home-link) 8%, var(--home-paper)) !important;
-  background-image: none !important;
-  box-shadow: none !important;
-  transform: translateY(-2px) !important;
-}
-
-/* Hub rows own the border and card interaction; their inner link stays unboxed. */
+/* The row owns its outline; keep the nested hub link unboxed. */
 :root:root:root:root:root:root:root:root .abh-homepage-layout .abh-home-card-link,
 :root:root:root:root:root:root:root:root .abh-homepage-layout .abh-home-card-link:is(:hover, :focus-visible, :active) {
   border: 0 !important;
@@ -26,15 +13,4 @@
   background-image: none !important;
   box-shadow: none !important;
   transform: none !important;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  :root:root:root:root:root:root:root:root .abh-homepage-layout .abh-home-card,
-  :root:root:root:root:root:root:root:root .abh-homepage-layout .abh-home-card-link {
-    transition: none !important;
-  }
-
-  :root:root:root:root:root:root:root:root .abh-homepage-layout .abh-home-card:is(:hover, :focus-visible, :focus-within, :active) {
-    transform: none !important;
-  }
 }

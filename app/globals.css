@@ -1083,7 +1083,6 @@ button, a, [role="button"] {
     align-items: center;
     justify-content: center;
     padding: 4px;
-    border: 1px solid var(--palette-rule);
     border-radius: var(--ui-radius-surface);
     background: #FFFFFF;
     color: #111827;
@@ -1091,19 +1090,7 @@ button, a, [role="button"] {
 
   .abh-footer-qr-panel {
     box-shadow: none;
-    transition: transform 220ms cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 220ms ease;
-  }
-
-  .abh-footer-qr-panel:hover,
-  .abh-footer-qr-panel:focus-within {
-    transform: translateY(-3px);
-    box-shadow: 0 7px 18px color-mix(in srgb, var(--palette-rule) 30%, transparent);
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .abh-footer-qr-panel { transition: none; }
-    .abh-footer-qr-panel:hover,
-    .abh-footer-qr-panel:focus-within { transform: none; box-shadow: none; }
+    transition: none;
   }
 
   .abh-card:is(a, button, [role="button"], [tabindex="0"]):hover,
