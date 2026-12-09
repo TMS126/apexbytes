@@ -197,7 +197,7 @@
   .abh-homepage-layout [aria-labelledby="core-hubs-title"] ul > li > div > div.grid > a[class~="group/hub-icon"] {
     grid-column: 2;
     grid-row: 1;
-    text-align: right;
+    text-align: center;
   }
   .abh-homepage-layout [aria-labelledby="core-hubs-title"] ul > li > div > div.grid > div {
     grid-column: 1;
