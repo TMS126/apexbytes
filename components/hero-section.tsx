@@ -86,7 +86,8 @@ export function HeroSection() {
               >
                 <span className="sr-only">Design. Print. Upgrade.</span>
                 <span aria-hidden="true" className="abh-home-title__visual">
-                  <span className="abh-home-title__line">Design. Print.</span>
+                  <span className="abh-home-title__line">Design.</span>
+                  <span className="abh-home-title__line">Print.</span>
                   <span className="abh-home-title__line">Upgrade.</span>
                 </span>
               </h1>
