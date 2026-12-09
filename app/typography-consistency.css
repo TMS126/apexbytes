@@ -1,0 +1,207 @@
+/*
+   Typography consistency
+   -----------------------
+   One type scale for every page, card, modal, overlay, and control. Component
+   styles can still choose a semantic role, but they should not invent a new
+   font size for the same role.
+*/
+:root {
+  --type-display: clamp(2.5rem, 5vw, 4rem);
+  --type-page-title: clamp(2.25rem, 4.4vw, 3.75rem);
+  --type-section-title: clamp(1.85rem, 3.2vw, 2.75rem);
+  --type-card-title: 1.125rem;
+  --type-body: 1rem;
+  --type-body-small: 0.9375rem;
+  --type-control: 0.9375rem;
+  --type-label: 0.8125rem;
+  --type-eyebrow: 0.75rem;
+  --type-meta: 0.8125rem;
+  --type-micro: 0.75rem;
+  --type-leading-heading: 1.2;
+  --type-leading-body: 1.6;
+}
+
+/* Semantic roles ---------------------------------------------------------- */
+.abh-home-title,
+.abh-page-title {
+  font-size: var(--type-page-title) !important;
+  line-height: var(--type-leading-heading) !important;
+}
+
+.abh-home-title {
+  font-size: var(--type-display) !important;
+}
+
+.abh-section-heading {
+  font-size: var(--type-section-title) !important;
+  line-height: var(--type-leading-heading) !important;
+}
+
+.abh-card-heading {
+  font-size: var(--type-card-title) !important;
+  line-height: 1.35 !important;
+}
+
+.abh-body,
+.abh-tagline {
+  font-size: var(--type-body) !important;
+  line-height: var(--type-leading-body) !important;
+}
+
+.abh-muted {
+  font-size: var(--type-body-small) !important;
+  line-height: var(--type-leading-body) !important;
+}
+
+.abh-eyebrow,
+.abh-label {
+  font-size: var(--type-eyebrow) !important;
+  line-height: 1.35 !important;
+  letter-spacing: 0.14em;
+}
+
+.abh-btn-label,
+.abh-site-cta,
+.abh-btn-primary,
+.abh-btn-cta,
+.abh-line-cta,
+.abh-wa-btn,
+.abh-service-request-cta,
+.abh-map-action,
+.abh-pill-action {
+  font-size: var(--type-control) !important;
+  line-height: 1.35 !important;
+}
+
+/* Repeated page structures ----------------------------------------------- */
+.abh-popup-title,
+[role="dialog"] h1,
+[role="dialog"] h2,
+[role="dialog"] h3 {
+  font-size: var(--type-card-title) !important;
+  line-height: 1.35 !important;
+}
+
+.abh-popup-body,
+[role="dialog"] .abh-body,
+[role="dialog"] p:not(.abh-eyebrow):not(.abh-muted) {
+  font-size: var(--type-body-small) !important;
+  line-height: var(--type-leading-body) !important;
+}
+
+.abh-popup-meta,
+.abh-tooltip,
+[role="status"],
+[role="alert"] {
+  font-size: var(--type-meta) !important;
+  line-height: 1.45 !important;
+}
+
+.abh-faq-question {
+  font-size: var(--type-card-title) !important;
+  line-height: 1.4 !important;
+}
+
+.abh-faq-answer {
+  font-size: var(--type-body-small) !important;
+  line-height: var(--type-leading-body) !important;
+}
+
+/* Route-specific styles in the older homepage and gallery bundles use more
+   specific selectors. Keep the semantic scale authoritative across routes. */
+:root:root:root :is(.abh-home-title, .abh-page-title) {
+  font-size: var(--type-page-title) !important;
+  line-height: var(--type-leading-heading) !important;
+}
+
+:root:root:root .abh-home-title {
+  font-size: var(--type-display) !important;
+}
+
+:root:root:root .abh-section-heading {
+  font-size: var(--type-section-title) !important;
+  line-height: var(--type-leading-heading) !important;
+}
+
+:root:root:root .abh-card-heading {
+  font-size: var(--type-card-title) !important;
+  line-height: 1.35 !important;
+}
+
+:root:root:root :is(.abh-body, .abh-tagline) {
+  font-size: var(--type-body) !important;
+  line-height: var(--type-leading-body) !important;
+}
+
+:root:root:root .abh-muted {
+  font-size: var(--type-body-small) !important;
+  line-height: var(--type-leading-body) !important;
+}
+
+:root:root:root :is(.abh-eyebrow, .abh-label) {
+  font-size: var(--type-eyebrow) !important;
+  line-height: 1.35 !important;
+}
+
+/* Normalize recurring arbitrary-size outliers to the nearest shared role. */
+[class*="text-[0.55rem]"],
+[class*="text-[0.58rem]"],
+[class*="text-[0.6rem]"],
+[class*="text-[0.62rem]"],
+[class*="text-[0.64rem]"],
+[class*="text-[0.65rem]"],
+[class*="text-[0.66rem]"],
+[class*="text-[0.68rem]"],
+[class*="text-[0.7rem]"],
+[class*="text-[0.72rem]"],
+[class*="text-[0.74rem]"],
+[class*="text-[0.75rem]"],
+[class*="text-[0.76rem]"],
+[class*="text-[0.78rem]"],
+[class*="text-[0.8rem]"],
+[class*="text-[0.82rem]"],
+[class*="text-[0.84rem]"],
+[class*="text-[0.86rem]"],
+[class*="text-[0.88rem]"],
+[class*="text-[0.9rem]"],
+[class*="text-[0.92rem]"],
+[class*="text-[0.94rem]"],
+[class*="text-[0.95rem]"],
+[class*="text-[0.98rem]"] {
+  font-size: var(--type-body-small) !important;
+}
+
+[class*="text-[1rem]"],
+[class*="text-[1.02rem]"],
+[class*="text-[1.05rem]"],
+[class*="text-[1.08rem]"],
+[class*="text-[1.12rem]"],
+[class*="text-[1.14rem]"],
+[class*="text-[1.15rem]"],
+[class*="text-[1.18rem]"],
+[class*="text-[1.2rem]"] {
+  font-size: var(--type-body) !important;
+}
+
+/* Small metadata remains smaller than body copy, but never becomes tiny. */
+[class*="text-[0.52rem]"],
+[class*="text-[0.55rem]"],
+[class*="text-[0.58rem]"],
+[class*="text-[0.6rem]"],
+[class*="text-[0.62rem]"],
+[class*="text-[0.65rem]"] {
+  font-size: var(--type-micro) !important;
+}
+
+/* Responsive heading roles keep the same hierarchy on small screens. */
+@media (max-width: 640px) {
+  :root {
+    --type-display: clamp(2.25rem, 11vw, 3.25rem);
+    --type-page-title: clamp(2rem, 9vw, 2.75rem);
+    --type-section-title: clamp(1.7rem, 7vw, 2.2rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0.001ms !important; }
+}

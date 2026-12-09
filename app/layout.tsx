@@ -26,6 +26,8 @@ import './hero-cta-rest.css'
 import './typography-unified.css'
 // Single source of truth for borders, rings and focus. Must stay last.
 import './flat-ui.css'
+// Typography scale must load after route-specific component CSS.
+import './typography-consistency.css'
 
 // The middleware generates a per-request CSP nonce and forwards it to Next.js.
 // Request-time rendering is required so inline bootstrap/flight scripts receive that nonce.
