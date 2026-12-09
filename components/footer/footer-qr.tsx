@@ -3,9 +3,7 @@ import { useEffect, useRef, useState } from "react"
 import { createPortal } from "react-dom"
 import Image from "next/image"
 import { BIZ } from "@/lib/brand"
-import { SITE_QR } from "@/lib/site-qr"
-
-const FOOTER_QR_ASSETS = Array.from({ length: 9 }, (_, index) => `/qr${index + 1}.png`)
+import { FOOTER_QR_OPTIONS } from "@/lib/site-qr"
 
 export function FooterQr() {
   const qrTriggerRef = useRef<HTMLButtonElement>(null)
@@ -15,14 +13,14 @@ export function FooterQr() {
   const [qrTooltipFocused, setQrTooltipFocused] = useState(false)
   const [qrTooltipPinned, setQrTooltipPinned] = useState(false)
   const [qrTooltipPosition, setQrTooltipPosition] = useState<{ left: number; top: number } | null>(null)
-  const [qrAsset, setQrAsset] = useState(FOOTER_QR_ASSETS[0])
+  const [qrAsset, setQrAsset] = useState<(typeof FOOTER_QR_OPTIONS)[number]>(FOOTER_QR_OPTIONS[0])
   const qrTooltipOpen = qrTooltipHovered || qrTooltipFocused || qrTooltipPinned
   const tooltipPortal = qrTooltipOpen && typeof document !== "undefined" ? document.body : null
 
   useEffect(() => {
-    const randomIndex = Math.floor(Math.random() * FOOTER_QR_ASSETS.length)
+    const randomIndex = Math.floor(Math.random() * FOOTER_QR_OPTIONS.length)
     const frame = requestAnimationFrame(() => {
-      setQrAsset(FOOTER_QR_ASSETS[randomIndex] ?? FOOTER_QR_ASSETS[0])
+      setQrAsset(FOOTER_QR_OPTIONS[randomIndex] ?? FOOTER_QR_OPTIONS[0])
     })
     return () => cancelAnimationFrame(frame)
   }, [])
@@ -53,7 +51,7 @@ export function FooterQr() {
       window.removeEventListener("resize", updatePosition)
       window.removeEventListener("scroll", updatePosition, true)
     }
-  }, [qrTooltipOpen, tooltipPortal])
+  }, [qrTooltipOpen, tooltipPortal, qrAsset])
 
   useEffect(() => {
     if (!qrTooltipOpen) return
@@ -83,7 +81,7 @@ export function FooterQr() {
                   <button
                     ref={qrTriggerRef}
                     type="button"
-                    aria-label={`QR code to ${SITE_QR.platform} for ${BIZ.name}`}
+                    aria-label={`QR code to ${qrAsset.platform} for ${BIZ.name}`}
                     aria-describedby={qrTooltipOpen ? "footer-qr-tooltip" : undefined}
                     data-open={qrTooltipOpen ? "true" : undefined}
                     className="abh-qr-tooltip-trigger relative inline-flex size-[210px] cursor-help touch-manipulation border-0 bg-transparent p-0 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue"
@@ -95,7 +93,7 @@ export function FooterQr() {
                     onPointerLeave={(event) => { if (event.pointerType !== "touch") setQrTooltipHovered(false) }}
                     onKeyDown={() => { lastPointerWasTouch.current = false }}
                   >
-                    <Image src={qrAsset} alt={`QR code for ${BIZ.name}`} width={210} height={210} className="size-[210px] object-contain" priority={false} />
+                    <Image src={qrAsset.src} alt={`QR code to ${qrAsset.platform} for ${BIZ.name}`} width={210} height={210} className="size-[210px] object-contain" priority={false} />
                   </button>
                 </div>
       {tooltipPortal && createPortal(
@@ -106,8 +104,8 @@ export function FooterQr() {
           className={`abh-contact-tip abh-tooltip-surface abh-qr-tooltip pointer-events-none z-20 w-max px-2.5 py-1.5 text-center text-xs leading-snug${qrTooltipOpen ? " abh-qr-tooltip--open" : ""}`}
           style={qrTooltipPosition ? { left: qrTooltipPosition.left, top: qrTooltipPosition.top, visibility: "visible" } : { visibility: "hidden" }}
         >
-          <span className="block font-medium text-foreground">Scan to {SITE_QR.reason}</span>
-          <span className="block text-muted-foreground">{SITE_QR.detail}</span>
+          <span className="block font-medium text-foreground">Scan to {qrAsset.reason}</span>
+          <span className="block text-muted-foreground">{qrAsset.detail}</span>
         </span>,
         tooltipPortal,
       )}
