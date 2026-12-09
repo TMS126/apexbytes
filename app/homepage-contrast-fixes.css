@@ -278,6 +278,7 @@
 }
 
 @media (max-width: 900px) {
+  .abh-homepage-layout .abh-home-hero__scroll { left: 0; }
   .abh-homepage-layout .abh-home-hero__photo-stack {
     width: 100%;
     opacity: .35;
