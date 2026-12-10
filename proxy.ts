@@ -1,6 +1,7 @@
 // proxy.ts
 import { NextRequest, NextResponse } from "next/server"
 import { SITE_URL } from "@/lib/site"
+import { checkProxyRateLimit } from "@/lib/proxy-rate-limit"
 
 // This broad, in-memory guard is intentionally only a lightweight backstop.
 // The upload route has its own durable Redis-backed rate limit.
@@ -26,16 +27,18 @@ export function createContentSecurityPolicy(nonce: string) {
   ].join("; ")
 }
 
-export function proxy(request: NextRequest) {
+export async function proxy(request: NextRequest) {
   const pathname = request.nextUrl.pathname
   const host = (request.headers.get("host") ?? "").split(":")[0].toLowerCase()
   const isVercelHost = host.endsWith(".vercel.app")
   const isMaintenancePath = pathname === "/maintenance" || pathname === "/maintenance/"
   const isOperationalPath = pathname.startsWith("/api/") || pathname.startsWith("/admin/")
   const isMaintenanceMode = process.env.MAINTENANCE_MODE === "true"
+  const forwardedHeaders = new Headers(request.headers)
+  forwardedHeaders.set("x-pathname", pathname)
 
   if (isMaintenancePath) {
-    return NextResponse.next()
+    return NextResponse.next({ request: { headers: forwardedHeaders } })
   }
 
   if (isMaintenanceMode && !isOperationalPath) {
@@ -43,29 +46,41 @@ export function proxy(request: NextRequest) {
   }
 
   const ip = request.headers.get("x-vercel-forwarded-for") ?? "unknown-client"
+  const durableLimit = await checkProxyRateLimit(ip)
+  if (durableLimit.configured && !durableLimit.allowed) {
+    return new NextResponse("Too Many Requests", {
+      status: 429,
+      headers: { "Retry-After": String(durableLimit.retryAfterSeconds) },
+    })
+  }
+
+  // Development and unconfigured preview fallback. Production deployments
+  // with Upstash configured use the durable branch above instead.
   const now = Date.now()
-  if (rateLimitMap.size > 5000) {
-    for (const [key, value] of rateLimitMap) {
-      if (now - value.lastReset > RATE_LIMIT_WINDOW) rateLimitMap.delete(key)
+  if (!durableLimit.configured) {
+    if (rateLimitMap.size > 5000) {
+      for (const [key, value] of rateLimitMap) {
+        if (now - value.lastReset > RATE_LIMIT_WINDOW) rateLimitMap.delete(key)
+      }
     }
-  }
-  const limitInfo = rateLimitMap.get(ip) ?? { count: 0, lastReset: now }
+    const limitInfo = rateLimitMap.get(ip) ?? { count: 0, lastReset: now }
 
-  if (now - limitInfo.lastReset > RATE_LIMIT_WINDOW) {
-    limitInfo.count = 1
-    limitInfo.lastReset = now
-  } else {
-    limitInfo.count += 1
-  }
+    if (now - limitInfo.lastReset > RATE_LIMIT_WINDOW) {
+      limitInfo.count = 1
+      limitInfo.lastReset = now
+    } else {
+      limitInfo.count += 1
+    }
 
-  rateLimitMap.set(ip, limitInfo)
-  if (limitInfo.count > MAX_REQUESTS) {
-    return new NextResponse("Too Many Requests", { status: 429 })
+    rateLimitMap.set(ip, limitInfo)
+    if (limitInfo.count > MAX_REQUESTS) {
+      return new NextResponse("Too Many Requests", { status: 429 })
+    }
   }
 
   const nonce = btoa(crypto.randomUUID())
   const contentSecurityPolicy = createContentSecurityPolicy(nonce)
-  const requestHeaders = new Headers(request.headers)
+  const requestHeaders = forwardedHeaders
   requestHeaders.set("x-nonce", nonce)
   // Next.js reads the forwarded request CSP to attach the nonce to its own
   // script and style output; the identical policy is sent to the browser.

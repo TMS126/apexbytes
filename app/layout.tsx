@@ -93,7 +93,9 @@ export const viewport: Viewport = {
 }
 
 export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  const nonce = (await headers()).get('x-nonce') ?? undefined
+  const requestHeaders = await headers()
+  const nonce = requestHeaders.get('x-nonce') ?? undefined
+  const isMaintenanceRoute = requestHeaders.get('x-pathname') === '/maintenance'
   const isProd = process.env.NODE_ENV === 'production'
   const christmasHat = isChristmasHatSeason()
 
@@ -105,25 +107,31 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
       className={dmSans.variable}
     >
       <body className="font-sans antialiased min-h-screen bg-background text-foreground transition-colors duration-300 text-base leading-relaxed">
-        <a href="#main-content" className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[99999] focus:px-4 focus:py-2 focus:bg-background focus:text-brand-blue focus:font-medium focus:rounded-lg focus:shadow-lg focus:outline-none">
+        {!isMaintenanceRoute && <a href="#main-content" className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[99999] focus:px-4 focus:py-2 focus:bg-background focus:text-brand-blue focus:font-medium focus:rounded-lg focus:shadow-lg focus:outline-none">
           Skip to main content
-        </a>
+        </a>}
 
-        <MaintenanceBanner />
+        {isMaintenanceRoute ? (
+          <ThemeProvider nonce={nonce} attribute="class" defaultTheme="light" enableSystem disableTransitionOnChange={false}>
+            <div id="site-shell">{children}</div>
+          </ThemeProvider>
+        ) : (
+          <>
+            <MaintenanceBanner />
+            <LocalBusinessJsonLd nonce={nonce ?? ""} />
+            <ThemeProvider nonce={nonce} attribute="class" defaultTheme="light" enableSystem disableTransitionOnChange={false}>
+              <InstanceGuardProvider><div id="site-shell">{children}</div></InstanceGuardProvider>
+              <SiteScrollDownCue />
+              <div className="abh-floating-search pointer-events-none fixed right-3 z-[9992] md:right-5" style={{ bottom: "calc(env(safe-area-inset-bottom, 0px) + 14rem)" }}>
+                <FloatingSearchWidget />
+              </div>
+              <QuoteCartBridge />
+              {/* WhatsApp FAB intentionally disabled until we bring it back. */}
+            </ThemeProvider>
+          </>
+        )}
 
-        <LocalBusinessJsonLd nonce={nonce ?? ""} />
-
-        <ThemeProvider nonce={nonce} attribute="class" defaultTheme="light" enableSystem disableTransitionOnChange={false}>
-          <InstanceGuardProvider><div id="site-shell">{children}</div></InstanceGuardProvider>
-          <SiteScrollDownCue />
-          <div className="abh-floating-search pointer-events-none fixed right-3 z-[9992] md:right-5" style={{ bottom: "calc(env(safe-area-inset-bottom, 0px) + 14rem)" }}>
-            <FloatingSearchWidget />
-          </div>
-          <QuoteCartBridge />
-          {/* WhatsApp FAB intentionally disabled until we bring it back. */}
-        </ThemeProvider>
-
-        {isProd && GA_MEASUREMENT_ID && (
+        {!isMaintenanceRoute && isProd && GA_MEASUREMENT_ID && (
           <>
             <Analytics />
             <SpeedInsights />
