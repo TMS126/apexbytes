@@ -5,13 +5,11 @@ import Link from "next/link"
 import { BRAND } from "@/lib/brand"
 import { ScrollBounce } from "@/components/scroll-bounce"
 
-// Card minimization: DROPPED. This was a singleton CTA banner in an
-// abh-card — nothing else on the page looks like it. Plain spacing + a
-// soft background tint now, no border/shadow shell.
+// The mission panel uses the same shared abh-card surface as Contact containers.
 export function AboutMission() {
   return (
     <section
-      className="abh-about-container py-16 md:py-20 text-center relative overflow-hidden transition-colors duration-300"
+      className="abh-card py-16 md:py-20 text-center relative overflow-hidden transition-colors duration-300"
       aria-labelledby="mission-title"
       style={{ backgroundColor: `color-mix(in srgb, ${BRAND.blue} 4%, transparent)` }}
     >

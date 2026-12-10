@@ -8,7 +8,7 @@ import { renderIcon } from "@/components/about/about-icons"
 export function AboutStandards() {
   return (
     <section className="py-14 md:py-16 bg-background" aria-labelledby="standards-title">
-      <div className="abh-about-container mx-auto max-w-[980px] p-5 md:p-8">
+      <div className="abh-card mx-auto max-w-[980px] p-5 md:p-8">
         <ScrollBounce>
           <div className="text-center mb-10">
             <h2 id="standards-title" className="abh-section-heading text-3xl md:text-4xl mb-3">Our Everyday Toolkit</h2>

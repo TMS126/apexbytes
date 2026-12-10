@@ -21,7 +21,7 @@ export function AboutStory({
 }) {
   return (
     <section className="py-14 md:py-16" aria-label="Our story">
-      <div className="abh-about-container mx-auto max-w-[980px] p-5 md:p-8">
+      <div className="abh-card mx-auto max-w-[980px] p-5 md:p-8">
         <ScrollBounce delay={0.15}>
           <div className="mb-10 text-center max-w-[720px] mx-auto">
             <p className="font-sans font-medium text-xl md:text-2xl leading-snug text-muted-foreground">
