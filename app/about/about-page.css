@@ -1,0 +1,9 @@
+/* About containers use the exact same resting surface treatment as Contact. */
+@layer base {
+  .abh-about-page .abh-card {
+    border: 1px solid var(--line-rule) !important;
+    border-style: solid !important;
+    border-width: 1px !important;
+    border-color: var(--line-rule) !important;
+  }
+}
