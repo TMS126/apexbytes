@@ -4,7 +4,7 @@
 import { Rocket, CurrencyDollar, HandHeart, MapPin, WhatsappLogo } from "@phosphor-icons/react"
 import { WA, STRIP_ITEMS } from "@/lib/brand"
 import { ScrollBounce } from "@/components/scroll-bounce"
-import { cn } from "@/lib/utils"
+import { EditorialActionPanel } from "@/components/editorial-action-panel"
 
 export function StripSection() {
   return (
@@ -66,7 +66,6 @@ export function CtaBar({
   buttonHref,
   onButtonClick,
   badgeText = "Get In Touch",
-  variant = "default",
   fullBleed = false,
 }: {
   variant?: "default" | "flat"
@@ -76,46 +75,23 @@ export function CtaBar({
   buttonText: string
   buttonHref?: string
   onButtonClick?: () => void
-  /** Defaults to "Get In Touch" — Home/Services keep their existing text
-   *  unless a caller (e.g. Gallery) needs different framing. */
+  /** Defaults to "Get In Touch"; pages can supply their own framing. */
   badgeText?: string
 }) {
   return (
-    <section
-      aria-label="Call to action"
-      className={cn(
-        cn(
-          "relative overflow-hidden px-4 py-16 text-center transition-colors duration-300 md:px-8 md:py-20",
-          variant === "flat" ? "bg-transparent" : "bg-background/30",
-        ),
-        fullBleed && "-mx-4 w-[calc(100%+2rem)] md:-mx-8 md:w-[calc(100%+4rem)]",
-      )}
-      style={{ backgroundColor: "color-mix(in srgb, var(--brand-blue) 4%, transparent)" }}
-    >
-      
-      <ScrollBounce className="max-w-[750px] mx-auto relative z-10">
-        <span
-          className="abh-eyebrow mb-6"
-        >
-          {badgeText}
-        </span>
-
-        <h2 className="abh-section-heading text-3xl mb-4">{title}</h2>
-        {description ? <p className="abh-body text-xl max-w-[500px] mx-auto mb-10">{description}</p> : <div className="mb-8" aria-hidden="true" />}
-
-        <div className="flex justify-center">
-          <a
-            href={buttonHref || WA.general}
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={onButtonClick}
-            className="abh-wa-btn text-lg px-8 py-4 shadow-xl active:scale-95"
-          >
-            <WhatsappLogo weight="fill" className="w-6 h-6 shrink-0" aria-hidden="true" />
-            {buttonText}
-          </a>
-        </div>
-      </ScrollBounce>
-    </section>
+    <EditorialActionPanel
+      ariaLabel="Call to action"
+      badgeText={badgeText}
+      title={title}
+      description={description}
+      fullBleed={fullBleed}
+      actions={[{
+        label: buttonText,
+        href: buttonHref || WA.general,
+        variant: "whatsapp",
+        icon: <WhatsappLogo weight="fill" className="h-6 w-6 shrink-0" aria-hidden="true" />,
+        onClick: onButtonClick,
+      }]}
+    />
   )
 }
