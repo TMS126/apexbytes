@@ -281,7 +281,7 @@ export function ServicesPage({ showServiceDetail = true }: { showServiceDetail?:
             )}
 
             {!desktopActiveSectionData && (
-              <div className="w-full max-w-3xl grid grid-cols-2 lg:grid-cols-3 gap-4 mb-2">
+              <div className="abh-layout-container__inner abh-layout-grid abh-layout-grid--3 mb-2">
                 {desktopHub.sections.map((section, sIdx) => (
                   <SectionCard
                     key={sIdx}
@@ -294,13 +294,13 @@ export function ServicesPage({ showServiceDetail = true }: { showServiceDetail?:
             )}
 
             {desktopActiveSectionData && (
-              <div className="w-full max-w-3xl">
+              <div className="abh-layout-container__inner">
                 {desktopActiveSectionData.desc && (
                   <p className="text-center text-[0.9rem] text-muted-foreground mb-5 max-w-xl mx-auto">
                     {desktopActiveSectionData.desc}
                   </p>
                 )}
-                <div className="grid grid-cols-2 lg:grid-cols-3 gap-4">
+                <div className="abh-layout-grid abh-layout-grid--3">
                   {sortItemsByPrice(desktopActiveSectionData.items).map((item) => (
                     <ServiceCard
                       key={item.name}

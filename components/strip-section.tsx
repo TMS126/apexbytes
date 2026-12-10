@@ -20,7 +20,7 @@ export function StripSection() {
             </h2>
           </div>
         </ScrollBounce>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
+        <div className="abh-layout-grid abh-layout-grid--strip items-stretch">
           {STRIP_ITEMS.map((item, index) => (
             <ScrollBounce key={index} delay={index * 0.08} className="h-full">
               <StripCard item={item} />

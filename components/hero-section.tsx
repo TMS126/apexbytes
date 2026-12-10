@@ -64,7 +64,7 @@ export function HeroSection() {
         <HeroBackdrop />
         <div className="abh-home-hero__color-wash absolute inset-0" />
       </div>
-      <div className="abh-home-hero__inner relative z-10 mx-auto flex w-full max-w-[1100px] items-center">
+      <div className="abh-home-hero__inner relative z-10 abh-layout-container flex w-full items-center">
         <div className="abh-home-hero__content flex w-full flex-col items-start text-left">
           {showHolidayBanner && status && (
             <span className="sr-only">

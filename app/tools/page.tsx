@@ -29,7 +29,7 @@ export default function ToolsPage() {
       <Navbar />
       <main id="main-content">
       <section className="abh-editorial-hero">
-        <div className="max-w-[720px] mx-auto text-center">
+        <div className="abh-layout-container abh-layout-container--narrow text-center">
           <ScrollBounce>
             <h1 className="abh-page-title mb-3">Tools</h1>
           </ScrollBounce>
@@ -41,9 +41,9 @@ export default function ToolsPage() {
         </div>
       </section>
 
-      <div className="px-6 md:px-8 pb-24">
-        <div className="max-w-[720px] mx-auto">
-          <div id="tool-grid" className="grid scroll-mt-28 grid-cols-2 items-stretch gap-3 md:grid-cols-4">
+      <div className="abh-layout-container pb-24">
+        <div className="abh-layout-container__inner">
+          <div id="tool-grid" className="abh-layout-grid abh-layout-grid--4 scroll-mt-28">
             {TOOLS.map((tool) => (
               <ScrollBounce key={tool.id}>
                 <Link

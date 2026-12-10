@@ -40,7 +40,7 @@ export function HubExpandedPanel({
 
       {/* key remounts the block per hub so the entrance animation replays */}
       <div key={hubId} className="animate-in fade-in slide-in-from-bottom-2 duration-200 motion-reduce:animate-none">
-        <div className="grid grid-cols-[280px_1fr] items-stretch">
+        <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,2fr)] items-stretch">
           {/* ── Left: hub identity ── */}
           <div className="px-6 pt-6 pb-6">
             <h2 className="mb-1 text-3xl font-medium leading-tight tracking-tight" style={{ color: hubColor }}>

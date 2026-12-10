@@ -14,7 +14,7 @@ import { HubFinderCard } from "./hub-finder-card"
 // ============================================================
 export function DesktopHubGrid({ onSelectHub }: { onSelectHub: (hubId: HubId) => void }) {
   return (
-    <div className="hidden md:grid md:grid-cols-3 gap-6 pb-2 w-full">
+    <div className="hidden md:grid abh-layout-grid abh-layout-grid--3 pb-2 w-full">
       {HUB_ORDER.map((hubId, index) => {
         const hub = HUBS[hubId]
         const hubHasBulk = hub.sections.some((s) => sectionHasBulk(hubId, s.title, s.items))

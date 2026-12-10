@@ -171,7 +171,7 @@ export default function PricingPage({ nonce }: { nonce?: string }) {
 
           {/* ── Page header ── */}
           <section className="abh-editorial-hero">
-            <div className="max-w-[980px] mx-auto">
+            <div className="abh-layout-container">
               <ScrollBounce>
                 <h1 className="abh-page-title mb-3">Pricing</h1>
               </ScrollBounce>
@@ -183,7 +183,7 @@ export default function PricingPage({ nonce }: { nonce?: string }) {
             </div>
           </section>
 
-          <div className="max-w-[980px] mx-auto px-4 pb-16 space-y-8">
+          <div className="abh-layout-container pb-16 space-y-8">
 
             {/* ── Sticky search bar ── */}
             <ScrollBounce delay={0.1}>
@@ -261,7 +261,7 @@ export default function PricingPage({ nonce }: { nonce?: string }) {
 
                   {/* Selector row */}
                   <ScrollBounce delay={0.06}>
-                    <div className="grid grid-cols-5 gap-3">
+                    <div className="abh-layout-grid abh-layout-grid--5">
                       {HUB_ORDER.map((hubId, idx) => (
                         <ScrollBounce key={hubId} delay={idx * 0.05}>
                           <HubCompactCard

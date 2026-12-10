@@ -142,8 +142,8 @@ function ContactPageInner() {
       </section>
 
       <ScrollBounce delay={0.04}>
-        <div className="px-4 md:px-8 pb-8">
-          <div className="max-w-[980px] mx-auto flex items-center justify-center gap-2 flex-wrap">
+        <div className="abh-layout-container pb-8">
+          <div className="abh-layout-container__inner flex items-center justify-center gap-2 flex-wrap">
             {QUICK_LINKS.map((q) => (
               <button
                 key={q.id}
@@ -159,7 +159,7 @@ function ContactPageInner() {
       </ScrollBounce>
 
       <ScrollBounce delay={0.06}>
-        <section className="px-4 md:px-8 pb-10" aria-labelledby="contact-quick-start">
+        <section className="abh-layout-container pb-10" aria-labelledby="contact-quick-start">
           <div className="abh-card max-w-[980px] mx-auto flex flex-col gap-4 p-5 md:flex-row md:items-center md:justify-between">
             <div className="flex items-start gap-3">
               <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-muted text-muted-foreground" aria-hidden="true">
@@ -188,7 +188,7 @@ function ContactPageInner() {
       </ScrollBounce>
 
       <section className="px-4 md:px-8 pb-16">
-        <div className="max-w-[980px] mx-auto grid grid-cols-1 items-stretch gap-6 lg:grid-cols-2 lg:gap-8">
+        <div className="abh-layout-container__inner grid grid-cols-1 items-stretch gap-4 lg:grid-cols-2">
           <div className="grid min-w-0 content-start gap-6">
 
             {/* Card minimization: kept — one of the page's three
@@ -451,7 +451,7 @@ function ContactPageInner() {
         <FAQAccordion />
       </div>
 
-      <section className="px-4 pb-16 pt-10 md:px-8" aria-labelledby="contact-review-heading">
+      <section className="abh-layout-container pb-16 pt-10" aria-labelledby="contact-review-heading">
         <div className="abh-card mx-auto flex max-w-[980px] flex-col items-center gap-3 rounded-lg p-6 text-center md:p-8">
           <div className="flex items-center gap-1 text-[var(--brand-orange)]" aria-hidden="true">
             {Array.from({ length: 5 }).map((_, index) => (
@@ -490,7 +490,7 @@ function ContactSkeleton() {
   return (
     <div className="min-h-screen bg-background">
       <section className="abh-editorial-hero">
-        <div className="max-w-[980px] mx-auto text-center">
+        <div className="abh-layout-container text-center">
           <h1 className="abh-page-title mb-3">Contact Us</h1>
           <div className="abh-divider" />
         </div>

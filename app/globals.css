@@ -1,6 +1,7 @@
 /* app/globals.css — full file, paste over the current one */
 @import 'tailwindcss';
 @import 'tw-animate-css';
+@import './layout-system.css';
 
 
 *, *::before, *::after { box-sizing: border-box; min-width: 0; }

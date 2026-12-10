@@ -1,0 +1,122 @@
+/* ApexBytes layout system
+ *
+ * The visual language remains editorial, but page geometry now comes from one
+ * measurable system: a 4px base unit, 16/24/32px gutters, 16px module gaps,
+ * and one 80rem page frame. Every page-level layout uses the same geometry.
+ */
+:root {
+  --abh-unit: 0.25rem;
+  --abh-gutter-mobile: calc(var(--abh-unit) * 4);
+  --abh-gutter-tablet: calc(var(--abh-unit) * 6);
+  --abh-gutter-desktop: calc(var(--abh-unit) * 8);
+  --abh-container-narrow: 64rem;
+  --abh-container-standard: 80rem;
+  --abh-container-wide: 80rem;
+  --abh-module-gap: calc(var(--abh-unit) * 4);
+  --abh-section-gap: calc(var(--abh-unit) * 16);
+}
+
+.abh-layout-container {
+  width: 100%;
+  max-width: var(--abh-container-standard);
+  margin-inline: auto;
+  padding-inline: var(--abh-gutter-mobile);
+}
+
+.abh-layout-container--narrow { max-width: var(--abh-container-narrow); }
+.abh-layout-container--wide { max-width: var(--abh-container-wide); }
+.abh-layout-container__inner { width: 100%; max-width: var(--abh-container-standard); margin-inline: auto; }
+.abh-nav-capsule { max-width: var(--abh-container-wide); }
+
+.abh-layout-section {
+  padding-block: var(--abh-section-gap);
+}
+
+.abh-layout-grid {
+  display: grid;
+  gap: var(--abh-module-gap);
+  align-items: stretch;
+}
+
+/* Base page grid: 4 columns on phones, 8 on tablets, 12 on desktop. */
+.abh-layout-grid--system { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+.abh-layout-grid--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.abh-layout-grid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.abh-layout-grid--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.abh-layout-grid--5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.abh-layout-grid--gallery { grid-template-columns: 1fr; }
+
+.abh-layout-grid--stats,
+.abh-layout-grid--strip {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.abh-layout-grid--auto {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+}
+
+/* Shared table geometry. Feature tables can add their own semantic columns,
+   but row/header alignment should always inherit the same gap and gutters. */
+.abh-layout-table-row {
+  display: grid;
+  column-gap: var(--abh-module-gap);
+  align-items: center;
+}
+
+@media (min-width: 48rem) {
+  .abh-layout-container {
+    padding-inline: var(--abh-gutter-tablet);
+  }
+}
+
+@media (min-width: 64rem) {
+  .abh-layout-grid--gallery { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+  .abh-layout-container {
+    padding-inline: var(--abh-gutter-desktop);
+  }
+}
+
+@media (max-width: 47.999rem) {
+  .abh-layout-grid--2,
+  .abh-layout-grid--3,
+  .abh-layout-grid--4,
+  .abh-layout-grid--5 {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 47.999rem) {
+  .abh-layout-grid--stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .abh-layout-grid--strip { grid-template-columns: 1fr; }
+}
+
+@media (min-width: 40rem) {
+  .abh-layout-grid--gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (min-width: 48rem) {
+  .abh-layout-grid--system { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+
+  .abh-layout-grid--stats,
+  .abh-layout-grid--strip { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+@media (min-width: 64rem) {
+  .abh-layout-grid--system { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+}
+
+@media (min-width: 40rem) and (max-width: 63.999rem) {
+  .abh-layout-grid--3,
+  .abh-layout-grid--4,
+  .abh-layout-grid--5,
+  .abh-layout-grid--strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .abh-layout-grid,
+  .abh-layout-container { scroll-behavior: auto; }
+}

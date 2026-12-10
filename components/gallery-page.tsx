@@ -104,7 +104,7 @@ function ProjectGrid({
   onToggleLike: (id: string) => void
 }) {
   return (
-    <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 md:grid-cols-3 md:gap-6">
+    <div className="abh-layout-grid abh-layout-grid--gallery">
       {projects.map((p) => (
         <ProjectCard key={p.id} p={p} liked={likedIds.has(p.id)} onToggleLike={onToggleLike} />
       ))}
@@ -181,7 +181,7 @@ function GalleryPageInner() {
     // originally added for. Reverted to a plain div — switching hubs is
     // now an instant re-render with no shared-layout tween to fight.
     <section className="min-h-screen bg-background pb-24 overflow-x-hidden">
-      <div className="max-w-[1400px] mx-auto px-4 md:px-8">
+      <div className="abh-layout-container abh-layout-container--wide">
 
         <ScrollBounce>
           <div className="abh-editorial-hero mb-10">
@@ -220,7 +220,7 @@ function GalleryPageInner() {
           </div>
         ) : (
           <ScrollBounce>
-            <div className="max-w-6xl mx-auto">
+            <div className="w-full">
               <ProjectGrid
                 projects={visibleProjects}
                 likedIds={likedIds}
@@ -243,7 +243,7 @@ function GalleryPageInner() {
 function GallerySkeleton() {
   return (
     <section className="min-h-screen bg-background pb-24">
-      <div className="max-w-[1400px] mx-auto px-4 md:px-8 text-center">
+      <div className="abh-layout-container abh-layout-container--wide text-center">
         <h1 className="abh-page-title mb-4">Our Portfolio</h1>
         <div className="abh-divider" />
       </div>

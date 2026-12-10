@@ -12,7 +12,7 @@ import { HUB_ORDER } from "@/components/services-page/lib"
 export function CoreHubGrid() {
   return (
     <section className="px-4 py-20 md:px-8 md:py-28" aria-labelledby="core-hubs-title">
-      <div className="max-w-[1240px] mx-auto">
+      <div className="abh-layout-container abh-layout-container--wide">
         <ScrollBounce>
           <div className="mb-8 max-w-2xl text-left md:mb-10">
             <p className="abh-eyebrow mb-3">A clear place to start</p>

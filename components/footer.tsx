@@ -31,7 +31,7 @@ function FooterContent() {
       )}
 
       <div className="mx-4 md:mx-8">
-        <div className="mx-auto max-w-[1280px] rounded-lg bg-[var(--footer-bg)] px-6 py-10 md:px-10">
+        <div className="abh-layout-container abh-layout-container--wide rounded-lg bg-[var(--footer-bg)] py-10">
           <ScrollBounce>
             {/* One grid for the whole footer so the QR (right column, bottom)
                 and the copyright line (bottom row) share the same bottom edge. */}

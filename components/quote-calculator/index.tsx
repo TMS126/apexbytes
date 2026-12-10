@@ -322,7 +322,7 @@ export function QuoteCalculatorWidget({ embedded = false }: { embedded?: boolean
           aria-label="Quotation Calculator"
           className={cn(
             embedded
-              ? "abh-quote-calculator relative mx-auto min-h-[680px] w-full max-w-[1440px] rounded-lg flex flex-col overflow-hidden"
+              ? "abh-quote-calculator relative mx-auto min-h-[680px] w-full abh-layout-container--wide rounded-lg flex flex-col overflow-hidden"
               : "pointer-events-auto fixed inset-0 left-auto z-[9995] md:inset-auto md:bottom-24 md:right-5 abh-quote-calculator w-full h-full md:w-[min(600px,calc(100vw-2rem))] md:max-w-[calc(100vw-2rem)] md:max-h-[82vh] rounded-none md:rounded-lg flex flex-col overflow-hidden",
             "transform-gpu will-change-transform abh-calc-anim",
             embedded ? "border-0 bg-background shadow-none" : GLASS.panel,
@@ -335,7 +335,7 @@ export function QuoteCalculatorWidget({ embedded = false }: { embedded?: boolean
             className={cn(
               "flex-1 min-h-0 overscroll-contain scroll-smooth px-1 md:px-2 [scrollbar-width:thin]",
               embedded ? "overflow-visible" : "overflow-y-auto",
-              embedded ? "flex flex-col md:grid md:grid-cols-[minmax(0,0.68fr)_minmax(0,0.86fr)_minmax(520px,1.55fr)] md:items-start md:gap-0" : ""
+              embedded ? "flex flex-col md:grid md:grid-cols-3 md:items-start md:gap-0" : ""
             )}
             style={{ WebkitOverflowScrolling: "touch", touchAction: openHub ? "pan-y" : "auto" }}
             onTouchStart={handleBodyTouchStart}
