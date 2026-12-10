@@ -1,13 +1,3 @@
-/* Contact containers stay outlined at rest; interactive tiles follow flat-ui hover states. */
-@layer base {
-  .abh-contact-page .abh-card {
-    border: 1px solid var(--line-rule) !important;
-    border-style: solid !important;
-    border-width: 1px !important;
-    border-color: var(--line-rule) !important;
-  }
-}
-
 /* Contact page grid geometry: equal action tiles and aligned hours value columns. */
 .abh-contact-method-grid > * {
   height: 100%;

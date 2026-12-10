@@ -103,6 +103,17 @@
   );
 }
 
+/* Static editorial containers use the same always-visible outline as the
+   Contact and About pages. Interactive cards keep their hover-only border. */
+@layer base {
+  :root:root:root:root:root:root:root:root .abh-card:not(.abh-interactive-card):not(.abh-home-card):not([data-card]) {
+    border: 1px solid var(--line-rule) !important;
+    border-style: solid !important;
+    border-width: 1px !important;
+    border-color: var(--line-rule) !important;
+  }
+}
+
 /* 5. Borderless controls: plain at rest, softly surfaced on interaction. */
 .abh-notice-trigger,
 .abh-editorial-scroll-cue,
