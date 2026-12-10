@@ -1,11 +1,7 @@
 // app/page.tsx
 "use client"
 
-import "./homepage-layout-1.css"
-import "./homepage-layout-2.css"
-import "./homepage-layout-3.css"
-import "./homepage-layout-4.css"
-import "./homepage-contrast-fixes.css"
+import "./homepage.css"
 import "./homepage-windows-cards.css"
 
 import { Navbar } from "@/components/navbar"
