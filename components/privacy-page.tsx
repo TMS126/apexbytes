@@ -3,6 +3,7 @@ import { BIZ } from "@/lib/brand"
 import { LegalContactCard, LegalPage, LegalSection } from "@/components/legal-page"
 
 const LAST_UPDATED = "August 2026"
+const googleAnalyticsEnabled = Boolean(process.env.NEXT_PUBLIC_GA_ID)
 
 export function PrivacyPage() {
   return (
@@ -65,8 +66,8 @@ export function PrivacyPage() {
               </li>
               <li>
                 <strong className="text-muted-foreground dark:text-muted-foreground">Usage data:</strong> Anonymous site visit data
-                collected by Vercel Analytics (no cookies, no personal identifiers), and standard analytics data
-                collected by Google Analytics (see below).
+                collected by Vercel Analytics (no cookies, no personal identifiers).
+                {googleAnalyticsEnabled && " Google Analytics may also collect standard usage data as described below."}
               </li>
               <li>
                 <strong className="text-muted-foreground dark:text-muted-foreground">WhatsApp widget name:</strong> If you enter
@@ -105,21 +106,23 @@ export function PrivacyPage() {
                 Vercel&apos;s privacy-first analytics. It does not use cookies and does not collect personal
                 identifiers — only anonymous aggregate traffic data.
               </li>
-              <li>
-                <strong className="text-muted-foreground dark:text-muted-foreground">Google Analytics:</strong> Our website also
-                uses Google Analytics to understand how visitors use our site (pages viewed, general location by
-                region, device/browser type, and referral source). Google Analytics may use cookies and is not
-                anonymous in the same way Vercel Analytics is. You can opt out using a browser extension such as the{" "}
-                <a
-                  href="https://tools.google.com/dlpage/gaoptout"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-brand-blue underline underline-offset-2"
-                >
-                  Google Analytics Opt-out Browser Add-on
-                </a>
-                .
-              </li>
+              {googleAnalyticsEnabled && (
+                <li>
+                  <strong className="text-muted-foreground dark:text-muted-foreground">Google Analytics:</strong> Our website uses
+                  Google Analytics to understand how visitors use our site (pages viewed, general location by region,
+                  device/browser type, and referral source). Google Analytics may use cookies and is not anonymous in
+                  the same way Vercel Analytics is. You can opt out using the{" "}
+                  <a
+                    href="https://tools.google.com/dlpage/gaoptout"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-brand-blue underline underline-offset-2"
+                  >
+                    Google Analytics Opt-out Browser Add-on
+                  </a>
+                  .
+                </li>
+              )}
               <li>
                 <strong className="text-muted-foreground dark:text-muted-foreground">WhatsApp (Meta):</strong> If you contact us via
                 WhatsApp, your message and phone number are handled according to Meta&apos;s privacy policy.

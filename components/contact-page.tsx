@@ -73,8 +73,8 @@ function ContactPageInner() {
     const frame = requestAnimationFrame(() => {
       setFormData((prev) => ({
         ...prev,
-        service: serviceParam && serviceParam in FORM_HUB_KEYS ? serviceParam : prev.service,
-        message: messageParam ?? prev.message,
+        service: serviceParam && Object.prototype.hasOwnProperty.call(FORM_HUB_KEYS, serviceParam) ? serviceParam : prev.service,
+        message: messageParam ? messageParam.slice(0, 1000) : prev.message,
       }))
       setPrefilled(true)
     })

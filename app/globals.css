@@ -1254,6 +1254,17 @@ body:has([role="dialog"]:not([aria-hidden="true"])) .abh-page-notice-bell {
     display: none;
   }
 
+  /* Legal documents should reach their heading quickly on every viewport. */
+  .abh-legal-hero {
+    min-height: auto;
+    padding: calc(var(--nav-h, 74px) + 2rem) 0 0;
+    align-items: stretch;
+    text-align: left;
+  }
+  .abh-legal-hero .abh-tagline {
+    text-align: left;
+  }
+
   /* Keep non-home titles, supporting copy and the scroll cue together as one
      centered hero group. The cue sits in normal flow just below the subtitle
      rather than being pinned to the bottom edge of the viewport. */

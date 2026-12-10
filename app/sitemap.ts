@@ -4,10 +4,6 @@ import { HUBS, PROJECTS } from '@/lib/data'
 import { HUB_ORDER, serviceRouteFor, hubRouteFor } from '@/components/services-page/lib'
 import { SITE_URL } from '@/lib/site'
 
-// Keep this close to the latest meaningful content release. It is not a
-// promise that every URL changed, only the last catalogue-wide review.
-const LAST_CONTENT_UPDATE = new Date('2026-11-29')
-
 type RouteConfig = {
   path: string
   priority: number
@@ -52,7 +48,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   return [...coreRoutes, ...serviceRoutes, ...projectRoutes].map(({ path, priority, freq }) => ({
     url: `${SITE_URL}${path}`,
-    lastModified: LAST_CONTENT_UPDATE,
     changeFrequency: freq,
     priority,
   }))

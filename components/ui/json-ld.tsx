@@ -1,5 +1,4 @@
 // components/ui/json-ld.tsx
-import Script from 'next/script'
 import { BIZ } from '@/lib/brand'
 import { SITE_NAME, SITE_URL } from '@/lib/site'
 
@@ -56,18 +55,6 @@ export function LocalBusinessJsonLd({ nonce }: { nonce?: string }) {
             dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
             opens: '07:00',
             closes: '20:00',
-          },
-          {
-            '@type': 'OpeningHoursSpecification',
-            dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
-            opens: '09:00',
-            closes: '17:00',
-          },
-          {
-            '@type': 'OpeningHoursSpecification',
-            dayOfWeek: ['Saturday'],
-            opens: '09:00',
-            closes: '12:00',
           },
         ],
         contactPoint: {
@@ -162,10 +149,9 @@ export function LocalBusinessJsonLd({ nonce }: { nonce?: string }) {
   }
 
   return (
-    <Script
+    <script
       id="local-business-jsonld"
       type="application/ld+json"
-      strategy="afterInteractive"
       nonce={nonce}
       dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
     />
