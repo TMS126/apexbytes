@@ -333,8 +333,14 @@ export function useJpgToPdf() {
         await navigator.share({ files: [pdfFile], title: file.fileName, text: message })
         setSendNotice("Share sheet opened — pick WhatsApp to send it over.")
         return
-      } catch {
-        // User cancelled — fall through to the WhatsApp fallback.
+      } catch (error) {
+        // Cancelling the native share sheet is an intentional user action;
+        // do not unexpectedly open a second app as a fallback.
+        if (error instanceof DOMException && error.name === "AbortError") {
+          setSendNotice("Share cancelled.")
+          return
+        }
+        // Non-cancellation failures can still use the explicit WhatsApp fallback.
       }
     }
     window.open(waLink(message), "_blank", "noopener,noreferrer")

@@ -3,6 +3,7 @@
 
 import { useEffect, useRef, useState } from "react"
 import { X, CaretLeft, CaretRight } from "@phosphor-icons/react"
+import { useFocusTrap } from "@/components/services-page/shared"
 
 function useIsMobile() {
   const [isMobile, setIsMobile] = useState(() =>
@@ -28,12 +29,21 @@ export function ZoomOverlay({ images, startIndex, onClose, title, onIndexChange 
   const isMobile        = useIsMobile()
   const touchStartX     = useRef(0)
   const touchStartY     = useRef(0)
+  const viewerRef       = useRef<HTMLDivElement>(null)
+
+  useFocusTrap(true, viewerRef)
+
+  useEffect(() => {
+    const previousOverflow = document.documentElement.style.overflow
+    document.documentElement.style.overflow = "hidden"
+    return () => { document.documentElement.style.overflow = previousOverflow }
+  }, [])
 
   useEffect(() => {
     const fn = (e: KeyboardEvent) => {
       if (e.key === "Escape")     onClose()
-      if (e.key === "ArrowLeft")  setIdx(i => (i - 1 + images.length) % images.length)
-      if (e.key === "ArrowRight") setIdx(i => (i + 1) % images.length)
+      if (e.key === "ArrowLeft")  { e.preventDefault(); setIdx(i => (i - 1 + images.length) % images.length) }
+      if (e.key === "ArrowRight") { e.preventDefault(); setIdx(i => (i + 1) % images.length) }
     }
     document.addEventListener("keydown", fn)
     return () => document.removeEventListener("keydown", fn)
@@ -57,6 +67,11 @@ export function ZoomOverlay({ images, startIndex, onClose, title, onIndexChange 
 
   return (
     <div
+      ref={viewerRef}
+      role="dialog"
+      aria-modal="true"
+      aria-label={`${title} image viewer`}
+      tabIndex={-1}
       className="fixed inset-0 z-[10300] flex items-center justify-center bg-black"
       onTouchStart={onTouchStart}
       onTouchEnd={onTouchEnd}

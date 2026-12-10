@@ -299,15 +299,10 @@ export function IntakeTool() {
     }
   }
 
-  const whatsappHref = selected
-    ? waChatLink(
-        selected.label,
-        fields
-          .filter((field) => (values[field.id] ?? "").trim())
-          .map((field) => `${field.label}: ${fieldDisplay(field, values)}`)
-          .join("\n")
-      )
-    : "#"
+  // Do not put the completed intake payload into an external URL. This form
+  // can contain identity, banking, tax, address, and eFiling information;
+  // WhatsApp URLs are visible in browser history, logs, and referrers.
+  const whatsappHref = selected ? waChatLink(selected.label) : "#"
 
   const solidButton = "inline-flex min-h-11 min-w-0 items-center justify-center gap-2 rounded-full py-2.5 text-sm font-semibold disabled:opacity-60"
   const solidStyle: CSSProperties = { backgroundColor: theme.accent, color: theme.onAccent }

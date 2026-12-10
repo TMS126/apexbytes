@@ -10,6 +10,7 @@ import { HUBS, HubId } from "@/lib/data"
 import { useExclusiveWidget } from "@/hooks/use-exclusive-widget"
 import { useCalculatorOpen } from "@/hooks/use-calculator-open"
 import { buildSearchIndex, type SearchableService, type SelectedService } from "@/components/services-page/lib"
+import { useFocusTrap } from "@/components/services-page/shared"
 
 const FLY_DURATION = 340
 const FADE_DURATION = 200
@@ -76,6 +77,8 @@ export function FloatingSearchWidget() {
 
   const hasQuery = query.trim().length > 0
   const isServicesPage = pathname === "/services"
+
+  useFocusTrap(isOpen, modalRef)
 
   useEffect(() => {
     if (!isServicesPage && isOpen) {
@@ -217,9 +220,7 @@ useEffect(() => {
       name: s.name, price: s.price, hubId: s.hubId,
       sectionTitle: s.sectionTitle, requirements: s.requirements, desc: s.description,
     })
-    setIsOpen(false)
-    setQuery("")
-    pushedRef.current = false
+    handleClose()
   }
 
   const fabVisible = isServicesPage && !isOpen && !isOtherOpen && !inlineSearchVisible

@@ -31,18 +31,24 @@ export function proxy(request: NextRequest) {
   const host = (request.headers.get("host") ?? "").split(":")[0].toLowerCase()
   const isVercelHost = host.endsWith(".vercel.app")
   const isMaintenancePath = pathname === "/maintenance" || pathname === "/maintenance/"
+  const isOperationalPath = pathname.startsWith("/api/") || pathname.startsWith("/admin/")
   const isMaintenanceMode = process.env.MAINTENANCE_MODE === "true"
 
   if (isMaintenancePath) {
     return NextResponse.next()
   }
 
-  if (isMaintenanceMode) {
+  if (isMaintenanceMode && !isOperationalPath) {
     return NextResponse.rewrite(new URL("/maintenance", request.url))
   }
 
-  const ip = request.headers.get("x-vercel-forwarded-for") ?? request.headers.get("x-forwarded-for") ?? "unknown-client"
+  const ip = request.headers.get("x-vercel-forwarded-for") ?? "unknown-client"
   const now = Date.now()
+  if (rateLimitMap.size > 5000) {
+    for (const [key, value] of rateLimitMap) {
+      if (now - value.lastReset > RATE_LIMIT_WINDOW) rateLimitMap.delete(key)
+    }
+  }
   const limitInfo = rateLimitMap.get(ip) ?? { count: 0, lastReset: now }
 
   if (now - limitInfo.lastReset > RATE_LIMIT_WINDOW) {

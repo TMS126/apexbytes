@@ -11,6 +11,7 @@ import { useFocusTrap, HubIcon } from "../shared"
 import {
   SelectedService, naturalServiceLabel, formatAcceptHint,
   HUB_ACCEPT, MAX_UPLOAD_MB, ALLOWED_UPLOAD_MIME_TYPES, trackEvent, serviceRouteFor,
+  hasAllowedUploadExtension,
 } from "../lib"
 import { getCartQtyForItem, getEffectiveRate, getBulkHint, parsePrice, itemHasBulk } from "@/components/quote-calculator/lib"
 import { UploadButton, UploadStatus } from "./UploadControl"
@@ -170,7 +171,8 @@ export function ServiceDetailModal({ svc, onClose }: { svc: SelectedService | nu
   const handleFilePick = (e: ChangeEvent<HTMLInputElement>) => {
     const f = e.target.files?.[0]
     if (!f) return
-    if (!ALLOWED_UPLOAD_MIME_TYPES.has(f.type)) {
+    const genericMime = !f.type || f.type === "application/octet-stream"
+    if (!ALLOWED_UPLOAD_MIME_TYPES.has(f.type) && !(genericMime && hasAllowedUploadExtension(f.name))) {
       setUploadErr("Only PDF, JPG, PNG, WEBP, DOC, and DOCX files are accepted.")
       setUploadPhase("error")
       return
@@ -522,6 +524,17 @@ export function ServiceDetailModal({ svc, onClose }: { svc: SelectedService | nu
             onClear={clearFile}
             onRetry={() => { setUploadPhase("idle"); setUploadErr(null); fileRef.current?.click() }}
           />
+
+          {svc.notice && (
+            <div
+              role="status"
+              className="flex items-start gap-2.5 rounded-lg px-3.5 py-3"
+              style={{ backgroundColor: `color-mix(in srgb, ${BRAND.orange} 7%, transparent)` }}
+            >
+              <WarningCircle size={16} weight="fill" className="mt-0.5 shrink-0" style={{ color: BRAND.orange }} aria-hidden="true" />
+              <p className="text-[0.82rem] leading-relaxed" style={{ color: BRAND.orange }}>{svc.notice}</p>
+            </div>
+          )}
 
           {/* NEW — NSFAS application-window closure notice. Only renders
               for the "NSFAS Application" item, and only once the
