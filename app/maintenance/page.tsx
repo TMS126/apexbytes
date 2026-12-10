@@ -234,6 +234,15 @@ export default async function MaintenancePage() {
           to   { width: 60%; margin-left: 40%; }
         }
 
+        @media (prefers-reduced-motion: reduce) {
+          *, *::before, *::after {
+            animation-duration: 0.01ms !important;
+            animation-iteration-count: 1 !important;
+            scroll-behavior: auto !important;
+            transition-duration: 0.01ms !important;
+          }
+        }
+
         .footer {
           color: var(--brand-light-blue);
           font-size: 0.75rem;

@@ -37,6 +37,7 @@ export function useJpgToPdf() {
 
   // Always-fresh snapshot of images for async work (hashing, previews).
   const imagesRef = useRef<ImageItem[]>(images)
+  const addOperationRef = useRef(0)
   useEffect(() => { imagesRef.current = images }, [images])
 
   // AUDIT FIX: preview object URLs were never revoked when leaving the page.
@@ -72,6 +73,7 @@ export function useJpgToPdf() {
   // Identity = SHA-256 of the file's bytes, so a re-uploaded photo replaces its
   // grid entry in place whatever the OS renamed it to.
   const addFiles = useCallback((fileList: FileList | File[]) => {
+    const operationId = ++addOperationRef.current
     setConvertedFiles([])
     setSendNotice(null)
     setReconvertPrompt(null)
@@ -94,6 +96,7 @@ export function useJpgToPdf() {
 
     ;(async () => {
       const hashed = await mapWithConcurrency(candidates, HASH_CONCURRENCY, async (file) => ({ file, hash: await hashFile(file) }))
+      if (operationId !== addOperationRef.current) return
 
       const working = [...imagesRef.current]
       const toThumbnail: { id: string; file: File }[] = []
@@ -136,8 +139,10 @@ export function useJpgToPdf() {
       // Thumbnails render two at a time. If a photo was removed while its
       // thumbnail was being made, the new URL is revoked instead of leaking.
       void mapWithConcurrency(toThumbnail, THUMB_CONCURRENCY, async (item) => {
+        if (operationId !== addOperationRef.current) return
         try {
           const thumbUrl = await generateThumbnail(item.file)
+          if (operationId !== addOperationRef.current) { URL.revokeObjectURL(thumbUrl); return }
           if (!imagesRef.current.some((img) => img.id === item.id)) { URL.revokeObjectURL(thumbUrl); return }
           setImages((prev) => prev.map((img) => {
             if (img.id !== item.id) return img
@@ -153,6 +158,7 @@ export function useJpgToPdf() {
 
   // ─── IMAGE ACTIONS ──────────────────────────────────────────────────────
   const removeImage = (id: string) => {
+    addOperationRef.current += 1
     setImages((prev) => {
       const target = prev.find((img) => img.id === id)
       if (target) URL.revokeObjectURL(target.previewUrl)
@@ -245,6 +251,7 @@ export function useJpgToPdf() {
   }
 
   const clearAll = () => {
+    addOperationRef.current += 1
     images.forEach((img) => URL.revokeObjectURL(img.previewUrl))
     setImages([])
     setRotations({})

@@ -47,6 +47,7 @@ export async function buildPdfs({
   if (mode === "merge") {
     const pdf = new jsPDF({ unit: "mm", format })
     let addedAny = false
+    const succeededIds: string[] = []
     for (let i = 0; i < targets.length; i++) {
       const item = targets[i]
       try {
@@ -54,6 +55,7 @@ export async function buildPdfs({
         if (addedAny) pdf.addPage(format)
         pdf.addImage(dataUrl, "JPEG", x, y, renderW, renderH, undefined, "FAST")
         addedAny = true
+        succeededIds.push(item.id)
       } catch (err) {
         failures.push(failureFor(item, err))
       }
@@ -65,7 +67,7 @@ export async function buildPdfs({
       results.push({
         fileName: buildFileName(sourceName, usedNames),
         blob: pdf.output("blob") as Blob,
-        sourceIds: targets.map((t) => t.id),
+        sourceIds: succeededIds,
       })
     }
     return { results, failures }

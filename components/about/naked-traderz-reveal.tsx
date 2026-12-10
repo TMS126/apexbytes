@@ -35,7 +35,6 @@ export function TheNakedTradersZAReveal({
   const closeModal = useCallback(() => {
     setAnimateIn(false)
     setModalOpen(false)
-    triggerRef.current?.focus({ preventScroll: true })
   }, [setModalOpen])
 
   useEffect(() => {
@@ -51,7 +50,6 @@ export function TheNakedTradersZAReveal({
     }
     document.addEventListener("keydown", handleKey)
     document.body.style.overflow = "hidden"
-    closeBtnRef.current?.focus()
     return () => {
       document.removeEventListener("keydown", handleKey)
       document.body.style.overflow = ""
@@ -133,7 +131,7 @@ export function TheNakedTradersZAReveal({
       )}
 
       {modalOpen && (
-        <div role="dialog" aria-modal="true" aria-labelledby="nt-modal-title" className="fixed inset-0 z-[10000] flex items-center justify-center p-4">
+        <div role="dialog" aria-modal="true" aria-labelledby="nt-modal-title" tabIndex={-1} className="fixed inset-0 z-[10000] flex items-center justify-center p-4">
           <div
             className="absolute inset-0 bg-black/20 transition-opacity duration-500 ease-out"
             style={{ opacity: animateIn ? 1 : 0 }}

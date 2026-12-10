@@ -134,7 +134,9 @@ export function CvTool() {
 
   const handlePhoto = (file?: File) => {
     if (!file) return
-    if (!["image/jpeg", "image/png"].includes(file.type) || file.size > 2 * 1024 * 1024) {
+    const genericMime = !file.type || file.type === "application/octet-stream"
+    const validType = ["image/jpeg", "image/png"].includes(file.type) || (genericMime && /\.(jpe?g|png)$/i.test(file.name.trim()))
+    if (!validType || file.size > 2 * 1024 * 1024) {
       setNotice("Please choose a JPG or PNG photo under 2 MB.")
       return
     }

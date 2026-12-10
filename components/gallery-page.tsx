@@ -47,7 +47,7 @@ export function HubFilterCircles({
   )
 }
 
-// Smaller thumbnails, denser grid — 3 columns on mobile, 4 from sm up,
+// Responsive gallery grid — 1 column on mobile, 2 from sm, 3 from md,
 // with a tighter (but not cramped) gap so more fit per row while still
 // reading as "breathing," not crowded. Per-card hub icon dropped — now
 // redundant since each card sits inside a labeled HubGroupCard (or,

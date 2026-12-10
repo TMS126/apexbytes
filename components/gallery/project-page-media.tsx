@@ -102,6 +102,8 @@ export function ProjectPageMedia({ title, images }: { title: string; images: rea
           type="button"
           className="gallery-case-frame"
           onClick={() => setZoom(index)}
+          id="gallery-active-image"
+          aria-live="polite"
           aria-label={`Open image ${index + 1} of ${count}`}
         >
           <Image
@@ -140,16 +142,15 @@ export function ProjectPageMedia({ title, images }: { title: string; images: rea
       </div>
 
       {count > 1 && (
-        <div className="gallery-case-dots" role="tablist" aria-label="Choose project image">
+        <div className="gallery-case-dots" role="group" aria-label="Choose project image">
           {safeImages.map((src, dotIndex) => (
             <button
               key={src}
               type="button"
-              role="tab"
               className="gallery-case-dot"
               aria-label={`Go to image ${dotIndex + 1}`}
-              aria-current={dotIndex === index}
-              aria-selected={dotIndex === index}
+              aria-pressed={dotIndex === index}
+              aria-controls="gallery-active-image"
               onClick={() => setIndex(dotIndex)}
             />
           ))}
