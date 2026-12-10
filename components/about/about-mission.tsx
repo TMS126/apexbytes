@@ -11,7 +11,7 @@ import { ScrollBounce } from "@/components/scroll-bounce"
 export function AboutMission() {
   return (
     <section
-      className="px-4 md:px-8 py-16 md:py-20 text-center relative overflow-hidden transition-colors duration-300"
+      className="abh-about-container py-16 md:py-20 text-center relative overflow-hidden transition-colors duration-300"
       aria-labelledby="mission-title"
       style={{ backgroundColor: `color-mix(in srgb, ${BRAND.blue} 4%, transparent)` }}
     >

@@ -27,6 +27,11 @@
 .abh-layout-container--wide { max-width: var(--abh-container-wide); }
 .abh-layout-container__inner { width: 100%; max-width: var(--abh-container-standard); margin-inline: auto; }
 .abh-nav-capsule { max-width: var(--abh-container-wide); }
+.abh-about-container {
+  border: 1px solid var(--line-rule);
+  border-radius: var(--ui-radius-surface);
+  background: var(--card);
+}
 
 .abh-layout-section {
   padding-block: var(--abh-section-gap);

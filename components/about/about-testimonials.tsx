@@ -36,8 +36,8 @@ function CompactTestimonials() {
 
 export function AboutTestimonials() {
   return (
-    <section className="py-14 md:py-16 px-4 md:px-8 border-t border-border/70" aria-labelledby="about-testimonials-title">
-      <div className="max-w-[980px] mx-auto">
+    <section className="py-14 md:py-16" aria-labelledby="about-testimonials-title">
+      <div className="abh-about-container mx-auto max-w-[980px] p-5 md:p-8">
         <ScrollBounce>
           <div className="text-center mb-10">
             <h2 id="about-testimonials-title" className="abh-section-heading text-3xl md:text-4xl mb-3">What Our Clients Say</h2>

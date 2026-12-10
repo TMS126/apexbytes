@@ -15,8 +15,8 @@ const TEAM = [
 
 export function AboutTeam({ blueColor }: { blueColor: string }) {
   return (
-    <section className="px-4 md:px-8 py-14 md:py-16 border-t border-border/70" aria-labelledby="team-title">
-      <div className="max-w-[680px] mx-auto">
+    <section className="py-14 md:py-16" aria-labelledby="team-title">
+      <div className="abh-about-container mx-auto max-w-[680px] p-5 md:p-8">
         <ScrollBounce>
           <div className="text-center mb-6">
             <h2 id="team-title" className="abh-section-heading text-3xl md:text-4xl mb-3">Who Runs {BIZ.name}</h2>
