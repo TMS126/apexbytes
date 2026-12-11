@@ -272,7 +272,6 @@ textarea::placeholder { color: var(--muted-foreground); opacity: 1; }
 }
 
 /* Minimal pricing page: editorial spacing, hairline structure, and no filter-style chips. */
-.abh-pricing-page .abh-pricing-selector { border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding-block: 1rem; }
 .abh-pricing-page .abh-pricing-selector button { border-radius: 0; background: transparent !important; }
 .abh-pricing-page .abh-pricing-selector button:hover:not([aria-pressed="true"]) { text-decoration: underline; text-underline-offset: .35rem; }
 .abh-pricing-page .abh-pricing-addon { border-radius: 0; background: transparent; }
