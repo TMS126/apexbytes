@@ -148,6 +148,19 @@
 .abh-homepage-layout main > .animate-fade-up > section[aria-label="Call to action"] {
   padding-block: clamp(4.5rem, 9vw, 7.5rem);
 }
+.abh-homepage-layout main {
+  position: relative;
+  z-index: 1;
+  isolation: isolate;
+}
+.abh-homepage-layout footer {
+  position: relative;
+  z-index: 0;
+}
+.abh-homepage-layout section[aria-labelledby="how-it-works-title"] .abh-card {
+  isolation: isolate;
+  overflow: hidden;
+}
 .abh-homepage-layout main > .animate-fade-up > section[aria-labelledby="core-hubs-title"] > div,
 .abh-homepage-layout main > .animate-fade-up > section[aria-labelledby="how-it-works-title"] > div,
 .abh-homepage-layout main > .animate-fade-up > section[aria-label="Why choose us"] > div {
