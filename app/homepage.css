@@ -142,8 +142,9 @@
 }
 .abh-homepage-layout main > .animate-fade-up > section[aria-labelledby="core-hubs-title"],
 .abh-homepage-layout main > .animate-fade-up > section[aria-labelledby="how-it-works-title"],
-.abh-homepage-layout main > .animate-fade-up > section[aria-label="Key stats"],
 .abh-homepage-layout main > .animate-fade-up > section[aria-label="Why choose us"],
+.abh-homepage-layout main > .animate-fade-up > section[aria-label="Key stats"],
+
 .abh-homepage-layout main > .animate-fade-up > section[aria-label="Call to action"] {
   padding-block: clamp(4.5rem, 9vw, 7.5rem);
 }
@@ -151,7 +152,12 @@
 .abh-homepage-layout main > .animate-fade-up > section[aria-labelledby="how-it-works-title"] > div,
 .abh-homepage-layout main > .animate-fade-up > section[aria-label="Why choose us"] > div {
   width: 100%;
+  max-width: calc(var(--abh-container-standard) + var(--abh-gutter) * 2);
+}
+/* Core hubs: the parent section already supplies the gutter. */
+.abh-homepage-layout main > .animate-fade-up > section[aria-labelledby="core-hubs-title"] > div {
   max-width: var(--abh-container-standard);
+  padding-inline: 0;
 }
 .abh-homepage-layout .abh-section-heading,
 .abh-homepage-layout main h2 {
@@ -582,12 +588,13 @@
   padding: calc(var(--nav-h) + 2rem) 0 9rem;
 }
 .abh-homepage-layout .abh-home-hero > div.relative.z-10.abh-home-hero__inner {
-  width: calc(100% - 2rem);
-  max-width: var(--abh-container-standard);
+  width: 100%;
+  max-width: calc(var(--abh-container-standard) + var(--abh-gutter) * 2);
   align-items: center;
   justify-content: space-between;
   gap: clamp(2rem, 5vw, 5rem);
 }
+
 .abh-homepage-layout .abh-home-hero > div.relative.z-10 > .abh-home-hero__content {
   flex: 1 1 0;
   width: auto;
