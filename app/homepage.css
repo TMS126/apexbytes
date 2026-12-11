@@ -652,3 +652,50 @@
   }
   .abh-homepage-layout .abh-home-hero__scroll { margin-top: 1.5rem; }
 }
+/* app/homepage.css (paste at the end, after line 654) */
+
+/* ── Floating hero drawings + calmer orange ── */
+.abh-homepage-layout .abh-home-hero > .abh-home-hero__inner.relative { z-index: auto; align-items: stretch; }
+.abh-homepage-layout .abh-home-hero__image {
+  align-self: stretch;
+  height: auto;
+  border-radius: 0;
+  mix-blend-mode: multiply;
+  filter: brightness(1.08) contrast(1.35);
+  opacity: .6;
+}
+.dark .abh-homepage-layout .abh-home-hero__image {
+  mix-blend-mode: screen;
+  filter: brightness(.95) contrast(1.35);
+  opacity: .45;
+}
+.abh-homepage-layout .abh-home-hero__image .abh-home-hero__photo-stack { opacity: 1; }
+.abh-homepage-layout .abh-home-hero__image img { object-position: center !important; transform: scale(1.8); }
+
+/* Phones: equal rows, so the drawing area matches the slogan block. */
+@media (max-width: 767px) {
+  .abh-homepage-layout .abh-home-hero > .abh-home-hero__inner.relative { display: grid; grid-template-columns: minmax(0, 1fr); grid-auto-rows: 1fr; }
+  .abh-homepage-layout .abh-home-hero__image { width: 100%; height: auto; min-height: 0; }
+}
+
+.abh-homepage-layout .abh-home-hero {
+  background:
+    radial-gradient(ellipse 30% 34% at 77% 21%, rgb(249 115 22 / 3%), transparent 100%),
+    radial-gradient(ellipse 35% 40% at 14% 80%, rgb(34 197 94 / 8%), transparent 100%),
+    radial-gradient(ellipse 42% 45% at 52% 45%, rgb(59 130 246 / 9%), transparent 100%),
+    linear-gradient(125deg, #e4f1fa 0%, #edf7fc 54%, var(--home-paper) 100%);
+}
+.dark .abh-homepage-layout .abh-home-hero {
+  background:
+    radial-gradient(ellipse 31% 36% at 77% 23%, rgb(249 115 22 / 4%), transparent 100%),
+    radial-gradient(ellipse 37% 41% at 15% 82%, rgb(34 197 94 / 13%), transparent 100%),
+    radial-gradient(ellipse 43% 48% at 52% 45%, rgb(59 130 246 / 16%), transparent 100%),
+    linear-gradient(125deg, #06131b, #0b202b 62%, #091820);
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .abh-homepage-layout .abh-home-title:hover .abh-home-title__visual {
+    background-image:
+      radial-gradient(ellipse 9em 5em at var(--hero-text-pointer-x, 50%) var(--hero-text-pointer-y, 42%), var(--slogan-glow-blue) 0%, var(--slogan-glow-blue) 30%, var(--slogan-glow-orange) 42%, var(--slogan-glow-green) 66%, transparent 100%),
+      linear-gradient(105deg, var(--brand-blue-text) 4%, var(--brand-blue-text) 40%, var(--brand-orange-text) 52%, var(--brand-green-text) 68%);
+  }
+}
