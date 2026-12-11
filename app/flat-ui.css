@@ -187,7 +187,7 @@
 
 .abh-card.abh-action-panel {
   width: 100%;
-  max-width: 72rem;
+  max-width: var(--abh-container-standard);
   margin-inline: auto;
   border: var(--abh-container-border) !important;
   border-radius: var(--ui-radius-surface) !important;
