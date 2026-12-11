@@ -19,8 +19,8 @@ export function StatsBar() {
         <p className="abh-eyebrow mb-2 justify-center">By the Numbers</p>
         <h2 className="text-center font-sans font-medium text-2xl md:text-3xl text-foreground mb-8">What We Bring to the Table</h2>
       </ScrollBounce>
-      <div className="abh-layout-grid abh-layout-grid--stats w-full max-w-[56rem] mx-auto" role="list" aria-label="Key stats">
-        {stats.map((stat, i) => {
+      <div className="abh-layout-grid abh-layout-grid--stats abh-frame" role="list" aria-label="Key stats">
+      {stats.map((stat, i) => {
           const Icon = stat.icon
           return (
             <ScrollBounce key={stat.label} delay={i * 0.08} className="h-full">
