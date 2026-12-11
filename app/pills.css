@@ -66,7 +66,7 @@
    1. Shape
    -------------------------------------------------------------------------- */
 
-/* Known action classes are capsules, regardless of any older 14px rule. */
+/* Action controls use the shared compact surface radius; data pills remain pills. */
 .abh-site-cta,
 .abh-site-cta-primary,
 .abh-site-cta-secondary,
@@ -80,14 +80,15 @@
 .abh-mission-cta,
 .abh-map-action,
 .abh-pill-action,
-.cv-secondary-button,
-[data-pill] {
-  border-radius: var(--pill-radius) !important;
+.cv-secondary-button {
+  border-radius: var(--ui-radius-surface) !important;
 }
 
-/* Buttons with no radius utility default to a capsule, not a square. */
+[data-pill] { border-radius: var(--pill-radius) !important; }
+
+/* Buttons with no explicit shape default to the shared compact surface radius. */
 :is(button, [role="button"]):not([class*="rounded"]):not(:has(img)):not(.abh-card):not([data-card]) {
-  border-radius: var(--pill-radius);
+  border-radius: var(--ui-radius-surface);
 }
 
 /* Icon-only controls read as circles, never as 14px squares. */
@@ -126,7 +127,7 @@
    both themes instead of inheriting a low-contrast generic pill token. */
 .abh-map-action {
   border: 1px solid #cbd5e1 !important;
-  border-radius: 9999px !important;
+  border-radius: var(--ui-radius-surface) !important;
   background-color: #ffffff !important;
   background-image: none !important;
   color: #18181b !important;
@@ -153,6 +154,10 @@
   background: transparent !important;
   box-shadow: none !important;
 }
+
+.abh-btn-primary,
+.abh-btn-cta,
+.abh-line-cta { color: var(--cta-action) !important; }
 
 /* Compact reference sizing for the shared action classes. */
 .abh-site-cta,
@@ -243,17 +248,7 @@
 .abh-btn-cta:focus-visible,
 .abh-line-cta:hover,
 .abh-line-cta:focus-visible {
-  color: var(--brand-blue) !important;
-}
-.dark .abh-site-cta:hover,
-.dark .abh-site-cta:focus-visible,
-.dark .abh-btn-primary:hover,
-.dark .abh-btn-primary:focus-visible,
-.dark .abh-btn-cta:hover,
-.dark .abh-btn-cta:focus-visible,
-.dark .abh-line-cta:hover,
-.dark .abh-line-cta:focus-visible {
-  color: var(--brand-orange) !important;
+  color: var(--cta-action) !important;
 }
 
 .abh-navbar-quote-cta:hover,

@@ -8,10 +8,10 @@
   --chrome-press: color-mix(in srgb, var(--foreground) 16%, transparent);
   --chrome-ease: 160ms cubic-bezier(0.2, 0, 0, 1);
 
-  /* Text colours for the brand-coloured buttons. */
-  --accent-quote: var(--brand-blue);
+  /* Accessible orange fill and foreground pair for quote actions. */
+  --accent-quote: var(--brand-orange);
   --accent-whatsapp: var(--brand-whatsapp, #25d366);
-  --on-accent-quote: #fff;
+  --on-accent-quote: var(--on-brand-orange, #111827);
 
   /* Real brand colours for other companies' buttons (text and icon only). */
   --brand-facebook: #1877f2;
@@ -323,7 +323,7 @@
     color: var(--brand-adobe) !important;
   }
 
-  /* HOVER: Get a Quote fills with its accent (blue in light, orange in dark). */
+  /* HOVER: Get a Quote fills with the accessible orange accent in both themes. */
   :root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root :is(a.abh-navbar-quote-cta, a.abh-service-request-cta, button.abh-service-request-cta):not(:disabled):not([aria-disabled="true"]):is(:hover, :focus-visible) {
     background: var(--accent-quote) !important;
     color: var(--on-accent-quote) !important;
@@ -352,18 +352,26 @@
   }
 
   /* ── 4. Capsules that adapt to their content ───────────────────────────────
-     A fixed height and a 9999px radius break the moment text wraps to two
-     lines. Now: the designed height becomes a MIN height so the capsule grows
-     with its text; the radius uses the shared 28px pill token (a perfect capsule for one line,
-     a softer capsule for two, a rounded rectangle for more), so corners never
-     squash into an oval; wrapped text is balanced. Number badges (cart
-     counts, "12", "99+") grow sideways instead of overflowing their circle. */
+     True pills and count badges retain the pill token; action controls are
+     excluded below and use the compact surface radius. */
   :root:root:root:root:root:root:root:root :is(
-    a[class*="rounded-full"], button[class*="rounded-full"], [data-pill],
-    a.abh-site-cta, a.abh-navbar-quote-cta, a.abh-service-request-cta, a.abh-btn-primary, a.abh-btn-cta,
-    a.abh-line-cta, a.abh-wa-btn, a.abh-identity-btn, a.abh-mission-cta, a.abh-map-action, a.abh-pill-action
-  ):not([class*="size-"]) {
+    a[class*="rounded-full"], button[class*="rounded-full"], [data-pill]
+  ):not([class*="size-"]):not(:is(
+    .abh-site-cta, .abh-site-cta-primary, .abh-site-cta-secondary,
+    .abh-navbar-quote-cta, .abh-service-request-cta, .abh-btn-primary,
+    .abh-btn-cta, .abh-line-cta, .abh-wa-btn, .abh-identity-btn,
+    .abh-mission-cta, .abh-map-action, .abh-pill-action, .cv-secondary-button
+  )) {
     border-radius: var(--ui-radius-pill) !important;
+    text-wrap: balance;
+  }
+  :root:root:root:root:root:root:root:root :is(
+    .abh-site-cta, .abh-site-cta-primary, .abh-site-cta-secondary,
+    .abh-navbar-quote-cta, .abh-service-request-cta, .abh-btn-primary,
+    .abh-btn-cta, .abh-line-cta, .abh-wa-btn, .abh-identity-btn,
+    .abh-mission-cta, .abh-map-action, .abh-pill-action, .cv-secondary-button
+  ):not([class*="size-"]) {
+    border-radius: var(--ui-radius-surface) !important;
     text-wrap: balance;
   }
   :root:root:root:root:root:root:root:root :is(a, button)[class*="rounded-full"]:not(:is(

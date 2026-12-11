@@ -407,7 +407,7 @@ input, button, textarea, select { font: inherit; max-width: 100%; }
   --color-danger: #DC2626;
   --home-cta-bg: var(--brand-blue);
   --home-cta-text: var(--brand-white);
-  --cta-action: var(--brand-blue);
+  --cta-action: var(--brand-orange-text);
   --cta-badge-bg: var(--brand-blue);
   --cta-badge-text: var(--brand-white);
   --cta-surface: #DCEBF5;
@@ -1146,23 +1146,20 @@ button, a, [role="button"] {
     min-height: 3rem;
     gap: .5rem;
     border: 0 !important;
-    border-radius: 9999px !important;
-    background: #eceeef;
-    color: #171717;
+    border-radius: var(--ui-radius-surface) !important;
+    background: transparent;
+    color: var(--foreground);
     box-shadow: none;
     transition: color 160ms ease, background-color 160ms ease;
   }
-  .dark .abh-site-cta { background: #292c30; color: var(--foreground); }
+  .dark .abh-site-cta { background: transparent; color: var(--foreground); }
   .abh-site-cta:hover,
-  .abh-site-cta:focus-visible { background: var(--brand-blue); color: #fff; }
+  .abh-site-cta:focus-visible { background: color-mix(in srgb, var(--cta-action) 10%, transparent); color: var(--cta-action); }
   .dark .abh-site-cta:hover,
-  .dark .abh-site-cta:focus-visible { background: var(--brand-orange); color: #171717; }
-  .abh-site-cta-primary { background: var(--brand-blue); color: #fff; box-shadow: var(--shadow-soft); }
+  .dark .abh-site-cta:focus-visible { background: color-mix(in srgb, var(--cta-action) 10%, transparent); color: var(--cta-action); }
+  .abh-site-cta-primary { background: transparent; color: var(--cta-action); box-shadow: none; }
   .abh-site-cta-primary:hover,
-  .abh-site-cta-primary:focus-visible { background: var(--brand-orange); color: #fff; }
-  .dark .abh-site-cta-primary { background: var(--brand-orange); color: #171717; }
-  .dark .abh-site-cta-primary:hover,
-  .dark .abh-site-cta-primary:focus-visible { background: var(--brand-orange); color: #fff; }
+  .abh-site-cta-primary:focus-visible { background: color-mix(in srgb, var(--cta-action) 12%, transparent); color: var(--cta-action); }
 .abh-site-cta-secondary { background: transparent; color: var(--foreground); box-shadow: none; }
 .abh-site-cta-secondary:hover,
 .abh-site-cta-secondary:focus-visible { background: var(--secondary); color: var(--foreground); }
@@ -1444,9 +1441,9 @@ body:has([role="dialog"]:not([aria-hidden="true"])) .abh-page-notice-bell {
 
   .abh-wa-btn {
   @apply font-sans flex items-center justify-center gap-2 font-medium text-base transition-all duration-200 active:scale-95;
-  background: var(--secondary);
+  background: transparent;
   color: var(--foreground);
-  border-radius: 9999px !important;
+  border-radius: var(--ui-radius-surface) !important;
   box-shadow: none;
   position: relative;
   padding: .625rem 1.25rem;
@@ -1791,8 +1788,8 @@ body::before {
 }
 .abh-navbar-submenu { border-radius: var(--ui-radius-surface) !important; box-shadow: var(--ui-shadow-popup) !important; }
 
-/* Buttons feel like physical controls rather than flat links. */
-.abh-site-cta { border-radius: 9999px !important; }
+/* Action controls use the shared compact surface radius, not oversized pills. */
+.abh-site-cta { border-radius: var(--ui-radius-surface) !important; }
 button:not(.abh-site-cta),
 [role="button"]:not(.abh-site-cta),
 .abh-btn-primary,
