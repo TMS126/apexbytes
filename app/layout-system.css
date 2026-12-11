@@ -55,6 +55,10 @@
   align-items: stretch;
 }
 
+/* The shared grid display rule must not defeat the desktop-only Services
+   variant's mobile visibility. */
+.abh-services-desktop-hub-grid { display: none; }
+
 /* Base page grid: 4 columns on phones, 8 on tablets, 12 on desktop. */
 .abh-layout-grid--system { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 
@@ -83,6 +87,7 @@
 
 @media (min-width: 48rem) {
   :root { --abh-gutter: var(--abh-gutter-desktop); }
+  .abh-services-desktop-hub-grid { display: grid; }
 }
 
 @media (min-width: 64rem) {
