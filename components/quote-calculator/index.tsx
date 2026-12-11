@@ -19,6 +19,7 @@ import { PanelHeader } from "./panel-header"
 import { CartSummaryBar } from "./cart-summary-bar"
 import { SavedQuotesPanel } from "./saved-quotes-panel"
 import { FooterActions } from "./footer-actions"
+import { MobileQuoteBar } from "./mobile-quote-bar"
 import { useFocusTrap } from "@/components/services-page/shared"
 import { announceQuoteItemAdded, cartWithItem } from "./cart-store"
 import { useCartPersistence, useQuoteEventBus, useSavedQuotes } from "./use-quote-persistence"
@@ -28,6 +29,7 @@ import { buildQuoteMessage } from "./quote-message"
 type UndoAction =
   | { kind: "remove"; item: CartItem; index: number }
   | { kind: "clear"; items: CartItem[] }
+  | { kind: "load"; items: CartItem[] }
   | { kind: "saved"; quote: SavedQuote; index: number }
 
 // ── Quote calculator widget ────────────────────────────────────────────────
@@ -166,7 +168,7 @@ export function QuoteCalculatorWidget({ embedded = false }: { embedded?: boolean
     if (!undoStack) return
     if (undoStack.kind === "remove") {
       setCart(prev => { const next = [...prev]; next.splice(Math.min(undoStack.index, next.length), 0, undoStack.item); return next })
-    } else if (undoStack.kind === "clear") {
+    } else if (undoStack.kind === "clear" || undoStack.kind === "load") {
       setCart(undoStack.items)
     } else {
       setSavedQuotes(prev => { const next = [...prev]; next.splice(Math.min(undoStack.index, next.length), 0, undoStack.quote); return next })
@@ -300,7 +302,17 @@ export function QuoteCalculatorWidget({ embedded = false }: { embedded?: boolean
     setSavedQuotes(prev => [{ id: `q-${Date.now()}`, name, savedAt: Date.now(), items: cart }, ...prev])
     setSaveNameDraft(""); setShowSaveForm(false)
   }
-  const loadSavedQuote = (q: SavedQuote) => { setCart(q.items); setShowSavedList(false) }
+  // Loading a saved quote used to replace the current quote with no way back.
+  // Now the current quote goes onto the undo stack first.
+  const loadSavedQuote = (q: SavedQuote) => {
+    if (cart.length > 0) {
+      setUndoStack({ kind: "load", items: cart })
+      if (undoTimerRef.current) clearTimeout(undoTimerRef.current)
+      undoTimerRef.current = setTimeout(() => setUndoStack(null), 8000)
+    }
+    setCart(q.items)
+    setShowSavedList(false)
+  }
   const deleteSavedQuote = (id: string) => {
     const index = savedQuotes.findIndex(q => q.id === id)
     if (index === -1) return
@@ -354,20 +366,24 @@ export function QuoteCalculatorWidget({ embedded = false }: { embedded?: boolean
           <div
             className={cn(
               "min-h-0 flex-1 overscroll-contain scroll-smooth [scrollbar-width:thin]",
-              embedded ? "flex flex-col gap-6 lg:grid lg:grid-cols-[minmax(0,2fr)_minmax(20rem,1fr)] lg:items-start" : "overflow-y-auto px-1 md:px-2"
+              embedded ? "flex flex-col gap-4 md:gap-6 lg:grid lg:grid-cols-[minmax(0,2fr)_minmax(20rem,1fr)] lg:items-start" : "overflow-y-auto px-1 md:px-2"
             )}
             style={{ WebkitOverflowScrolling: "touch", touchAction: openHub ? "pan-y" : "auto" }}
             onTouchStart={handleBodyTouchStart}
             onTouchEnd={handleBodyTouchEnd}
           >
-            <div data-calculator-cart-area className={embedded ? "order-2 min-w-0 overflow-hidden rounded-lg bg-card text-card-foreground lg:sticky lg:top-24 lg:col-start-2 lg:row-start-1" : ""}>
+            <div
+              id={embedded ? "abh-quote-panel" : undefined}
+              data-calculator-cart-area
+              data-keep-border
+              className={embedded ? "order-2 min-w-0 scroll-mt-24 overflow-hidden rounded-lg border border-[var(--line-rule)] bg-card text-card-foreground lg:sticky lg:top-24 lg:col-start-2 lg:row-start-1 lg:max-h-[calc(100vh-7rem)] lg:overflow-y-auto" : ""}
+            >
             <CartSummaryBar
               embedded={embedded}
               isDark={isDark}
               fabColor={fabColor}
               fabTextColor={fabTextColor}
               itemCount={itemCount}
-              total={total}
               cart={cart}
               showSaveForm={showSaveForm}
               setShowSaveForm={setShowSaveForm}
@@ -390,7 +406,6 @@ export function QuoteCalculatorWidget({ embedded = false }: { embedded?: boolean
               hasItems={cart.length > 0}
               totalSavings={totalSavings}
               total={total}
-              itemCount={itemCount}
               fabColor={fabColor}
               onExportPdf={() => { void exportPdf("download") }}
               onViewQuote={() => { void exportPdf("view") }}
@@ -401,7 +416,7 @@ export function QuoteCalculatorWidget({ embedded = false }: { embedded?: boolean
             />
             </div>
 
-            <div className={embedded ? "order-1 min-w-0 lg:col-start-1 lg:row-start-1" : ""}>
+            <div className={embedded ? "order-1 min-w-0 space-y-4 md:space-y-6 lg:col-start-1 lg:row-start-1" : ""}>
             <SavedQuotesPanel
               savedQuotes={savedQuotes}
               showSavedList={showSavedList}
@@ -410,6 +425,7 @@ export function QuoteCalculatorWidget({ embedded = false }: { embedded?: boolean
               fabTextColor={fabTextColor}
               onLoad={loadSavedQuote}
               onDelete={deleteSavedQuote}
+              embedded={embedded}
             />
 
             <HubBrowser
@@ -432,6 +448,16 @@ export function QuoteCalculatorWidget({ embedded = false }: { embedded?: boolean
 
         </div>
       )}
+
+      {embedded && cart.length > 0 && (
+        <MobileQuoteBar
+          itemCount={itemCount}
+          total={total}
+          fabColor={fabColor}
+          fabTextColor={fabTextColor}
+          targetId="abh-quote-panel"
+        />
+      )}
     </>
   )
-    } 
+}
