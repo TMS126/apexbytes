@@ -1880,11 +1880,7 @@ input:focus, textarea:focus, select:focus,
   justify-content: center;
   border-radius: var(--ui-radius-control);
   color: var(--foreground);
-  transition: filter 150ms ease, color 150ms ease;
-}
-.abh-footer-icon-link:hover,
-.abh-footer-icon-link:focus-visible {
-  filter: drop-shadow(0 5px 8px color-mix(in srgb, currentColor 30%, transparent));
+  transition: color 150ms ease;
 }
 
 @media (prefers-reduced-motion: reduce) {
