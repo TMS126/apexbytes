@@ -194,7 +194,7 @@ export default function PricingPage({ nonce }: { nonce?: string }) {
 
             {/* ── Mobile-only: hub nav pills + expand all ── */}
             {results === null && (
-              <div className="md:hidden space-y-4">
+              <div className="lg:hidden space-y-4">
                 <ScrollBounce delay={0.12}>
                   <div className="no-print">
                     <HubFilterCircles
@@ -252,7 +252,7 @@ export default function PricingPage({ nonce }: { nonce?: string }) {
             ) : (
               <>
                 {/* ── Mobile: stacked accordion ── */}
-                <div className="md:hidden space-y-4">
+                <div className="lg:hidden space-y-4">
                   {HUB_ORDER.map(hubId => renderAccordionCard(hubId))}
                 </div>
 
@@ -261,20 +261,22 @@ export default function PricingPage({ nonce }: { nonce?: string }) {
 
                   {/* Selector row */}
                   <ScrollBounce delay={0.06}>
-                    <div className="abh-layout-grid abh-layout-grid--5">
+                    <div className="abh-card grid grid-cols-5 overflow-hidden">
                       {HUB_ORDER.map((hubId, idx) => (
-                        <ScrollBounce key={hubId} delay={idx * 0.05}>
-                          <HubCompactCard
-                            hubId={hubId}
-                            isDark={isDark}
-                            isSelected={selectedHub === hubId}
-                            isActive={displayedHub === hubId}
-                            hubHasBulk={hubHasBulk(hubId)}
-                            onSelect={() => selectHub(hubId)}
-                            onHover={() => setHoveredHub(hubId)}
-                            onDownload={() => handleHubDownload(hubId)}
-                          />
-                        </ScrollBounce>
+                        <div key={hubId} data-keep-border className="border-l border-[var(--line-rule)] first:border-l-0">
+                          <ScrollBounce className="h-full" delay={idx * 0.05}>
+                            <HubCompactCard
+                              hubId={hubId}
+                              isDark={isDark}
+                              isSelected={selectedHub === hubId}
+                              isActive={displayedHub === hubId}
+                              hubHasBulk={hubHasBulk(hubId)}
+                              onSelect={() => selectHub(hubId)}
+                              onHover={() => setHoveredHub(hubId)}
+                              onDownload={() => handleHubDownload(hubId)}
+                            />
+                          </ScrollBounce>
+                        </div>
                       ))}
                     </div>
                   </ScrollBounce>
