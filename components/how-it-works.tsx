@@ -48,7 +48,7 @@ export function HowItWorks() {
             const StepIcon = step.icon
             return (
               <ScrollBounce key={step.title} delay={index * 0.1}>
-                <div className="abh-card abh-home-card h-full p-6 md:p-7 flex flex-col items-center text-center">
+                <div className="abh-card h-full p-6 md:p-7 flex flex-col items-center text-center">
                   <div className="relative mb-4">
                     <div className="flex size-14 items-center justify-center text-muted-foreground">
                       <StepIcon size={28} weight="regular" aria-hidden="true" />
