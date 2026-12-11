@@ -24,7 +24,7 @@ export function AboutHeader() {
       </section>
 
       <ScrollBounce delay={0.1}>
-        <section className="mx-auto mt-10 w-full max-w-[560px]" aria-label="About statistics">
+                <section className="abh-frame mt-10" aria-label="About statistics">
           <div className="abh-card grid grid-cols-3 divide-x divide-border/70 overflow-hidden">
             {[
               { value: BIZ.hubCount, label: "Service Hubs" },
