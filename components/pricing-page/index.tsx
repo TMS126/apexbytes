@@ -187,7 +187,7 @@ export default function PricingPage({ nonce }: { nonce?: string }) {
 
             {/* ── Sticky search bar ── */}
             <ScrollBounce delay={0.1}>
-              <div className="no-print sticky top-[calc(var(--nav-h,74px)+0.5rem)] z-10 bg-background max-w-2xl mx-auto">
+              <div className="no-print sticky top-[calc(var(--nav-h,74px)+0.5rem)] z-10 bg-background abh-frame">
                 <PricingSearchInput query={query} setQuery={setQuery} />
               </div>
             </ScrollBounce>
