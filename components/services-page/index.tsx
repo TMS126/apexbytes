@@ -192,13 +192,12 @@ export function ServicesPage({ showServiceDetail = true }: { showServiceDetail?:
             <EditorialScrollCue />
           </div>
         </ScrollBounce>
-
-        <ScrollBounce delay={0.12} className="relative z-0 mb-7 w-full max-w-[980px]">
-          <details className="group overflow-hidden rounded-lg border border-border/70 bg-card/70">
-            <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-3 px-4 text-left text-[0.76rem] font-medium uppercase tracking-[0.12em] text-muted-foreground [&::-webkit-details-marker]:hidden">
-              <span title="See optional add-ons and included features">View add-ons and free features</span>
-              <CaretDown size={16} weight="bold" className="shrink-0 transition-transform group-open:rotate-180" aria-hidden="true" />
-            </summary>
+          <ScrollBounce delay={0.12} className="abh-frame relative z-0 mb-7">
+            <details className="group overflow-hidden rounded-lg border border-border/70 bg-card/70">
+              <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-3 px-4 text-left text-[0.76rem] font-medium uppercase tracking-[0.12em] text-muted-foreground [&::-webkit-details-marker]:hidden">
+                  <span title="See optional add-ons and included features">View add-ons and free features</span>
+                  <CaretDown size={16} weight="bold" className="shrink-0 transition-transform group-open:rotate-180" aria-hidden="true" />
+              </summary>
 <div className="grid min-h-0 grid-rows-[0fr] border-t border-border/70 transition-[grid-template-rows,opacity] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none group-open:grid-rows-[1fr] group-open:opacity-100 opacity-0">
     <div className="min-h-0 overflow-hidden">
       <div className="p-3 sm:p-4"><AddOnsCard /></div>
