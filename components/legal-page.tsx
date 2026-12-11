@@ -23,7 +23,7 @@ export function LegalPage({
     // banner is showing, so the hero tracks that live variable rather than a
     // hardcoded header height.
     <div className="min-h-screen bg-background">
-      <div className="max-w-3xl mx-auto px-6 md:px-8 pb-24">
+            <div className="abh-layout-container pb-24">
         <div className="abh-editorial-hero abh-legal-hero mb-12">
           <span className="abh-eyebrow">Legal</span>
           <h1 className="abh-page-title mt-4">{title}</h1>
