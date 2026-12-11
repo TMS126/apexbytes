@@ -98,8 +98,8 @@ export default function JpgToPdfPage() {
         </section>
 
         {/* MAIN CONTENT */}
-        <section className="flex-1 w-full px-4 md:px-6 pb-12">
-          <div className="max-w-2xl mx-auto">
+       <section className="flex-1 w-full px-4 md:px-8 pb-12">
+          <div className="abh-frame">
             {t.images.length === 0 ? (
               // EMPTY STATE
               <>
