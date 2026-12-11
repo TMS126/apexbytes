@@ -1,30 +1,47 @@
+/* app/layout-system.css (replace the whole file) */
 /* ApexBytes layout system
  *
  * The visual language remains editorial, but page geometry now comes from one
- * measurable system: a 4px base unit, 16/24/32px gutters, 16px module gaps,
- * and one 80rem page frame. Every page-level layout uses the same geometry.
+ * measurable system: a 4px base unit, 16/32px gutters, 16px module gaps,
+ * and one 1300px content frame. Every page-level layout uses the same geometry.
  */
 :root {
   --abh-unit: 0.25rem;
   --abh-gutter-mobile: calc(var(--abh-unit) * 4);
   --abh-gutter-tablet: calc(var(--abh-unit) * 6);
   --abh-gutter-desktop: calc(var(--abh-unit) * 8);
-  --abh-container-narrow: 80rem;
-  --abh-container-standard: 80rem;
-  --abh-container-wide: 80rem;
+  --abh-gutter: var(--abh-gutter-mobile);
+  --abh-container-narrow: 81.25rem;
+  --abh-container-standard: 81.25rem; /* 1300px, same as testimonials */
+  --abh-container-wide: 81.25rem;
   --abh-module-gap: calc(var(--abh-unit) * 4);
   --abh-section-gap: calc(var(--abh-unit) * 16);
 }
 
 .abh-layout-container {
   width: 100%;
-  max-width: var(--abh-container-standard);
+  max-width: calc(var(--abh-container-standard) + var(--abh-gutter) * 2);
   margin-inline: auto;
-  padding-inline: var(--abh-gutter-mobile);
+  padding-inline: var(--abh-gutter);
 }
 
-.abh-layout-container--narrow { max-width: var(--abh-container-narrow); }
-.abh-layout-container--wide { max-width: var(--abh-container-wide); }
+/* Full frame width for blocks already inside a padded parent. */
+.abh-frame {
+  width: 100%;
+  max-width: var(--abh-container-standard);
+  margin-inline: auto;
+}
+
+/* A padded section inside a container must not add a second gutter. */
+.abh-layout-container section:has(> .abh-frame),
+.abh-layout-container section:has(> .abh-action-panel) {
+  width: 100%;
+  margin-inline: 0;
+  padding-inline: 0;
+}
+
+.abh-layout-container .abh-layout-container { padding-inline: 0; }
+
 .abh-layout-container__inner { width: 100%; max-width: var(--abh-container-standard); margin-inline: auto; }
 .abh-nav-capsule { max-width: var(--abh-container-wide); }
 
@@ -65,17 +82,11 @@
 }
 
 @media (min-width: 48rem) {
-  .abh-layout-container {
-    padding-inline: var(--abh-gutter-tablet);
-  }
+  :root { --abh-gutter: var(--abh-gutter-desktop); }
 }
 
 @media (min-width: 64rem) {
   .abh-layout-grid--gallery { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-
-  .abh-layout-container {
-    padding-inline: var(--abh-gutter-desktop);
-  }
 }
 
 @media (max-width: 47.999rem) {
