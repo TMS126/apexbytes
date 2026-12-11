@@ -4,7 +4,7 @@
 // ── Imports ────────────────────────────────────────────────────────────────
 import { Dispatch, SetStateAction, useEffect, useState } from "react"
 import { HubId } from "@/lib/data"
-import { CartItem, SavedQuote, STORAGE_KEY_SAVED, normalizeCartItems } from "./lib"
+import { CartItem, SavedQuote, STORAGE_KEY, STORAGE_KEY_SAVED, normalizeCartItems } from "./lib"
 import {
   isItemAdd, isItemRef, readQuoteCart, registerQuoteWidget, writeQuoteCart,
 } from "./cart-store"
@@ -32,6 +32,18 @@ export function useCartPersistence(cart: CartItem[], setCart: Dispatch<SetStateA
   useEffect(() => {
     if (hydrated) writeQuoteCart(cart)
   }, [cart, hydrated])
+
+  // A second tab/window can change the saved quote. Pull that change in, so this
+  // tab never writes its older copy over the newer one (that lost orders).
+  useEffect(() => {
+    if (!hydrated) return
+    const onStorage = (event: StorageEvent) => {
+      if (event.key !== null && event.key !== STORAGE_KEY) return
+      setCart(readQuoteCart())
+    }
+    window.addEventListener("storage", onStorage)
+    return () => window.removeEventListener("storage", onStorage)
+  }, [hydrated, setCart])
 
   return hydrated
 }
