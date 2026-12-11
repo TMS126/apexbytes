@@ -310,7 +310,7 @@ export function IntakeTool() {
   return (
     <ToolShell title="Service Intake Form">
       <div style={wrapperStyle}>
-        <div className="intake-document mx-auto max-w-5xl p-5 text-left md:p-8">
+                <div className="intake-document abh-frame p-5 text-left md:p-8">
           <div className="intake-document-header" style={tint}>
             <div>
               <p className="intake-brand-line uppercase" style={selected ? { color: theme.accent } : undefined}>
