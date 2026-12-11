@@ -49,7 +49,7 @@ export function HubAccordionCard({
   const total = hub.sections.reduce((n, s) => n + s.items.length, 0)
 
   return (
-    <div ref={cardRef} className="overflow-hidden rounded-lg bg-card transition-colors duration-200">
+    <div ref={cardRef} className="abh-card overflow-hidden">
       {/* ── Header ── */}
       <button
         type="button"
@@ -85,7 +85,7 @@ export function HubAccordionCard({
       >
         <div className="min-h-0 overflow-hidden">
           {hasOpened && (
-            <div className="border-t border-border/70 dark:border-border/70">
+            <div data-keep-border className="border-t border-[var(--line-rule)]">
               <div className="divide-y divide-border/70 dark:divide-border/70">
                 {hub.sections.map(section => (
                   <div key={section.title} className="px-4 py-3">
@@ -107,7 +107,7 @@ export function HubAccordionCard({
                 ))}
               </div>
 
-              <div className="flex items-center justify-between border-t border-border bg-background/60 px-4 py-3">
+              <div data-keep-border className="flex items-center justify-between border-t border-[var(--line-rule)] px-4 py-3">
                 <p className="text-sm text-muted-foreground">No hidden fees.</p>
                 <PdfPillButton
                   label={hub.title}
