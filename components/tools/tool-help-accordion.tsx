@@ -12,10 +12,10 @@ export function ToolHelpAccordion({ title = "Tool help", items }: { title?: stri
   const [openHelpIndex, setOpenHelpIndex] = useState<number | null>(null)
 
   return (
-    <section className="w-full px-4 pb-16 md:px-8" aria-labelledby="tool-help-heading">
-      <div className="abh-frame">
+    <section className="abh-tool-help w-full px-4 pb-16 md:px-8" aria-labelledby="tool-help-heading">
+      <div className="abh-tool-help__frame abh-frame">
         <h2 id="tool-help-heading" className="abh-section-heading mb-5 text-center">{title}</h2>
-        <div className="divide-y divide-border border-y border-border">
+        <div className="abh-tool-help__list divide-y divide-border border-y border-border">
           {items.map((item, index) => {
             const isOpen = openHelpIndex === index
             const contentId = `tool-help-${index}`
@@ -27,7 +27,7 @@ export function ToolHelpAccordion({ title = "Tool help", items }: { title?: stri
                   onClick={() => setOpenHelpIndex((current) => (current === index ? null : index))}
                   aria-expanded={isOpen}
                   aria-controls={contentId}
-                  className="flex w-full items-center justify-between gap-4 py-4 text-left text-base font-medium text-foreground transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50"
+                  className="abh-tool-help__trigger flex w-full items-center justify-between gap-4 py-4 text-left text-base font-medium text-foreground transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50"
                 >
                   <span>{item.question}</span>
                   <CaretDown

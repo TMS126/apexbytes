@@ -2,17 +2,26 @@
 
 import { useEffect, useState } from "react"
 import Image from "next/image"
-
-// Sorted by measured brightness: 1,3,5,7,9 are the light scenes; 2,4,6,8,10 the dark ones.
-const LIGHT = [1, 3, 5, 7, 9]
-const DARK = [2, 4, 6, 8, 10]
+import { HUB_COLORS } from "@/lib/brand"
+import { HUB_ORDER } from "@/components/services-page/lib"
+import type { HubId } from "@/lib/data"
 
 const HOLD_MS = 8000
 const FADE_MS = 2500
 const src = (n: number) => `/hri${n}.webp`
 
-function Stack({ ids, className }: { ids: number[]; className: string }) {
-  const [pos, setPos] = useState<{ current: number; prev: number | null }>({ current: 0, prev: null })
+// Each light/dark pair is one scene. Both themes advance from the same state so
+// a theme change can never briefly reveal a different hub in the sequence.
+const SCENES: Array<{ hub: HubId; light: number; dark: number }> = [
+  { hub: HUB_ORDER[0], light: 1, dark: 2 },
+  { hub: HUB_ORDER[1], light: 3, dark: 4 },
+  { hub: HUB_ORDER[2], light: 5, dark: 6 },
+  { hub: HUB_ORDER[3], light: 7, dark: 8 },
+  { hub: HUB_ORDER[4], light: 9, dark: 10 },
+]
+
+export function HeroBackdrop() {
+  const [position, setPosition] = useState<{ current: number; previous: number | null }>({ current: 0, previous: null })
 
   useEffect(() => {
     const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)")
@@ -23,7 +32,10 @@ function Stack({ ids, className }: { ids: number[]; className: string }) {
       timer = undefined
       if (motionPreference.matches) return
       timer = window.setInterval(() => {
-        setPos((previous) => ({ current: (previous.current + 1) % ids.length, prev: previous.current }))
+        setPosition((previous) => ({
+          current: (previous.current + 1) % SCENES.length,
+          previous: previous.current,
+        }))
       }, HOLD_MS)
     }
 
@@ -33,38 +45,51 @@ function Stack({ ids, className }: { ids: number[]; className: string }) {
       if (timer !== undefined) window.clearInterval(timer)
       motionPreference.removeEventListener("change", syncMotionPreference)
     }
-  }, [ids.length])
+  }, [])
+
+  const activeScene = SCENES[position.current]
+  const activeColor = HUB_COLORS[activeScene.hub].primary
 
   return (
-    <div className={className}>
-      {ids.map((imageId, index) => {
-        const visible = index === pos.current || index === pos.prev
-        return (
-          <Image
-            key={imageId}
-            src={src(imageId)}
-            alt=""
-            fill
-            priority={index === 0}
-            sizes="100vw"
-            style={{
-              transitionDuration: `${FADE_MS}ms`,
-              zIndex: index === pos.current ? 2 : 1,
-              objectPosition: "58% center",
-            }}
-            className={`object-cover transition-opacity ease-in-out motion-reduce:transition-none ${visible ? "opacity-100" : "opacity-0"}`}
-          />
-        )
-      })}
+    <div
+      className="abh-home-hero__backdrop absolute inset-0"
+      data-hero-hub={activeScene.hub}
+      style={{ "--hero-hub-color": activeColor } as React.CSSProperties}
+    >
+      <div className="abh-home-hero__photo-stack absolute inset-0">
+        {SCENES.map((scene, index) => {
+          const visible = index === position.current || index === position.previous
+          const isCurrent = index === position.current
+          return (
+            <div
+              key={scene.hub}
+              className={`absolute inset-0 transition-opacity ease-in-out motion-reduce:transition-none ${visible ? "opacity-100" : "opacity-0"}`}
+              style={{ transitionDuration: `${FADE_MS}ms`, zIndex: isCurrent ? 2 : 1 }}
+              aria-hidden={!isCurrent}
+            >
+              <Image
+                src={src(scene.light)}
+                alt=""
+                fill
+                priority={index === 0}
+                sizes="(max-width: 760px) 100vw, 50vw"
+                className="object-cover dark:hidden"
+                style={{ objectPosition: "center" }}
+              />
+              <Image
+                src={src(scene.dark)}
+                alt=""
+                fill
+                priority={index === 0}
+                sizes="(max-width: 760px) 100vw, 50vw"
+                className="hidden object-cover dark:block"
+                style={{ objectPosition: "center" }}
+              />
+            </div>
+          )
+        })}
+      </div>
+      <div className="abh-home-hero__hub-glow" aria-hidden="true" />
     </div>
-  )
-}
-
-export function HeroBackdrop() {
-  return (
-    <>
-      <Stack ids={LIGHT} className="abh-home-hero__photo-stack absolute inset-0 dark:hidden" />
-      <Stack ids={DARK} className="abh-home-hero__photo-stack absolute inset-0 hidden dark:block" />
-    </>
   )
 }

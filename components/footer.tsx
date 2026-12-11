@@ -15,11 +15,10 @@ import { ChristmasHat } from "@/components/christmas-hat"
 
 function FooterContent() {
   const pathname = usePathname()
-  // AUDIT FIX: `theme` is "system" for people following their OS, which made
-  // the logo filter wrong in dark mode. resolvedTheme is always light or dark.
   const { resolvedTheme } = useTheme()
   const mounted = useMounted()
   const showFaq = pathname !== "/contact"
+
   return (
     <div className="border-t border-border/50 bg-background pt-16 pb-12">
       {showFaq && (
@@ -31,12 +30,9 @@ function FooterContent() {
       )}
 
       <div className="abh-layout-container">
-        <div data-keep-border="true" className="rounded-lg border border-[var(--line-rule)] bg-[var(--footer-bg)] px-4 py-10 md:px-6 lg:px-8">
+        <div data-keep-border="true" className="abh-footer-shell rounded-lg border border-[var(--line-rule)] bg-[var(--footer-bg)] px-4 py-10 md:px-6 lg:px-8">
           <ScrollBounce>
-            {/* One grid for the whole footer so the QR (right column, bottom)
-                and the copyright line (bottom row) share the same bottom edge. */}
-            <div className="grid grid-cols-1 gap-12 md:grid-cols-[1fr_auto_1fr] md:gap-x-12 md:gap-y-10">
-              {/* ── Brand ── */}
+            <div className="abh-footer-grid grid grid-cols-1 gap-12 md:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] md:gap-x-12 md:gap-y-10">
               <div className="flex flex-col gap-6 md:col-start-1 md:row-start-1">
                 <div className="flex items-center gap-2 select-none">
                   <span className="relative inline-flex shrink-0">
@@ -50,11 +46,9 @@ function FooterContent() {
                     </span>
                     <ChristmasHat />
                   </span>
-                  <h2 className="font-sans font-medium text-lg tracking-tight text-foreground dark:text-white">
-                    ApexBytesHub
-                  </h2>
+                  <h2 className="font-sans font-medium text-lg tracking-tight text-foreground dark:text-white">ApexBytesHub</h2>
                 </div>
-                <p className="text-base leading-relaxed text-muted-foreground dark:text-muted-foreground max-w-xs">
+                <p className="max-w-xs text-base leading-relaxed text-muted-foreground dark:text-muted-foreground">
                   {BIZ.hubCount} hubs and {BIZ.serviceCount} services, all in one friendly place.
                 </p>
                 <a
@@ -68,7 +62,6 @@ function FooterContent() {
                 </a>
               </div>
 
-              {/* ── Quick links (centered on mobile, left-aligned on desktop) ── */}
               <nav className="flex flex-col items-center text-center md:col-start-2 md:row-start-1 md:items-start md:text-left" aria-label="Footer navigation">
                 <h3 className="mb-5 text-[0.84rem] font-medium uppercase tracking-widest text-muted-foreground">Quick Links</h3>
                 <ul className="flex flex-col items-center gap-3 md:items-start">
@@ -79,9 +72,7 @@ function FooterContent() {
                         <Link
                           href={page.path}
                           aria-current={isActive ? "page" : undefined}
-                          className={`inline-block text-base hover:font-bold ${
-                            isActive ? "font-bold text-foreground dark:text-white" : "font-medium text-muted-foreground dark:text-muted-foreground"
-                          }`}
+                          className={`inline-block text-base hover:font-bold ${isActive ? "font-bold text-foreground dark:text-white" : "font-medium text-muted-foreground dark:text-muted-foreground"}`}
                         >
                           {page.label}
                         </Link>
@@ -91,35 +82,24 @@ function FooterContent() {
                 </ul>
               </nav>
 
-              {/* ── Connect: one icon grid with a square QR below it ── */}
-              <div className="grid w-full max-w-[360px] grid-cols-4 items-center justify-items-center justify-self-center gap-4 text-center md:col-start-3 md:row-span-2 md:row-start-1 md:ml-auto md:justify-self-auto">
-                <h3 className="col-span-4 text-[0.84rem] font-medium uppercase tracking-widest text-muted-foreground">Connect With us:</h3>
-                <a href={WA.general} target="_blank" rel="noopener noreferrer" aria-label={`Contact ${BIZ.name} on WhatsApp`} title="WhatsApp" className="abh-footer-icon-link flex justify-center"><WhatsappLogo weight="regular" size={25} /></a>
-                <a href={`mailto:${BIZ.email}`} aria-label={`Email ${BIZ.name}`} title="Email" className="abh-footer-icon-link flex justify-center"><EnvelopeSimple weight="regular" size={25} /></a>
-                <a href={BIZ.facebookUrl} target="_blank" rel="noopener noreferrer" aria-label="Visit ApexbytesHub on Facebook" title="Facebook" className="abh-footer-icon-link flex justify-center"><FacebookLogo weight="regular" size={25} /></a>
-                <a href={`tel:${BIZ.callPhoneE164}`} aria-label={`Call ${BIZ.name}`} title="Phone" className="abh-footer-icon-link flex justify-center"><Phone weight="regular" size={25} /></a>
-                <FooterQr />
+              <div className="flex w-full flex-col items-center justify-start text-center md:col-start-3 md:row-start-1 md:items-end md:text-right">
+                <h3 className="mb-5 text-[0.84rem] font-medium uppercase tracking-widest text-muted-foreground">Connect With us:</h3>
+                <div className="flex items-center gap-5">
+                  <a href={WA.general} target="_blank" rel="noopener noreferrer" aria-label={`Contact ${BIZ.name} on WhatsApp`} title="WhatsApp" className="abh-footer-icon-link"><WhatsappLogo weight="regular" size={25} /></a>
+                  <a href={`mailto:${BIZ.email}`} aria-label={`Email ${BIZ.name}`} title="Email" className="abh-footer-icon-link"><EnvelopeSimple weight="regular" size={25} /></a>
+                  <a href={BIZ.facebookUrl} target="_blank" rel="noopener noreferrer" aria-label="Visit ApexbytesHub on Facebook" title="Facebook" className="abh-footer-icon-link"><FacebookLogo weight="regular" size={25} /></a>
+                  <a href={`tel:${BIZ.callPhoneE164}`} aria-label={`Call ${BIZ.name}`} title="Phone" className="abh-footer-icon-link"><Phone weight="regular" size={25} /></a>
+                </div>
               </div>
 
-              {/* ── Legal row: bottom edge = QR bottom edge ── */}
-              <div className="abh-footer-legal-row flex flex-col items-center gap-3 border-t border-border/50 pt-6 text-center md:col-span-3 md:col-start-1 md:row-start-2 md:grid md:grid-cols-[1fr_auto_1fr] md:items-center md:text-left">
-                {/* AUDIT FIX: the year comes from BIZ.year (fixed at build), not
-                    new Date() in a client component, which can mismatch server
-                    and browser around New Year. */}
-                <p className="text-[0.78rem] font-medium leading-none text-muted-foreground">
-                  © {BIZ.year} {BIZ.name}. All rights reserved.
-                </p>
-                <div className="abh-footer-legal-links flex items-center justify-center gap-4 md:col-start-2 md:row-start-1">
-                  {/* py-2 -my-2 keeps the 44px-ish tap area without lifting the text off the shared bottom edge */}
-                  <Link href="/terms" prefetch className="abh-flat-control -my-2 px-1 py-2 text-[0.78rem] font-medium leading-none text-muted-foreground transition-colors hover:text-brand-blue">
-                    Terms
-                  </Link>
+              <div className="abh-footer-base flex flex-col items-center gap-8 border-t border-border/50 pt-8 text-center md:col-span-3 md:col-start-1 md:row-start-2 md:grid md:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] md:items-end md:gap-6 md:text-left">
+                <p className="text-[0.78rem] font-medium leading-none text-muted-foreground md:justify-self-start">© {BIZ.year} {BIZ.name}. All rights reserved.</p>
+                <div className="md:justify-self-center"><FooterQr /></div>
+                <div className="abh-footer-legal-links flex items-center justify-center gap-4 md:justify-self-end">
+                  <Link href="/terms" prefetch className="abh-flat-control -my-2 px-1 py-2 text-[0.78rem] font-medium leading-none text-muted-foreground transition-colors hover:text-brand-blue">Terms</Link>
                   <span className="leading-none text-muted-foreground/40 dark:text-muted-foreground" aria-hidden="true">·</span>
-                  <Link href="/privacy" prefetch className="abh-flat-control -my-2 px-1 py-2 text-[0.78rem] font-medium leading-none text-muted-foreground transition-colors hover:text-brand-blue">
-                    Privacy Policy
-                  </Link>
+                  <Link href="/privacy" prefetch className="abh-flat-control -my-2 px-1 py-2 text-[0.78rem] font-medium leading-none text-muted-foreground transition-colors hover:text-brand-blue">Privacy Policy</Link>
                 </div>
-                <span aria-hidden="true" className="hidden md:block md:col-start-3" />
               </div>
             </div>
           </ScrollBounce>
@@ -135,4 +115,4 @@ export function Footer() {
       <FooterContent />
     </footer>
   )
-} 
+}

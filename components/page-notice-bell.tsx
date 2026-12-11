@@ -250,14 +250,14 @@ export function PageNoticeBell({ page, className }: { page: NoticePage; classNam
     if (nextOpen) setUnread(false)
   }
 
-  // ── Motion (opacity-only when the visitor prefers reduced motion) ──
+  // ── Motion: the drawer enters from the right edge; reduced motion keeps only opacity ──
   const panelMotion = reduceMotion
     ? { initial: { opacity: 0 }, animate: { opacity: 1 }, exit: { opacity: 0 }, transition: { duration: 0.1 } }
     : {
-        initial: { opacity: 0, y: -5, scale: 0.98 },
-        animate: { opacity: 1, y: 0, scale: 1 },
-        exit: { opacity: 0, y: -4, scale: 0.98 },
-        transition: { duration: 0.16, ease: "easeOut" as const },
+        initial: { opacity: 0, x: "100%" },
+        animate: { opacity: 1, x: 0 },
+        exit: { opacity: 0, x: "100%" },
+        transition: { duration: 0.24, ease: [0.22, 1, 0.36, 1] as const },
       }
 
   // ── Render ──
@@ -288,7 +288,7 @@ export function PageNoticeBell({ page, className }: { page: NoticePage; classNam
               aria-labelledby={titleId}
               tabIndex={-1}
               {...panelMotion}
-              className="fixed right-3 top-[calc(var(--nav-h,74px)+4.1rem)] z-[9999] max-h-[calc(100dvh-var(--nav-h,74px)-5.5rem)] w-[min(26rem,calc(100vw-1.5rem))] overflow-y-auto overscroll-contain rounded-lg bg-background p-4 shadow-xl outline-none md:right-5"
+              className="abh-notice-drawer fixed right-0 top-[var(--nav-h,74px)] z-[9999] h-[calc(100dvh-var(--nav-h,74px))] max-h-none w-[min(28rem,100vw)] overflow-y-auto overscroll-contain rounded-l-[14px] bg-background p-5 shadow-xl outline-none md:p-6"
             >
               <div className="mb-4 flex items-start justify-between gap-3">
                 <div className="min-w-0 flex-1">
