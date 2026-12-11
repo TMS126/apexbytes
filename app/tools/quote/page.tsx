@@ -1,3 +1,4 @@
+// app/tools/quote/page.tsx
 import type { Metadata } from "next"
 import { QuoteCalculatorWidget } from "@/components/quote-calculator"
 import { Navbar } from "@/components/navbar"
@@ -24,13 +25,15 @@ export default function QuotePage() {
   return (
     <div className="min-h-screen bg-background">
       <Navbar />
-      <main id="main-content" className="abh-layout-container pb-20 pt-[calc(var(--nav-h)+2rem)]">
+      <main id="main-content" className="abh-layout-container pb-28 pt-[calc(var(--nav-h)+2rem)] lg:pb-20">
         <header className="mx-auto mb-6 flex max-w-3xl flex-col items-center text-center">
           <ToolBackLink />
           <h1 className="abh-page-title abh-tool-page-title mb-3">Build your quote</h1>
         </header>
         <QuoteCalculatorWidget embedded />
-        <ToolHelpAccordion title="Quote calculator help" items={QUOTE_HELP} />
+        <div className="mt-12 md:mt-16">
+          <ToolHelpAccordion title="Quote calculator help" items={QUOTE_HELP} />
+        </div>
       </main>
       <Footer />
     </div>
