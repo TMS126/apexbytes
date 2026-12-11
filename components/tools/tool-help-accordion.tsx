@@ -12,8 +12,8 @@ export function ToolHelpAccordion({ title = "Tool help", items }: { title?: stri
   const [openHelpIndex, setOpenHelpIndex] = useState<number | null>(null)
 
   return (
-    <section className="w-full px-4 pb-16 md:px-6" aria-labelledby="tool-help-heading">
-      <div className="mx-auto max-w-2xl">
+    <section className="w-full px-4 pb-16 md:px-8" aria-labelledby="tool-help-heading">
+      <div className="abh-frame">
         <h2 id="tool-help-heading" className="abh-section-heading mb-5 text-center">{title}</h2>
         <div className="divide-y divide-border border-y border-border">
           {items.map((item, index) => {
