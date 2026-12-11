@@ -30,7 +30,7 @@ const STEPS = [
 
 export function HowItWorks() {
   return (
-    <section className="px-4 md:px-8 py-14 md:py-20" aria-labelledby="how-it-works-title">
+    <section className="py-14 md:py-20" aria-labelledby="how-it-works-title">
       <div className="abh-layout-container">
         <ScrollBounce>
           <div className="text-center mb-10 md:mb-12">

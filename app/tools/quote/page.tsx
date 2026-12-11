@@ -24,14 +24,12 @@ export default function QuotePage() {
   return (
     <div className="min-h-screen bg-background">
       <Navbar />
-      <main id="main-content" className="mx-auto w-full max-w-[1520px] px-4 pb-20 pt-[calc(var(--nav-h)+2rem)] sm:px-6 lg:px-8">
+      <main id="main-content" className="abh-layout-container pb-20 pt-[calc(var(--nav-h)+2rem)]">
         <header className="mx-auto mb-6 flex max-w-3xl flex-col items-center text-center">
           <ToolBackLink />
           <h1 className="abh-page-title abh-tool-page-title mb-3">Build your quote</h1>
         </header>
-        <div className="overflow-x-auto">
-          <QuoteCalculatorWidget embedded />
-        </div>
+        <QuoteCalculatorWidget embedded />
         <ToolHelpAccordion title="Quote calculator help" items={QUOTE_HELP} />
       </main>
       <Footer />

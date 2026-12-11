@@ -8,8 +8,8 @@ import { EditorialActionPanel } from "@/components/editorial-action-panel"
 
 export function StripSection() {
   return (
-    <section aria-label="Why choose us" className="bg-background py-12 md:py-16 px-4 md:px-8 transition-colors duration-300">
-      <div className="max-w-[1080px] mx-auto">
+    <section aria-label="Why choose us" className="bg-background py-12 md:py-16 transition-colors duration-300">
+      <div className="abh-layout-container">
         <ScrollBounce>
           <div className="text-center mb-10">
             <p className="abh-eyebrow mb-2">

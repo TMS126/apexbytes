@@ -85,7 +85,7 @@ export function ServiceDetailPage({ service }: { service: SelectedService }) {
         <div className="abh-divider" />
       </header>
 
-      <div id="service-actions" className="mx-auto flex max-w-[1080px] flex-wrap items-center justify-center gap-x-6 gap-y-3 px-4 py-10 md:px-8">
+      <div id="service-actions" className="abh-layout-container flex flex-wrap items-center justify-center gap-x-6 gap-y-3 py-10">
         <span className="font-heading text-3xl font-medium tracking-tight md:text-4xl" style={{ color: accent }}>{service.price}</span>
         <span className="inline-flex items-center gap-2 text-sm text-muted-foreground"><Clock size={16} aria-hidden="true" />{turnaround}</span>
         <button
@@ -108,7 +108,7 @@ export function ServiceDetailPage({ service }: { service: SelectedService }) {
         </p>
       </div>
 
-      <div id="service-details" className="mx-auto grid max-w-[1080px] scroll-mt-24 gap-5 px-4 md:grid-cols-2 md:px-8">
+      <div id="service-details" className="abh-layout-container grid scroll-mt-24 gap-5 md:grid-cols-2">
         <section className="abh-service-info-card abh-card-rule abh-bordered-card p-6 md:p-8" aria-labelledby="service-requirements">
           <p className="abh-eyebrow mb-3">Before you visit</p>
           <h2 id="service-requirements" className="font-heading text-2xl font-medium tracking-tight text-foreground">What to bring</h2>
@@ -138,7 +138,7 @@ export function ServiceDetailPage({ service }: { service: SelectedService }) {
       </div>
 
       {service.sectionTitle === "CV Services" && (
-        <section className="mx-auto mt-6 max-w-[1080px] px-4 md:px-8" aria-labelledby="cv-writer-heading">
+        <section className="abh-layout-container mt-6" aria-labelledby="cv-writer-heading">
           <div className="abh-bordered-card flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:justify-between md:p-6">
             <div className="flex items-start gap-3">
               <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-background text-muted-foreground" aria-hidden="true">
@@ -160,7 +160,7 @@ export function ServiceDetailPage({ service }: { service: SelectedService }) {
         </section>
       )}
 
-      <section className="mx-auto mt-8 max-w-[1080px] border-t border-[var(--line-rule)] px-4 pt-6 md:px-8" aria-labelledby="service-review-heading">
+      <section className="abh-layout-container mt-8 border-t border-[var(--line-rule)] pt-6" aria-labelledby="service-review-heading">
         <div className="flex flex-col items-start justify-between gap-3 sm:flex-row sm:items-center">
           <div>
             <p className="abh-eyebrow">Your experience</p>
@@ -181,7 +181,7 @@ export function ServiceDetailPage({ service }: { service: SelectedService }) {
       </section>
 
       {relatedServices.length > 0 && (
-        <section className="mx-auto mt-10 max-w-[1080px] border-t border-[var(--line-rule)] px-4 pt-7 md:px-8" aria-labelledby="related-services-heading">
+        <section className="abh-layout-container mt-10 border-t border-[var(--line-rule)] pt-7" aria-labelledby="related-services-heading">
           <p className="abh-eyebrow">More in this category</p>
           <h2 id="related-services-heading" className="mt-2 font-heading text-2xl font-medium tracking-tight text-foreground">
             More {service.sectionTitle}
@@ -201,7 +201,7 @@ export function ServiceDetailPage({ service }: { service: SelectedService }) {
         </section>
       )}
 
-      <section className="mx-auto mt-10 max-w-[1080px] border-t border-[var(--line-rule)] px-4 pt-7 md:px-8" aria-labelledby="all-hubs-heading">
+      <section className="abh-layout-container mt-10 border-t border-[var(--line-rule)] pt-7" aria-labelledby="all-hubs-heading">
         <p className="abh-eyebrow">Explore the wider service menu</p>
         <h2 id="all-hubs-heading" className="mt-2 font-heading text-2xl font-medium tracking-tight text-foreground">
           Browse by hub

@@ -171,7 +171,7 @@ export function ServicesPage({ showServiceDetail = true }: { showServiceDetail?:
     <section className="min-h-screen bg-background transition-colors duration-300 pb-24 overflow-x-hidden">
 
       <div
-        className="max-w-[1248px] mx-auto px-4 md:px-8 flex flex-col items-center transition-opacity duration-200 md:opacity-100 md:pointer-events-auto"
+        className="abh-layout-container flex flex-col items-center transition-opacity duration-200 md:opacity-100 md:pointer-events-auto"
         style={isMobileViewport ? {
           opacity: isModalOpen ? 0 : 1,
           pointerEvents: isModalOpen ? "none" : "auto",

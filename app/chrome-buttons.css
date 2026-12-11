@@ -82,8 +82,8 @@
     }
     :root:root:root:root:root:root:root:root .abh-nav-capsule {
       isolation: isolate;
-      width: min(1080px, calc(100vw - 4rem)) !important;
-      max-width: min(1080px, calc(100vw - 4rem)) !important;
+      width: 100% !important;
+      max-width: none !important;
       height: 52px;
       margin-inline: auto;
       padding-inline: 1.5rem;

@@ -141,8 +141,8 @@ export function Navbar() {
             onClick={() => setActiveSubmenu(null)}
           />
         )}
-        <div className="flex h-[var(--nav-h)] items-center justify-center px-5 md:px-10">
-<div className="abh-nav-capsule relative grid w-full abh-nav-capsule grid-cols-[auto_1fr_auto] items-center gap-4 xl:grid-cols-[1fr_auto_1fr]">            {/* Logo */}
+        <div className="abh-layout-container flex h-[var(--nav-h)] items-center justify-center">
+<div className="abh-nav-capsule relative grid w-full grid-cols-[auto_1fr_auto] items-center gap-4 xl:grid-cols-[1fr_auto_1fr]">            {/* Logo */}
             <button
               type="button"
               aria-label="ApexBytesHub — go to homepage"

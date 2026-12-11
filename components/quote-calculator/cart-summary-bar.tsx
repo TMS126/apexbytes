@@ -14,7 +14,6 @@ import { cn } from "@/lib/utils"
 import { CartItem, getDisplayName } from "./lib"
 import { CartItemChip } from "./cart-item-chip"
 import { CartItemCard } from "./cart-item-card"
-import { QUOTE_GRID_COLS } from "./quote-grid"
 
 // ── Types ──────────────────────────────────────────────────────────────────
 interface UndoStack {
@@ -80,8 +79,9 @@ export function CartSummaryBar({
 
       {/* ── Empty state ── */}
       {embedded && cart.length === 0 && (
-        <div className="rounded-lg bg-card p-5 text-center text-sm text-muted-foreground" role="status">
-          Your quote is empty. Choose a service below to add it here.
+        <div className="flex flex-col gap-2 p-5 text-card-foreground" role="status">
+          <h2 className="text-base font-semibold">Your quote</h2>
+          <p className="text-sm leading-relaxed text-muted-foreground">Your quote is empty. Choose a hub and add a service to get started.</p>
         </div>
       )}
 
@@ -124,7 +124,7 @@ export function CartSummaryBar({
                   autoFocus
                   value={saveNameDraft}
                   onChange={e => setSaveNameDraft(e.target.value)}
-                  onKeyDown={e => { if (e.key === "Enter") confirmSaveQuote() }}
+                  onKeyDown={e => { if (e.key === "Enter" && !e.nativeEvent.isComposing && e.keyCode !== 229) confirmSaveQuote() }}
                   placeholder="Name this quote (optional)"
                   className="min-w-0 flex-1 rounded-lg border border-border bg-card px-2.5 py-1.5 text-xs font-medium text-foreground outline-none focus:border-[var(--card-rule)] focus:ring-2 focus:ring-[var(--card-rule)]/20"
                 />
@@ -136,21 +136,6 @@ export function CartSummaryBar({
                 >
                   Save
                 </button>
-              </div>
-            )}
-
-            {/* ── Column header (same template as every item row) ── */}
-            {embedded && (
-              <div
-                aria-hidden="true"
-                className={cn("hidden items-center gap-x-4 rounded-lg bg-muted/70 px-4 py-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground md:grid", QUOTE_GRID_COLS)}
-              >
-                <span />
-                <span>Service</span>
-                <span>Unit</span>
-                <span>Qty</span>
-                <span className="text-right">Total</span>
-                <span />
               </div>
             )}
 

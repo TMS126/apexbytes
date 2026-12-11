@@ -6,7 +6,7 @@ import { FAQAccordionList } from "@/components/faq-accordion-list"
 
 export function FAQAccordion() {
   return (
-    <section aria-labelledby="contact-faq-heading" className="px-4 py-16 md:px-8 md:py-20">
+    <section aria-labelledby="contact-faq-heading" className="py-16 md:py-20">
       <div className="abh-layout-container">
         <ScrollBounce>
           <div className="mb-8">

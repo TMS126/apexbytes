@@ -155,7 +155,7 @@ export function CvTool() {
   return (
     <div className="min-h-screen bg-background text-foreground">
       <Navbar />
-      <main id="main-content" className="mx-auto w-full max-w-[1480px] px-5 pb-20 pt-[calc(var(--nav-h)+2rem)] md:px-8">
+      <main id="main-content" className="abh-layout-container pb-20 pt-[calc(var(--nav-h)+2rem)]">
         <div className="mx-auto mb-6 max-w-[1240px] text-center">
           <ToolBackLink />
           <div className="mb-7"><h1 className="abh-page-title mt-2">CV Writer</h1></div>
@@ -163,7 +163,7 @@ export function CvTool() {
           {notice && <ErrorAlert className="mx-auto mt-4 max-w-xl">{notice}</ErrorAlert>}
         </div>
 
-        <div className="cv-editor mx-auto grid max-w-[1240px] gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(420px,.9fr)] lg:items-start">
+        <div className="cv-editor grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(420px,.9fr)] lg:items-start">
           <section className="min-w-0">
             <FormContext.Provider value={{ attempted, errors }}>
               {step === "style" && (

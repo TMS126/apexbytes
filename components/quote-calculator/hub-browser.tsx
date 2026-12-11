@@ -57,7 +57,7 @@ interface HubBrowserProps {
   getItemQty: (itemId: string) => number
   onAddItem: (hubId: HubId, sectionTitle: string, name: string, price: string) => void
   onStepQty: (id: string, delta: number) => void
-  onSetQty: (id: string, qty: number) => void
+  onSetServiceQty: (hubId: HubId, sectionTitle: string, name: string, price: string, qty: number) => void
 }
 
 function CountBadge({
@@ -79,13 +79,13 @@ function CountBadge({
 
 export function HubBrowser({
   embedded = false, openHub, setOpenHub, openSections, toggleSection,
-  getAccent, getSolid, hubSubtotal, sectionSubtotal, getItemQty, onAddItem, onStepQty, onSetQty,
+  getAccent, getSolid, hubSubtotal, sectionSubtotal, getItemQty, onAddItem, onStepQty, onSetServiceQty,
 }: HubBrowserProps) {
   const activeHub = openHub ? HUBS[openHub] : null
   const visibleSections = activeHub?.sections ?? []
 
   return (
-      <div className={cn("min-w-0 space-y-3 p-3 md:space-y-4 md:p-4", embedded && "md:sticky md:top-0 md:self-start")}>
+      <div className={cn("min-w-0 space-y-3 p-3 md:space-y-4 md:p-4", embedded && "rounded-lg bg-card text-card-foreground")}>
       <div className="flex items-center justify-between gap-3 px-1">
         <span className="text-[0.74rem] font-semibold uppercase tracking-[0.16em] text-muted-foreground">Services</span>
       </div>
@@ -137,7 +137,7 @@ export function HubBrowser({
                     <HubFilterIcon id={hubId} size={40} weight="regular" color="currentColor" />
                   </span>
                   <span className="hidden min-w-0 md:block">
-                    <span className="block truncate text-xs font-semibold">{hub.title.replace(" Hub", "")}</span>
+                    <span className="block truncate text-sm font-semibold">{hub.title.replace(" Hub", "")}</span>
                     {hubBulk && (
                       <span
                         className="mt-1 inline-flex max-w-full items-center gap-0.5 whitespace-nowrap rounded-full bg-[var(--bulk-ribbon-bg)] px-1.5 py-0.5 text-[0.52rem] font-semibold uppercase tracking-wide"
@@ -299,9 +299,11 @@ export function HubBrowser({
                                     aria-label={`Quantity for ${item.name}`}
                                     inputMode="numeric"
                                     type="number"
-                                    min={itemQty > 0 ? 1 : 0}
+                                    min={0}
+                                    max={100000}
+                                    step={1}
                                     value={itemQty}
-                                    onChange={(event) => onSetQty(itemId, Math.max(0, Number(event.target.value) || 0))}
+                                    onChange={(event) => onSetServiceQty(hubId, section.title, item.name, item.price, Number(event.target.value))}
                                     className="w-10 min-w-10 border-0 border-b border-foreground/20 bg-transparent p-0 text-center text-sm font-semibold outline-none focus:border-[var(--hub-accent)] focus:ring-0"
                                   />
                                   <button

@@ -150,7 +150,8 @@
 .abh-homepage-layout main > .animate-fade-up > section[aria-labelledby="core-hubs-title"] > div,
 .abh-homepage-layout main > .animate-fade-up > section[aria-labelledby="how-it-works-title"] > div,
 .abh-homepage-layout main > .animate-fade-up > section[aria-label="Why choose us"] > div {
-  width: min(100%, 1100px);
+  width: 100%;
+  max-width: var(--abh-container-standard);
 }
 .abh-homepage-layout .abh-section-heading,
 .abh-homepage-layout main h2 {
@@ -572,4 +573,75 @@
     gap: .75rem;
   }
   .abh-homepage-layout .abh-home-hero__actions a { flex: 1 1 0; min-width: 0; }
+}
+
+/* Align the hero and primary homepage sections with the shared footer frame. */
+.abh-homepage-layout .abh-home-hero {
+  align-items: center;
+  justify-content: center;
+  padding: calc(var(--nav-h) + 2rem) 0 9rem;
+}
+.abh-homepage-layout .abh-home-hero > div.relative.z-10.abh-home-hero__inner {
+  width: calc(100% - 2rem);
+  max-width: var(--abh-container-standard);
+  align-items: center;
+  justify-content: space-between;
+  gap: clamp(2rem, 5vw, 5rem);
+}
+.abh-homepage-layout .abh-home-hero > div.relative.z-10 > .abh-home-hero__content {
+  flex: 1 1 0;
+  width: auto;
+  min-width: 0;
+  max-width: none;
+}
+.abh-homepage-layout .abh-home-hero__image {
+  position: relative;
+  flex: 1 1 0;
+  width: 50%;
+  min-width: 0;
+  height: clamp(20rem, 40vw, 32rem);
+  overflow: hidden;
+  border-radius: 1.5rem;
+}
+.abh-homepage-layout .abh-home-hero__image .abh-home-hero__photo-stack {
+  inset: 0;
+  width: 100%;
+  opacity: 1;
+}
+:root:root:root .abh-homepage-layout .abh-home-hero .abh-home-title {
+  font-size: clamp(3.5rem, 6vw, 6rem) !important;
+}
+.abh-homepage-layout .abh-home-hero__scroll {
+  left: 0;
+  flex: none;
+  align-self: center;
+  margin: 2rem auto 0;
+}
+
+@media (min-width: 48rem) {
+  .abh-homepage-layout .abh-home-hero > div.relative.z-10.abh-home-hero__inner {
+    width: calc(100% - 4rem);
+  }
+}
+@media (max-width: 760px) {
+  .abh-homepage-layout .abh-home-hero {
+    padding: calc(var(--nav-h) + 1.5rem) 0 9rem;
+  }
+  .abh-homepage-layout .abh-home-hero > div.relative.z-10.abh-home-hero__inner {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1.5rem;
+  }
+  .abh-homepage-layout .abh-home-hero > div.relative.z-10 > .abh-home-hero__content {
+    width: 100%;
+  }
+  .abh-homepage-layout .abh-home-hero__image {
+    flex: none;
+    width: 100%;
+    height: clamp(12rem, 48vw, 20rem);
+  }
+  :root:root:root .abh-homepage-layout .abh-home-hero .abh-home-title {
+    font-size: clamp(2.4rem, 12vw, 4.5rem) !important;
+  }
+  .abh-homepage-layout .abh-home-hero__scroll { margin-top: 1.5rem; }
 }

@@ -169,7 +169,7 @@ function ToolShell({ title, children }: { title: string; children: React.ReactNo
   return (
     <div className="min-h-screen bg-background">
       <Navbar />
-      <main id="main-content" className="mx-auto w-full max-w-6xl px-5 pb-20 pt-[calc(var(--nav-h)+2.5rem)] text-center md:px-8">
+      <main id="main-content" className="abh-layout-container pb-20 pt-[calc(var(--nav-h)+2.5rem)] text-center">
         <ToolBackLink />
         <div className="mx-auto mb-9 max-w-3xl"><h1 className="abh-page-title mb-3">{title}</h1></div>
         {children}

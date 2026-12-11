@@ -60,10 +60,6 @@ export function HeroSection() {
       aria-label="Hero"
       className="abh-home-hero relative flex min-h-[100svh] w-full flex-col items-center justify-center overflow-hidden px-4 pb-20 pt-[calc(var(--nav-h)+24px)] md:px-8 md:pb-24"
     >
-      <div aria-hidden="true" className="abh-home-hero__backdrop absolute inset-0 z-0">
-        <HeroBackdrop />
-        <div className="abh-home-hero__color-wash absolute inset-0" />
-      </div>
       <div className="abh-home-hero__inner relative z-10 abh-layout-container flex w-full items-center">
         <div className="abh-home-hero__content flex w-full flex-col items-start text-left">
           {showHolidayBanner && status && (
@@ -100,6 +96,9 @@ export function HeroSection() {
               </div>
             </div>
           </div>
+        </div>
+        <div aria-hidden="true" className="abh-home-hero__image">
+          <HeroBackdrop />
         </div>
       </div>
       <a

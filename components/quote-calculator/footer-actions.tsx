@@ -28,8 +28,8 @@ export function FooterActions({ hasItems, totalSavings, total, itemCount, fabCol
   return (
     <>
       {hasItems && (
-        <div className={cn("shrink-0 bg-card px-4 py-3", embedded && "sticky bottom-0 z-30")}>
-          <div className="mx-auto flex max-w-6xl items-center justify-between gap-3">
+        <div className="shrink-0 bg-card px-4 py-3 text-card-foreground">
+          <div className={cn("flex items-center justify-between gap-3", embedded && "flex-wrap")}>
             <div className="min-w-0">
               <div className="flex items-baseline gap-2">
                 <span className="text-sm font-medium text-muted-foreground">{embedded ? `${itemCount} item${itemCount === 1 ? "" : "s"} · estimate` : "Total"}</span>
@@ -42,7 +42,7 @@ export function FooterActions({ hasItems, totalSavings, total, itemCount, fabCol
                 </div>
               )}
             </div>
-            <div className="flex shrink-0 items-center gap-2">
+            <div className={cn("flex shrink-0 items-center gap-2", embedded && "flex-wrap")}>
             <button
               onClick={onViewQuote}
               className={cn("abh-press inline-flex items-center justify-center gap-1.5 rounded-full px-3 py-2 text-xs font-semibold transition-all duration-150", GLASS.btn)}

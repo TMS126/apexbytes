@@ -24,14 +24,14 @@ function FooterContent() {
     <div className="border-t border-border/50 bg-background pt-16 pb-12">
       {showFaq && (
         <ScrollBounce>
-          <div className="px-6 md:px-10 lg:px-12 xl:px-16 mb-14 flex justify-center">
+          <div className="mb-14">
             <FaqAccordion />
           </div>
         </ScrollBounce>
       )}
 
-      <div className="mx-4 md:mx-8">
-        <div data-keep-border="true" className="abh-layout-container abh-layout-container--wide rounded-lg border border-[var(--line-rule)] bg-[var(--footer-bg)] py-10">
+      <div className="abh-layout-container">
+        <div data-keep-border="true" className="rounded-lg border border-[var(--line-rule)] bg-[var(--footer-bg)] px-4 py-10 md:px-6 lg:px-8">
           <ScrollBounce>
             {/* One grid for the whole footer so the QR (right column, bottom)
                 and the copyright line (bottom row) share the same bottom edge. */}

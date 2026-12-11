@@ -160,7 +160,7 @@ function ContactPageInner() {
 
       <ScrollBounce delay={0.06}>
         <section className="abh-layout-container pb-10" aria-labelledby="contact-quick-start">
-          <div className="abh-card max-w-[980px] mx-auto flex flex-col gap-4 p-5 md:flex-row md:items-center md:justify-between">
+          <div className="abh-card flex flex-col gap-4 p-5 md:flex-row md:items-center md:justify-between">
             <div className="flex items-start gap-3">
               <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-muted text-muted-foreground" aria-hidden="true">
                 <ClipboardText size={20} />
@@ -187,8 +187,8 @@ function ContactPageInner() {
         </section>
       </ScrollBounce>
 
-      <section className="px-4 md:px-8 pb-16">
-        <div className="abh-layout-container__inner grid grid-cols-1 items-stretch gap-4 lg:grid-cols-2">
+      <section className="abh-layout-container pb-16">
+        <div className="grid grid-cols-1 items-stretch gap-4 lg:grid-cols-2">
           <div className="grid min-w-0 content-start gap-6">
 
             {/* Card minimization: kept — one of the page's three
@@ -452,7 +452,7 @@ function ContactPageInner() {
       </div>
 
       <section className="abh-layout-container pb-16 pt-10" aria-labelledby="contact-review-heading">
-        <div className="abh-card mx-auto flex max-w-[980px] flex-col items-center gap-3 rounded-lg p-6 text-center md:p-8">
+        <div className="abh-card flex flex-col items-center gap-3 rounded-lg p-6 text-center md:p-8">
           <div className="flex items-center gap-1 text-[var(--brand-orange)]" aria-hidden="true">
             {Array.from({ length: 5 }).map((_, index) => (
               <Star key={index} size={17} weight="fill" />

@@ -4,7 +4,7 @@ import { FAQAccordionList } from "@/components/faq-accordion-list"
 
 export function FaqAccordion() {
   return (
-    <section aria-labelledby="footer-faq-heading" className="w-full px-4 py-2 md:px-8">
+    <section aria-labelledby="footer-faq-heading" className="w-full py-2">
       <div className="abh-layout-container">
         <div className="mb-8">
           <h2 id="footer-faq-heading" className="abh-section-heading mb-3 text-left">Frequently Asked Questions</h2>

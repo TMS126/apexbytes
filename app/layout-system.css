@@ -9,7 +9,7 @@
   --abh-gutter-mobile: calc(var(--abh-unit) * 4);
   --abh-gutter-tablet: calc(var(--abh-unit) * 6);
   --abh-gutter-desktop: calc(var(--abh-unit) * 8);
-  --abh-container-narrow: 64rem;
+  --abh-container-narrow: 80rem;
   --abh-container-standard: 80rem;
   --abh-container-wide: 80rem;
   --abh-module-gap: calc(var(--abh-unit) * 4);

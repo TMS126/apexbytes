@@ -38,7 +38,7 @@ export function ServiceHubRoutePage({ hubId }: { hubId: HubId }) {
         <EditorialScrollCue />
       </header>
 
-      <div className="mx-auto flex max-w-[1248px] flex-col gap-14 px-4 md:px-8">
+      <div className="abh-layout-container flex flex-col gap-14">
         <p className="text-center text-sm text-muted-foreground">{hub.sections.length} service categories · {hub.turnaround}</p>
 
         {/* ── Sections ── */}
