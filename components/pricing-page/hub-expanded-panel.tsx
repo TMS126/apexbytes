@@ -34,12 +34,10 @@ export function HubExpandedPanel({
   const turnaround = TURNAROUND[hubId]
 
   return (
-    <section className="mt-6" aria-label={`${hub.title} pricing`}>
-      <span aria-hidden="true" className="block h-px w-full bg-border" />
+    <section className="mt-4" aria-label={`${hub.title} pricing`}>
       <p role="status" className="sr-only">Showing {hub.title} pricing, {total} services</p>
-
       {/* key remounts the block per hub so the entrance animation replays */}
-      <div key={hubId} className="animate-in fade-in slide-in-from-bottom-2 duration-200 motion-reduce:animate-none">
+      <div key={hubId} className="abh-card overflow-hidden animate-in fade-in slide-in-from-bottom-2 duration-200 motion-reduce:animate-none">
         <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,2fr)] items-stretch">
           {/* ── Left: hub identity ── */}
           <div className="px-6 pt-6 pb-6">
@@ -73,7 +71,7 @@ export function HubExpandedPanel({
           </div>
 
           {/* ── Right: services list ── */}
-          <div className="max-h-[460px] divide-y divide-border/70 overflow-y-auto dark:divide-border/70">
+          <div data-keep-border className="max-h-[460px] overflow-y-auto border-l border-[var(--line-rule)]">
             {hub.sections.map(section => (
               <div key={section.title} className="px-6 py-4">
                 <SectionHeader title={section.title} color={hubColor} />
@@ -96,7 +94,7 @@ export function HubExpandedPanel({
         </div>
 
         {/* ── Shared footer ── */}
-        <div className="flex items-center justify-between gap-4 border-t border-border px-6 py-3.5">
+        <div data-keep-border className="flex items-center justify-between gap-4 border-t border-[var(--line-rule)] px-6 py-3.5">
           <div className="flex min-w-0 items-start gap-2">
             <Clock size={13} weight="bold" className="mt-0.5 shrink-0 text-muted-foreground" aria-hidden="true" />
             <div className="min-w-0">
