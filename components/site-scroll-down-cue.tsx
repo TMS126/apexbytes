@@ -1,3 +1,4 @@
+// components/site-scroll-down-cue.tsx
 "use client"
 
 import { useEffect, useState } from "react"
@@ -57,6 +58,10 @@ export function SiteScrollDownCue() {
       ? "bottom-[calc(env(safe-area-inset-bottom,0px)+6.5rem)] md:bottom-6"
       : "bottom-6"
 
+  // On the quote page (phones) the arrow sat on top of the delete buttons and the
+  // quote bar already handles "go down", so hide it there on small screens.
+  const hideOnPhone = pathname === "/tools/quote"
+
   return (
     <button
       type="button"
@@ -70,6 +75,7 @@ export function SiteScrollDownCue() {
       className={cn(
         "abh-fixed-scroll-cue fixed right-4 z-[9991] flex size-11 items-center justify-center rounded-full bg-transparent text-muted-foreground shadow-none transition-[opacity,transform,background-color,color] duration-200 hover:bg-secondary hover:text-foreground motion-reduce:transition-none motion-reduce:transform-none md:right-6",
         bottomClass,
+        hideOnPhone && "max-md:hidden",
         visible
           ? "pointer-events-auto translate-y-0 opacity-100"
           : "pointer-events-none translate-y-3 opacity-0"
