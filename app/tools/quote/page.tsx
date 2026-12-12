@@ -31,9 +31,7 @@ export default function QuotePage() {
           <h1 className="abh-page-title abh-tool-page-title mb-3">Build your quote</h1>
         </header>
         <QuoteCalculatorWidget embedded />
-        <div className="mt-12 md:mt-16">
-          <ToolHelpAccordion title="Quote calculator help" items={QUOTE_HELP} />
-        </div>
+        <ToolHelpAccordion title="Quote calculator help" items={QUOTE_HELP} />
       </main>
       <Footer />
     </div>
