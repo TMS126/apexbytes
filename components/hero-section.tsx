@@ -95,10 +95,10 @@ export function HeroSection() {
               <HeroBackdrop />
             </div>
           </div>
-          <div className="abh-home-hero__actions mt-8 flex w-full items-center justify-center gap-3 sm:flex-row">
-            <Link href="/tools/quote" className={`${heroCtaClass} abh-site-cta-primary`}>Quote</Link>
-            <Link href="/services" className={`${heroCtaClass} abh-site-cta-secondary`}>Services</Link>
-          </div>
+        </div>
+        <div className="abh-home-hero__actions mt-8 flex w-full items-center justify-center gap-3 sm:flex-row">
+          <Link href="/tools/quote" className={`${heroCtaClass} abh-site-cta-primary`}>Quote</Link>
+          <Link href="/services" className={`${heroCtaClass} abh-site-cta-secondary`}>Services</Link>
         </div>
       </div>
       <a

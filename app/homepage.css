@@ -809,10 +809,9 @@
   border-radius: 0;
 }
 .abh-homepage-layout .abh-home-hero__actions {
-  align-self: flex-start;
-  width: calc((100% - clamp(1.5rem, 4vw, 4rem)) / 2);
+  width: 100%;
   justify-content: center;
-  margin: 1.5rem 0 0;
+  margin: 1.5rem auto 0;
 }
 .abh-homepage-layout .abh-home-hero__actions a {
   width: min(11.5rem, calc((100% - .75rem) / 2)) !important;
