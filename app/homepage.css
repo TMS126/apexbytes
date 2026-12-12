@@ -767,3 +767,80 @@
   .abh-homepage-layout .abh-home-hero__hub-glow,
   .abh-tool-help__trigger svg { transition: none; }
 }
+
+
+/* Hero alignment: artwork shares the slogan/subhead row; CTAs stay centered
+   under the text column, and the illustration is omitted on phone layouts. */
+.abh-homepage-layout .abh-home-hero > div.relative.z-10.abh-home-hero__inner {
+  display: block !important;
+  width: min(100%, calc(var(--abh-container-standard) + var(--abh-gutter) * 2));
+}
+.abh-homepage-layout .abh-home-hero > div.relative.z-10 > .abh-home-hero__content {
+  display: flex;
+  width: 100%;
+  max-width: none;
+  flex-direction: column;
+  align-items: stretch;
+}
+.abh-homepage-layout .abh-home-hero__headline-row {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: stretch;
+  column-gap: clamp(1.5rem, 4vw, 4rem);
+}
+.abh-homepage-layout .abh-home-hero__copy {
+  grid-column: 1;
+  grid-row: 1;
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  justify-content: center;
+}
+.abh-homepage-layout .abh-home-hero__image {
+  position: relative;
+  grid-column: 2;
+  grid-row: 1;
+  align-self: stretch;
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  height: auto;
+  overflow: hidden;
+  border-radius: 0;
+}
+.abh-homepage-layout .abh-home-hero__actions {
+  align-self: flex-start;
+  width: calc((100% - clamp(1.5rem, 4vw, 4rem)) / 2);
+  justify-content: center;
+  margin: 1.5rem 0 0;
+}
+.abh-homepage-layout .abh-home-hero__actions a {
+  width: min(11.5rem, calc((100% - .75rem) / 2)) !important;
+  min-width: 0;
+  flex: 0 1 auto !important;
+}
+
+@media (max-width: 760px) {
+  .abh-homepage-layout .abh-home-hero > div.relative.z-10.abh-home-hero__inner {
+    width: 100%;
+  }
+  .abh-homepage-layout .abh-home-hero__headline-row {
+    display: block !important;
+  }
+  .abh-homepage-layout .abh-home-hero__image {
+    display: none !important;
+  }
+  .abh-homepage-layout .abh-home-hero__copy {
+    width: 100%;
+  }
+  .abh-homepage-layout .abh-home-hero__copy p {
+    margin-right: 0;
+    margin-left: 0;
+  }
+  .abh-homepage-layout .abh-home-hero__actions {
+    align-self: stretch;
+    width: 100%;
+    justify-content: center;
+    margin-top: 1.5rem;
+  }
+}

@@ -90,15 +90,15 @@ export function HeroSection() {
                 </span>
               </h1>
               <p className="mt-5 max-w-xl font-heading text-base leading-relaxed text-muted-foreground md:text-lg">Design, print &amp; tech, without the hassle.</p>
-              <div className="abh-home-hero__actions mt-8 flex w-full items-center justify-center gap-3 sm:flex-row">
-                <Link href="/tools/quote" className={`${heroCtaClass} abh-site-cta-primary`}>Quote</Link>
-                <Link href="/services" className={`${heroCtaClass} abh-site-cta-secondary`}>Services</Link>
-              </div>
+            </div>
+            <div aria-hidden="true" className="abh-home-hero__image">
+              <HeroBackdrop />
             </div>
           </div>
-        </div>
-        <div aria-hidden="true" className="abh-home-hero__image">
-          <HeroBackdrop />
+          <div className="abh-home-hero__actions mt-8 flex w-full items-center justify-center gap-3 sm:flex-row">
+            <Link href="/tools/quote" className={`${heroCtaClass} abh-site-cta-primary`}>Quote</Link>
+            <Link href="/services" className={`${heroCtaClass} abh-site-cta-secondary`}>Services</Link>
+          </div>
         </div>
       </div>
       <a
