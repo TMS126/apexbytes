@@ -28,7 +28,7 @@ const CONTACT_ICONS: Record<string, React.ElementType> = {
   "Email Us": EnvelopeSimple,
 }
 
-const COPYABLE_TITLES = new Set(["Call Us", "Email Us"])
+const COPYABLE_TITLES = new Set(["Call Us", "WhatsApp Us"])
 const GRID_CONTACT_LINKS = [
   ...CONTACT_LINKS.filter((c) => c.title !== "Visit Us"),
   { title: "Facebook", value: "ApexBytesHub", href: BIZ.facebookUrl },
@@ -207,7 +207,7 @@ function ContactPageInner() {
                     const justCopied = copiedTitle === c.title
                     return (
                       <ScrollBounce key={c.title} delay={index * 0.08} className="h-full">
-                        <div className="relative h-full min-w-0">
+                        <div className="abh-contact-method relative h-full min-w-0">
                           <a
                             href={c.href}
                             target={c.href.startsWith("http") ? "_blank" : undefined}
@@ -233,9 +233,10 @@ function ContactPageInner() {
                           </a>
                           {isCopyable && (
                             <button
+                              type="button"
                               onClick={(e) => { e.preventDefault(); e.stopPropagation(); handleCopy(c.title, c.value) }}
                               aria-label={justCopied ? `${c.title} copied` : `Copy ${c.title.toLowerCase()}`}
-                              className="absolute top-2 right-2 w-6 h-6 rounded-full flex items-center justify-center bg-muted dark:bg-secondary text-muted-foreground hover:text-foreground transition-all active:scale-90"
+                              className="abh-contact-copy absolute top-2 right-2 w-6 h-6 rounded-full flex items-center justify-center bg-muted dark:bg-secondary text-muted-foreground hover:text-foreground transition-all active:scale-90"
                             >
                               {justCopied ? <Check size={12} weight="bold" style={{ color: BRAND.green }} /> : <Copy size={12} weight="bold" />}
                             </button>

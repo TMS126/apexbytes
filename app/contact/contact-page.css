@@ -15,6 +15,24 @@
   min-width: 0;
 }
 
+/* Reveal copy controls on hover/focus for hover-capable devices; keep them
+   available at rest on touch screens, which have no reliable hover state. */
+.abh-contact-copy { opacity: 1; }
+@media (hover: hover) and (pointer: fine) {
+  .abh-contact-method .abh-contact-copy {
+    opacity: 0;
+    pointer-events: none;
+  }
+  .abh-contact-method:hover .abh-contact-copy,
+  .abh-contact-method:focus-within .abh-contact-copy {
+    opacity: 1;
+    pointer-events: auto;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .abh-contact-copy { transition: none; }
+}
+
 /* Keep the label/value columns on one shared axis without squeezing at tablet widths. */
 @media (min-width: 64rem) {
   .abh-contact-hours-axis {
