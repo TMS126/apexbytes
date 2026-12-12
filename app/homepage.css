@@ -674,7 +674,7 @@
   height: auto;
   border-radius: 0;
   mix-blend-mode: multiply;
-  filter: brightness(1.08) contrast(1.35);
+  filter: grayscale(1) brightness(1.08) contrast(1.35);
   opacity: .6;
 }
 .dark .abh-homepage-layout .abh-home-hero__image {
