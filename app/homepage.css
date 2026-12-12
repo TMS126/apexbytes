@@ -669,6 +669,10 @@
 
 /* ── Floating hero drawings + calmer orange ── */
 .abh-homepage-layout .abh-home-hero > .abh-home-hero__inner.relative { z-index: auto; align-items: stretch; }
+.abh-homepage-layout .abh-home-hero__photo-light { display: block !important; }
+.abh-homepage-layout .abh-home-hero__photo-dark { display: none !important; }
+.dark .abh-homepage-layout .abh-home-hero__photo-light { display: none !important; }
+.dark .abh-homepage-layout .abh-home-hero__photo-dark { display: block !important; }
 .abh-homepage-layout .abh-home-hero__image {
   align-self: stretch;
   height: auto;

@@ -73,7 +73,7 @@ export function HeroBackdrop() {
                 fill
                 priority={index === 0}
                 sizes="(max-width: 760px) 100vw, 50vw"
-                className="object-cover dark:hidden"
+                className="abh-home-hero__photo-light object-cover"
                 style={{ objectPosition: "center" }}
               />
               <Image
@@ -82,7 +82,7 @@ export function HeroBackdrop() {
                 fill
                 priority={index === 0}
                 sizes="(max-width: 760px) 100vw, 50vw"
-                className="hidden object-cover dark:block"
+                className="abh-home-hero__photo-dark object-cover"
                 style={{ objectPosition: "center" }}
               />
             </div>
