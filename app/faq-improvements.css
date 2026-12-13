@@ -45,6 +45,7 @@
   border-color: color-mix(in srgb, var(--primary) 42%, var(--line-rule));
   background: color-mix(in srgb, var(--card) 64%, transparent);
 }
+.abh-tool-help__item-heading { margin: 0; font-size: inherit; }
 .abh-tool-help__trigger {
   display: flex;
   width: 100%;
