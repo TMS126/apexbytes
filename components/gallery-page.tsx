@@ -34,7 +34,7 @@ export function HubFilterCircles({
       {filters.map((filter) => {
         const isActive = activeFilter === filter.id
         return (
-          <button data-no-lift key={filter.id} type="button" onClick={() => onSelect(filter.id)} aria-pressed={isActive} aria-label={filter.id === "all" ? "All projects" : filter.label} className="abh-flat-control abh-gallery-filter group relative flex min-h-11 shrink-0 flex-col items-center gap-1.5 whitespace-nowrap pb-2 text-muted-foreground transition-colors hover:text-[var(--filter-accent)] focus-visible:text-[var(--filter-accent)] md:flex-row md:gap-2 md:text-[1.18rem] md:font-medium" style={{ ["--filter-accent" as string]: filter.accent, color: isActive ? filter.accent : undefined }}>
+          <button data-no-lift key={filter.id} type="button" onClick={() => onSelect(filter.id)} aria-pressed={isActive} aria-label={`Filter projects: ${filter.label}`} className="abh-flat-control abh-gallery-filter group relative flex min-h-11 shrink-0 flex-col items-center gap-1.5 whitespace-nowrap pb-2 text-muted-foreground transition-colors hover:text-[var(--filter-accent)] focus-visible:text-[var(--filter-accent)] md:flex-row md:gap-2 md:text-[1.18rem] md:font-medium" style={{ ["--filter-accent" as string]: filter.accent, color: isActive ? filter.accent : undefined }}>
             <span className="flex items-center justify-center text-muted-foreground transition-colors group-hover:text-[var(--filter-accent)] md:hidden" aria-hidden="true">
               {filter.icon}
             </span>
@@ -71,7 +71,8 @@ function ProjectCard({
         >
           <SafeImage
             src={p.image}
-            alt={p.title}
+            alt=""
+            placeholderLabel={p.title}
             accent={TOKEN.orangeText}
             fill
             sizes="(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 44vw"
@@ -196,7 +197,7 @@ function GalleryPageInner() {
           <div className="mx-auto mb-8 flex w-full justify-center">
             <button
               onClick={handleSurprise}
-              aria-label="Surprise me with a random project"
+              aria-label="Pick for me: choose a random project"
               className={cn(
                 "flex min-h-9 shrink-0 items-center gap-2 rounded-full bg-muted px-3.5 py-2 text-[0.82rem] font-medium whitespace-nowrap text-muted-foreground transition-colors duration-200 hover:text-foreground active:scale-95 group/surprise dark:bg-secondary dark:text-muted-foreground dark:hover:text-foreground",
                 surpriseFlash && "scale-90 opacity-60",

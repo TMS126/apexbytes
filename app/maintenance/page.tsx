@@ -251,8 +251,8 @@ export default async function MaintenancePage() {
         }
       `}</style>
 
-      <div className="page">
-        <div className="noise" />
+      <main className="page">
+        <div className="noise" aria-hidden="true" />
         
 
         <div className="content">
@@ -263,7 +263,7 @@ export default async function MaintenancePage() {
           </div>
 
           <div className="badge">
-            <span className="badge-dot" />
+            <span className="badge-dot" aria-hidden="true" />
             <span className="badge-text">Maintenance in progress</span>
           </div>
 
@@ -274,27 +274,27 @@ export default async function MaintenancePage() {
           </p>
           <p className="location">ApexBytesHub · Kgotsong, Bothaville</p>
 
-          <div className="divider" />
+          <div className="divider" aria-hidden="true" />
 
           <div className="cards">
             <div className="card">
-              <div className="card-icon">🖨️</div>
+              <div className="card-icon" aria-hidden="true">🖨️</div>
               <div className="card-label">Still open</div>
               <div className="card-value">Print & Docs</div>
             </div>
             <div className="card">
-              <div className="card-icon">📱</div>
+              <div className="card-icon" aria-hidden="true">📱</div>
               <div className="card-label">Reach us</div>
               <div className="card-value">WhatsApp</div>
             </div>
             <div className="card">
-              <div className="card-icon">⚡</div>
+              <div className="card-icon" aria-hidden="true">⚡</div>
               <div className="card-label">Response</div>
               <div className="card-value">Under 30 min</div>
             </div>
           </div>
 
-          <div className="progress-wrap">
+          <div className="progress-wrap" aria-hidden="true">
             <div className="progress-bar" />
           </div>
 
@@ -312,7 +312,7 @@ export default async function MaintenancePage() {
           <p className="footer">© {new Date().getFullYear()} ApexBytesHub · All rights reserved</p>
 
         </div>
-      </div>
+      </main>
     </>
   )
       }

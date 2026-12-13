@@ -135,14 +135,12 @@ export default async function ServicesRoute({
     <div className="min-h-screen bg-background">
       <Navbar />
       <PageNoticeBell page="services" />
-      <div>
+      <main id="main-content">
         {slug.length === 1 && <ServiceHubRoutePage hubId={hubSlugToId(slug[0])!} />}
         {slug.length === 0 && (
-          <main id="main-content">
-            <Suspense fallback={null}>
-              <ServicesPage />
-            </Suspense>
-          </main>
+          <Suspense fallback={null}>
+            <ServicesPage />
+          </Suspense>
         )}
         {selectedService && <ServiceDetailPage service={selectedService} />}
         {!selectedService && <TestimonialsSection />}
@@ -152,7 +150,7 @@ export default async function ServicesRoute({
           buttonText="Chat With Us"
           buttonHref={waChatLink()}
         />
-      </div>
+      </main>
       <Footer />
     </div>
   )

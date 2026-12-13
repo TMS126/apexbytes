@@ -55,7 +55,6 @@ export function MobileHubCard({
     <button
       type="button"
       onClick={onClick}
-      aria-label={`Open ${hub.title}`}
       data-hub={hubId}
       data-hover-border
       style={{ ["--hub-accent" as string]: accent, ["--hub-on" as string]: HUB_ON_COLOR[hubId] } as CSSProperties}
@@ -78,7 +77,7 @@ export function MobileHubCard({
         )}
       </div>
 
-      <h3 className="mb-2 break-words font-heading text-[1.2rem] font-medium leading-tight text-foreground">{hub.title}</h3>
+      <span role="heading" aria-level={2} className="mb-2 block break-words font-heading text-[1.2rem] font-medium leading-tight text-foreground">{hub.title}</span>
       <p className="flex-1 text-[1.125rem] leading-snug text-muted-foreground">{hub.desc}</p>
 
       <div className="flex items-center justify-between mt-3">

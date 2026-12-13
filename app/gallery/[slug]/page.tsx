@@ -47,7 +47,7 @@ export default async function ProjectPage({ params }: Props) {
         <section className="gallery-case-hero" aria-labelledby="project-title">
           <div className="gallery-case-container">
             <div className="gallery-case-topbar">
-              <BackPill href="/gallery" label="All projects" ariaLabel="Back to all gallery projects" />
+              <BackPill href="/gallery" label="All projects" />
               <ProjectActionsMenu
                 projectId={project.id}
                 title={project.title}

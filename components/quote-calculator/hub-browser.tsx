@@ -96,7 +96,6 @@ export function HubBrowser({
                   <button
                     onClick={() => setOpenHub(isSelected ? null : hubId)}
                     aria-pressed={isSelected}
-                    aria-label={hub.title}
                     className={cn(
                       "group flex min-h-[4.5rem] w-full min-w-0 flex-col items-center justify-center gap-1 px-1 py-2 text-center",
                       embedded && "md:min-h-14 md:flex-row md:justify-start md:gap-2 md:px-3 md:text-left"
@@ -113,8 +112,13 @@ export function HubBrowser({
                     </span>
                     <span className="flex min-w-0 max-w-full flex-col items-center md:items-start">
                       <span
-                        className={cn("block max-w-full truncate text-[0.7rem] font-semibold leading-tight", embedded && "md:text-sm", !isSelected && "text-foreground")}
-                        style={isSelected ? { color: solidAccent } : undefined}
+                        className={cn(
+                          "block max-w-full truncate text-[0.7rem] font-semibold leading-tight",
+                          embedded && "md:text-sm",
+                          !isSelected && "text-foreground",
+                          isSelected && hubId === "print" && "text-[#195F91] dark:text-[var(--hub-print-primary)]"
+                        )}
+                        style={isSelected && hubId !== "print" ? { color: solidAccent } : undefined}
                       >
                         {shortName}
                       </span>
@@ -140,7 +144,7 @@ export function HubBrowser({
           {activeHub && openHub ? (
             <div id={`hub-panel-${openHub}`} className="space-y-3">
               <div className="flex items-center justify-between gap-3 px-1">
-                <h3 className="text-base font-semibold" style={{ color: getAccent(openHub) }}>{activeHub.title}</h3>
+                <h2 className="text-base font-semibold" style={{ color: getAccent(openHub) }}>{activeHub.title}</h2>
                 <button
                   onClick={() => setOpenHub(null)}
                   aria-label="Collapse hub"

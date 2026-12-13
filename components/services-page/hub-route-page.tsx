@@ -20,16 +20,16 @@ export function ServiceHubRoutePage({ hubId }: { hubId: HubId }) {
   }
 
   return (
-    <main id="main-content" data-hub={hubId} style={accentVars} className="min-h-screen bg-background pb-24">
+    <div data-hub={hubId} style={accentVars} className="min-h-screen bg-background pb-24">
       {/* ── Hero ── */}
       <header className="abh-editorial-hero">
         <div className="mb-8 flex justify-center">
-          <Link href="/services" aria-label="Back to all service hubs" className="inline-flex min-h-10 items-center gap-2 rounded-full border border-border bg-card/70 px-4 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+          <Link href="/services" className="inline-flex min-h-10 items-center gap-2 rounded-full border border-border bg-card/70 px-4 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
             <ArrowLeft size={15} aria-hidden="true" />
             Back to hubs
           </Link>
         </div>
-        <span className="mb-5 inline-flex items-center text-[var(--accent-l)] dark:text-[var(--accent-d)]" title={`${hub.title} icon`} aria-label={hub.title}>
+        <span className="mb-5 inline-flex items-center text-[var(--accent-l)] dark:text-[var(--accent-d)]" aria-hidden="true">
           <HubIcon id={hubId} size={34} color="currentColor" weight="fill" />
         </span>
         <h1 className="abh-page-title mb-5">{hub.title}</h1>
@@ -48,7 +48,7 @@ export function ServiceHubRoutePage({ hubId }: { hubId: HubId }) {
             <details key={section.title} open={sectionIndex === 0} data-hover-border className="abh-bordered-card group overflow-hidden">
               <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-5 transition-colors hover:bg-card/70 group-open:hover:bg-transparent [&::-webkit-details-marker]:hidden md:px-6">
                 <span className="min-w-0">
-                  <span id={`section-${sectionIndex}`} className="inline-flex flex-wrap items-center gap-2 font-heading text-2xl font-medium tracking-tight text-foreground md:text-3xl">
+                  <span id={`section-${sectionIndex}`} role="heading" aria-level={2} className="inline-flex flex-wrap items-center gap-2 font-heading text-2xl font-medium tracking-tight text-foreground md:text-3xl">
                     {section.title}
                     {hasSectionBulk && <span className="inline-flex h-[19px] shrink-0 items-center rounded-lg px-2 text-[0.58rem] font-semibold uppercase tracking-wide" style={{ backgroundColor: accent, color: HUB_ON_COLOR[hubId] }}>Bulk deals</span>}
                   </span>
@@ -72,7 +72,7 @@ export function ServiceHubRoutePage({ hubId }: { hubId: HubId }) {
                         >
                           <div className="mb-6 flex items-start justify-between gap-4">
                             <span className="abh-service-index text-xs font-semibold uppercase tracking-[0.14em]">{String(itemIndex + 1).padStart(2, "0")}</span>
-                            <span className="text-base font-medium text-[var(--accent-l)] dark:text-[var(--accent-d)]">{item.price}</span>
+                            <span className="text-base font-medium text-[var(--accent-l)] dark:text-[var(--accent-d)]" style={hubId === "design" ? { color: "var(--brand-orange-text)" } : hubId === "doc" ? { color: "var(--brand-green-text)" } : undefined}>{item.price}</span>
                           </div>
                           <h3 className="flex flex-wrap items-center gap-2 font-heading text-xl font-medium leading-snug tracking-tight text-foreground md:text-2xl">
                             {item.name}
@@ -117,6 +117,6 @@ export function ServiceHubRoutePage({ hubId }: { hubId: HubId }) {
           </div>
         </section>
       </div>
-    </main>
+    </div>
   )
                             } 

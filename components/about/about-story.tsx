@@ -20,7 +20,8 @@ export function AboutStory({
   cardBg: string
 }) {
   return (
-    <section className="py-14 md:py-16" aria-label="Our story">
+    <section className="py-14 md:py-16" aria-labelledby="about-story-heading">
+      <h2 id="about-story-heading" className="sr-only">Our story</h2>
       <div className="abh-card p-5 md:p-8">
         <ScrollBounce delay={0.15}>
           <div className="mb-10 text-center max-w-[720px] mx-auto">

@@ -118,7 +118,6 @@ export default function JpgToPdfPage() {
                         inputRef.current?.click()
                       }
                     }}
-                    aria-label="Upload images: drag and drop, or press Enter to browse"
                     className={`group relative w-full rounded-lg border-2 bg-card/55 transition-colors duration-200 cursor-pointer flex flex-col items-center justify-center py-20 px-6 focus:outline-none focus:ring-2 focus:ring-offset-2 ${
                       isDragging
                         ? "border-solid bg-primary/8 border-primary"

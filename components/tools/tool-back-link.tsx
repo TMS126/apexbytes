@@ -5,7 +5,6 @@ export function ToolBackLink() {
     <BackPill
       href="/tools#tool-grid"
       label="Back to tools"
-      ariaLabel="Back to all tools"
       className="mx-auto mb-8 flex"
     />
   )

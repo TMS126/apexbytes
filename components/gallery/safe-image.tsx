@@ -21,16 +21,17 @@ export function ImagePlaceholder({ accent, label }: { accent: string; label?: st
   )
 }
 
-export function SafeImage({ src, alt, accent, fill, sizes, className, priority = false }: {
+export function SafeImage({ src, alt, accent, fill, sizes, className, priority = false, placeholderLabel }: {
   src: string; alt: string; accent: string
   fill?: boolean; sizes?: string; className?: string; priority?: boolean
+  placeholderLabel?: string
 }) {
   const [failed, setFailed] = useState(false)
   const [loaded, setLoaded] = useState(false)
-  if (!src || src === "" || failed) return <ImagePlaceholder accent={accent} label={alt} />
+  if (!src || src === "" || failed) return <ImagePlaceholder accent={accent} label={placeholderLabel ?? alt} />
   return (
     <>
-      {!loaded && <ImagePlaceholder accent={accent} label={alt} />}
+      {!loaded && <ImagePlaceholder accent={accent} label={placeholderLabel ?? alt} />}
       <Image
         src={src}
         alt={alt}

@@ -365,17 +365,29 @@
 }
 
 .gallery-case-dot {
-  width: 0.45rem;
-  height: 0.45rem;
+  position: relative;
+  display: grid;
+  width: 24px;
+  height: 24px;
+  flex: 0 0 24px;
+  place-items: center;
   padding: 0 !important;
   border: 0 !important;
-  border-radius: 9999px !important;
-  background: var(--border) !important;
+  border-radius: 50% !important;
+  background: transparent !important;
   box-shadow: none !important;
+}
+
+.gallery-case-dot::before {
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 9999px;
+  background: var(--border);
+  content: "";
   transition: background-color 180ms ease, transform 180ms ease;
 }
 
-.gallery-case-dot[aria-current="true"] {
+.gallery-case-dot[aria-pressed="true"]::before {
   background: var(--foreground) !important;
   transform: scale(1.08);
 }

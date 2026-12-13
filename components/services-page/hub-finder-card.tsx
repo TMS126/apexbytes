@@ -36,7 +36,7 @@ export function HubFinderCard({ onSelectHub }: HubFinderCardProps) {
     <div className="abh-bordered-card relative flex h-full min-h-[240px] w-full flex-col overflow-hidden p-6 text-foreground">
       <div className="mb-1 flex items-center gap-2">
         <Compass size={22} weight="bold" aria-hidden="true" className="text-muted-foreground" />
-        <h3 className="font-sans text-[1.15rem] font-medium leading-tight">Not sure where to start?</h3>
+        <h2 className="font-sans text-[1.15rem] font-medium leading-tight">Not sure where to start?</h2>
       </div>
       <p className="mb-3 text-[0.82rem] leading-snug text-muted-foreground">
         Tell us what you need and we&apos;ll point you to the right hub.

@@ -59,7 +59,7 @@ function DirectionsButton() {
           type="button"
           onClick={openDirections}
           className="abh-map-action inline-flex min-h-12 min-w-0 w-full items-center justify-center gap-2 rounded-full border px-4 py-2 text-sm font-semibold shadow-xl transition-colors active:scale-95"
-          aria-label={`Open driving directions to ${BIZ.name} in Google Maps`}
+          aria-label={`Get directions to ${BIZ.name}`}
         >
           <MapPinLine size={16} weight="bold" aria-hidden="true" />
           <span className="truncate">Get directions</span>
@@ -111,7 +111,13 @@ export function LocationMap() {
           </LayersControl.BaseLayer>
         </LayersControl>
         <MapZoomControls />
-        <Marker position={center} icon={markerIcon} alt={`${BIZ.name} at ${BIZ.address}`} />
+        <Marker
+          position={center}
+          icon={markerIcon}
+          title={`${BIZ.name} at ${BIZ.address}`}
+          alt={`${BIZ.name} at ${BIZ.address}`}
+          keyboard
+        />
         <DirectionsButton />
       </MapContainer>
       <div className="pointer-events-none absolute inset-0 z-[500] bg-gradient-to-t from-black/15 via-transparent to-transparent" aria-hidden="true" />

@@ -5,15 +5,21 @@ import { Quotes, Star, UserCircle } from "@phosphor-icons/react"
 import { SAMPLE_REVIEWS } from "@/components/testimonials-section"
 import { ScrollBounce } from "@/components/scroll-bounce"
 import { ReviewModal } from "@/components/review-modal"
+import { motion } from "framer-motion"
 
 function CompactTestimonials() {
   return (
     <ul className="grid auto-rows-fr grid-cols-1 items-stretch gap-5 sm:grid-cols-3" aria-label="What clients say">
       {SAMPLE_REVIEWS.map((r, i) => {
         return (
-          <ScrollBounce key={r.name + i} delay={i * 0.1} className="h-full">
-            <li
+            <motion.li
+              key={r.name + i}
               className="abh-card abh-card-rule abh-interactive-card flex h-full min-w-0 flex-col items-center p-5 text-center"
+              style={{ willChange: "transform, opacity" }}
+              initial={false}
+              whileInView={{ opacity: 1, y: 0, scale: 1 }}
+              viewport={{ once: true, amount: 0, margin: "0px 0px 200px 0px" }}
+              transition={{ duration: 0.5, ease: [0.05, 0.7, 0.1, 1], delay: i * 0.1 }}
             >
               <Quotes size={16} weight="regular" className="mb-2 text-muted-foreground" aria-hidden="true" />
               <p className="text-[0.92rem] font-normal text-muted-foreground leading-relaxed mb-3">{r.quote}</p>
@@ -26,8 +32,7 @@ function CompactTestimonials() {
                   <Star key={si} size={11} weight="regular" className={si < r.rating ? "text-muted-foreground" : "text-border"} />
                 ))}
               </div>
-            </li>
-          </ScrollBounce>
+            </motion.li>
         )
       })}
     </ul>

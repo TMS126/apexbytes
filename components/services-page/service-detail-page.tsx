@@ -2,6 +2,7 @@
 "use client"
 
 import Link from "next/link"
+import type { CSSProperties } from "react"
 import { ArrowUpRight, ClipboardText, Clock, ReadCvLogo, Star } from "@phosphor-icons/react"
 import { useTheme } from "next-themes"
 import { HUB_COLORS, HubKey } from "@/lib/brand"
@@ -74,7 +75,7 @@ export function ServiceDetailPage({ service }: { service: SelectedService }) {
   )
 
   return (
-    <main id="main-content" data-hub={service.hubId} className="min-h-screen bg-background pb-24">
+    <div data-hub={service.hubId} className="min-h-screen bg-background pb-24">
       <header className="abh-editorial-hero abh-service-detail-hero">
         <BackPill href={`/services/${service.hubId}`} label={`Back to ${hub.title}`} ariaLabel={`Back to ${hub.title}`} className="mb-8" />
         <span className="abh-eyebrow mb-2">
@@ -92,6 +93,7 @@ export function ServiceDetailPage({ service }: { service: SelectedService }) {
           type="button"
           onClick={() => setRequestOpen(true)}
           className="abh-service-request-cta inline-flex min-h-11 items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition-[color,background-color,box-shadow] duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+          style={{ "--accent-quote": "var(--brand-orange-text)", "--on-accent-quote": "var(--background)" } as CSSProperties}
         >
           Request this service
           <ArrowUpRight size={16} aria-hidden="true" />
@@ -228,6 +230,6 @@ export function ServiceDetailPage({ service }: { service: SelectedService }) {
       </section>
 
       <ServiceDetailModal svc={requestOpen ? service : null} onClose={() => setRequestOpen(false)} />
-    </main>
+    </div>
   )
                                                                                                                                              } 

@@ -104,7 +104,7 @@ export function ProjectPageMedia({ title, images }: { title: string; images: rea
           onClick={() => setZoom(index)}
           id="gallery-active-image"
           aria-live="polite"
-          aria-label={`Open image ${index + 1} of ${count}`}
+          aria-label={`Open ${title}, image ${index + 1} of ${count}`}
         >
           <Image
             key={safeImages[index]}
@@ -124,7 +124,7 @@ export function ProjectPageMedia({ title, images }: { title: string; images: rea
               className="gallery-case-arrow gallery-case-arrow-prev"
               onClick={() => go(-1)}
               disabled={index === 0}
-              aria-label="Previous image"
+              aria-label={`Previous image for ${title}`}
             >
               <CaretLeft size={17} weight="bold" aria-hidden="true" />
             </button>
@@ -133,7 +133,7 @@ export function ProjectPageMedia({ title, images }: { title: string; images: rea
               className="gallery-case-arrow gallery-case-arrow-next"
               onClick={() => go(1)}
               disabled={index === count - 1}
-              aria-label="Next image"
+              aria-label={`Next image for ${title}`}
             >
               <CaretRight size={17} weight="bold" aria-hidden="true" />
             </button>
@@ -142,13 +142,13 @@ export function ProjectPageMedia({ title, images }: { title: string; images: rea
       </div>
 
       {count > 1 && (
-        <div className="gallery-case-dots" role="group" aria-label="Choose project image">
+        <div className="gallery-case-dots" role="group" aria-label={`Choose an image for ${title}`}>
           {safeImages.map((src, dotIndex) => (
             <button
               key={src}
               type="button"
               className="gallery-case-dot"
-              aria-label={`Go to image ${dotIndex + 1}`}
+              aria-label={`Show ${title}, image ${dotIndex + 1} of ${count}`}
               aria-pressed={dotIndex === index}
               aria-controls="gallery-active-image"
               onClick={() => setIndex(dotIndex)}
@@ -164,7 +164,7 @@ export function ProjectPageMedia({ title, images }: { title: string; images: rea
             type="button"
             className="gallery-case-frame"
             onClick={() => setZoom(imageIndex)}
-            aria-label={`Open image ${imageIndex + 1} of ${count}`}
+            aria-label={`Open ${title}, image ${imageIndex + 1} of ${count}`}
           >
             <Image
               src={src}

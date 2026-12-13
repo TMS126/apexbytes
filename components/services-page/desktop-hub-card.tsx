@@ -29,7 +29,6 @@ export function DesktopHubCard({ hubId, hub, hubHasBulk, hubHasNotice, onClick }
     <button
       type="button"
       onClick={onClick}
-      aria-label={`Open ${hub.title}`}
       data-hub={hubId}
       data-hover-border
       style={{
@@ -81,7 +80,7 @@ export function DesktopHubCard({ hubId, hub, hubHasBulk, hubHasNotice, onClick }
 
       {/* ── Copy ── */}
       <div className="relative z-10 max-w-[62%]">
-        <h3 className="mb-1.5 break-words font-heading text-[1.3rem] font-medium leading-tight">{hub.title}</h3>
+        <span role="heading" aria-level={2} className="mb-1.5 block break-words font-heading text-[1.3rem] font-medium leading-tight">{hub.title}</span>
         <p className="mb-4 text-[1.125rem] leading-snug text-muted-foreground">
           {hub.desc}
         </p>
