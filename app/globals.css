@@ -2315,5 +2315,48 @@ button:not(:disabled):not([data-no-lift]):not(.abh-underline-button):not(.abh-cl
   button.abh-crop-mode-toggle[aria-selected="true"] {
   color: #18181b !important;
 }
+
+/* Keep every crop action readable on the dark overlay, regardless of the
+   light-mode utility cascade that styles ordinary buttons elsewhere. */
+:root:root:root:root:root:root:root:root:root:root:root:root
+  .abh-crop-modal button[data-crop-control="close"],
+:root:root:root:root:root:root:root:root:root:root:root:root
+  .abh-crop-modal button[data-crop-control="reset"] {
+  border: 1px solid rgba(255, 255, 255, 0.42) !important;
+  background: rgba(255, 255, 255, 0.12) !important;
+  color: #ffffff !important;
+}
+
+:root:root:root:root:root:root:root:root:root:root:root:root
+  .abh-crop-modal button[data-crop-control="apply"] {
+  border: 1px solid #ffffff !important;
+  background: #ffffff !important;
+  color: #18181b !important;
+}
+
+:root:root:root:root:root:root:root:root:root:root:root:root
+  .abh-crop-modal button[data-crop-control]:is(:hover, :focus-visible) {
+  outline: 2px solid #ff5a1f !important;
+  outline-offset: 2px;
+}
+
+:root:root:root:root:root:root:root:root:root:root:root:root
+  .abh-crop-modal .abh-crop-frame {
+  border-color: #ff5a1f !important;
+  box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.92), 0 0 0 4px rgba(255, 255, 255, 0.88);
+}
+
+:root:root:root:root:root:root:root:root:root:root:root:root
+  .abh-crop-modal .abh-crop-handle {
+  border: 2px solid #ffffff !important;
+  background-color: #ff5a1f !important;
+  box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.92), 0 2px 8px rgba(0, 0, 0, 0.65) !important;
+}
+
+:root:root:root:root:root:root:root:root:root:root:root:root
+  .abh-crop-modal .abh-crop-magnifier {
+  border-color: #ffffff !important;
+  box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.92), 0 8px 24px rgba(0, 0, 0, 0.72) !important;
+}
  
  

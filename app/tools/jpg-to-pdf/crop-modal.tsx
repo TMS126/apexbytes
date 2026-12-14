@@ -316,12 +316,12 @@ const onDragRect = useCallback((e: PointerEvent) => {
   }, [mode, inset, corners, naturalSize])
 
   return (
-    <div ref={dialogRef} role="dialog" aria-modal="true" aria-label={`Crop ${fileName}`} className="fixed inset-0 z-[200] flex flex-col bg-black/95">
+    <div ref={dialogRef} role="dialog" aria-modal="true" aria-label={`Crop ${fileName}`} className="abh-crop-modal fixed inset-0 z-[200] flex flex-col bg-black/95">
       <div className="absolute inset-0" onClick={requestClose} aria-hidden="true" />
 
       <div className="relative flex items-center justify-between px-4 py-3 text-white shrink-0">
         <span className="text-sm font-medium truncate">{fileName}</span>
-        <button type="button" onClick={requestClose} aria-label="Cancel crop" data-no-pill="true" className="abh-close-x-hover w-9 h-9 rounded-full flex items-center justify-center hover:bg-white/10">
+        <button type="button" onClick={requestClose} aria-label="Cancel crop" data-no-pill="true" data-crop-control="close" className="abh-close-x-hover w-9 h-9 rounded-full flex items-center justify-center hover:bg-white/10">
           <X size={18} weight="bold" aria-hidden="true" />
         </button>
       </div>
@@ -415,7 +415,7 @@ const onDragRect = useCallback((e: PointerEvent) => {
               />
               <div
                 onPointerDown={(e) => startDragRect("move", e)}
-                className="absolute border-2 border-white cursor-move touch-none"
+                className="abh-crop-frame absolute border-2 cursor-move touch-none"
                 style={{
                   top: `${toFrame(inset.top, "y")}%`, left: `${toFrame(inset.left, "x")}%`,
                   right: `${100 - toFrame(100 - inset.right, "x")}%`, bottom: `${100 - toFrame(100 - inset.bottom, "y")}%`,
@@ -433,13 +433,13 @@ const onDragRect = useCallback((e: PointerEvent) => {
                     aria-valuemin={0}
                     aria-valuemax={100}
                     tabIndex={0}
-                    className={`absolute w-5 h-5 rounded-full bg-white shadow touch-none focus:ring-2 focus:outline-none ${
+                    className={`abh-crop-handle absolute w-5 h-5 rounded-full shadow touch-none focus:ring-2 focus:outline-none ${
                       corner === "nw" ? "-top-2.5 -left-2.5 cursor-nwse-resize" :
                       corner === "ne" ? "-top-2.5 -right-2.5 cursor-nesw-resize" :
                       corner === "sw" ? "-bottom-2.5 -left-2.5 cursor-nesw-resize" :
                       "-bottom-2.5 -right-2.5 cursor-nwse-resize"
                     }`}
-                    style={{ outlineColor: BRAND.orange }}
+                    style={{ outlineColor: BRAND.orange, backgroundColor: BRAND.orange }}
                   />
                 ))}
               </div>
@@ -458,6 +458,7 @@ const onDragRect = useCallback((e: PointerEvent) => {
                   stroke="white"
                   strokeWidth={0.6}
                   vectorEffect="non-scaling-stroke"
+                  style={{ filter: "drop-shadow(0 0 2px rgba(0,0,0,0.95))" }}
                 />
               </svg>
               {corners.map((c, idx) => (
@@ -472,7 +473,7 @@ const onDragRect = useCallback((e: PointerEvent) => {
                   aria-valuemin={0}
                   aria-valuemax={100}
                   tabIndex={0}
-                  className="absolute w-5 h-5 -mt-2.5 -ml-2.5 rounded-full border-2 border-white shadow touch-none cursor-move focus:ring-2 focus:outline-none"
+                  className="abh-crop-handle absolute w-5 h-5 -mt-2.5 -ml-2.5 rounded-full border-2 border-white shadow touch-none cursor-move focus:ring-2 focus:outline-none"
                   style={{ top: `${toFrame(c.y * 100, "y")}%`, left: `${toFrame(c.x * 100, "x")}%`, backgroundColor: BRAND.orange }}
                 />
               ))}
@@ -482,7 +483,7 @@ const onDragRect = useCallback((e: PointerEvent) => {
           {magnifierActive && magnifierPos && (
             <div
               aria-hidden="true"
-              className="absolute rounded-full border-2 border-white shadow-xl overflow-hidden pointer-events-none z-10"
+              className="abh-crop-magnifier absolute rounded-full border-2 border-white shadow-xl overflow-hidden pointer-events-none z-10"
               style={{
                 width: MAG_SIZE, height: MAG_SIZE,
                 left: `${magnifierPos.x}%`,
@@ -504,11 +505,11 @@ const onDragRect = useCallback((e: PointerEvent) => {
       )}
 
       <div className="relative flex items-center justify-center gap-3 px-4 py-4 pb-[calc(1rem+env(safe-area-inset-bottom))] shrink-0">
-        <button type="button" onClick={handleReset} className="flex items-center gap-1.5 px-4 py-2.5 rounded-lg text-sm font-medium text-white/80 hover:text-white transition-colors">
+        <button type="button" onClick={handleReset} data-crop-control="reset" className="flex items-center gap-1.5 px-4 py-2.5 rounded-lg text-sm font-medium text-white/80 hover:text-white transition-colors">
           <ArrowCounterClockwise size={16} weight="bold" aria-hidden="true" />
           Reset
         </button>
-        <button type="button" onClick={handleApply} className="flex items-center gap-2 px-6 py-2.5 rounded-lg text-sm font-medium bg-white text-zinc-900">
+        <button type="button" onClick={handleApply} data-crop-control="apply" className="flex items-center gap-2 px-6 py-2.5 rounded-lg text-sm font-medium bg-white text-zinc-900">
           <Check size={16} weight="bold" aria-hidden="true" />
           Apply Crop
         </button>
