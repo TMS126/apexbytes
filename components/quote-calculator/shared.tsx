@@ -69,7 +69,7 @@ export const LABEL = "text-xs font-semibold uppercase tracking-[0.14em] text-mut
 export function BulkTag({ className }: { className?: string }) {
   return (
     <span
-      className={cn("inline-flex shrink-0 items-center whitespace-nowrap rounded-full px-2 py-0.5 text-[0.68rem] font-semibold uppercase leading-none tracking-wide", className)}
+      className={cn("abh-calc-bulk-label inline-flex shrink-0 items-center whitespace-nowrap rounded-full px-2 py-0.5 text-[0.68rem] font-semibold uppercase leading-none tracking-wide", className)}
       style={{ backgroundColor: "var(--bulk-ribbon-bg)", color: "var(--bulk-ribbon-text)" }}
     >
       Bulk

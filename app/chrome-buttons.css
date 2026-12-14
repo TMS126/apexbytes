@@ -20,10 +20,6 @@
   --brand-youtube: #ff0000;
   --brand-adobe: var(--brand-adobe-pdf-red, #ec1c24);
 
-  /* Flat acrylic nav: dark see-through tint + medium blur. No sheen, no glow. */
-  --nav-acrylic-tint: color-mix(in srgb, var(--background) 42%, transparent);
-  --nav-acrylic-blur: 12px;
-
   /* Pop-up drop shadow: used by the two home hero buttons only. */
   --btn-hover-shadow: 0 14px 28px -12px rgba(0, 0, 0, 0.28), 0 4px 10px -5px rgba(0, 0, 0, 0.16);
 
@@ -37,49 +33,39 @@
   --chrome-press: color-mix(in srgb, var(--foreground) 21%, transparent);
   --accent-quote: var(--brand-orange);
   --on-accent-quote: var(--on-brand-orange, #fff);
-  --nav-acrylic-tint: color-mix(in srgb, var(--background) 56%, transparent);
   --btn-hover-shadow: 0 14px 28px -12px rgba(0, 0, 0, 0.66), 0 4px 10px -5px rgba(0, 0, 0, 0.42);
   --shadow-action-brand: none;
   --shadow-action-whatsapp: none;
 }
 
 @layer base {
-  /* ── 1. Nav bar: flat acrylic blur ─────────────────────────────────────────
-     Blur sits on a ::before, never on the header or capsule themselves:
-     backdrop-filter on an ancestor would break the fixed backdrop and the
-     mega-menu inside it. Hero images show through behind the glass. */
+  /* ── 1. Nav bar: stable theme-token surfaces ────────────────────────────────
+     Put the opaque surface on the real header/capsule rather than a pseudo
+     overlay so text contrast is deterministic. Keep backdrop-filter off these
+     ancestors so the fixed backdrop and mega-menu retain their behavior. */
   :root:root:root:root:root:root:root:root .abh-site-header {
-    background: transparent !important;
+    background: var(--card) !important;
     -webkit-backdrop-filter: none !important;
     backdrop-filter: none !important;
     box-shadow: none !important;
   }
 
-  /* Mobile / tablet: full-width flat acrylic bar. */
-  :root:root:root:root:root:root:root:root .abh-site-header::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    pointer-events: none;
-    background: var(--nav-acrylic-tint);
-    -webkit-backdrop-filter: blur(var(--nav-acrylic-blur)) saturate(125%);
-    backdrop-filter: blur(var(--nav-acrylic-blur)) saturate(125%);
-    box-shadow: none;
+  :root:root:root:root:root:root:root:root .abh-site-header::before,
+  :root:root:root:root:root:root:root:root .abh-nav-capsule::before {
+    content: none !important;
+    display: none !important;
   }
+
+  /* Mobile / tablet menu also gets a stable opaque surface. */
   :root:root:root:root:root:root:root:root .abh-mobile-nav {
-    background: var(--nav-acrylic-tint) !important;
-    -webkit-backdrop-filter: blur(var(--nav-acrylic-blur)) saturate(125%) !important;
-    backdrop-filter: blur(var(--nav-acrylic-blur)) saturate(125%) !important;
+    background: var(--card) !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
     box-shadow: none !important;
   }
 
-  /* Desktop: a centred, slimmer capsule from the logo to the Get Quote button.
-     The full-width bar is switched off; the capsule carries the glass instead. */
+  /* Desktop: a centred, slimmer surface from the logo to the Get Quote button. */
   @media (min-width: 1280px) {
-    :root:root:root:root:root:root:root:root .abh-site-header::before {
-      display: none;
-    }
     :root:root:root:root:root:root:root:root .abh-nav-capsule {
       isolation: isolate;
       width: 100% !important;
@@ -88,18 +74,7 @@
       margin-inline: auto;
       padding-inline: 1.5rem;
       border-radius: 9999px;
-    }
-    :root:root:root:root:root:root:root:root .abh-nav-capsule::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      z-index: -1;
-      pointer-events: none;
-      border-radius: inherit;
-      background: var(--nav-acrylic-tint);
-      -webkit-backdrop-filter: blur(var(--nav-acrylic-blur)) saturate(125%);
-      backdrop-filter: blur(var(--nav-acrylic-blur)) saturate(125%);
-      box-shadow: none;
+      background: var(--card) !important;
     }
   }
 
@@ -183,10 +158,11 @@
     color: var(--foreground) !important;
   }
 
-  /* Quote CTAs stay plain at rest and use their accessible accent pair on hover. */
-  :root:root:root:root:root:root:root:root:root:root:root:root :is(.abh-navbar-quote-cta, .abh-service-request-cta) {
+  /* Quote CTAs stay plain at rest with the AA-safe text token. Dedicated hover
+     and focus rules supply their interactive chip colors. */
+  :root:root:root:root:root:root:root:root:root:root:root:root :is(.abh-navbar-quote-cta, .abh-service-request-cta):not(:hover):not(:focus-visible) {
     background: transparent !important;
-    color: var(--accent-quote) !important;
+    color: var(--brand-orange-text) !important;
   }
 
   /* HOVER: buttons, pills, capsules. */

@@ -1045,17 +1045,9 @@ button, a, [role="button"] {
 .animate-marquee { animation: marquee-track 35s linear infinite; }
 .abh-home-marquee::before,
 .abh-home-marquee::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  z-index: 2;
-  width: clamp(1.5rem, 9vw, 9rem);
-  pointer-events: none;
-  background: linear-gradient(to right, var(--background), transparent);
+  content: none;
+  display: none;
 }
-.abh-home-marquee::before { left: 0; }
-.abh-home-marquee::after { right: 0; transform: scaleX(-1); }
 .abh-cta-pulse { animation: abh-cta-pulse 1.8s ease-out 2; }
 .abh-inquire-glow-active { animation: abh-inquire-glow 2.4s ease-in-out 1; }
 
@@ -1696,14 +1688,12 @@ button:not(.abh-site-cta):not([class*="rounded-full"]):not([class*="rounded-"]):
   box-shadow: 0 8px 16px -10px color-mix(in srgb, var(--brand-orange) 75%, transparent);
 }
 
-/* Calculator bulk marks stay readable on both calculator surfaces. */
+/* Keep calculator bulk marks above nearby row decoration; their colors come
+   from the shared --bulk-ribbon-* tokens applied by BulkTag. */
 .abh-calc-bulk-label {
-  background: var(--bulk-ribbon-bg);
-  color: var(--bulk-ribbon-text);
-}
-.dark .abh-calc-bulk-label {
-  background: #b9dcf1;
-  color: #123b5d;
+  position: relative;
+  z-index: 1;
+  isolation: isolate;
 }
 
 .abh-press {

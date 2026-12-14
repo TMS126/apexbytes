@@ -9,7 +9,7 @@ export function ImagePlaceholder({ accent, label }: { accent: string; label?: st
   return (
     <div
       className="absolute inset-0 flex flex-col items-center justify-center gap-3 select-none"
-      style={{ background: `linear-gradient(135deg, color-mix(in srgb, ${accent} 10%, transparent) 0%, color-mix(in srgb, ${accent} 3%, transparent) 60%, transparent 100%)` }}
+      style={{ backgroundColor: "var(--card)" }}
     >
       <div className="absolute w-48 h-48 rounded-full opacity-10" style={{ border: `2px solid ${accent}`, top: "10%", right: "-10%" }} />
       <div className="absolute w-28 h-28 rounded-full opacity-10" style={{ border: `2px solid ${accent}`, bottom: "5%", left: "-5%" }} />
