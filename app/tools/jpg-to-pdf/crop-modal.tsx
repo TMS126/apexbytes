@@ -504,18 +504,16 @@ const onDragRect = useCallback((e: PointerEvent) => {
         </p>
       )}
 
-      <div className="relative flex items-center justify-center gap-3 px-4 py-4 pb-[calc(1rem+env(safe-area-inset-bottom))] shrink-0">
+      <div className="relative z-20 flex items-center justify-center gap-3 bg-black/95 px-4 py-4 pb-[calc(1rem+env(safe-area-inset-bottom))] shrink-0">
         <button type="button" onClick={handleReset} data-crop-control="reset" className="flex items-center gap-1.5 px-4 py-2.5 rounded-lg text-sm font-medium text-white/80 hover:text-white transition-colors">
           <span className="inline-flex items-center gap-1.5 rounded-md px-3 py-1.5" style={{ color: "#ffffff", backgroundColor: "rgba(255,255,255,0.14)", border: "1px solid rgba(255,255,255,0.42)" }}>
             <ArrowCounterClockwise size={16} weight="bold" color="#ffffff" aria-hidden="true" />
             Reset
           </span>
         </button>
-        <button type="button" onClick={handleApply} data-crop-control="apply" className="flex items-center gap-2 px-6 py-2.5 rounded-lg text-sm font-medium bg-white text-zinc-900">
-          <span className="inline-flex items-center gap-2 rounded-md px-4 py-1.5" style={{ color: "#18181b", backgroundColor: "#ffffff", border: "1px solid #ffffff" }}>
-            <Check size={16} weight="bold" color="#18181b" aria-hidden="true" />
-            Apply Crop
-          </span>
+        <button type="button" onClick={handleApply} data-crop-control="apply" className="abh-crop-apply relative z-20 inline-flex min-h-12 min-w-[9rem] items-center justify-center gap-2 rounded-lg px-6 py-2.5 text-sm font-bold" style={{ color: "#18181b", backgroundColor: BRAND.orange, border: `1px solid ${BRAND.orange}`, boxShadow: "0 2px 10px rgba(0,0,0,0.35)" }}>
+          <Check size={16} weight="bold" color="#18181b" aria-hidden="true" />
+          <span style={{ color: "#18181b" }}>Apply Crop</span>
         </button>
       </div>
     </div>

@@ -2329,8 +2329,19 @@ button:not(:disabled):not([data-no-lift]):not(.abh-underline-button):not(.abh-cl
 
 :root:root:root:root:root:root:root:root:root:root:root:root
   .abh-crop-modal button[data-crop-control="apply"] {
-  border: 1px solid #ffffff !important;
-  background: #ffffff !important;
+  display: inline-flex !important;
+  min-height: 3rem !important;
+  min-width: 9rem !important;
+  border: 1px solid #ff5a1f !important;
+  background: #ff5a1f !important;
+  color: #18181b !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  z-index: 20 !important;
+}
+
+:root:root:root:root:root:root:root:root:root:root:root:root
+  .abh-crop-modal button[data-crop-control="apply"] :is(span, svg) {
   color: #18181b !important;
 }
 
