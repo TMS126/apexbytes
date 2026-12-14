@@ -343,8 +343,8 @@ const onDragRect = useCallback((e: PointerEvent) => {
               : { backgroundColor: "rgba(255,255,255,0.14)", borderColor: "rgba(255,255,255,0.32)", color: "#ffffff" }
           }
         >
-          <Rectangle size={14} weight="bold" aria-hidden="true" />
-          Rectangle
+          <Rectangle size={14} weight="bold" color={mode === "rect" ? "#18181b" : "#ffffff"} aria-hidden="true" />
+          <span style={{ color: mode === "rect" ? "#18181b" : "#ffffff" }}>Rectangle</span>
         </button>
         <button
           type="button" role="tab" aria-selected={mode === "quad"}
@@ -356,8 +356,8 @@ const onDragRect = useCallback((e: PointerEvent) => {
               : { backgroundColor: "rgba(255,255,255,0.14)", borderColor: "rgba(255,255,255,0.32)", color: "#ffffff" }
           }
         >
-          <Shapes size={14} weight="bold" aria-hidden="true" />
-          Free shape
+          <Shapes size={14} weight="bold" color={mode === "quad" ? "#18181b" : "#ffffff"} aria-hidden="true" />
+          <span style={{ color: mode === "quad" ? "#18181b" : "#ffffff" }}>Free shape</span>
         </button>
       </div>
 
@@ -506,12 +506,16 @@ const onDragRect = useCallback((e: PointerEvent) => {
 
       <div className="relative flex items-center justify-center gap-3 px-4 py-4 pb-[calc(1rem+env(safe-area-inset-bottom))] shrink-0">
         <button type="button" onClick={handleReset} data-crop-control="reset" className="flex items-center gap-1.5 px-4 py-2.5 rounded-lg text-sm font-medium text-white/80 hover:text-white transition-colors">
-          <ArrowCounterClockwise size={16} weight="bold" aria-hidden="true" />
-          Reset
+          <span className="inline-flex items-center gap-1.5 rounded-md px-3 py-1.5" style={{ color: "#ffffff", backgroundColor: "rgba(255,255,255,0.14)", border: "1px solid rgba(255,255,255,0.42)" }}>
+            <ArrowCounterClockwise size={16} weight="bold" color="#ffffff" aria-hidden="true" />
+            Reset
+          </span>
         </button>
         <button type="button" onClick={handleApply} data-crop-control="apply" className="flex items-center gap-2 px-6 py-2.5 rounded-lg text-sm font-medium bg-white text-zinc-900">
-          <Check size={16} weight="bold" aria-hidden="true" />
-          Apply Crop
+          <span className="inline-flex items-center gap-2 rounded-md px-4 py-1.5" style={{ color: "#18181b", backgroundColor: "#ffffff", border: "1px solid #ffffff" }}>
+            <Check size={16} weight="bold" color="#18181b" aria-hidden="true" />
+            Apply Crop
+          </span>
         </button>
       </div>
     </div>
