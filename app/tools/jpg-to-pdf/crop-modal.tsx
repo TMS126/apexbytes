@@ -336,7 +336,7 @@ const onDragRect = useCallback((e: PointerEvent) => {
         <button
           type="button" role="tab" aria-selected={mode === "rect"}
           onClick={() => switchMode("rect")}
-          className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-medium transition-colors border"
+          className="abh-crop-mode-toggle flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-medium transition-colors border"
           style={
             mode === "rect"
               ? { backgroundColor: "#ffffff", borderColor: "#ffffff", color: "#18181b" }
@@ -349,7 +349,7 @@ const onDragRect = useCallback((e: PointerEvent) => {
         <button
           type="button" role="tab" aria-selected={mode === "quad"}
           onClick={() => switchMode("quad")}
-          className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-medium transition-colors border"
+          className="abh-crop-mode-toggle flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-medium transition-colors border"
           style={
             mode === "quad"
               ? { backgroundColor: "#ffffff", borderColor: "#ffffff", color: "#18181b" }
