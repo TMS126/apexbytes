@@ -28,7 +28,7 @@ export function HubFilterCircles({
   getAccent: (id: HubId) => string
   isDark: boolean
 }) {
-  const filters = [{ id: "all" as const, label: "All", accent: TOKEN.orangeText, icon: <HubFilterIcon id="all" size={18} weight="regular" /> }, ...ROW_ORDER.map((row) => ({ id: row.id, label: row.short, accent: getAccent(row.id), icon: <HubFilterIcon id={row.id} size={18} weight="regular" /> }))]
+  const filters = [{ id: "all" as const, label: "All", accent: "var(--muted-foreground)", icon: <HubFilterIcon id="all" size={18} weight="regular" /> }, ...ROW_ORDER.map((row) => ({ id: row.id, label: row.short, accent: getAccent(row.id), icon: <HubFilterIcon id={row.id} size={18} weight="regular" /> }))]
   return (
     <div className="w-full overflow-x-auto px-2 pb-3 no-scrollbar"><div className="mx-auto flex w-max min-w-full items-center justify-center gap-5 md:gap-8">
       {filters.map((filter) => {

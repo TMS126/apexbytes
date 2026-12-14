@@ -279,7 +279,7 @@ function ContactPageInner() {
                           onClick={() => setCardPreviewPinned((current) => !current)}
                           aria-expanded={cardPreviewOpen}
                           aria-controls="contact-card-preview"
-                          className="abh-flat-control text-left text-lg font-normal text-foreground"
+                          className="abh-contact-save-control text-left text-lg font-normal text-foreground"
                         >
                           Save Our Contact
                         </button>

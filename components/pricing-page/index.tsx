@@ -21,6 +21,15 @@ import { PageNoticeBell } from '@/components/page-notice-bell'
 import { HubFilterCircles } from '@/components/gallery-page'
 import { AddOnsCard } from './addons-card'
 
+const PRICING_CATALOG_PDF = '/ApexBytesHub-Pricing-Catalog.pdf'
+const PRICING_HUB_PDFS: Record<HubId, string> = {
+  print: '/ApexBytesHub-Pricing-Print.pdf',
+  doc: '/ApexBytesHub-Pricing-Document.pdf',
+  design: '/ApexBytesHub-Pricing-Design.pdf',
+  eservice: '/ApexBytesHub-Pricing-E-Service.pdf',
+  tech: '/ApexBytesHub-Pricing-Tech.pdf',
+}
+
 export default function PricingPage({ nonce }: { nonce?: string }) {
   const { resolvedTheme } = useTheme()
   const mounted = useMounted()
@@ -105,8 +114,8 @@ export default function PricingPage({ nonce }: { nonce?: string }) {
 
   const handleDownload = useCallback(() => {
     const link = document.createElement('a')
-    link.href = '/ApexBytesHub_Pricing_Catalog_v2.pdf'
-    link.download = 'CAT-ABH-Pricing-Catalog.pdf'
+    link.href = PRICING_CATALOG_PDF
+    link.download = PRICING_CATALOG_PDF.slice(1)
     link.rel = 'noopener'
     document.body.appendChild(link)
     link.click()
@@ -115,8 +124,8 @@ export default function PricingPage({ nonce }: { nonce?: string }) {
 
   const handleHubDownload = useCallback((hubId: HubId) => {
     const link = document.createElement('a')
-    link.href = `/ApexBytesHub_Pricing_${hubId}.pdf`
-    link.download = `CAT-ABH-Pricing-${HUBS[hubId].title.replace(/\s+/g, '-')}.pdf`
+    link.href = PRICING_HUB_PDFS[hubId]
+    link.download = PRICING_HUB_PDFS[hubId].slice(1)
     link.rel = 'noopener'
     document.body.appendChild(link)
     link.click()

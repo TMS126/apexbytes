@@ -208,6 +208,33 @@
   white-space: nowrap;
 }
 
+.abh-notice-dismiss:not(.abh-notice-dismiss-all) {
+  display: inline-flex !important;
+  min-height: var(--pill-height) !important;
+  align-items: center;
+  padding: 0.55rem 1rem !important;
+  border-radius: var(--pill-radius) !important;
+  line-height: 1.2;
+}
+
+.abh-contact-save-control {
+  display: inline-flex !important;
+  min-height: 2.5rem !important;
+  align-items: center;
+  border-radius: var(--pill-radius) !important;
+  background: transparent !important;
+  padding: 0.5rem 1rem !important;
+  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+}
+.abh-contact-save-control:hover,
+.abh-contact-save-control:focus-visible {
+  background: var(--abh-filter-hover) !important;
+}
+.abh-contact-save-control:focus-visible {
+  outline: 2px solid var(--ring) !important;
+  outline-offset: 2px !important;
+}
+
 /* Shared filter controls follow Contact's compact outlined control geometry.
    The accent is supplied by the owning filter; selected text stays neutral so
    every hub accent remains contrast-safe in both themes. */
