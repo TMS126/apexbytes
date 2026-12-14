@@ -7,7 +7,8 @@ import { FileArrowUp, Plus, WhatsappLogo } from "@phosphor-icons/react"
 import { Navbar } from "@/components/navbar"
 import { Footer } from "@/components/footer"
 import { waChatLink } from "@/lib/brand"
-import { ToolBackLink } from "@/components/tools/tool-back-link"
+import { ToolPageHeader } from "@/components/tools/tool-page-header"
+import { ToolPageSurface } from "@/components/tools/tool-page-surface"
 import { ToolHelpAccordion } from "@/components/tools/tool-help-accordion"
 import { ErrorAlert } from "@/components/ui/error-alert"
 import { todayValue } from "./date-picker"
@@ -155,15 +156,14 @@ export function CvTool() {
   return (
     <div className="min-h-screen bg-background text-foreground">
       <Navbar />
-      <main id="main-content" className="abh-layout-container pb-20 pt-[calc(var(--nav-h)+2rem)]">
-        <div className="mx-auto mb-6 max-w-[1240px] text-center">
-          <ToolBackLink />
-          <div className="mb-7"><h1 className="abh-page-title mt-2">CV Writer</h1></div>
+      <main id="main-content" className="abh-layout-container pb-28 pt-[calc(var(--nav-h)+2rem)] lg:pb-20">
+        <ToolPageHeader title="CV Writer">
           <Stepper step={step} />
           {notice && <ErrorAlert className="mx-auto mt-4 max-w-xl">{notice}</ErrorAlert>}
-        </div>
+        </ToolPageHeader>
 
-        <div className="cv-editor grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(420px,.9fr)] lg:items-start">
+        <ToolPageSurface>
+        <div className="cv-editor grid gap-6 xl:grid-cols-[minmax(0,1fr)_minmax(660px,.9fr)] xl:items-start">
           <section className="min-w-0">
             <FormContext.Provider value={{ attempted, errors }}>
               {step === "style" && (
@@ -326,7 +326,7 @@ export function CvTool() {
             </FormContext.Provider>
           </section>
 
-          <aside className="cv-preview-panel hidden rounded-lg p-5 lg:block">
+          <aside className="cv-preview-panel hidden min-w-0 rounded-lg p-5 lg:block">
             <div className="mb-4 text-sm">A4 preview · updates as you type</div>
             <CvPaper data={data} />
           </aside>
@@ -337,6 +337,7 @@ export function CvTool() {
             </div>
           )}
         </div>
+        </ToolPageSurface>
 
         <ToolHelpAccordion title="CV Writer help" items={CV_HELP} />
       </main>

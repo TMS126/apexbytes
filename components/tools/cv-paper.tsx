@@ -480,14 +480,19 @@ export function CvPaper({ data }: { data: CvData }) {
   }, [])
 
   useLayoutEffect(() => {
-    measure()
-    const observer = new ResizeObserver(measure)
+    let frame = 0
+    let active = true
+    const scheduleMeasure = () => {
+      cancelAnimationFrame(frame)
+      frame = requestAnimationFrame(measure)
+    }
+    scheduleMeasure()
+    const observer = new ResizeObserver(scheduleMeasure)
     if (wrapRef.current) observer.observe(wrapRef.current)
     if (measureRef.current) observer.observe(measureRef.current)
     // Web fonts change line heights after first paint.
-    let active = true
-    document.fonts?.ready.then(() => { if (active) measure() })
-    return () => { active = false; observer.disconnect() }
+    document.fonts?.ready.then(() => { if (active) scheduleMeasure() })
+    return () => { active = false; cancelAnimationFrame(frame); observer.disconnect() }
   }, [measure])
 
   // Content can move without the total height changing, so re-measure on edits.

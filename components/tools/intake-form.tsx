@@ -9,7 +9,8 @@ import { Footer } from "@/components/footer"
 import { BIZ, HUB_HEX_COLORS, HUB_ON_COLOR, waChatLink } from "@/lib/brand"
 import { HUBS } from "@/lib/data"
 import { HUB_ORDER } from "@/components/quote-calculator/lib"
-import { ToolBackLink } from "@/components/tools/tool-back-link"
+import { ToolPageHeader } from "@/components/tools/tool-page-header"
+import { ToolPageSurface } from "@/components/tools/tool-page-surface"
 import { ToolHelpAccordion } from "@/components/tools/tool-help-accordion"
 import { ErrorAlert } from "@/components/ui/error-alert"
 import { DatePicker, formatPickerValue, todayValue } from "./date-picker"
@@ -169,10 +170,9 @@ function ToolShell({ title, children }: { title: string; children: React.ReactNo
   return (
     <div className="min-h-screen bg-background">
       <Navbar />
-      <main id="main-content" className="abh-layout-container pb-20 pt-[calc(var(--nav-h)+2.5rem)] text-center">
-        <ToolBackLink />
-        <div className="mx-auto mb-9 max-w-3xl"><h1 className="abh-page-title mb-3">{title}</h1></div>
-        {children}
+      <main id="main-content" className="abh-layout-container pb-28 pt-[calc(var(--nav-h)+2rem)] lg:pb-20">
+        <ToolPageHeader title={title} />
+        <ToolPageSurface>{children}</ToolPageSurface>
         <ToolHelpAccordion title="Intake Form help" items={INTAKE_HELP} />
       </main>
       <Footer />

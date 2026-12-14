@@ -4,7 +4,7 @@
 import { useRef, useState } from "react"
 import { useMounted } from "@/hooks/use-mounted"
 import { useTheme } from "next-themes"
-import { UploadSimple, FilePdf, Download, Plus } from "@phosphor-icons/react"
+import { UploadSimple, Download, Plus } from "@phosphor-icons/react"
 import { THEME_HEX, HEX } from "@/lib/brand"
 import { ensureAccessible } from "@/lib/color"
 import { ScrollBounce } from "@/components/scroll-bounce"
@@ -20,7 +20,8 @@ import { ReconvertBanner } from "./reconvert-banner"
 import { ResultsPanel } from "./results-panel"
 import { HistoryPanel } from "./history-panel"
 import { ACCEPT_ATTRIBUTE, PAGE_TIPS, WHATSAPP_MAGIC_PHRASES } from "./constants"
-import { ToolBackLink } from "@/components/tools/tool-back-link"
+import { ToolPageHeader } from "@/components/tools/tool-page-header"
+import { ToolPageSurface } from "@/components/tools/tool-page-surface"
 import { ErrorAlert } from "@/components/ui/error-alert"
 import { ToolHelpAccordion } from "@/components/tools/tool-help-accordion"
 
@@ -81,25 +82,10 @@ export default function JpgToPdfPage() {
     <div className="min-h-screen bg-background">
       <Navbar />
 
-      <main id="main-content" className="flex flex-col min-h-[calc(100vh-var(--nav-h))">
-        {/* HERO HEADER */}
-        <section className="abh-editorial-hero abh-tool-hero w-full !pt-[calc(var(--nav-h)+2rem)]">
-          <div className="max-w-2xl mx-auto px-4 md:px-6 text-center">
-            <ToolBackLink />
-            
-            <div className="flex justify-center mb-5">
-              <FilePdf weight="fill" size={40} className="text-muted-foreground" aria-hidden="true" />
-            </div>
-            
-            <h1 className="abh-page-title mb-3">
-              JPG to PDF
-            </h1>
-          </div>
-        </section>
-
-        {/* MAIN CONTENT */}
-       <section className="flex-1 w-full px-4 md:px-8 pb-12">
-          <div className="abh-frame">
+      <main id="main-content" className="abh-layout-container flex min-h-[calc(100vh-var(--nav-h))] flex-col pb-20 pt-[calc(var(--nav-h)+2rem)] lg:pb-20">
+        <ToolPageHeader title="JPG to PDF" />
+        <section className="w-full flex-1 pb-12">
+          <ToolPageSurface className="abh-frame">
             {t.images.length === 0 ? (
               // EMPTY STATE
               <>
@@ -313,7 +299,7 @@ accept={ACCEPT_ATTRIBUTE}
                 <HistoryPanel history={t.history} onClear={t.clearRecents} />
               </>
             )}
-          </div>
+          </ToolPageSurface>
         </section>
 
         <ToolHelpAccordion title="JPG to PDF help" items={JPG_TO_PDF_HELP} />
