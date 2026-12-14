@@ -82,8 +82,7 @@ export function ServiceRow({
         </span>
         {isBulk && (
           <span
-            className="inline-flex items-center gap-0.5 text-xs font-medium px-1.5 py-0.5 rounded-full shrink-0 transition-colors duration-200"
-            style={{ backgroundColor: `color-mix(in srgb, ${accent} 8%, transparent)`, color: accent }}
+            className="abh-bulk-label inline-flex items-center gap-0.5 text-xs font-medium px-1.5 py-0.5 rounded-full shrink-0 transition-colors duration-200"
           >
             <SealPercent size={9} weight="fill" aria-hidden="true" />
             Bulk

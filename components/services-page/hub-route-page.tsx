@@ -2,7 +2,7 @@
 import Link from "next/link"
 import { EditorialScrollCue } from "@/components/editorial-scroll-cue"
 import { ArrowLeft, ArrowUpRight, CaretDown } from "@phosphor-icons/react/dist/ssr"
-import { HUB_COLORS, HUB_ON_COLOR, HubKey } from "@/lib/brand"
+import { HUB_COLORS, HubKey } from "@/lib/brand"
 import { itemHasBulk, sectionHasBulk } from "@/components/quote-calculator/lib"
 import { HUBS, HubId, sortItemsByPrice } from "@/lib/data"
 import { HubIcon } from "./shared"
@@ -11,7 +11,6 @@ import { HUB_ORDER, hubRouteFor, serviceRouteFor } from "./lib"
 // ── Hub route page ─────────────────────────────────────────────────────────
 export function ServiceHubRoutePage({ hubId }: { hubId: HubId }) {
   const hub = HUBS[hubId]
-  const accent = HUB_COLORS[hubId as HubKey].accentLight
   // AUDIT FIX: this is a server component, so it can't read the theme. Expose
   // both accents as CSS vars and let `dark:` classes pick the right one.
   const accentVars = {
@@ -50,7 +49,7 @@ export function ServiceHubRoutePage({ hubId }: { hubId: HubId }) {
                 <span className="min-w-0">
                   <span id={`section-${sectionIndex}`} role="heading" aria-level={2} className="inline-flex flex-wrap items-center gap-2 font-heading text-2xl font-medium tracking-tight text-foreground md:text-3xl">
                     {section.title}
-                    {hasSectionBulk && <span className="inline-flex h-[19px] shrink-0 items-center rounded-lg px-2 text-[0.58rem] font-semibold uppercase tracking-wide" style={{ backgroundColor: accent, color: HUB_ON_COLOR[hubId] }}>Bulk deals</span>}
+                    {hasSectionBulk && <span className="abh-bulk-label inline-flex h-[19px] shrink-0 items-center rounded-lg px-2 text-[0.58rem] font-semibold uppercase tracking-wide">Bulk deals</span>}
                   </span>
                   {section.desc && <span className="mt-2 block max-w-2xl text-sm leading-relaxed text-muted-foreground">{section.desc}</span>}
                 </span>
@@ -77,7 +76,7 @@ export function ServiceHubRoutePage({ hubId }: { hubId: HubId }) {
                           <h3 className="flex flex-wrap items-center gap-2 font-heading text-xl font-medium leading-snug tracking-tight text-foreground md:text-2xl">
                             {item.name}
                             {itemHasBulk(hubId, section.title, item.name) && (
-                              <span className="inline-flex h-[19px] shrink-0 items-center rounded-lg px-2 text-[0.58rem] font-semibold uppercase tracking-wide" style={{ backgroundColor: accent, color: HUB_ON_COLOR[hubId] }}>Bulk</span>
+                              <span className="abh-bulk-label inline-flex h-[19px] shrink-0 items-center rounded-lg px-2 text-[0.58rem] font-semibold uppercase tracking-wide">Bulk</span>
                             )}
                           </h3>
                           <p className="mt-3 flex-1 text-base leading-relaxed text-muted-foreground">{item.description || "View service details and what to bring."}</p>

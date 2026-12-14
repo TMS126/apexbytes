@@ -1897,12 +1897,8 @@ input:focus, textarea:focus, select:focus,
   isolation: isolate;
   }
 .abh-bulk-label {
-  background: var(--brand-blue) !important;
-  color: #fff !important;
-}
-.dark .abh-bulk-label {
-  background: var(--brand-orange) !important;
-  color: #fff !important;
+  background: var(--bulk-ribbon-bg) !important;
+  color: var(--bulk-ribbon-text) !important;
 }
 
 .abh-center-line {

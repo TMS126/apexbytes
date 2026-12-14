@@ -5,7 +5,7 @@ import { useState, useEffect, useRef, type ChangeEvent, type TouchEvent } from "
 import { X, Clock, Lightbulb, WarningCircle } from "@phosphor-icons/react"
 import { useTheme } from "next-themes"
 import { cn } from "@/lib/utils"
-import { HUB_COLORS, HUB_ON_COLOR, HubKey, BIZ, BRAND, waLink } from "@/lib/brand"
+import { HUB_COLORS, HubKey, BIZ, BRAND, waLink } from "@/lib/brand"
 import { HUBS } from "@/lib/data"
 import { useFocusTrap, HubIcon } from "../shared"
 import {
@@ -371,7 +371,7 @@ export function ServiceDetailModal({ svc, onClose }: { svc: SelectedService | nu
               </div>
               <div className="flex flex-wrap items-center justify-center gap-2">
                 <h3 className="abh-card-heading text-[1.28rem] leading-tight">{naturalLabel}</h3>
-                {hasBulk && <span className="inline-flex h-[19px] shrink-0 items-center rounded-lg px-2 text-[0.58rem] font-semibold uppercase tracking-wide" style={{ backgroundColor: accent, color: HUB_ON_COLOR[svc.hubId] }}>Bulk</span>}
+                {hasBulk && <span className="abh-bulk-label inline-flex h-[19px] shrink-0 items-center rounded-lg px-2 text-[0.58rem] font-semibold uppercase tracking-wide">Bulk</span>}
               </div>
             </div>
             <div aria-hidden="true" />

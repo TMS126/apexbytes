@@ -7,7 +7,7 @@ import { AnimatePresence, motion } from "framer-motion"
 import { Info, ArrowSquareOut, CaretDown } from "@phosphor-icons/react"
 import { X as XIcon } from "@phosphor-icons/react"
 import { useTheme } from "next-themes"
-import { HUB_COLORS, HUB_ON_COLOR, HubKey } from "@/lib/brand"
+import { HUB_COLORS, HubKey } from "@/lib/brand"
 import { HUBS, HubId, HUB_DISCLAIMERS, sortItemsByPrice } from "@/lib/data"
 import { HubIcon, useFocusTrap } from "./shared"
 import { getTurnaround, HUB_ORDER, SelectedService } from "./lib"
@@ -158,7 +158,7 @@ export function HubModal({ hubId, onClose, onSelectService, onSwitchHub }: {
                   >
                     <span className={`text-[0.98rem] font-semibold tracking-tight ${isOpen ? "text-foreground" : "text-muted-foreground"}`}>
                       {section.title}
-                      {hasBulk && <span className="ml-2 inline-flex h-[19px] shrink-0 items-center rounded-lg px-2 align-middle text-[0.58rem] font-semibold uppercase tracking-wide" style={{ backgroundColor: accent, color: HUB_ON_COLOR[hubId] }}>Bulk deals</span>}
+                      {hasBulk && <span className="abh-bulk-label ml-2 inline-flex h-[19px] shrink-0 items-center rounded-lg px-2 align-middle text-[0.58rem] font-semibold uppercase tracking-wide">Bulk deals</span>}
                     </span>
                     <CaretDown size={16} weight="bold" className={`shrink-0 text-muted-foreground transition-transform duration-200 ${isOpen ? "rotate-180" : ""}`} aria-hidden="true" />
                   </button>
@@ -211,7 +211,7 @@ export function HubModal({ hubId, onClose, onSelectService, onSwitchHub }: {
                       className="flex min-w-0 flex-1 items-center gap-2 rounded-lg px-2 py-1.5 text-left text-[1.02rem] font-medium text-muted-foreground dark:text-foreground"
                     >
                       {itemHasBulk(hubId, activeSection.title, item.name) && (
-                        <span className="inline-flex h-[19px] shrink-0 items-center rounded-lg px-2 text-[0.58rem] font-semibold uppercase tracking-wide" style={{ backgroundColor: accent, color: HUB_ON_COLOR[hubId] }}>
+                        <span className="abh-bulk-label inline-flex h-[19px] shrink-0 items-center rounded-lg px-2 text-[0.58rem] font-semibold uppercase tracking-wide">
                           Bulk
                         </span>
                       )}

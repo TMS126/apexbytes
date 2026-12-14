@@ -85,7 +85,7 @@ export function ServiceCard({
           <span className="break-words">{item.name}</span>
         </span>
         {hasBulk && (
-          <span className="inline-flex h-[19px] shrink-0 items-center rounded-lg px-2 text-[0.58rem] font-semibold uppercase leading-none tracking-wide" style={{ backgroundColor: accent, color: onAccent }}>
+          <span className="abh-bulk-label inline-flex h-[19px] shrink-0 items-center rounded-lg px-2 text-[0.58rem] font-semibold uppercase leading-none tracking-wide">
             Bulk
           </span>
         )}
