@@ -1,0 +1,12 @@
+/* app/tools/jpg-to-pdf/image-grid.css */
+/* Card buttons sit on photos and a dark gradient, so they stay white-on-dark
+   in both themes. The "theme" layer beats no-borders.css and pills.css. */
+@layer theme {
+  .abh-card-control {
+    color: var(--brand-white) !important;
+    background: color-mix(in srgb, black 60%, transparent) !important;
+  }
+  .abh-card-control:is(:hover, :focus-visible) {
+    background: black !important;
+  }
+}
