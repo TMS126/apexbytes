@@ -3,12 +3,13 @@
 /* eslint-disable @next/next/no-img-element -- crop previews use local object URLs. */
 
 import { useState, useRef, useCallback, useEffect, useMemo } from "react"
+import { createPortal } from "react-dom"
 import { X, Check, ArrowCounterClockwise, Rectangle, Shapes } from "@phosphor-icons/react"
-import { BRAND } from "@/lib/brand"
 import { CROP_ASPECT_PRESETS } from "./constants"
 import { formatAspectRatio } from "./utils"
 import type { CropRect, CropPoint } from "./types"
 import { useFocusTrap } from "@/components/services-page/shared"
+import "./crop-modal.css"
 
 type Inset = { top: number; left: number; right: number; bottom: number }
 type Corners = [CropPoint, CropPoint, CropPoint, CropPoint]
@@ -53,11 +54,12 @@ export function CropModal({
   const dragRef = useRef<{ kind: "inset" | "corner"; handle: string; startX: number; startY: number; startInset: Inset; startCorners: Corners } | null>(null)
 
   const pushedRef = useRef(false)
+  const stopDragRef = useRef<(() => void) | null>(null)
   const dialogRef = useRef<HTMLDivElement | null>(null)
   useFocusTrap(true, dialogRef)
 
   useEffect(() => {
-    window.history.pushState({ abhCrop: true }, "")
+    if (!window.history.state?.abhCrop) window.history.pushState({ abhCrop: true }, "")    
     pushedRef.current = true
     function onPopState() { pushedRef.current = false; onClose() }
     window.addEventListener("popstate", onPopState)
@@ -125,7 +127,7 @@ export function CropModal({
     ctx.clip()
     ctx.drawImage(imgEl, sx - windowSize / 2, sy - windowSize / 2, windowSize, windowSize, 0, 0, MAG_SIZE, MAG_SIZE)
     ctx.restore()
-    ctx.strokeStyle = "rgba(255,255,255,0.9)"
+    ctx.strokeStyle = "white"
     ctx.lineWidth = 1.5
     ctx.beginPath()
     ctx.moveTo(MAG_SIZE / 2 - 10, MAG_SIZE / 2); ctx.lineTo(MAG_SIZE / 2 + 10, MAG_SIZE / 2)
@@ -149,30 +151,39 @@ const onDragRect = useCallback((e: PointerEvent) => {
     const dy = ((e.clientY - drag.startY) / imgPxH) * 100
     const next = { ...drag.startInset }
 
+     const start = drag.startInset
+
     if (drag.handle === "move") {
-      next.top = clamp(drag.startInset.top + dy, 0, 100 - drag.startInset.bottom - 5)
-      next.left = clamp(drag.startInset.left + dx, 0, 100 - drag.startInset.right - 5)
-      next.bottom = clamp(drag.startInset.bottom - dy, 0, 100 - next.top - 5)
-      next.right = clamp(drag.startInset.right - dx, 0, 100 - next.left - 5)
+      // Moving keeps the size: only the split between opposite sides changes.
+      const freeY = start.top + start.bottom
+      const freeX = start.left + start.right
+      next.top = clamp(start.top + dy, 0, freeY)
+      next.left = clamp(start.left + dx, 0, freeX)
+      next.bottom = freeY - next.top
+      next.right = freeX - next.left
     } else {
-      if (drag.handle.includes("n")) next.top = clamp(drag.startInset.top + dy, 0, 100 - drag.startInset.bottom - 10)
-      if (drag.handle.includes("s")) next.bottom = clamp(drag.startInset.bottom - dy, 0, 100 - drag.startInset.top - 10)
-      if (drag.handle.includes("w")) next.left = clamp(drag.startInset.left + dx, 0, 100 - drag.startInset.right - 10)
-      if (drag.handle.includes("e")) next.right = clamp(drag.startInset.right - dx, 0, 100 - drag.startInset.left - 10)
+      // Resizing keeps the OPPOSITE corner fixed.
+      const west = drag.handle.includes("w")
+      const north = drag.handle.includes("n")
+      const anchorX = west ? 100 - start.right : start.left
+      const anchorY = north ? 100 - start.bottom : start.top
+      const maxW = west ? anchorX : 100 - anchorX
+      const maxH = north ? anchorY : 100 - anchorY
+      let width = clamp(100 - start.left - start.right + (west ? -dx : dx), 10, maxW)
+      let height = clamp(100 - start.top - start.bottom + (north ? -dy : dy), 10, maxH)
 
       if (aspect && naturalSize) {
         const fracRatio = aspect * (naturalSize.h / naturalSize.w)
-        if (drag.handle.includes("n") || drag.handle.includes("s")) {
-          const fracH = (100 - next.top - next.bottom) / 100
-          const targetFracW = fracH * fracRatio
-          next.right = clamp(100 - next.left - targetFracW * 100, 0, 100 - next.left - 5)
-        } else {
-          const fracW = (100 - next.left - next.right) / 100
-          const targetFracH = fracW / fracRatio
-          if (drag.handle.includes("n")) next.top = clamp(100 - next.bottom - targetFracH * 100, 0, 100 - next.bottom - 5)
-          else next.bottom = clamp((1 - targetFracH) * 100, 0, 100 - next.top - 5)
-        }
+        // The axis dragged furthest drives; then fit both inside the image.
+        if (Math.abs(dy) > Math.abs(dx)) width = height * fracRatio
+        width = Math.min(width, maxW, maxH * fracRatio)
+        height = width / fracRatio
       }
+
+      next.left = west ? anchorX - width : anchorX
+      next.right = 100 - next.left - width
+      next.top = north ? anchorY - height : anchorY
+      next.bottom = 100 - next.top - height
     }
     setInset(next)
 
@@ -185,20 +196,33 @@ const onDragRect = useCallback((e: PointerEvent) => {
     showMagnifierAt(cornerFrac.x, cornerFrac.y)
   }, [imageRect, aspect, naturalSize, showMagnifierAt])
 
-  const endDragRect = useCallback(() => {
-    dragRef.current = null
-    setMagnifierActive(false)
-    window.removeEventListener("pointermove", onDragRect)
-  }, [onDragRect])
+ // One place that attaches and removes drag listeners (mouse, pen, touch).
+  const trackPointer = useCallback((onMove: (e: PointerEvent) => void) => {
+    stopDragRef.current?.()
+    const stop = () => {
+      dragRef.current = null
+      stopDragRef.current = null
+      setMagnifierActive(false)
+      window.removeEventListener("pointermove", onMove)
+      window.removeEventListener("pointerup", stop)
+      window.removeEventListener("pointercancel", stop)
+    }
+    stopDragRef.current = stop
+    window.addEventListener("pointermove", onMove)
+    window.addEventListener("pointerup", stop)
+    window.addEventListener("pointercancel", stop)
+  }, [])
+
+  // Remove listeners if the modal closes mid-drag.
+  useEffect(() => () => stopDragRef.current?.(), [])
 
   const startDragRect = useCallback((handle: string, e: React.PointerEvent) => {
     e.preventDefault()
     e.stopPropagation()
     setMagnifierActive(true)
     dragRef.current = { kind: "inset", handle, startX: e.clientX, startY: e.clientY, startInset: inset, startCorners: corners }
-    window.addEventListener("pointermove", onDragRect)
-    window.addEventListener("pointerup", endDragRect, { once: true })
-  }, [inset, corners, onDragRect, endDragRect])
+    trackPointer(onDragRect)
+  }, [inset, corners, onDragRect, trackPointer])
 
   const onDragQuad = useCallback((e: PointerEvent) => {
     const drag = dragRef.current
@@ -217,20 +241,13 @@ const onDragRect = useCallback((e: PointerEvent) => {
     showMagnifierAt(next[idx].x, next[idx].y)
   }, [imageRect, showMagnifierAt])
 
-  const endDragQuad = useCallback(() => {
-    dragRef.current = null
-    setMagnifierActive(false)
-    window.removeEventListener("pointermove", onDragQuad)
-  }, [onDragQuad])
-
   const startDragQuad = useCallback((idx: number, e: React.PointerEvent) => {
     e.preventDefault()
     e.stopPropagation()
     setMagnifierActive(true)
     dragRef.current = { kind: "corner", handle: String(idx), startX: e.clientX, startY: e.clientY, startInset: inset, startCorners: corners }
-    window.addEventListener("pointermove", onDragQuad)
-    window.addEventListener("pointerup", endDragQuad, { once: true })
-  }, [inset, corners, onDragQuad, endDragQuad])
+    trackPointer(onDragQuad)
+  }, [inset, corners, onDragQuad, trackPointer])
 
   const NUDGE = 1.5
   const onRectKeyDown = (handle: string) => (e: React.KeyboardEvent) => {
@@ -287,19 +304,27 @@ const onDragRect = useCallback((e: PointerEvent) => {
 
   const isRectIdentity = inset.top < 0.5 && inset.left < 0.5 && inset.right < 0.5 && inset.bottom < 0.5
 
+const finishApply = (crop: CropRect | undefined) => {
+    onApply(crop)
+    if (pushedRef.current) {
+      pushedRef.current = false
+      window.history.back()
+    }
+  }
+// Apply the crop, then drop the history entry this modal added.
   const handleApply = () => {
     if (mode === "quad") {
       const xs = corners.map((c) => c.x), ys = corners.map((c) => c.y)
       const x = Math.min(...xs), y = Math.min(...ys)
       const w = Math.max(...xs) - x, h = Math.max(...ys) - y
-      onApply({ x, y, w: Math.max(w, 0.02), h: Math.max(h, 0.02), corners })
+      finishApply({ x, y, w: Math.max(w, 0.02), h: Math.max(h, 0.02), corners })
       return
     }
-    if (isRectIdentity) { onApply(undefined); return }
+    if (isRectIdentity) { finishApply(undefined); return }
     const x = inset.left / 100, y = inset.top / 100
     const w = (100 - inset.left - inset.right) / 100
     const h = (100 - inset.top - inset.bottom) / 100
-    onApply({ x, y, w, h })
+    finishApply({ x, y, w, h })
   }
 
   const cropDimsLabel = useMemo(() => {
@@ -315,8 +340,8 @@ const onDragRect = useCallback((e: PointerEvent) => {
     return `${w} × ${h}px · ratio ${formatAspectRatio(w, h)}`
   }, [mode, inset, corners, naturalSize])
 
-  return (
-    <div ref={dialogRef} role="dialog" aria-modal="true" aria-label={`Crop ${fileName}`} className="abh-crop-modal fixed inset-0 z-[200] flex flex-col bg-black/95">
+ return createPortal(
+    <div ref={dialogRef} role="dialog" aria-modal="true" aria-label={`Crop ${fileName}`} className="abh-crop-modal fixed inset-0 z-[10010] flex flex-col bg-black">
       <div className="absolute inset-0" onClick={requestClose} aria-hidden="true" />
 
       <div className="relative flex items-center justify-between px-4 py-3 text-white shrink-0">
@@ -326,39 +351,21 @@ const onDragRect = useCallback((e: PointerEvent) => {
         </button>
       </div>
 
-      {/* ─── MODE TOGGLE ────────────────────────────────────────────────── */}
-      {/* Inline-styled instead of Tailwind conditional classes — same fix
-          as the aspect pills below. Selected = solid white pill with dark
-          text; unselected = translucent white on dark. This can't
-          silently fail to a dim/dead state the way a bg-white Tailwind
-          class evidently was doing. */}
+     {/* ─── MODE TOGGLE ────────────────────────────────────────────────── */}
+      {/* Colours for every control in this modal live in crop-modal.css. */}
       <div role="tablist" aria-label="Crop shape" className="relative flex justify-center gap-1.5 px-4 pb-2 shrink-0">
-        <button
-          type="button" role="tab" aria-selected={mode === "rect"}
-          onClick={() => switchMode("rect")}
-          className="abh-crop-mode-toggle flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-medium transition-colors border"
-          style={
-            mode === "rect"
-              ? { backgroundColor: "#ffffff", borderColor: "#ffffff", color: "#18181b" }
-              : { backgroundColor: "rgba(255,255,255,0.14)", borderColor: "rgba(255,255,255,0.32)", color: "#ffffff" }
-          }
-        >
-          <Rectangle size={14} weight="bold" color={mode === "rect" ? "#18181b" : "#ffffff"} aria-hidden="true" />
-          <span style={{ color: mode === "rect" ? "#18181b" : "#ffffff" }}>Rectangle</span>
-        </button>
-        <button
-          type="button" role="tab" aria-selected={mode === "quad"}
-          onClick={() => switchMode("quad")}
-          className="abh-crop-mode-toggle flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-medium transition-colors border"
-          style={
-            mode === "quad"
-              ? { backgroundColor: "#ffffff", borderColor: "#ffffff", color: "#18181b" }
-              : { backgroundColor: "rgba(255,255,255,0.14)", borderColor: "rgba(255,255,255,0.32)", color: "#ffffff" }
-          }
-        >
-          <Shapes size={14} weight="bold" color={mode === "quad" ? "#18181b" : "#ffffff"} aria-hidden="true" />
-          <span style={{ color: mode === "quad" ? "#18181b" : "#ffffff" }}>Free shape</span>
-        </button>
+        {([["rect", "Rectangle", Rectangle], ["quad", "Free shape", Shapes]] as const).map(([value, label, Icon]) => (
+          <button
+            key={value}
+            type="button" role="tab" aria-selected={mode === value}
+            onClick={() => switchMode(value)}
+            data-no-pill="true"
+            className="abh-crop-mode-toggle flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-medium"
+          >
+            <Icon size={14} weight="bold" aria-hidden="true" />
+            {label}
+          </button>
+        ))}
       </div>
 
       {/* ─── ASPECT PRESETS (rect mode only) ───────────────────────────── */}
@@ -372,12 +379,8 @@ const onDragRect = useCallback((e: PointerEvent) => {
                 type="button"
                 aria-pressed={selected}
                 onClick={() => applyAspect(preset.ratio)}
-                className="abh-crop-aspect-preset px-3 py-1 rounded-full text-xs font-medium text-white transition-colors border"
-                style={{
-                  backgroundColor: selected ? BRAND.orange : "rgba(255,255,255,0.14)",
-                  borderColor: selected ? BRAND.orange : "rgba(255,255,255,0.32)",
-                  color: "#ffffff",
-                }}
+               data-no-pill="true"
+                className="abh-crop-aspect-preset px-3 py-1 rounded-full text-xs font-medium"
               >
                 {preset.label}
               </button>
@@ -433,13 +436,12 @@ const onDragRect = useCallback((e: PointerEvent) => {
                     aria-valuemin={0}
                     aria-valuemax={100}
                     tabIndex={0}
-                    className={`abh-crop-handle absolute w-5 h-5 rounded-full shadow touch-none focus:ring-2 focus:outline-none ${
+                       className={`abh-crop-handle absolute w-5 h-5 rounded-full touch-none focus:ring-2 focus:outline-none ${
                       corner === "nw" ? "-top-2.5 -left-2.5 cursor-nwse-resize" :
                       corner === "ne" ? "-top-2.5 -right-2.5 cursor-nesw-resize" :
                       corner === "sw" ? "-bottom-2.5 -left-2.5 cursor-nesw-resize" :
                       "-bottom-2.5 -right-2.5 cursor-nwse-resize"
                     }`}
-                    style={{ outlineColor: BRAND.orange, backgroundColor: BRAND.orange }}
                   />
                 ))}
               </div>
@@ -473,8 +475,8 @@ const onDragRect = useCallback((e: PointerEvent) => {
                   aria-valuemin={0}
                   aria-valuemax={100}
                   tabIndex={0}
-                  className="abh-crop-handle absolute w-5 h-5 -mt-2.5 -ml-2.5 rounded-full border-2 border-white shadow touch-none cursor-move focus:ring-2 focus:outline-none"
-                  style={{ top: `${toFrame(c.y * 100, "y")}%`, left: `${toFrame(c.x * 100, "x")}%`, backgroundColor: BRAND.orange }}
+                  className="abh-crop-handle absolute w-5 h-5 -mt-2.5 -ml-2.5 rounded-full touch-none cursor-move focus:ring-2 focus:outline-none"
+                  style={{ top: `${toFrame(c.y * 100, "y")}%`, left: `${toFrame(c.x * 100, "x")}%` }}   
                 />
               ))}
             </>
@@ -504,18 +506,17 @@ const onDragRect = useCallback((e: PointerEvent) => {
         </p>
       )}
 
-      <div className="relative z-20 flex items-center justify-center gap-3 bg-black/95 px-4 py-4 pb-[calc(1rem+env(safe-area-inset-bottom))] shrink-0">
-        <button type="button" onClick={handleReset} data-crop-control="reset" className="flex items-center gap-1.5 px-4 py-2.5 rounded-lg text-sm font-medium text-white/80 hover:text-white transition-colors">
-          <span className="inline-flex items-center gap-1.5 rounded-md px-3 py-1.5" style={{ color: "#ffffff", backgroundColor: "rgba(255,255,255,0.14)", border: "1px solid rgba(255,255,255,0.42)" }}>
-            <ArrowCounterClockwise size={16} weight="bold" color="#ffffff" aria-hidden="true" />
-            Reset
-          </span>
+      <div className="abh-crop-footer relative z-20 flex items-center justify-center gap-3 px-4 py-4 pb-[calc(1rem+env(safe-area-inset-bottom))] shrink-0">
+        <button type="button" onClick={handleReset} data-crop-control="reset" data-no-pill="true" className="inline-flex min-h-12 items-center gap-1.5 rounded-lg px-4 text-sm font-medium">
+          <ArrowCounterClockwise size={16} weight="bold" aria-hidden="true" />
+          Reset
         </button>
-        <button type="button" onClick={handleApply} data-crop-control="apply" className="abh-crop-apply relative z-20 inline-flex min-h-12 min-w-[9rem] items-center justify-center gap-2 rounded-lg px-6 py-2.5 text-sm font-bold" style={{ color: "#18181b", backgroundColor: BRAND.orange, border: `1px solid ${BRAND.orange}`, boxShadow: "0 2px 10px rgba(0,0,0,0.35)" }}>
-          <Check size={16} weight="bold" color="#18181b" aria-hidden="true" />
-          <span style={{ color: "#18181b" }}>Apply Crop</span>
+        <button type="button" onClick={handleApply} data-crop-control="apply" data-no-pill="true" className="inline-flex min-h-12 min-w-[9rem] items-center justify-center gap-2 rounded-lg px-6 text-sm font-bold">
+          <Check size={16} weight="bold" aria-hidden="true" />
+          Apply Crop
         </button>
       </div>
-    </div>
+    </div>,
+    document.body,
   )
-            }
+}
