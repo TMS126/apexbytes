@@ -3,8 +3,7 @@
 
 import { useState } from "react"
 import { Compass, ArrowRight } from "@phosphor-icons/react"
-import { cn } from "@/lib/utils"
-import { HUB_COLORS, HUB_ON_COLOR, BIZ } from "@/lib/brand"
+import { HUB_COLORS, BIZ } from "@/lib/brand"
 import { HUBS, HubId } from "@/lib/data"
 import { HUB_ICON } from "./mobile-hub-card"
 
@@ -51,15 +50,9 @@ export function HubFinderCard({ onSelectHub }: HubFinderCardProps) {
               type="button"
               aria-pressed={isOn}
               onClick={() => setPicked(isOn ? null : need.hubId)}
-              className={cn(
-                "rounded-full border px-3 py-1.5 text-[0.78rem] font-medium transition-colors duration-150 active:scale-95 motion-reduce:transition-none",
-                !isOn && "border-border text-muted-foreground hover:bg-muted hover:text-foreground"
-              )}
-              style={
-                isOn
-                  ? { backgroundColor: HUB_COLORS[need.hubId].primary, borderColor: HUB_COLORS[need.hubId].primary, color: HUB_ON_COLOR[need.hubId] }
-                  : undefined
-              }
+              data-keep-border
+              className="abh-filter-control"
+              style={{ ["--abh-filter-accent" as string]: HUB_COLORS[need.hubId].primary }}
             >
               {need.label}
             </button>

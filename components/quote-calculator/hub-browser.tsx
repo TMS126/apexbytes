@@ -87,19 +87,19 @@ export function HubBrowser({
               return (
                 <div
                   key={hubId}
-                  className={cn(
-                    "relative rounded-lg transition-colors duration-150",
-                    isSelected ? "bg-[color-mix(in_srgb,var(--hub-accent)_12%,transparent)]" : "hover:bg-muted/60"
-                  )}
+                  className="relative rounded-lg"
                   style={{ ["--hub-accent" as unknown as string]: accent }}
                 >
                   <button
+                    type="button"
                     onClick={() => setOpenHub(isSelected ? null : hubId)}
                     aria-pressed={isSelected}
+                    data-keep-border
                     className={cn(
-                      "group flex min-h-[4.5rem] w-full min-w-0 flex-col items-center justify-center gap-1 px-1 py-2 text-center",
-                      embedded && "md:min-h-14 md:flex-row md:justify-start md:gap-2 md:px-3 md:text-left"
+                      "abh-filter-control abh-filter-control--tile group w-full min-w-0 text-center",
+                      embedded && "abh-filter-control--tile-horizontal md:text-left"
                     )}
+                    style={{ ["--abh-filter-accent" as string]: accent }}
                   >
                     <span
                       className={cn(
@@ -113,12 +113,10 @@ export function HubBrowser({
                     <span className="flex min-w-0 max-w-full flex-col items-center md:items-start">
                       <span
                         className={cn(
-                          "block max-w-full truncate text-[0.7rem] font-semibold leading-tight",
+                          "block max-w-full truncate text-[0.7rem] font-semibold leading-tight md:text-sm",
                           embedded && "md:text-sm",
-                          !isSelected && "text-foreground",
-                          isSelected && hubId === "print" && "text-[#195F91] dark:text-[var(--hub-print-primary)]"
+                          "text-foreground"
                         )}
-                        style={isSelected && hubId !== "print" ? { color: solidAccent } : undefined}
                       >
                         {shortName}
                       </span>
@@ -169,7 +167,8 @@ export function HubBrowser({
                     <div
                       key={sIdx}
                       data-keep-border
-                      className={cn(CARD_BOX, "overflow-hidden")}
+                      className={cn(CARD_BOX, "abh-filter-row overflow-hidden")}
+                      data-selected={isSectionOpen}
                       style={{ ["--hub-accent" as unknown as string]: accent }}
                     >
                       <button
@@ -177,7 +176,7 @@ export function HubBrowser({
                         onClick={() => toggleSection(hubId, sIdx)}
                         aria-expanded={isSectionOpen}
                         aria-controls={sectionPanelId}
-                        className="group flex min-h-12 w-full items-center justify-between gap-3 px-4 py-3 text-left transition-colors duration-150 hover:bg-muted/50"
+                        className="abh-filter-row__trigger group"
                       >
                         <span className="flex min-w-0 flex-wrap items-center gap-2">
                           <span

@@ -240,12 +240,10 @@ input::placeholder,
 textarea::placeholder { color: var(--muted-foreground); opacity: 1; }
 .abh-reference-search svg { color: currentColor; }
 .abh-reference-search-results { margin-top: .5rem; overflow: hidden; border: 1px solid var(--border); border-radius: var(--ui-radius-surface); background: var(--card); color: var(--foreground); box-shadow: 0 8px 24px color-mix(in srgb, var(--foreground) 12%, transparent); }
-.abh-reference-search-row { display: flex; width: 100%; min-height: 56px; align-items: center; gap: .75rem; padding: .65rem .75rem; text-align: left; color: var(--foreground); transition: background-color 140ms ease; }
-.abh-reference-search-row:hover, .abh-reference-search-row:focus-visible { background: var(--muted); }
-.abh-reference-search-row + .abh-reference-search-row { border-top: 1px solid var(--border); }
+.abh-reference-search-row { color: var(--foreground); }
 .abh-reference-search-results .abh-search-muted { color: #52525b; }
 .dark .abh-reference-search-results .abh-search-muted { color: #a1a1aa; }
-@media (prefers-reduced-motion: reduce) { .abh-reference-search, .abh-reference-search-row { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .abh-reference-search, .abh-reference-search-row, .abh-filter-option { transition: none; } }
 
 /* Shared FAQ language: a quiet divided list with plain text answers. */
 .abh-faq-list { margin-inline: .5rem; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
@@ -271,9 +269,7 @@ textarea::placeholder { color: var(--muted-foreground); opacity: 1; }
   color: transparent;
 }
 
-/* Minimal pricing page: editorial spacing, hairline structure, and no filter-style chips. */
-.abh-pricing-page .abh-pricing-selector button { border-radius: 0; background: transparent !important; }
-.abh-pricing-page .abh-pricing-selector button:hover:not([aria-pressed="true"]) { text-decoration: underline; text-underline-offset: .35rem; }
+/* Keep pricing selector cards on the shared filter-control surface contract. */
 .abh-pricing-page .abh-pricing-addon { border-radius: 0; background: transparent; }
 .abh-pricing-page .abh-pricing-addon li { border-radius: 0; background: transparent; }
 

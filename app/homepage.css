@@ -254,6 +254,7 @@
   --home-link: var(--palette-blue-dark);
   --home-focus: var(--palette-focus);
   --home-rule: var(--palette-rule);
+  --nav-acrylic-tint: color-mix(in srgb, var(--home-paper) 94%, transparent);
   --foreground: var(--home-ink);
   --muted-foreground: var(--home-muted);
   --ring: var(--home-focus);
@@ -263,6 +264,7 @@
 
 .dark .abh-homepage-layout {
   --home-hero-base: #091a22;
+  --nav-acrylic-tint: color-mix(in srgb, var(--home-hero-base) 94%, transparent);
   --foreground: var(--home-ink);
   --muted-foreground: var(--home-muted);
   --ring: var(--home-focus);
@@ -418,6 +420,11 @@
 }
 .dark .abh-homepage-layout .abh-site-header[data-nav-scrolled="false"] img[alt="ApexBytesHub home"] {
   filter: brightness(0) invert(1) !important;
+}
+.abh-homepage-layout .abh-site-header::before,
+.abh-homepage-layout .abh-nav-capsule::before,
+.abh-homepage-layout .abh-mobile-nav {
+  background: var(--nav-acrylic-tint) !important;
 }
 
 /* Hub links stay in their original DOM/mobile order. On desktop only, place

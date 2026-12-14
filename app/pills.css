@@ -24,6 +24,15 @@
   --pill-height: 2.5rem;
   --pill-pad-x: 1rem;
   --pill-font-size: 0.875rem;
+  --abh-control-radius: var(--ui-radius-surface);
+  --abh-control-gap: 0.5rem;
+  --abh-control-pad-x: 1rem;
+  --abh-control-pad-y: 0.5rem;
+  --abh-control-font-size: 0.875rem;
+  --abh-control-height: 3rem;
+  --abh-control-border: color-mix(in srgb, var(--border) 75%, var(--foreground) 25%);
+  --abh-filter-height: 2.75rem;
+  --abh-filter-hover: color-mix(in srgb, var(--foreground) 6%, var(--card));
 }
 
 .dark {
@@ -127,7 +136,12 @@
    both themes instead of inheriting a low-contrast generic pill token. */
 .abh-map-action {
   border: 1px solid #cbd5e1 !important;
-  border-radius: var(--ui-radius-surface) !important;
+  border-radius: var(--abh-control-radius) !important;
+  min-height: var(--abh-control-height) !important;
+  gap: var(--abh-control-gap) !important;
+  padding: var(--abh-control-pad-y) var(--abh-control-pad-x) !important;
+  font-size: var(--abh-control-font-size) !important;
+  font-weight: 600 !important;
   background-color: #ffffff !important;
   background-image: none !important;
   color: #18181b !important;
@@ -181,6 +195,201 @@
   padding: 0.55rem 1rem !important;
   font-size: 0.85rem !important;
   font-weight: 500 !important;
+}
+
+.abh-notice-dismiss-all {
+  display: inline-flex !important;
+  min-height: var(--pill-height) !important;
+  align-items: center;
+  justify-content: center;
+  padding: 0.55rem 1rem !important;
+  font-size: var(--pill-font-size) !important;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+/* Shared filter controls follow Contact's compact outlined control geometry.
+   The accent is supplied by the owning filter; selected text stays neutral so
+   every hub accent remains contrast-safe in both themes. */
+.abh-filter-control {
+  display: inline-flex !important;
+  min-height: var(--abh-filter-height) !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: var(--abh-control-gap) !important;
+  border: 1px solid var(--abh-control-border) !important;
+  border-radius: var(--abh-control-radius) !important;
+  background: color-mix(in srgb, var(--card) 55%, transparent) !important;
+  background-image: none !important;
+  padding: var(--abh-control-pad-y) var(--abh-control-pad-x) !important;
+  color: var(--muted-foreground) !important;
+  font-size: var(--abh-control-font-size) !important;
+  font-weight: 500 !important;
+  line-height: 1.25 !important;
+  text-decoration: none !important;
+  box-shadow: none !important;
+  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+}
+.abh-filter-control:hover:not(:disabled):not([aria-pressed="true"]):not([aria-selected="true"]),
+.abh-filter-control:focus-visible:not(:disabled):not([aria-pressed="true"]):not([aria-selected="true"]) {
+  border-color: var(--abh-filter-accent, var(--line-rule)) !important;
+  background: var(--abh-filter-hover) !important;
+  color: var(--foreground) !important;
+}
+.abh-filter-control:is([aria-pressed="true"], [aria-selected="true"]) {
+  border-color: color-mix(in srgb, var(--abh-filter-accent, var(--brand-blue)) 58%, var(--border)) !important;
+  background: color-mix(in srgb, var(--abh-filter-accent, var(--brand-blue)) 10%, var(--card)) !important;
+  color: var(--foreground) !important;
+  font-weight: 600 !important;
+}
+.abh-filter-control:is([aria-pressed="true"], [aria-selected="true"]):hover:not(:disabled) {
+  background: color-mix(in srgb, var(--abh-filter-accent, var(--brand-blue)) 15%, var(--card)) !important;
+}
+.abh-filter-control:focus-visible {
+  outline: 2px solid var(--ring) !important;
+  outline-offset: 2px !important;
+  background-image: none !important;
+}
+.abh-filter-control:disabled {
+  cursor: not-allowed !important;
+  opacity: 0.58;
+}
+.abh-filter-control__icon {
+  display: inline-flex;
+  flex: 0 0 auto;
+  color: var(--muted-foreground);
+}
+.abh-filter-control[aria-pressed="true"] .abh-filter-control__icon,
+.abh-filter-control[aria-selected="true"] .abh-filter-control__icon {
+  color: var(--abh-filter-accent, var(--brand-blue));
+}
+.abh-filter-control--tile {
+  min-height: 4.5rem !important;
+  flex-direction: column !important;
+  gap: 0.25rem !important;
+  padding: 0.4rem 0.2rem !important;
+  font-size: 0.75rem !important;
+}
+@media (min-width: 768px) {
+  .abh-filter-control--tile-horizontal {
+    min-height: 3.5rem !important;
+    flex-direction: row !important;
+    justify-content: flex-start !important;
+    gap: 0.5rem !important;
+    padding: 0.5rem 0.75rem !important;
+    font-size: 0.875rem !important;
+  }
+}
+.abh-filter-card {
+  border: 1px solid var(--abh-control-border) !important;
+  border-radius: var(--abh-control-radius) !important;
+  background: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  transition: background-color 160ms ease, border-color 160ms ease;
+}
+.abh-filter-card:hover,
+.abh-filter-card:focus-visible {
+  border-color: color-mix(in srgb, var(--abh-filter-accent, var(--brand-blue)) 55%, var(--border)) !important;
+  background: color-mix(in srgb, var(--abh-filter-accent, var(--brand-blue)) 7%, var(--card)) !important;
+}
+.abh-filter-card[aria-pressed="true"] {
+  border-color: color-mix(in srgb, var(--abh-filter-accent, var(--brand-blue)) 58%, var(--border)) !important;
+  background: color-mix(in srgb, var(--abh-filter-accent, var(--brand-blue)) 10%, var(--card)) !important;
+}
+.abh-filter-card:focus-visible {
+  outline: 2px solid var(--ring) !important;
+  outline-offset: 2px !important;
+  background-image: none !important;
+}
+
+/* Contact business-hours-style selectable rows (e.g. service categories). */
+.abh-filter-row {
+  border: 1px solid var(--abh-control-border) !important;
+  border-radius: var(--ui-radius-surface) !important;
+  background: color-mix(in srgb, var(--card) 35%, transparent) !important;
+  transition: border-color 160ms ease, background-color 160ms ease;
+}
+.abh-filter-row[data-selected="true"] {
+  border-color: color-mix(in srgb, var(--abh-filter-accent, var(--brand-blue)) 58%, var(--border)) !important;
+  background: color-mix(in srgb, var(--abh-filter-accent, var(--brand-blue)) 9%, var(--card)) !important;
+}
+.abh-filter-row__trigger {
+  display: flex;
+  width: 100%;
+  min-height: 3rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  border-radius: inherit;
+  background: transparent !important;
+  background-image: none !important;
+  color: var(--foreground);
+  text-align: left;
+}
+.abh-filter-row__trigger:hover {
+  background: var(--abh-filter-hover) !important;
+}
+.abh-filter-row__trigger:focus-visible {
+  outline: 2px solid var(--ring) !important;
+  outline-offset: -2px !important;
+  background-image: none !important;
+}
+.abh-filter-row[data-selected="true"] .abh-filter-row__trigger {
+  background: color-mix(in srgb, var(--abh-filter-accent, var(--brand-blue)) 5%, transparent) !important;
+}
+
+/* Search results are full-width options, not chips; keep the same surface,
+   border, spacing and focus language without changing the result semantics. */
+.abh-filter-option {
+  display: flex;
+  width: 100%;
+  min-height: 3.5rem;
+  align-items: center;
+  gap: 0.75rem;
+  border: 1px solid var(--abh-control-border) !important;
+  border-radius: var(--ui-radius-surface) !important;
+  background: color-mix(in srgb, var(--card) 48%, transparent) !important;
+  padding: 0.65rem 0.75rem;
+  color: var(--foreground);
+  text-align: left;
+  transition: background-color 140ms ease, border-color 140ms ease;
+}
+.abh-filter-option + .abh-filter-option { margin-top: 0.35rem; }
+.abh-filter-option:hover {
+  border-color: var(--line-rule) !important;
+  background: var(--abh-filter-hover) !important;
+}
+.abh-filter-option:focus-visible {
+  outline: 2px solid var(--ring) !important;
+  outline-offset: -2px !important;
+  background-image: none !important;
+}
+
+/* Photo-overlay filter action: compact but touchable, with its own dark backing. */
+.abh-filter-overlay-control {
+  display: inline-flex !important;
+  min-width: 2.25rem !important;
+  min-height: 2.25rem !important;
+  align-items: center !important;
+  justify-content: center !important;
+  border: 1px solid rgba(255, 255, 255, 0.62) !important;
+  border-radius: var(--ui-radius-surface) !important;
+  background: rgba(0, 0, 0, 0.48) !important;
+  color: #fff !important;
+  box-shadow: none !important;
+}
+.abh-filter-overlay-control:hover,
+.abh-filter-overlay-control[data-filter-active="true"] {
+  border-color: #fff !important;
+  background: rgba(0, 0, 0, 0.76) !important;
+  color: #fff !important;
+}
+.abh-filter-overlay-control:focus-visible {
+  outline: 2px solid #fff !important;
+  outline-offset: 2px !important;
+  background-image: none !important;
 }
 
 .abh-intake-review-actions :is(.abh-site-cta, .abh-wa-btn) {

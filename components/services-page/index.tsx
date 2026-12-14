@@ -7,7 +7,6 @@ import { useParams, useRouter } from "next/navigation"
 import { AnimatePresence } from "framer-motion"
 import { CaretLeft, CaretDown } from "@phosphor-icons/react"
 import { useTheme } from "next-themes"
-import { cn } from "@/lib/utils"
 import { HUB_COLORS, HUB_ON_COLOR, HubKey } from "@/lib/brand"
 import { HUBS, HubId, sortItemsByPrice } from "@/lib/data"
 import { ScrollBounce } from "@/components/scroll-bounce"
@@ -237,7 +236,7 @@ export function ServicesPage({ showServiceDetail = true }: { showServiceDetail?:
         {desktopActiveHub && desktopHub && (
           <div className="hidden md:flex flex-col items-center w-full animate-in fade-in duration-200">
 
-            <nav aria-label="Service hubs" className="mb-7 flex w-full max-w-5xl flex-wrap items-end justify-center gap-x-5 gap-y-3 px-2 sm:gap-x-7 sm:px-4">
+            <div role="group" aria-label="Service hubs" className="mb-7 flex w-full max-w-5xl flex-wrap items-center justify-center gap-2 px-2 sm:px-4">
               <button type="button" onClick={handleDesktopBackToHubs} className="group inline-flex min-h-9 items-center gap-1.5 pb-2 text-[0.78rem] font-medium text-muted-foreground transition-colors hover:text-foreground">
                 <CaretLeft size={14} weight="bold" aria-hidden="true" />
                 All hubs
@@ -250,20 +249,21 @@ export function ServicesPage({ showServiceDetail = true }: { showServiceDetail?:
                   <button
                     key={hubId}
                     type="button"
-                    aria-current={isActiveHub ? "page" : undefined}
+                    aria-pressed={isActiveHub}
                     onClick={() => handleDesktopSwitchHub(hubId)}
-                    className={cn("group relative inline-flex min-h-9 items-center gap-2 pb-2 text-[1.18rem] font-medium text-muted-foreground transition-colors hover:text-[var(--underline-color)] after:absolute after:bottom-0 after:left-[3%] after:h-0.5 after:w-[94%] after:rounded-full after:bg-[var(--underline-color)] after:transition-opacity", isActiveHub ? "after:opacity-100" : "after:opacity-0")}
-                    style={{ color: isActiveHub ? accent : undefined, ['--underline-color' as string]: accent }}
+                    data-keep-border
+                    className="abh-filter-control shrink-0"
+                    style={{ ["--abh-filter-accent" as string]: accent }}
                   >
                     <HubIcon id={hubId} size={20} color="currentColor" />
                     {HUBS[hubId].title}
                   </button>
                 )
               })}
-            </nav>
+            </div>
 
             {desktopActiveSectionData && (
-              <nav aria-label="Service sections" className="mb-8 flex w-full max-w-4xl flex-wrap items-end justify-center gap-x-4 gap-y-2 px-2 sm:gap-x-6 sm:px-4">
+              <div role="group" aria-label="Service sections" className="mb-8 flex w-full max-w-4xl flex-wrap items-center justify-center gap-2 px-2 sm:px-4">
                 <button type="button" onClick={handleDesktopBackToSections} className="inline-flex min-h-9 items-center gap-1.5 pb-2 text-[0.75rem] font-medium text-muted-foreground transition-colors hover:text-foreground">
                   <CaretLeft size={14} weight="bold" aria-hidden="true" />
                   All sections
@@ -271,12 +271,12 @@ export function ServicesPage({ showServiceDetail = true }: { showServiceDetail?:
                 {desktopHub.sections.map((section, sIdx) => {
                   const selected = sIdx === desktopActiveSection
                   return (
-                    <button key={section.title} type="button" aria-current={selected ? "page" : undefined} onClick={() => handleDesktopSwitchSection(sIdx)} className={cn("relative inline-flex min-h-9 items-center pb-2 text-[0.8rem] font-medium transition-colors after:absolute after:bottom-0 after:left-[3%] after:w-[94%] after:h-0.5 after:rounded-full after:bg-[var(--underline-color)] after:transition-opacity", selected ? "text-foreground after:opacity-100" : "text-muted-foreground hover:text-foreground after:opacity-0")} style={{ color: selected ? desktopHubAccent : undefined, ['--underline-color' as string]: desktopHubAccent }}>
+                    <button key={section.title} type="button" aria-pressed={selected} onClick={() => handleDesktopSwitchSection(sIdx)} data-keep-border className="abh-filter-control shrink-0" style={{ ["--abh-filter-accent" as string]: desktopHubAccent }}>
                       {section.title}
                     </button>
                   )
                 })}
-              </nav>
+              </div>
             )}
 
             {!desktopActiveSectionData && (

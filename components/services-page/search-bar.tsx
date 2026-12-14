@@ -105,13 +105,14 @@ export function InlineSearchBar({ onSelect }: { onSelect: (svc: SelectedService)
           style={{ position: "fixed", bottom: rect.bottom, left: rect.left, width: rect.width }}
           className="abh-reference-search-results z-[9990] animate-in fade-in zoom-in-95 duration-150"
         >
+          <p role="status" aria-live="polite" className="sr-only">{results.length ? `${results.length} matching services.` : "No matching services found."}</p>
           {results.length > 0 ? (
             <div className="max-h-[320px] overflow-y-auto p-2">
               {results.map((s, idx) => {
                 const colors = HUB_COLORS[s.hubId as HubKey]
                 const accent = isDark ? colors.accentDark : colors.accentLight
                 return (
-                  <button key={`${s.hubId}-${s.name}-${idx}`} onClick={() => pick(s)} className="abh-reference-search-row">
+                  <button key={`${s.hubId}-${s.name}-${idx}`} type="button" data-keep-border onClick={() => pick(s)} className="abh-reference-search-row abh-filter-option">
                     <span className="flex size-8 shrink-0 items-center justify-center rounded-full" style={{ backgroundColor: `color-mix(in srgb, ${accent} 12%, var(--card))`, color: accent }}>
                       <HubIcon id={s.hubId} size={17} color="currentColor" />
                     </span>

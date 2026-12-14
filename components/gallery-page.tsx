@@ -28,18 +28,17 @@ export function HubFilterCircles({
   getAccent: (id: HubId) => string
   isDark: boolean
 }) {
-  const filters = [{ id: "all" as const, label: "All", accent: TOKEN.orangeText, icon: <HubFilterIcon id="all" size={40} weight="regular" /> }, ...ROW_ORDER.map((row) => ({ id: row.id, label: row.short, accent: getAccent(row.id), icon: <HubFilterIcon id={row.id} size={40} weight="regular" /> }))]
+  const filters = [{ id: "all" as const, label: "All", accent: TOKEN.orangeText, icon: <HubFilterIcon id="all" size={18} weight="regular" /> }, ...ROW_ORDER.map((row) => ({ id: row.id, label: row.short, accent: getAccent(row.id), icon: <HubFilterIcon id={row.id} size={18} weight="regular" /> }))]
   return (
     <div className="w-full overflow-x-auto px-2 pb-3 no-scrollbar"><div className="mx-auto flex w-max min-w-full items-center justify-center gap-5 md:gap-8">
       {filters.map((filter) => {
         const isActive = activeFilter === filter.id
         return (
-          <button data-no-lift key={filter.id} type="button" onClick={() => onSelect(filter.id)} aria-pressed={isActive} aria-label={`Filter projects: ${filter.label}`} className="abh-flat-control abh-gallery-filter group relative flex min-h-11 shrink-0 flex-col items-center gap-1.5 whitespace-nowrap pb-2 text-muted-foreground transition-colors hover:text-[var(--filter-accent)] focus-visible:text-[var(--filter-accent)] md:flex-row md:gap-2 md:text-[1.18rem] md:font-medium" style={{ ["--filter-accent" as string]: filter.accent, color: isActive ? filter.accent : undefined }}>
-            <span className="flex items-center justify-center text-muted-foreground transition-colors group-hover:text-[var(--filter-accent)] md:hidden" aria-hidden="true">
+          <button data-keep-border data-no-lift key={filter.id} type="button" onClick={() => onSelect(filter.id)} aria-pressed={isActive} aria-label={`Filter projects: ${filter.label}`} className="abh-filter-control abh-gallery-filter shrink-0 whitespace-nowrap" style={{ ["--abh-filter-accent" as string]: filter.accent }}>
+            <span className="abh-filter-control__icon" aria-hidden="true">
               {filter.icon}
             </span>
-            <span className="hidden md:block">{filter.label}</span>
-            <span aria-hidden="true" className={cn("abh-gallery-filter-rule absolute bottom-0 left-1/2 h-0.5 w-full -translate-x-1/2 origin-center rounded-full bg-[var(--filter-accent)] transition-[transform,opacity] duration-200", isActive ? "scale-x-100 opacity-100" : "scale-x-0 opacity-0")} />
+            <span>{filter.label}</span>
           </button>
         )
       })}

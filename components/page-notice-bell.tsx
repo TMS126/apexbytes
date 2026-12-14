@@ -295,12 +295,12 @@ export function PageNoticeBell({ page, className }: { page: NoticePage; classNam
                   <h2 id={titleId} className="text-lg font-semibold text-foreground">{PAGE_LABEL[page]} notices</h2>
                   <p className="mt-0.5 text-sm text-muted-foreground">{visibleNotices.length} update{visibleNotices.length === 1 ? "" : "s"} remaining</p>
                 </div>
-                <div className="flex shrink-0 items-center gap-1">
+                <div className="flex shrink-0 items-center gap-2">
                   <button
                     type="button"
                     onClick={dismissAll}
                     aria-label="Dismiss all notifications"
-                    className="abh-notice-dismiss rounded-full px-3 py-1.5 text-sm font-medium text-muted-foreground transition-colors"
+                    className="abh-notice-dismiss abh-notice-dismiss-all rounded-full text-sm font-medium text-muted-foreground transition-colors"
                   >
                     Dismiss all
                   </button>
@@ -308,7 +308,7 @@ export function PageNoticeBell({ page, className }: { page: NoticePage; classNam
                     type="button"
                     onClick={closeAndRestoreFocus}
                     aria-label="Close notifications"
-                    className="abh-close-chip inline-flex size-8 shrink-0 items-center justify-center rounded-lg text-muted-foreground transition-colors"
+                    className="abh-close-chip inline-flex size-10 shrink-0 items-center justify-center rounded-full text-muted-foreground transition-colors"
                   >
                     <span aria-hidden="true">×</span>
                   </button>
@@ -329,7 +329,7 @@ export function PageNoticeBell({ page, className }: { page: NoticePage; classNam
                   type="button"
                   onClick={dismissAll}
                   aria-label="Dismiss all notifications"
-                  className="abh-notice-dismiss rounded-full px-3 py-1.5 text-sm font-medium text-muted-foreground transition-colors"
+                  className="abh-notice-dismiss abh-notice-dismiss-all rounded-full text-sm font-medium text-muted-foreground transition-colors"
                 >
                   Dismiss all
                 </button>

@@ -224,6 +224,19 @@ export function ServiceDetailModal({ svc, onClose }: { svc: SelectedService | nu
 
   const { tips, isGeneric } = getServiceTips(svc.hubId, svc.sectionTitle, svc.name, svc.tips)
   const tabs: Tab[] = ["bring", "about"]
+  const handleTabKeyDown = (event: React.KeyboardEvent<HTMLButtonElement>, current: Tab) => {
+    const index = tabs.indexOf(current)
+    const nextIndex = event.key === "ArrowRight" ? (index + 1) % tabs.length
+      : event.key === "ArrowLeft" ? (index + tabs.length - 1) % tabs.length
+      : event.key === "Home" ? 0
+      : event.key === "End" ? tabs.length - 1
+      : -1
+    if (nextIndex < 0) return
+    event.preventDefault()
+    const next = tabs[nextIndex]
+    setTab(next)
+    document.getElementById(`svc-tab-${next}`)?.focus()
+  }
 
   const { amount: baseUnitPrice, unit: priceUnit } = parsePrice(svc.price)
   const effectiveQty = Math.max(quoteQty, 1)
@@ -388,7 +401,7 @@ export function ServiceDetailModal({ svc, onClose }: { svc: SelectedService | nu
         <div className="shrink-0 px-6 pt-1">
           <div className={cn(HEADER_GRID, "items-center")}>
             <div aria-hidden="true" />
-            <div role="tablist" aria-label="Service info sections" className="flex items-center justify-center gap-6 border-b border-border/70 dark:border-border/70">
+            <div role="tablist" aria-label="Service info sections" className="flex items-center justify-center gap-2">
               {tabs.map((t) => {
                 const isActive = tab === t
                 const label = t === "bring" ? "Needs" : "Description"
@@ -402,11 +415,10 @@ export function ServiceDetailModal({ svc, onClose }: { svc: SelectedService | nu
                     aria-controls={`svc-tabpanel-${t}`}
                     tabIndex={isActive ? 0 : -1}
                     onClick={() => setTab(t)}
-                    className={cn(
-                      "py-2.5 text-[0.95rem] font-medium uppercase tracking-wider transition-colors duration-200 border-b-2 -mb-px focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--surface-modal)]",
-                      isActive ? "border-current" : "border-transparent text-muted-foreground dark:text-muted-foreground hover:text-muted-foreground dark:hover:text-muted-foreground"
-                    )}
-                    style={isActive ? { color: accent } : undefined}
+                    onKeyDown={(event) => handleTabKeyDown(event, t)}
+                    data-keep-border
+                    className="abh-filter-control min-w-[6.5rem] shrink-0 focus:outline-none"
+                    style={{ ["--abh-filter-accent" as string]: accent }}
                   >
                     {label}
                   </button>

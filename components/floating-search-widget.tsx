@@ -309,13 +309,16 @@ onClick={isOpen ? handleClose : handleOpen}
             {hasQuery && (
               <div className="abh-reference-search-results animate-in fade-in slide-in-from-top-1 duration-150 ease-out motion-reduce:animate-none">
                 <div className="max-h-[55vh] overflow-y-auto p-2">
+                  <p role="status" aria-live="polite" className="sr-only">{results.length ? `${results.length} matching services.` : "No matching services found."}</p>
                   {results.length > 0 ? (
-                    <div className="divide-y divide-border/70 dark:divide-white/10">
+                    <div>
                       {results.map((s, idx) => (
                         <button
                           key={`${s.hubId}-${s.name}-${idx}`}
+                          type="button"
+                          data-keep-border
                           onClick={() => pick(s)}
-                          className="abh-reference-search-row"
+                          className="abh-reference-search-row abh-filter-option"
                         >
                           <div
                             className="flex size-8 shrink-0 items-center justify-center rounded-full"

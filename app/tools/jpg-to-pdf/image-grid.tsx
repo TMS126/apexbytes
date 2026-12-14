@@ -135,8 +135,10 @@ function GridItem({
             <button
               type="button"
               onClick={() => onSetFilter(img.id, upcoming)}
-              aria-label={`Filter for ${img.file.name}: ${FILTER_LABELS[filter]}. Tap for ${FILTER_LABELS[upcoming]}.`}
-              className="w-7 h-7 rounded-full flex items-center justify-center text-white/80 hover:text-white hover:bg-white/10 transition-colors"
+              aria-label={`Image filter for ${img.file.name}: ${FILTER_LABELS[filter]}. Activate to change to ${FILTER_LABELS[upcoming]}.`}
+              data-filter-active={filter !== "none"}
+              data-keep-border
+              className="abh-filter-overlay-control"
             >
               <Palette size={14} weight={filter !== "none" ? "fill" : "bold"} aria-hidden="true" />
             </button>

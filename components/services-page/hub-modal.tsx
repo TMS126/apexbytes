@@ -148,15 +148,15 @@ export function HubModal({ hubId, onClose, onSelectService, onSwitchHub }: {
               const hasBulk = sectionHasBulk(hubId, section.title, section.items)
 
               return (
-                <div key={sIdx} className="overflow-hidden rounded-lg border border-border/60 bg-card/25">
+                <div key={sIdx} data-keep-border data-selected={isOpen} className="abh-filter-row overflow-hidden" style={{ ["--abh-filter-accent" as string]: accent }}>
                   <button
                     type="button"
                     aria-expanded={isOpen}
                     aria-controls={`hub-section-${sIdx}`}
                     onClick={() => setOpenSectionIdx(isOpen ? null : sIdx)}
-                    className="flex w-full items-center justify-between gap-3 px-4 py-3 text-left transition-colors hover:bg-muted/50"
+                    className="abh-filter-row__trigger"
                   >
-                    <span className="text-[0.98rem] font-semibold tracking-tight" style={{ color: isOpen ? accent : undefined }}>
+                    <span className={`text-[0.98rem] font-semibold tracking-tight ${isOpen ? "text-foreground" : "text-muted-foreground"}`}>
                       {section.title}
                       {hasBulk && <span className="ml-2 inline-flex h-[19px] shrink-0 items-center rounded-lg px-2 align-middle text-[0.58rem] font-semibold uppercase tracking-wide" style={{ backgroundColor: accent, color: HUB_ON_COLOR[hubId] }}>Bulk deals</span>}
                     </span>
@@ -315,20 +315,21 @@ export function HubModal({ hubId, onClose, onSelectService, onSwitchHub }: {
           <p className="text-[0.72rem] font-medium uppercase tracking-widest text-muted-foreground dark:text-muted-foreground mb-2.5">
             More Hubs
           </p>
-          <div className="abh-shadow-popover flex flex-wrap justify-center gap-2 rounded-lg bg-card p-3">
+          <div role="group" aria-label="Switch to another service hub" className="abh-shadow-popover flex flex-wrap justify-center gap-2 rounded-lg bg-card p-3">
             {otherHubs.map((id) => {
               const otherColors = HUB_COLORS[id as HubKey]
               const otherAccent = isDark ? otherColors.accentDark : otherColors.accentLight
               return (
                 <button
                   key={id}
+                  type="button"
                   onClick={() => onSwitchHub(id)}
-                  aria-label={`Switch to ${HUBS[id].title}`}
-                  title={HUBS[id].title}
-                  className="group/otherhub shrink-0 w-11 h-11 flex items-center justify-center rounded-lg bg-white dark:bg-card border border-border/70 dark:border-border/70 text-muted-foreground dark:text-muted-foreground hover:text-[var(--hub-accent)] transition-all duration-150 active:scale-95"
-                  style={{ ["--hub-accent" as unknown as keyof import("react").CSSProperties]: otherAccent }}
+                  data-keep-border
+                  className="abh-filter-control shrink-0"
+                  style={{ ["--abh-filter-accent" as string]: otherAccent }}
                 >
-                  <HubIcon id={id} size={18} color="currentColor" />
+                  <HubIcon id={id} size={16} color="currentColor" />
+                  <span>{HUBS[id].title.replace(" Hub", "")}</span>
                 </button>
               )
             })}

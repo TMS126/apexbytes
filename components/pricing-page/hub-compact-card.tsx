@@ -46,12 +46,12 @@ export function HubCompactCard({
         onClick={onSelect}
         onMouseEnter={onHover}
         aria-pressed={isSelected}
+        data-keep-border
         data-hub={hubId}
+        style={{ ["--abh-filter-accent" as string]: hubColor }}
         className={[
-          'relative flex h-full w-full flex-col items-start rounded-lg px-5 pt-6 pb-8 text-left',
+          'abh-filter-card relative flex h-full w-full flex-col items-start px-5 pt-6 pb-8 text-left',
           'transition-colors duration-200 active:scale-[0.98] motion-reduce:transition-none',
-          'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--hub-primary)]',
-          lit ? 'bg-[color-mix(in_srgb,var(--hub-primary)_7%,transparent)]' : '',
         ].join(' ')}
       >
       {/* ── Icon + title ── */}
