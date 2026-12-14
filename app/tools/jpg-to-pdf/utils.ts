@@ -6,6 +6,22 @@ import type { HistoryEntry } from "./types"
 // Re-exported so existing `from "./utils"` imports keep working unchanged.
 export { compressImage, generateThumbnail, generateCroppedPreview, fitToPage } from "./image-render"
 
+export function formatAspectRatio(width: number, height: number): string {
+  if (!Number.isFinite(width) || !Number.isFinite(height) || width <= 0 || height <= 0) return "—"
+  const ratio = width / height
+  const common = [
+    [1, 1], [4, 3], [3, 2], [5, 4], [16, 9], [9, 16], [3, 4], [2, 3],
+  ] as const
+  const match = common.find(([w, h]) => Math.abs(ratio - w / h) < 0.025)
+  if (match) return `${match[0]}:${match[1]}`
+  const gcd = (a: number, b: number): number => b === 0 ? a : gcd(b, a % b)
+  const divisor = gcd(Math.round(width), Math.round(height))
+  const simplifiedW = Math.round(width) / divisor
+  const simplifiedH = Math.round(height) / divisor
+  if (simplifiedW <= 100 && simplifiedH <= 100) return `${simplifiedW}:${simplifiedH}`
+  return `${ratio.toFixed(2)}:1`
+}
+
 // ── File naming ────────────────────────────────────────────────────────────
 const pad2 = (n: number) => String(n).padStart(2, "0")
 

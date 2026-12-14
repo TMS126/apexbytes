@@ -6,6 +6,7 @@ import { useState, useRef, useCallback, useEffect, useMemo } from "react"
 import { X, Check, ArrowCounterClockwise, Rectangle, Shapes } from "@phosphor-icons/react"
 import { BRAND } from "@/lib/brand"
 import { CROP_ASPECT_PRESETS } from "./constants"
+import { formatAspectRatio } from "./utils"
 import type { CropRect, CropPoint } from "./types"
 import { useFocusTrap } from "@/components/services-page/shared"
 
@@ -307,11 +308,11 @@ const onDragRect = useCallback((e: PointerEvent) => {
       const xs = corners.map((c) => c.x), ys = corners.map((c) => c.y)
       const w = Math.round((Math.max(...xs) - Math.min(...xs)) * naturalSize.w)
       const h = Math.round((Math.max(...ys) - Math.min(...ys)) * naturalSize.h)
-      return `${w} × ${h}px (perspective-corrected)`
+      return `${w} × ${h}px · ratio ${formatAspectRatio(w, h)} (perspective-corrected)`
     }
     const w = Math.round(((100 - inset.left - inset.right) / 100) * naturalSize.w)
     const h = Math.round(((100 - inset.top - inset.bottom) / 100) * naturalSize.h)
-    return `${w} × ${h}px`
+    return `${w} × ${h}px · ratio ${formatAspectRatio(w, h)}`
   }, [mode, inset, corners, naturalSize])
 
   return (
@@ -494,7 +495,7 @@ const onDragRect = useCallback((e: PointerEvent) => {
         </div>
       </div>
 
-      <p className="relative text-center text-xs text-white/80 shrink-0" aria-live="polite">{cropDimsLabel}</p>
+      <p className="relative text-center text-xs font-medium text-white shrink-0" aria-live="polite">Crop size: {cropDimsLabel || "Reading image dimensions…"}</p>
       {mode === "quad" && (
         <p className="relative text-center text-[0.7rem] text-white/80 px-6 pt-1 shrink-0">
           The area inside the shape will be straightened into a rectangle — useful for photos taken at an angle.

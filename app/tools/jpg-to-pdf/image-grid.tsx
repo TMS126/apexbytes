@@ -5,7 +5,7 @@ import { memo } from "react"
 import Image from "next/image"
 import { motion, AnimatePresence } from "framer-motion"
 import { CheckCircle, ArrowsClockwise, ArrowCounterClockwise, Crop, X, WarningCircle, CircleNotch, Palette } from "@phosphor-icons/react"
-import { formatBytes } from "./utils"
+import { formatAspectRatio, formatBytes } from "./utils"
 import { FILTER_CYCLE, FILTER_LABELS } from "./constants"
 import type { ImageItem, ConvertError, ImageFilter } from "./types"
 
@@ -123,10 +123,11 @@ function GridItem({
       )}
 
       {/* ─── BOTTOM OVERLAY: NAME, SIZE, ACTIONS ─────────────────────── */}
-      <div className="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/75 to-transparent px-2 pt-7 pb-1.5">
+      <div className="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/90 via-black/75 to-black/35 px-2 pt-7 pb-1.5">
         <p className="text-[0.68rem] font-medium text-white truncate mb-1">{img.file.name}</p>
-        <p className="text-[0.6rem] text-white/80 mb-1">
-          {formatBytes(img.file.size)}
+        <p className="text-[0.6rem] text-white mb-1" aria-label="Image dimensions and file size">
+          {img.width && img.height ? `${img.width} × ${img.height}px · ${formatAspectRatio(img.width, img.height)}` : "Reading dimensions…"}
+          <span className="text-white/85"> · {formatBytes(img.file.size)}</span>
           {filter !== "none" && <span className="text-white/85"> · {FILTER_LABELS[filter]}</span>}
         </p>
         <div className="flex items-center justify-between">

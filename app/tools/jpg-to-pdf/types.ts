@@ -15,6 +15,9 @@ export type ImageItem = {
   id: string
   file: File
   previewUrl: string
+  /** Natural source dimensions, loaded alongside the thumbnail. */
+  width?: number
+  height?: number
   selected: boolean
   crop?: CropRect
   // SHA-256 of the file's actual bytes — the real identity check used to

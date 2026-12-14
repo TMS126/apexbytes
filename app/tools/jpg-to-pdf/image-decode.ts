@@ -35,6 +35,11 @@ function probeDimensions(file: File): Promise<{ w: number; h: number }> {
   })
 }
 
+/** Read source dimensions without decoding the full image into a canvas. */
+export function getImageDimensions(file: File): Promise<{ width: number; height: number }> {
+  return probeDimensions(file).then(({ w, h }) => ({ width: w, height: h }))
+}
+
 // ── Decode via createImageBitmap ───────────────────────────────────────────
 async function decodeViaBitmapCascade(file: File, naturalW: number, naturalH: number, sizes: number[]): Promise<DecodedSource> {
   if (typeof createImageBitmap !== "function") throw new Error("createImageBitmap unsupported")

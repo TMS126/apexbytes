@@ -6,6 +6,7 @@ import { useState, useCallback, useEffect, useRef } from "react"
 import { BIZ, waLink } from "@/lib/brand"
 import { ACCEPTED_TYPES, MAX_FILES, MAX_FILE_SIZE_MB } from "./constants"
 import { clearHistory, compressImage, generateCroppedPreview, generateThumbnail, hashFile, loadHistory, resolveFileType, saveHistory } from "./utils"
+import { getImageDimensions } from "./image-decode"
 import { buildPdfs } from "./pdf-builder"
 import { downloadSequentially, triggerDownload } from "./download"
 import { mapWithConcurrency } from "./task-queue"
@@ -108,7 +109,7 @@ export function useJpgToPdf() {
         if (existingIdx !== -1) {
           const existing = working[existingIdx]
           URL.revokeObjectURL(existing.previewUrl)
-          working[existingIdx] = { ...existing, file, hash, previewUrl: URL.createObjectURL(file), selected: true, crop: undefined }
+          working[existingIdx] = { ...existing, file, hash, previewUrl: URL.createObjectURL(file), selected: true, crop: undefined, width: undefined, height: undefined }
           replacedIds.push(existing.id)
           toThumbnail.push({ id: existing.id, file })
           return
@@ -141,13 +142,16 @@ export function useJpgToPdf() {
       void mapWithConcurrency(toThumbnail, THUMB_CONCURRENCY, async (item) => {
         if (operationId !== addOperationRef.current) return
         try {
-          const thumbUrl = await generateThumbnail(item.file)
+          const [thumbUrl, dimensions] = await Promise.all([
+            generateThumbnail(item.file),
+            getImageDimensions(item.file).catch(() => null),
+          ])
           if (operationId !== addOperationRef.current) { URL.revokeObjectURL(thumbUrl); return }
           if (!imagesRef.current.some((img) => img.id === item.id)) { URL.revokeObjectURL(thumbUrl); return }
           setImages((prev) => prev.map((img) => {
             if (img.id !== item.id) return img
             URL.revokeObjectURL(img.previewUrl)
-            return { ...img, previewUrl: thumbUrl }
+            return { ...img, previewUrl: thumbUrl, width: dimensions?.width, height: dimensions?.height }
           }))
         } catch {
           // Keep the full-size preview if a thumbnail can't be made.
