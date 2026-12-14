@@ -372,7 +372,7 @@ const onDragRect = useCallback((e: PointerEvent) => {
                 type="button"
                 aria-pressed={selected}
                 onClick={() => applyAspect(preset.ratio)}
-                className="px-3 py-1 rounded-full text-xs font-medium text-white transition-colors border"
+                className="abh-crop-aspect-preset px-3 py-1 rounded-full text-xs font-medium text-white transition-colors border"
                 style={{
                   backgroundColor: selected ? BRAND.orange : "rgba(255,255,255,0.14)",
                   borderColor: selected ? BRAND.orange : "rgba(255,255,255,0.32)",

@@ -111,15 +111,16 @@ html[data-scroll-locked] body { overflow: hidden; }
    the marquee and its controls. */
 body:has(.abh-home-marquee) [data-maintenance-banner="true"] {
   top: calc(var(--nav-h) + 1rem);
-  right: 1rem;
+  right: auto;
   bottom: auto;
-  left: auto;
+  left: 1rem;
 }
 
 @media (min-width: 640px) {
   body:has(.abh-home-marquee) [data-maintenance-banner="true"] {
     top: calc(var(--nav-h) + 1.5rem);
-    right: 1.5rem;
+    right: auto;
+    left: 1.5rem;
   }
 }
 

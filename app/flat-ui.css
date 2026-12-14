@@ -454,3 +454,9 @@
     background-image: none !important;
   }
 }
+
+/* Crop presets sit on a near-black modal in both themes. Their labels must
+   not inherit the light-mode foreground from generic rounded-button rules. */
+:root:root:root:root .abh-crop-aspect-preset {
+  color: #fff !important;
+}
