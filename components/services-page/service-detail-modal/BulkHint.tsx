@@ -3,14 +3,13 @@
 
 import { Tag } from "@phosphor-icons/react"
 
-// Single unit: the pill (solid-accent label half + soft-accent-tint hint
-// half) plus its strikethrough price line underneath when a discount is
-// active. Rendered as one self-contained block, meant to sit on its own
-// row — not split apart or nested inside another control.
+// Single unit: a high-contrast neutral label and hint pill, plus its
+// strikethrough price line underneath when a discount is active. Rendered as
+// one self-contained block, meant to sit on its own row.
 export function BulkHint({
-  hint, accent, isDiscount, baseUnitPrice, effRate, priceUnit, label = "Bulk Deal",
+  hint, isDiscount, baseUnitPrice, effRate, priceUnit, label = "Bulk Deal",
 }: {
-  hint: string; accent: string; isDiscount: boolean
+  hint: string; isDiscount: boolean
   baseUnitPrice: number; effRate: number; priceUnit: string | null
   label?: string
 }) {
@@ -41,7 +40,7 @@ export function BulkHint({
         <p className="text-[0.82rem] font-medium text-muted-foreground dark:text-muted-foreground">
           <span className="line-through">R{baseUnitPrice}{priceUnit ? `/${priceUnit}` : ""}</span>
           {" → "}
-          <span className="font-medium" style={{ color: accent }}>R{effRate}{priceUnit ? `/${priceUnit}` : ""}</span>
+          <span className="font-semibold text-foreground">R{effRate}{priceUnit ? `/${priceUnit}` : ""}</span>
           {" each"}
         </p>
       )}

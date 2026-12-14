@@ -517,7 +517,6 @@ export function ServiceDetailModal({ svc, onClose }: { svc: SelectedService | nu
           {bulkHint && (
             <BulkHint
               hint={bulkHint}
-              accent={accent}
               isDiscount={isBulkDiscount}
               baseUnitPrice={baseUnitPrice}
               effRate={effRate}

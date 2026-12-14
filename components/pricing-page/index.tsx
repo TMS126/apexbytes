@@ -42,7 +42,7 @@ export default function PricingPage({ nonce }: { nonce?: string }) {
 
   const [selectedHub, setSelectedHub] = useState<HubId | null>(null)
   const [hoveredHub, setHoveredHub] = useState<HubId | null>(null)
-  const displayedHub = hoveredHub ?? selectedHub
+  const displayedHub = selectedHub
   const [query, setQuery] = useState('')
   const [justAdded, setJustAdded] = useState<string | null>(null)
 
@@ -93,7 +93,7 @@ export default function PricingPage({ nonce }: { nonce?: string }) {
   // ── Desktop hub selection ───────────────────────────────────────────────────
 
   const selectHub = useCallback((hubId: HubId) => {
-    setSelectedHub(prev => prev === hubId ? null : hubId)
+    setSelectedHub(hubId)
   }, [])
 
   // ── Quote actions ───────────────────────────────────────────────────────────
@@ -266,7 +266,13 @@ export default function PricingPage({ nonce }: { nonce?: string }) {
                 </div>
 
                 {/* ── Desktop: 5-card selector row + two-card expanded panel ── */}
-                <div className="abh-pricing-selector hidden md:block" onMouseLeave={() => setHoveredHub(null)}>
+                <div
+                  className="abh-pricing-selector hidden md:block"
+                  onMouseLeave={() => setHoveredHub(null)}
+                  onBlurCapture={(event) => {
+                    if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setHoveredHub(null)
+                  }}
+                >
 
                   {/* Selector row */}
                   <ScrollBounce delay={0.06}>
@@ -278,11 +284,10 @@ export default function PricingPage({ nonce }: { nonce?: string }) {
                               hubId={hubId}
                               isDark={isDark}
                               isSelected={selectedHub === hubId}
-                              isActive={displayedHub === hubId}
+                              isHovered={hoveredHub === hubId}
                               hubHasBulk={hubHasBulk(hubId)}
                               onSelect={() => selectHub(hubId)}
                               onHover={() => setHoveredHub(hubId)}
-                              onDownload={() => handleHubDownload(hubId)}
                             />
                           </ScrollBounce>
                         </div>
@@ -305,10 +310,10 @@ export default function PricingPage({ nonce }: { nonce?: string }) {
                     />
                   )}
 
-                  {/* Hint when nothing is selected or hovered */}
+                  {/* Hint when no hub is selected */}
                   {!displayedHub && (
                     <p className="text-center text-sm text-muted-foreground py-4 mt-4">
-                      Select a hub above to see its services and pricing.
+                      Click a hub above to view its services and pricing.
                     </p>
                   )}
                 </div>

@@ -1,117 +1,88 @@
 // components/pricing-page/hub-compact-card.tsx
 'use client'
 
-// ── Imports ────────────────────────────────────────────────────────────────
 import type { CSSProperties } from 'react'
-import { SealPercent, DownloadSimple } from '@phosphor-icons/react'
+import { SealPercent } from '@phosphor-icons/react'
 import { HUBS, type HubId } from '@/lib/data'
 import { HubIcon } from '@/components/services-page/shared'
 import { hubTextColor } from './hub-shared'
 
-// ── Types ──────────────────────────────────────────────────────────────────
 interface HubCompactCardProps {
   hubId: HubId
   isSelected: boolean
-  isActive: boolean
+  isHovered: boolean
   isDark: boolean
   hubHasBulk: boolean
   onSelect: () => void
   onHover: () => void
-  onDownload: () => void
 }
 
-// ── HubCompactCard — desktop selector (flat, no card chrome) ───────────────
-//   Same flat pattern as the home-page hub tiles: no background or border at
-//   rest, a soft hub tint when active, and a short hub-colour bar that grows
-//   under the content on hover / selection.
+// Desktop pricing selector: the resting state is intentionally minimal. Hover
+// or keyboard focus previews the hub details; selecting it is always a click.
 export function HubCompactCard({
   hubId,
   isSelected,
-  isActive,
+  isHovered,
   isDark,
   hubHasBulk,
   onSelect,
   onHover,
-  onDownload,
 }: HubCompactCardProps) {
   const hub = HUBS[hubId]
   const hubColor = hubTextColor(hubId, isDark)
-  const total = hub.sections.reduce((n, s) => n + s.items.length, 0)
-  const lit = isSelected || isActive
+  const total = hub.sections.reduce((n, section) => n + section.items.length, 0)
+  const lit = isSelected || isHovered
 
   return (
-    <div className="group/hub relative h-full w-full" style={{ ['--hub-primary' as string]: hubColor } as CSSProperties}>
-      <button
-        type="button"
-        onClick={onSelect}
-        onMouseEnter={onHover}
-        aria-pressed={isSelected}
-        data-keep-border
-        data-hub={hubId}
-        style={{ ["--abh-filter-accent" as string]: hubColor }}
-        className={[
-          'abh-filter-card relative flex h-full w-full flex-col items-start px-5 pt-6 pb-8 text-left',
-          'transition-colors duration-200 active:scale-[0.98] motion-reduce:transition-none',
-        ].join(' ')}
-      >
-      {/* ── Icon + title ── */}
+    <button
+      type="button"
+      onClick={onSelect}
+      onMouseEnter={onHover}
+      onFocus={onHover}
+      aria-pressed={isSelected}
+      data-keep-border
+      data-hub={hubId}
+      style={{ ['--abh-filter-accent' as string]: hubColor } as CSSProperties}
+      className={[
+        'abh-filter-card relative flex h-[15rem] w-full flex-col px-4 py-5 transition-colors duration-200 active:scale-[0.98] motion-reduce:transition-none',
+        isHovered ? 'items-center justify-start' : 'items-center justify-center text-center',
+      ].join(' ')}
+    >
       <span
-        className="mb-2.5 flex items-center gap-2.5 text-muted-foreground transition-colors duration-200"
+        className="flex w-full flex-col items-center gap-2.5 text-center transition-colors duration-200"
         style={lit ? { color: hubColor } : undefined}
       >
-        <HubIcon id={hubId} size={24} weight={lit ? 'fill' : 'regular'} color="currentColor" />
-        <span className="text-lg font-medium leading-tight text-foreground" style={isSelected ? { color: hubColor } : undefined}>
+        <HubIcon id={hubId} size={44} weight={lit ? 'fill' : 'regular'} color="currentColor" />
+        <span className="text-lg font-semibold leading-tight text-foreground" style={isSelected ? { color: hubColor } : undefined}>
           {hub.title}
         </span>
       </span>
 
-      {/* ── Hovered: preview bullets. Idle: full description, never truncated ── */}
-      {isActive ? (
-        <ul className="mb-3 space-y-1">
-          {hub.previews.slice(0, 3).map(p => (
-            <li key={p} className="flex items-center gap-1.5">
-              <span className="size-1 shrink-0 rounded-full bg-border dark:bg-border" aria-hidden="true" />
-              <span className="text-[0.95rem] text-muted-foreground">{p}</span>
-            </li>
-          ))}
-        </ul>
-      ) : (
-        <p className="mb-3 text-[0.95rem] leading-relaxed text-muted-foreground">{hub.desc}</p>
+      {isHovered && (
+        <>
+          <p className="mt-3 line-clamp-3 text-center text-[0.82rem] leading-snug text-muted-foreground">
+            {hub.desc}
+          </p>
+          <span className="mt-auto flex items-center justify-center gap-1 pt-2 text-xs font-medium text-muted-foreground">
+            {total} services
+            {hubHasBulk && (
+              <>
+                <span aria-hidden="true">·</span>
+                <SealPercent size={12} weight="fill" aria-hidden="true" />
+                Bulk deals
+              </>
+            )}
+          </span>
+        </>
       )}
 
-      {/* ── Footer: service count + bulk flag ── */}
-      <span className="mt-auto flex w-full items-center justify-between">
-        <span className="text-xs font-medium text-muted-foreground">{total} services</span>
-        {hubHasBulk && (
-          <span className="inline-flex items-center gap-0.5 text-xs text-muted-foreground">
-            <SealPercent size={10} weight="fill" aria-hidden="true" />
-            Bulk
-          </span>
-        )}
-      </span>
-
-      {/* ── Hover / selected bar ── */}
-      <span
-        aria-hidden="true"
-        className={[
-          'absolute bottom-3 left-5 h-0.5 bg-[var(--hub-primary)] transition-[width] duration-200 ease-out motion-reduce:transition-none',
-          isSelected ? 'w-14' : 'w-0 group-hover/hub:w-14 group-focus-visible/hub:w-14',
-        ].join(' ')}
-      />
-      </button>
-
-      {/* AUDIT FIX: quick-download shortcut, revealed on hover/focus of the
-          card — a sibling button (not nested — buttons can't contain
-          buttons) sitting on top of the card's top-right corner. */}
-      <button
-        type="button"
-        onClick={(e) => { e.stopPropagation(); onDownload() }}
-        aria-label={`Download ${hub.title} pricing PDF`}
-        className="absolute right-3 top-3 flex size-8 items-center justify-center rounded-full text-muted-foreground opacity-0 transition-opacity duration-150 hover:bg-[color-mix(in_srgb,var(--hub-primary)_14%,transparent)] hover:text-[var(--hub-primary)] focus-visible:opacity-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--hub-primary)] group-hover/hub:opacity-100"
-      >
-        <DownloadSimple size={16} weight="bold" aria-hidden="true" />
-      </button>
-    </div>
+      {isSelected && (
+        <span
+          aria-hidden="true"
+          className="absolute bottom-3 left-1/2 h-0.5 w-14 -translate-x-1/2 rounded-full bg-[var(--hub-primary,var(--abh-filter-accent))]"
+          style={{ ['--hub-primary' as string]: hubColor } as CSSProperties}
+        />
+      )}
+    </button>
   )
 }
- 
