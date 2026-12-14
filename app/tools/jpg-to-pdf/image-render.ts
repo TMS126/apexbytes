@@ -57,6 +57,27 @@ function lerpPoint(a: CropPoint, b: CropPoint, t: number): CropPoint {
   return { x: lerp(a.x, b.x, t), y: lerp(a.y, b.y, t) }
 }
 
+// Canvas anti-aliases the edge of every clipped triangle independently. If
+// adjacent triangles only meet at the exact same edge, those anti-aliased
+// edges can leave transparent hairlines in the mesh. Expand the destination
+// clip by a pixel so neighbouring cells overlap instead of exposing the
+// canvas underneath them. The transform still uses the original triangle,
+// so the perspective mapping itself is unchanged.
+const TRIANGLE_CLIP_OVERLAP = 1
+
+function expandTriangle(points: [CropPoint, CropPoint, CropPoint], amount: number): [CropPoint, CropPoint, CropPoint] {
+  const center = points.reduce(
+    (sum, point) => ({ x: sum.x + point.x / 3, y: sum.y + point.y / 3 }),
+    { x: 0, y: 0 },
+  )
+  return points.map((point) => {
+    const dx = point.x - center.x
+    const dy = point.y - center.y
+    const length = Math.hypot(dx, dy) || 1
+    return { x: point.x + (dx / length) * amount, y: point.y + (dy / length) * amount }
+  }) as [CropPoint, CropPoint, CropPoint]
+}
+
 function drawAffineTriangle(
   ctx: CanvasRenderingContext2D,
   source: CanvasImageSource,
@@ -73,11 +94,12 @@ function drawAffineTriangle(
   const d = ((d2.y - d0.y) * (s1.x - s0.x) - (d1.y - d0.y) * (s2.x - s0.x)) / denom
   const e = d0.x - a * s0.x - c * s0.y
   const f = d0.y - b * s0.x - d * s0.y
+  const [clip0, clip1, clip2] = expandTriangle([d0, d1, d2], TRIANGLE_CLIP_OVERLAP)
   ctx.save()
   ctx.beginPath()
-  ctx.moveTo(d0.x, d0.y)
-  ctx.lineTo(d1.x, d1.y)
-  ctx.lineTo(d2.x, d2.y)
+  ctx.moveTo(clip0.x, clip0.y)
+  ctx.lineTo(clip1.x, clip1.y)
+  ctx.lineTo(clip2.x, clip2.y)
   ctx.closePath()
   ctx.clip()
   ctx.transform(a, b, c, d, e, f)
