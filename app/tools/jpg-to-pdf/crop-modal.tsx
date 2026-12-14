@@ -376,6 +376,7 @@ const onDragRect = useCallback((e: PointerEvent) => {
                 style={{
                   backgroundColor: selected ? BRAND.orange : "rgba(255,255,255,0.14)",
                   borderColor: selected ? BRAND.orange : "rgba(255,255,255,0.32)",
+                  color: "#ffffff",
                 }}
               >
                 {preset.label}

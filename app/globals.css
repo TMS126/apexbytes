@@ -106,6 +106,23 @@ html[data-scroll-locked] body { overflow: hidden; }
   --nav-h: 74px;
 }
 
+/* The homepage marquee occupies the lower edge of the opening hero. Keep the
+   maintenance notice below the navbar on that route instead of floating over
+   the marquee and its controls. */
+body:has(.abh-home-marquee) [data-maintenance-banner="true"] {
+  top: calc(var(--nav-h) + 1rem);
+  right: 1rem;
+  bottom: auto;
+  left: auto;
+}
+
+@media (min-width: 640px) {
+  body:has(.abh-home-marquee) [data-maintenance-banner="true"] {
+    top: calc(var(--nav-h) + 1.5rem);
+    right: 1.5rem;
+  }
+}
+
 .dark .abh-gallery-viewer[role="dialog"] {
   background-color: #09090b !important;
 }
