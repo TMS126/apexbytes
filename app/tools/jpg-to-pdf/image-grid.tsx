@@ -8,6 +8,7 @@ import { CheckCircle, ArrowsClockwise, ArrowCounterClockwise, Crop, X, WarningCi
 import { formatAspectRatio, formatBytes } from "./utils"
 import { FILTER_CYCLE, FILTER_LABELS } from "./constants"
 import type { ImageItem, ConvertError, ImageFilter } from "./types"
+import "./image-grid.css"
 
 function nextFilterIn(current: ImageFilter): ImageFilter {
   const idx = FILTER_CYCLE.indexOf(current)
@@ -91,8 +92,8 @@ function GridItem({
         type="button"
         onClick={() => onRemove(img.id)}
         aria-label={`Remove ${img.file.name}`}
-        className="abh-close-chip absolute top-2 right-2 w-7 h-7 rounded-full bg-black/50 text-white flex items-center justify-center transition-colors"
-      >
+          className="abh-close-chip absolute top-2 right-2 w-7 h-7 rounded-full bg-black/50 text-white flex items-center justify-center transition-colors"
+    >
         <X size={14} weight="bold" aria-hidden="true" />
       </button>
 
@@ -143,16 +144,15 @@ function GridItem({
             >
               <Palette size={14} weight={filter !== "none" ? "fill" : "bold"} aria-hidden="true" />
             </button>
-            <button type="button" onClick={() => onCrop(img.id)} aria-label={`Crop ${img.file.name}`} className="w-7 h-7 rounded-full flex items-center justify-center text-white/80 hover:text-white hover:bg-white/10 transition-colors">
-              <Crop size={14} weight="bold" aria-hidden="true" />
+                         <button type="button" onClick={() => onCrop(img.id)} aria-label={`Crop ${img.file.name}`} data-no-pill="true" className="abh-card-control w-7 h-7 rounded-full flex items-center justify-center">
+                           <Crop size={14} weight="bold" aria-hidden="true" />
             </button>
             {rotation !== 0 && (
-              <button type="button" onClick={() => onResetRotation(img.id)} aria-label={`Reset rotation for ${img.file.name}`} className="w-7 h-7 rounded-full flex items-center justify-center text-white/80 hover:text-white hover:bg-white/10 transition-colors">
-                <ArrowCounterClockwise size={14} weight="bold" aria-hidden="true" />
+                              <button type="button" onClick={() => onResetRotation(img.id)} aria-label={`Reset rotation for ${img.file.name}`} data-no-pill="true" className="abh-card-control w-7 h-7 rounded-full flex items-center justify-center">
+                                <ArrowCounterClockwise size={14} weight="bold" aria-hidden="true" />
               </button>
             )}
-            <button type="button" onClick={() => onRotate(img.id)} aria-label={`Rotate ${img.file.name} 90 degrees`} className="w-7 h-7 rounded-full flex items-center justify-center text-white/80 hover:text-white hover:bg-white/10 transition-colors">
-              <ArrowsClockwise size={14} weight="bold" aria-hidden="true" />
+            <button type="button" onClick={() => onRotate(img.id)} aria-label={`Rotate ${img.file.name} 90 degrees`} data-no-pill="true" className="abh-card-control w-7 h-7 rounded-full flex items-center justify-center">              <ArrowsClockwise size={14} weight="bold" aria-hidden="true" />
             </button>
           </div>
         </div>
