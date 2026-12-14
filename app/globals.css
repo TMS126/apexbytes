@@ -2303,5 +2303,17 @@ button:not(:disabled):not([data-no-lift]):not(.abh-underline-button):not(.abh-cl
   transform: translateY(-2px) !important;
   box-shadow: var(--shadow-card-lift) !important;
 }
+
+/* Crop mode controls live on a near-black modal, so their inactive labels
+   must stay white even when later global button/text rules use !important. */
+:root:root:root:root:root:root:root:root:root:root:root:root
+  button.abh-crop-mode-toggle[aria-selected="false"] {
+  color: #ffffff !important;
+}
+
+:root:root:root:root:root:root:root:root:root:root:root:root
+  button.abh-crop-mode-toggle[aria-selected="true"] {
+  color: #18181b !important;
+}
  
  
