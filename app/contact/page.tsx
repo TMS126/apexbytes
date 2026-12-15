@@ -4,6 +4,7 @@ import { Navbar } from "@/components/navbar"
 import { Footer } from "@/components/footer"
 import { PageNoticeBell } from "@/components/page-notice-bell"
 import { pageMetadata } from "@/lib/seo"
+import "./contact-page.css"
 
 export const metadata = pageMetadata({
   title: "Contact Us",
@@ -13,7 +14,7 @@ export const metadata = pageMetadata({
 
 export default function ContactRoute() {
   return (
-    <div className="min-h-screen bg-background">
+    <div className="abh-contact-page min-h-screen bg-background">
       <Navbar />
       <PageNoticeBell page="contact" />
       <main id="main-content">

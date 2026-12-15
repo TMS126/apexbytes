@@ -1,4 +1,5 @@
 // app/about/page.tsx
+import "./about-page.css"
 import { AboutPage } from "@/components/about-page"
 import { Navbar } from "@/components/navbar"
 import { Footer } from "@/components/footer"
@@ -13,7 +14,7 @@ export const metadata = pageMetadata({
 
 export default function AboutRoute() {
   return (
-    <div className="min-h-screen bg-background">
+    <div className="abh-about-page min-h-screen bg-background">
       <Navbar />
       <PageNoticeBell page="about" />
       <div>

@@ -11,7 +11,8 @@ export async function GET(request: NextRequest) {
 
   try {
     const requestedLimit = Number(request.nextUrl.searchParams.get("limit") ?? "50")
-    const events = await getUploadAuditEvents(Number.isFinite(requestedLimit) ? requestedLimit : 50)
+    const limit = Number.isSafeInteger(requestedLimit) ? Math.min(Math.max(requestedLimit, 1), 100) : 50
+    const events = await getUploadAuditEvents(limit)
     return NextResponse.json({ events })
   } catch (error) {
     console.error("Upload audit retrieval failed.", error)

@@ -7,8 +7,7 @@ import { useParams, useRouter } from "next/navigation"
 import { AnimatePresence } from "framer-motion"
 import { CaretLeft, CaretDown } from "@phosphor-icons/react"
 import { useTheme } from "next-themes"
-import { cn } from "@/lib/utils"
-import { HUB_COLORS, HubKey } from "@/lib/brand"
+import { HUB_COLORS, HUB_ON_COLOR, HubKey } from "@/lib/brand"
 import { HUBS, HubId, sortItemsByPrice } from "@/lib/data"
 import { ScrollBounce } from "@/components/scroll-bounce"
 import { HubIcon } from "./shared"
@@ -171,7 +170,7 @@ export function ServicesPage({ showServiceDetail = true }: { showServiceDetail?:
     <section className="min-h-screen bg-background transition-colors duration-300 pb-24 overflow-x-hidden">
 
       <div
-        className="max-w-[1248px] mx-auto px-4 md:px-8 flex flex-col items-center transition-opacity duration-200 md:opacity-100 md:pointer-events-auto"
+        className="abh-layout-container flex flex-col items-center transition-opacity duration-200 md:opacity-100 md:pointer-events-auto"
         style={isMobileViewport ? {
           opacity: isModalOpen ? 0 : 1,
           pointerEvents: isModalOpen ? "none" : "auto",
@@ -186,28 +185,24 @@ export function ServicesPage({ showServiceDetail = true }: { showServiceDetail?:
               Explore our ecosystem. Tap a hub to view all available services and instant pricing.
             </p>
             <div className="abh-divider mx-auto" />
+            <div id="abh-inline-search" className="absolute bottom-[4.75rem] left-1/2 z-10 w-full max-w-[300px] -translate-x-1/2 px-1">
+              <InlineSearchBar onSelect={handleSelectService} />
+            </div>
             <EditorialScrollCue />
           </div>
         </ScrollBounce>
-
-        <ScrollBounce delay={0.12} className="relative z-0 mb-7 w-full max-w-[980px]">
-          <details className="group overflow-hidden rounded-[14px] border border-border/70 bg-card/70">
-            <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-3 px-4 text-left text-[0.76rem] font-medium uppercase tracking-[0.12em] text-muted-foreground [&::-webkit-details-marker]:hidden">
-              <span title="See optional add-ons and included features">View add-ons and free features</span>
-              <CaretDown size={16} weight="bold" className="shrink-0 transition-transform group-open:rotate-180" aria-hidden="true" />
-            </summary>
+          <ScrollBounce delay={0.12} className="abh-frame relative z-0 mb-7">
+            <details className="group overflow-hidden rounded-lg border border-border/70 bg-card/70">
+              <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-3 px-4 text-left text-[0.76rem] font-medium uppercase tracking-[0.12em] text-muted-foreground [&::-webkit-details-marker]:hidden">
+                  <span title="See optional add-ons and included features">View add-ons and free features</span>
+                  <CaretDown size={16} weight="bold" className="shrink-0 transition-transform group-open:rotate-180" aria-hidden="true" />
+              </summary>
 <div className="grid min-h-0 grid-rows-[0fr] border-t border-border/70 transition-[grid-template-rows,opacity] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none group-open:grid-rows-[1fr] group-open:opacity-100 opacity-0">
     <div className="min-h-0 overflow-hidden">
       <div className="p-3 sm:p-4"><AddOnsCard /></div>
     </div>
   </div>
           </details>
-        </ScrollBounce>
-
-        <ScrollBounce delay={0.14} className="relative z-40 w-full mb-12 flex justify-center">
-          <div id="abh-inline-search" className="w-full flex justify-center">
-            <InlineSearchBar onSelect={handleSelectService} />
-          </div>
         </ScrollBounce>
 
         {/* MOBILE — all cards landscape, single column */}
@@ -241,7 +236,7 @@ export function ServicesPage({ showServiceDetail = true }: { showServiceDetail?:
         {desktopActiveHub && desktopHub && (
           <div className="hidden md:flex flex-col items-center w-full animate-in fade-in duration-200">
 
-            <nav aria-label="Service hubs" className="mb-7 flex w-full max-w-5xl flex-wrap items-end justify-center gap-x-5 gap-y-3 px-2 sm:gap-x-7 sm:px-4">
+            <div role="group" aria-label="Service hubs" className="mb-7 flex w-full max-w-5xl flex-wrap items-center justify-center gap-2 px-2 sm:px-4">
               <button type="button" onClick={handleDesktopBackToHubs} className="group inline-flex min-h-9 items-center gap-1.5 pb-2 text-[0.78rem] font-medium text-muted-foreground transition-colors hover:text-foreground">
                 <CaretLeft size={14} weight="bold" aria-hidden="true" />
                 All hubs
@@ -254,20 +249,21 @@ export function ServicesPage({ showServiceDetail = true }: { showServiceDetail?:
                   <button
                     key={hubId}
                     type="button"
-                    aria-current={isActiveHub ? "page" : undefined}
+                    aria-pressed={isActiveHub}
                     onClick={() => handleDesktopSwitchHub(hubId)}
-                    className={cn("group relative inline-flex min-h-9 items-center gap-2 pb-2 text-[1.18rem] font-medium text-muted-foreground transition-colors hover:text-[var(--underline-color)] after:absolute after:bottom-0 after:left-[3%] after:h-0.5 after:w-[94%] after:rounded-full after:bg-[var(--underline-color)] after:transition-opacity", isActiveHub ? "after:opacity-100" : "after:opacity-0")}
-                    style={{ color: isActiveHub ? accent : undefined, ['--underline-color' as string]: accent }}
+                    data-keep-border
+                    className="abh-filter-control shrink-0"
+                    style={{ ["--abh-filter-accent" as string]: accent }}
                   >
                     <HubIcon id={hubId} size={20} color="currentColor" />
                     {HUBS[hubId].title}
                   </button>
                 )
               })}
-            </nav>
+            </div>
 
             {desktopActiveSectionData && (
-              <nav aria-label="Service sections" className="mb-8 flex w-full max-w-4xl flex-wrap items-end justify-center gap-x-4 gap-y-2 px-2 sm:gap-x-6 sm:px-4">
+              <div role="group" aria-label="Service sections" className="mb-8 flex w-full max-w-4xl flex-wrap items-center justify-center gap-2 px-2 sm:px-4">
                 <button type="button" onClick={handleDesktopBackToSections} className="inline-flex min-h-9 items-center gap-1.5 pb-2 text-[0.75rem] font-medium text-muted-foreground transition-colors hover:text-foreground">
                   <CaretLeft size={14} weight="bold" aria-hidden="true" />
                   All sections
@@ -275,16 +271,16 @@ export function ServicesPage({ showServiceDetail = true }: { showServiceDetail?:
                 {desktopHub.sections.map((section, sIdx) => {
                   const selected = sIdx === desktopActiveSection
                   return (
-                    <button key={section.title} type="button" aria-current={selected ? "page" : undefined} onClick={() => handleDesktopSwitchSection(sIdx)} className={cn("relative inline-flex min-h-9 items-center pb-2 text-[0.8rem] font-medium transition-colors after:absolute after:bottom-0 after:left-[3%] after:w-[94%] after:h-0.5 after:rounded-full after:bg-[var(--underline-color)] after:transition-opacity", selected ? "text-foreground after:opacity-100" : "text-muted-foreground hover:text-foreground after:opacity-0")} style={{ color: selected ? desktopHubAccent : undefined, ['--underline-color' as string]: desktopHubAccent }}>
+                    <button key={section.title} type="button" aria-pressed={selected} onClick={() => handleDesktopSwitchSection(sIdx)} data-keep-border className="abh-filter-control shrink-0" style={{ ["--abh-filter-accent" as string]: desktopHubAccent }}>
                       {section.title}
                     </button>
                   )
                 })}
-              </nav>
+              </div>
             )}
 
             {!desktopActiveSectionData && (
-              <div className="w-full max-w-3xl grid grid-cols-2 lg:grid-cols-3 gap-4 mb-2">
+              <div className="abh-layout-container__inner abh-layout-grid abh-layout-grid--3 mb-2">
                 {desktopHub.sections.map((section, sIdx) => (
                   <SectionCard
                     key={sIdx}
@@ -297,19 +293,20 @@ export function ServicesPage({ showServiceDetail = true }: { showServiceDetail?:
             )}
 
             {desktopActiveSectionData && (
-              <div className="w-full max-w-3xl">
+              <div className="abh-layout-container__inner">
                 {desktopActiveSectionData.desc && (
                   <p className="text-center text-[0.9rem] text-muted-foreground mb-5 max-w-xl mx-auto">
                     {desktopActiveSectionData.desc}
                   </p>
                 )}
-                <div className="grid grid-cols-2 lg:grid-cols-3 gap-4">
+                <div className="abh-layout-grid abh-layout-grid--3">
                   {sortItemsByPrice(desktopActiveSectionData.items).map((item) => (
                     <ServiceCard
                       key={item.name}
                       item={item}
                       accent={desktopHubAccent}
                       hasBulk={itemHasBulk(desktopActiveHub, desktopActiveSectionData.title, item.name)}
+                      onAccent={HUB_ON_COLOR[desktopActiveHub]}
                       onClick={() =>
                         handleSelectService({
                           name: item.name,

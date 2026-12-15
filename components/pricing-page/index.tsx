@@ -21,6 +21,15 @@ import { PageNoticeBell } from '@/components/page-notice-bell'
 import { HubFilterCircles } from '@/components/gallery-page'
 import { AddOnsCard } from './addons-card'
 
+const PRICING_CATALOG_PDF = '/ApexBytesHub-Pricing-Catalog.pdf'
+const PRICING_HUB_PDFS: Record<HubId, string> = {
+  print: '/ApexBytesHub-Pricing-Print.pdf',
+  doc: '/ApexBytesHub-Pricing-Document.pdf',
+  design: '/ApexBytesHub-Pricing-Design.pdf',
+  eservice: '/ApexBytesHub-Pricing-E-Service.pdf',
+  tech: '/ApexBytesHub-Pricing-Tech.pdf',
+}
+
 export default function PricingPage({ nonce }: { nonce?: string }) {
   const { resolvedTheme } = useTheme()
   const mounted = useMounted()
@@ -33,7 +42,7 @@ export default function PricingPage({ nonce }: { nonce?: string }) {
 
   const [selectedHub, setSelectedHub] = useState<HubId | null>(null)
   const [hoveredHub, setHoveredHub] = useState<HubId | null>(null)
-  const displayedHub = hoveredHub ?? selectedHub
+  const displayedHub = selectedHub
   const [query, setQuery] = useState('')
   const [justAdded, setJustAdded] = useState<string | null>(null)
 
@@ -84,7 +93,7 @@ export default function PricingPage({ nonce }: { nonce?: string }) {
   // ── Desktop hub selection ───────────────────────────────────────────────────
 
   const selectHub = useCallback((hubId: HubId) => {
-    setSelectedHub(prev => prev === hubId ? null : hubId)
+    setSelectedHub(hubId)
   }, [])
 
   // ── Quote actions ───────────────────────────────────────────────────────────
@@ -105,16 +114,22 @@ export default function PricingPage({ nonce }: { nonce?: string }) {
 
   const handleDownload = useCallback(() => {
     const link = document.createElement('a')
-    link.href = '/ApexBytesHub_Pricing_Catalog_v2.pdf'
-    link.download = 'CAT-ABH-Pricing-Catalog.pdf'
+    link.href = PRICING_CATALOG_PDF
+    link.download = PRICING_CATALOG_PDF.slice(1)
+    link.rel = 'noopener'
+    document.body.appendChild(link)
     link.click()
+    window.setTimeout(() => link.remove(), 1000)
   }, [])
 
   const handleHubDownload = useCallback((hubId: HubId) => {
     const link = document.createElement('a')
-    link.href = `/ApexBytesHub_Pricing_${hubId}.pdf`
-    link.download = `CAT-ABH-Pricing-${HUBS[hubId].title.replace(/\s+/g, '-')}.pdf`
+    link.href = PRICING_HUB_PDFS[hubId]
+    link.download = PRICING_HUB_PDFS[hubId].slice(1)
+    link.rel = 'noopener'
+    document.body.appendChild(link)
     link.click()
+    window.setTimeout(() => link.remove(), 1000)
   }, [])
 
   // ── Search ──────────────────────────────────────────────────────────────────
@@ -157,7 +172,7 @@ export default function PricingPage({ nonce }: { nonce?: string }) {
     <>
       <style nonce={nonce}>{`[data-widget="whatsapp-fab"] { display: none !important; }`}</style>
 
-      <div className="min-h-screen bg-background flex flex-col">
+      <div className="abh-pricing-page min-h-screen bg-background flex flex-col">
         <Navbar />
         <PageNoticeBell page="pricing" />
 
@@ -165,7 +180,7 @@ export default function PricingPage({ nonce }: { nonce?: string }) {
 
           {/* ── Page header ── */}
           <section className="abh-editorial-hero">
-            <div className="max-w-[980px] mx-auto">
+            <div className="abh-layout-container">
               <ScrollBounce>
                 <h1 className="abh-page-title mb-3">Pricing</h1>
               </ScrollBounce>
@@ -177,18 +192,18 @@ export default function PricingPage({ nonce }: { nonce?: string }) {
             </div>
           </section>
 
-          <div className="max-w-[980px] mx-auto px-4 pb-16 space-y-8">
+          <div className="abh-layout-container pb-16 space-y-8">
 
             {/* ── Sticky search bar ── */}
             <ScrollBounce delay={0.1}>
-              <div className="no-print sticky top-[calc(var(--nav-h,74px)+0.5rem)] z-10 bg-background max-w-2xl mx-auto">
+              <div className="no-print sticky top-[calc(var(--nav-h,74px)+0.5rem)] z-10 bg-background abh-frame">
                 <PricingSearchInput query={query} setQuery={setQuery} />
               </div>
             </ScrollBounce>
 
             {/* ── Mobile-only: hub nav pills + expand all ── */}
             {results === null && (
-              <div className="md:hidden space-y-4">
+              <div className="lg:hidden space-y-4">
                 <ScrollBounce delay={0.12}>
                   <div className="no-print">
                     <HubFilterCircles
@@ -203,7 +218,7 @@ export default function PricingPage({ nonce }: { nonce?: string }) {
                   <div className="no-print flex justify-center">
                     <button
                       onClick={toggleAll}
-                      className="flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-medium border border-zinc-200 dark:border-zinc-800 text-muted-foreground dark:text-muted-foreground bg-white dark:bg-zinc-900 transition-colors duration-200 active:scale-95"
+                      className="flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-medium border border-border/70 dark:border-border/70 text-muted-foreground dark:text-muted-foreground bg-white dark:bg-card transition-colors duration-200 active:scale-95"
                     >
                       {allOpen ? 'Collapse all' : 'Expand all'}
                     </button>
@@ -219,7 +234,7 @@ export default function PricingPage({ nonce }: { nonce?: string }) {
                   <div className="text-center py-12">
                     <p className="abh-body mb-4">
                       No results for{' '}
-                      <span className="font-medium text-zinc-700 dark:text-zinc-300">
+                      <span className="font-medium text-muted-foreground dark:text-muted-foreground">
                         &quot;{query}&quot;
                       </span>
                     </p>
@@ -246,28 +261,36 @@ export default function PricingPage({ nonce }: { nonce?: string }) {
             ) : (
               <>
                 {/* ── Mobile: stacked accordion ── */}
-                <div className="md:hidden space-y-4">
+                <div className="lg:hidden space-y-4">
                   {HUB_ORDER.map(hubId => renderAccordionCard(hubId))}
                 </div>
 
                 {/* ── Desktop: 5-card selector row + two-card expanded panel ── */}
-                <div className="hidden md:block" onMouseLeave={() => setHoveredHub(null)}>
+                <div
+                  className="abh-pricing-selector hidden md:block"
+                  onMouseLeave={() => setHoveredHub(null)}
+                  onBlurCapture={(event) => {
+                    if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setHoveredHub(null)
+                  }}
+                >
 
                   {/* Selector row */}
                   <ScrollBounce delay={0.06}>
-                    <div className="grid grid-cols-5 gap-3">
+                    <div className="abh-card grid grid-cols-5 overflow-hidden">
                       {HUB_ORDER.map((hubId, idx) => (
-                        <ScrollBounce key={hubId} delay={idx * 0.05}>
-                          <HubCompactCard
-                            hubId={hubId}
-                            isDark={isDark}
-                            isSelected={selectedHub === hubId}
-                            isActive={displayedHub === hubId}
-                            hubHasBulk={hubHasBulk(hubId)}
-                            onSelect={() => selectHub(hubId)}
-                            onHover={() => setHoveredHub(hubId)}
-                          />
-                        </ScrollBounce>
+                        <div key={hubId} data-keep-border className="border-l border-[var(--line-rule)] first:border-l-0">
+                          <ScrollBounce className="h-full" delay={idx * 0.05}>
+                            <HubCompactCard
+                              hubId={hubId}
+                              isDark={isDark}
+                              isSelected={selectedHub === hubId}
+                              isHovered={hoveredHub === hubId}
+                              hubHasBulk={hubHasBulk(hubId)}
+                              onSelect={() => selectHub(hubId)}
+                              onHover={() => setHoveredHub(hubId)}
+                            />
+                          </ScrollBounce>
+                        </div>
                       ))}
                     </div>
                   </ScrollBounce>
@@ -287,10 +310,10 @@ export default function PricingPage({ nonce }: { nonce?: string }) {
                     />
                   )}
 
-                  {/* Hint when nothing is selected or hovered */}
+                  {/* Hint when no hub is selected */}
                   {!displayedHub && (
                     <p className="text-center text-sm text-muted-foreground py-4 mt-4">
-                      Select a hub above to see its services and pricing.
+                      Click a hub above to view its services and pricing.
                     </p>
                   )}
                 </div>
@@ -331,3 +354,4 @@ export default function PricingPage({ nonce }: { nonce?: string }) {
     </>
   )
       }
+ 

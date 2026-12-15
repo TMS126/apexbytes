@@ -46,7 +46,7 @@ const ALLOWED_FILES = {
     extensions: ["docx"],
     mimeTypes: ["application/vnd.openxmlformats-officedocument.wordprocessingml.document"],
     resourceType: "raw" as const,
-    signature: (bytes: Uint8Array) => startsWith(bytes, [0x50, 0x4b, 0x03, 0x04]),
+    signature: isDocxPackage,
   },
 } as const
 
@@ -60,6 +60,12 @@ function readAscii(bytes: Uint8Array, start: number, length: number) {
   return String.fromCharCode(...bytes.slice(start, start + length))
 }
 
+function isDocxPackage(bytes: Uint8Array) {
+  if (!startsWith(bytes, [0x50, 0x4b, 0x03, 0x04])) return false
+  const packageText = new TextDecoder("latin1").decode(bytes)
+  return packageText.includes("[Content_Types].xml") && packageText.includes("word/document.xml")
+}
+
 function getExtension(filename: string) {
   const normalized = filename.trim().toLowerCase()
   const dot = normalized.lastIndexOf(".")
@@ -69,7 +75,11 @@ function getExtension(filename: string) {
 function findAllowedFile(file: File): AllowedFile | null {
   const extension = getExtension(file.name)
   return Object.values(ALLOWED_FILES).find(
-    (allowed) => allowed.extensions.includes(extension as never) && allowed.mimeTypes.includes(file.type as never)
+    (allowed) => {
+      const extensionMatches = allowed.extensions.includes(extension as never)
+      const mimeMatches = !file.type || file.type === "application/octet-stream" || allowed.mimeTypes.includes(file.type as never)
+      return extensionMatches && mimeMatches
+    }
   ) ?? null
 }
 
@@ -111,7 +121,11 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: "Document upload is temporarily unavailable." }, { status: 503 })
   }
 
-  const contentLength = Number(request.headers.get("content-length") ?? 0)
+  const rawContentLength = request.headers.get("content-length")
+  const contentLength = Number(rawContentLength)
+  if (!rawContentLength || !Number.isSafeInteger(contentLength) || contentLength <= 0) {
+    return NextResponse.json({ error: "A valid upload size is required." }, { status: 411 })
+  }
   if (contentLength > MAX_UPLOAD_BYTES + 64 * 1024) {
     return NextResponse.json({ error: "The upload is too large. Maximum size is 5 MB." }, { status: 413 })
   }

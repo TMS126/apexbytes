@@ -1,21 +1,25 @@
+// components/gallery/project-actions-menu.tsx
 "use client"
 
+// ── Imports ────────────────────────────────────────────────────────────────
 import Link from "next/link"
 import { useEffect, useId, useRef, useState } from "react"
 import {
   ArrowLeft,
   ArrowUpRight,
-  Check,
   DotsThree,
   Heart,
   LinkSimple,
   ShareNetwork,
 } from "@phosphor-icons/react"
+import { ShareSheet } from "@/components/share/share-sheet"
 
+// ── Constants ──────────────────────────────────────────────────────────────
 const LIKES_STORAGE_KEY = "apexbytes-gallery-likes"
 
 type SiblingProject = { id: string; title: string }
 
+// ── Project actions menu ───────────────────────────────────────────────────
 export function ProjectActionsMenu({
   projectId,
   title,
@@ -29,16 +33,17 @@ export function ProjectActionsMenu({
   inquireHref: string
   siblings: SiblingProject[]
 }) {
+  // ── State ──
   const [open, setOpen] = useState(false)
   const [saved, setSaved] = useState(false)
-  const [copied, setCopied] = useState(false)
   const [status, setStatus] = useState("")
+  const [shareUrl, setShareUrl] = useState<string | null>(null)
   const rootRef = useRef<HTMLDivElement>(null)
   const buttonRef = useRef<HTMLButtonElement>(null)
   const statusTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined)
-  const copiedTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined)
   const panelId = useId()
 
+  // ── Load saved state ──
   useEffect(() => {
     let frame = 0
     try {
@@ -50,6 +55,7 @@ export function ProjectActionsMenu({
     return () => cancelAnimationFrame(frame)
   }, [projectId])
 
+  // ── Outside click / Escape ──
   useEffect(() => {
     if (!open) return
 
@@ -71,41 +77,18 @@ export function ProjectActionsMenu({
     }
   }, [open])
 
-  useEffect(
-    () => () => {
-      clearTimeout(statusTimer.current)
-      clearTimeout(copiedTimer.current)
-    },
-    [],
-  )
+  useEffect(() => () => clearTimeout(statusTimer.current), [])
 
+  // ── Actions ──
   const flash = (message: string) => {
     setStatus(message)
     clearTimeout(statusTimer.current)
     statusTimer.current = setTimeout(() => setStatus(""), 1800)
   }
 
-  const share = async () => {
-    const url =
-      typeof window === "undefined" ? `/gallery/${projectId}` : window.location.href
-    if (typeof navigator !== "undefined" && navigator.share) {
-      try {
-        await navigator.share({ title, text: `Check out "${title}" from ApexBytesHub`, url })
-        setOpen(false)
-        return
-      } catch {
-        // The native sheet can be dismissed; fall back to copying the link.
-      }
-    }
-    try {
-      await navigator.clipboard.writeText(url)
-      setCopied(true)
-      clearTimeout(copiedTimer.current)
-      copiedTimer.current = setTimeout(() => setCopied(false), 1800)
-      flash("Link copied")
-    } catch {
-      flash("Could not copy the link")
-    }
+  const openShare = () => {
+    setShareUrl(window.location.href)
+    setOpen(false)
   }
 
   const toggleSave = () => {
@@ -131,7 +114,7 @@ export function ProjectActionsMenu({
         aria-label="Project actions"
         aria-haspopup="menu"
         aria-expanded={open}
-        aria-controls={panelId}
+        aria-controls={open ? panelId : undefined}
         onClick={() => setOpen((current) => !current)}
       >
         <DotsThree size={20} weight="bold" aria-hidden="true" />
@@ -139,9 +122,9 @@ export function ProjectActionsMenu({
 
       {open && (
         <div id={panelId} className="gallery-case-menu-panel" role="menu" aria-label="Project actions">
-          <button type="button" role="menuitem" className="gallery-case-menu-item" onClick={share}>
-            {copied ? <Check size={16} weight="bold" aria-hidden="true" /> : <ShareNetwork size={16} weight="bold" aria-hidden="true" />}
-            <span>{copied ? "Link copied" : "Share project"}</span>
+          <button type="button" role="menuitem" className="gallery-case-menu-item" onClick={openShare}>
+            <ShareNetwork size={16} weight="bold" aria-hidden="true" />
+            <span>Share project</span>
           </button>
 
           <button type="button" role="menuitem" className="gallery-case-menu-item" onClick={toggleSave}>
@@ -178,12 +161,22 @@ export function ProjectActionsMenu({
               ))}
             </>
           )}
-
-          <span className="sr-only" role="status" aria-live="polite">
-            {status}
-          </span>
         </div>
       )}
+
+      {/* Status lives outside the menu so it is still announced after the menu closes */}
+      <span className="sr-only" role="status" aria-live="polite">{status}</span>
+
+      <ShareSheet
+        open={shareUrl !== null}
+        onClose={() => {
+          setShareUrl(null)
+          buttonRef.current?.focus()
+        }}
+        url={shareUrl ?? ""}
+        title={title}
+        subtitle={hubLabel}
+      />
     </div>
   )
-}
+} 

@@ -30,8 +30,8 @@ const STEPS = [
 
 export function HowItWorks() {
   return (
-    <section className="px-4 md:px-8 py-14 md:py-20" aria-labelledby="how-it-works-title">
-      <div className="max-w-[1040px] mx-auto">
+    <section className="py-14 md:py-20" aria-labelledby="how-it-works-title">
+      <div className="abh-layout-container">
         <ScrollBounce>
           <div className="text-center mb-10 md:mb-12">
             <h2 id="how-it-works-title" className="abh-section-heading text-center mt-0">
@@ -48,7 +48,7 @@ export function HowItWorks() {
             const StepIcon = step.icon
             return (
               <ScrollBounce key={step.title} delay={index * 0.1}>
-                <div className="abh-card h-full p-6 md:p-7 flex flex-col items-center text-center">
+                <div className="abh-card relative isolate h-full overflow-hidden p-6 md:p-7 flex flex-col items-center text-center">
                   <div className="relative mb-4">
                     <div className="flex size-14 items-center justify-center text-muted-foreground">
                       <StepIcon size={28} weight="regular" aria-hidden="true" />

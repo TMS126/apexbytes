@@ -28,18 +28,17 @@ export function HubFilterCircles({
   getAccent: (id: HubId) => string
   isDark: boolean
 }) {
-  const filters = [{ id: "all" as const, label: "All", accent: TOKEN.orangeText, icon: <HubFilterIcon id="all" size={40} weight="regular" /> }, ...ROW_ORDER.map((row) => ({ id: row.id, label: row.short, accent: getAccent(row.id), icon: <HubFilterIcon id={row.id} size={40} weight="regular" /> }))]
+  const filters = [{ id: "all" as const, label: "All", accent: "var(--muted-foreground)", icon: <HubFilterIcon id="all" size={18} weight="regular" /> }, ...ROW_ORDER.map((row) => ({ id: row.id, label: row.short, accent: getAccent(row.id), icon: <HubFilterIcon id={row.id} size={18} weight="regular" /> }))]
   return (
     <div className="w-full overflow-x-auto px-2 pb-3 no-scrollbar"><div className="mx-auto flex w-max min-w-full items-center justify-center gap-5 md:gap-8">
       {filters.map((filter) => {
         const isActive = activeFilter === filter.id
         return (
-          <button data-no-lift key={filter.id} type="button" onClick={() => onSelect(filter.id)} aria-pressed={isActive} aria-label={filter.id === "all" ? "All projects" : filter.label} className="group relative flex min-h-11 shrink-0 flex-col items-center gap-1.5 whitespace-nowrap pb-2 text-muted-foreground transition-colors hover:text-[var(--filter-accent)] focus-visible:text-[var(--filter-accent)] md:flex-row md:gap-2 md:text-[1.18rem] md:font-medium" style={{ ["--filter-accent" as string]: filter.accent, color: isActive ? filter.accent : undefined }}>
-            <span className="flex items-center justify-center text-muted-foreground transition-colors group-hover:text-[var(--filter-accent)] md:hidden" aria-hidden="true">
+          <button data-keep-border data-no-lift key={filter.id} type="button" onClick={() => onSelect(filter.id)} aria-pressed={isActive} aria-label={`Filter projects: ${filter.label}`} className="abh-filter-control abh-gallery-filter shrink-0 whitespace-nowrap" style={{ ["--abh-filter-accent" as string]: filter.accent }}>
+            <span className="abh-filter-control__icon" aria-hidden="true">
               {filter.icon}
             </span>
-            <span className="hidden md:block">{filter.label}</span>
-            <span aria-hidden="true" className={cn("absolute bottom-0 left-1/2 h-0.5 w-full -translate-x-1/2 origin-center scale-x-0 rounded-full bg-[var(--filter-accent)] transition-[transform,opacity] duration-200 group-hover:scale-x-100 group-focus-visible:scale-x-100", isActive ? "scale-x-100 opacity-100" : "opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100")} />
+            <span>{filter.label}</span>
           </button>
         )
       })}
@@ -47,7 +46,7 @@ export function HubFilterCircles({
   )
 }
 
-// Smaller thumbnails, denser grid — 3 columns on mobile, 4 from sm up,
+// Responsive gallery grid — 1 column on mobile, 2 from sm, 3 from md,
 // with a tighter (but not cramped) gap so more fit per row while still
 // reading as "breathing," not crowded. Per-card hub icon dropped — now
 // redundant since each card sits inside a labeled HubGroupCard (or,
@@ -63,7 +62,7 @@ function ProjectCard({
   const shareUrl = typeof window !== "undefined" ? `${window.location.origin}/gallery/${p.id}` : `/gallery/${p.id}`
   return (
     <div className="flex flex-col">
-      <div className="group relative aspect-[4/3] overflow-hidden rounded-[14px] bg-zinc-100 dark:bg-zinc-900">
+      <div className="group relative aspect-[4/3] overflow-hidden rounded-lg bg-muted">
         <Link
           href={`/gallery/${p.id}`}
           aria-label={`View ${p.title}`}
@@ -71,7 +70,8 @@ function ProjectCard({
         >
           <SafeImage
             src={p.image}
-            alt={p.title}
+            alt=""
+            placeholderLabel={p.title}
             accent={TOKEN.orangeText}
             fill
             sizes="(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 44vw"
@@ -89,7 +89,7 @@ function ProjectCard({
       </div>
 
       <Link href={`/gallery/${p.id}`} className="mt-3 min-w-0 text-left px-0.5 active:scale-[0.99] transition-transform duration-150">
-        <span className="block text-base md:text-lg font-medium text-zinc-800 dark:text-zinc-100 truncate leading-tight">{p.title}</span>
+        <span className="block text-base md:text-lg font-medium text-foreground truncate leading-tight">{p.title}</span>
         <span className="mt-1 block text-xs md:text-sm uppercase tracking-[0.14em] text-muted-foreground">{p.tag}</span>
       </Link>
     </div>
@@ -104,7 +104,7 @@ function ProjectGrid({
   onToggleLike: (id: string) => void
 }) {
   return (
-    <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 md:grid-cols-3 md:gap-6">
+    <div className="abh-layout-grid abh-layout-grid--gallery">
       {projects.map((p) => (
         <ProjectCard key={p.id} p={p} liked={likedIds.has(p.id)} onToggleLike={onToggleLike} />
       ))}
@@ -181,7 +181,7 @@ function GalleryPageInner() {
     // originally added for. Reverted to a plain div — switching hubs is
     // now an instant re-render with no shared-layout tween to fight.
     <section className="min-h-screen bg-background pb-24 overflow-x-hidden">
-      <div className="max-w-[1400px] mx-auto px-4 md:px-8">
+      <div className="abh-layout-container abh-layout-container--wide">
 
         <ScrollBounce>
           <div className="abh-editorial-hero mb-10">
@@ -196,9 +196,9 @@ function GalleryPageInner() {
           <div className="mx-auto mb-8 flex w-full justify-center">
             <button
               onClick={handleSurprise}
-              aria-label="Surprise me with a random project"
+              aria-label="Pick for me: choose a random project"
               className={cn(
-                "flex min-h-9 shrink-0 items-center gap-2 rounded-full bg-zinc-100 px-3.5 py-2 text-[0.82rem] font-medium whitespace-nowrap text-muted-foreground transition-colors duration-200 hover:text-foreground active:scale-95 group/surprise dark:bg-zinc-800 dark:text-muted-foreground dark:hover:text-foreground",
+                "flex min-h-9 shrink-0 items-center gap-2 rounded-full bg-muted px-3.5 py-2 text-[0.82rem] font-medium whitespace-nowrap text-muted-foreground transition-colors duration-200 hover:text-foreground active:scale-95 group/surprise dark:bg-secondary dark:text-muted-foreground dark:hover:text-foreground",
                 surpriseFlash && "scale-90 opacity-60",
               )}
             >
@@ -220,7 +220,7 @@ function GalleryPageInner() {
           </div>
         ) : (
           <ScrollBounce>
-            <div className="max-w-6xl mx-auto">
+            <div className="w-full">
               <ProjectGrid
                 projects={visibleProjects}
                 likedIds={likedIds}
@@ -243,7 +243,7 @@ function GalleryPageInner() {
 function GallerySkeleton() {
   return (
     <section className="min-h-screen bg-background pb-24">
-      <div className="max-w-[1400px] mx-auto px-4 md:px-8 text-center">
+      <div className="abh-layout-container abh-layout-container--wide text-center">
         <h1 className="abh-page-title mb-4">Our Portfolio</h1>
         <div className="abh-divider" />
       </div>

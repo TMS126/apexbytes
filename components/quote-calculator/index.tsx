@@ -1,18 +1,16 @@
 // components/quote-calculator/index.tsx
 "use client"
 
+// ── Imports ────────────────────────────────────────────────────────────────
 import { useState, useEffect, useMemo, useRef, useCallback } from "react"
 import { useTheme } from "next-themes"
 import { cn } from "@/lib/utils"
-import { HUB_COLORS, HubKey, BIZ, waLink } from "@/lib/brand"
-import { HUBS, HubId } from "@/lib/data"
+import { HUB_COLORS, HubKey, waLink } from "@/lib/brand"
+import { HubId } from "@/lib/data"
 import { useExclusiveWidget } from "@/hooks/use-exclusive-widget"
 import { useScrollHide } from "@/hooks/use-scroll-hide"
 import { GLASS, HOME_BLUE } from "./shared"
-import {
-  CartItem, SavedQuote, STORAGE_KEY, STORAGE_KEY_SAVED, HUB_ORDER,
-  getDisplayName, getEffectiveRate, parsePrice, quoteTotals, normalizeCartItems,
-} from "./lib"
+import { CartItem, SavedQuote, HUB_ORDER, getDisplayName, quoteTotals } from "./lib"
 import { HubBrowser } from "./hub-browser"
 import { exportQuotePdf } from "./pdf-export"
 import { announceCalculatorState } from "@/hooks/use-calculator-open"
@@ -21,14 +19,22 @@ import { PanelHeader } from "./panel-header"
 import { CartSummaryBar } from "./cart-summary-bar"
 import { SavedQuotesPanel } from "./saved-quotes-panel"
 import { FooterActions } from "./footer-actions"
+import { MobileQuoteBar } from "./mobile-quote-bar"
 import { useFocusTrap } from "@/components/services-page/shared"
+import { announceQuoteItemAdded, cartWithItem } from "./cart-store"
+import { useCartPersistence, useQuoteEventBus, useSavedQuotes } from "./use-quote-persistence"
+import { buildQuoteMessage } from "./quote-message"
 
+// ── Types ──────────────────────────────────────────────────────────────────
 type UndoAction =
   | { kind: "remove"; item: CartItem; index: number }
   | { kind: "clear"; items: CartItem[] }
+  | { kind: "load"; items: CartItem[] }
   | { kind: "saved"; quote: SavedQuote; index: number }
 
+// ── Quote calculator widget ────────────────────────────────────────────────
 export function QuoteCalculatorWidget({ embedded = false }: { embedded?: boolean } = {}) {
+  // ── Theme + open state ──
   const { resolvedTheme } = useTheme()
   const isDark = resolvedTheme === "dark"
   const [isOpenState, setIsOpenState, isOtherOpen] = useExclusiveWidget("calculator")
@@ -37,10 +43,13 @@ export function QuoteCalculatorWidget({ embedded = false }: { embedded?: boolean
   const isScrolling = useScrollHide()
   const fabVisible = !embedded && !isOpen && !isOtherOpen
 
-  const [openHub, setOpenHub] = useState<HubId | null>(null)
+  // ── Cart + UI state ──
+  const [openHub, setOpenHub] = useState<HubId | null>(embedded ? "print" : null)
   const [openSections, setOpenSections] = useState<Record<HubId, number | null>>({} as Record<HubId, number | null>)
   const [cart, setCart] = useState<CartItem[]>([])
-  const [hydrated, setHydrated] = useState(false)
+  const cartRef = useRef<CartItem[]>([])
+  const [cartOwnerActive, setCartOwnerActive] = useState(false)
+  const hydrated = useCartPersistence(cart, setCart, cartOwnerActive)
 
   const [highlightId, setHighlightId] = useState<string | null>(null)
   const chipRefs = useRef<Record<string, HTMLDivElement | null>>({})
@@ -51,8 +60,7 @@ export function QuoteCalculatorWidget({ embedded = false }: { embedded?: boolean
   const [undoStack, setUndoStack] = useState<UndoAction | null>(null)
   const undoTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
 
-  const [savedQuotes, setSavedQuotes] = useState<SavedQuote[]>([])
-  const [savedHydrated, setSavedHydrated] = useState(false)
+  const [savedQuotes, setSavedQuotes] = useSavedQuotes()
   const [showSaveForm, setShowSaveForm] = useState(false)
   const [saveNameDraft, setSaveNameDraft] = useState("")
   const [showSavedList, setShowSavedList] = useState(false)
@@ -62,36 +70,17 @@ export function QuoteCalculatorWidget({ embedded = false }: { embedded?: boolean
 
   const pressState = useRef<Record<string, { timeout?: ReturnType<typeof setTimeout>; interval?: ReturnType<typeof setInterval>; longPressed?: boolean }>>({})
 
-  useEffect(() => {
-    const frame = requestAnimationFrame(() => {
-      try { const s = localStorage.getItem(STORAGE_KEY); if (s) setCart(normalizeCartItems(JSON.parse(s))) } catch {}
-      setHydrated(true)
-    })
-    return () => cancelAnimationFrame(frame)
-  }, [])
-  useEffect(() => {
-    if (!hydrated) return
-    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(cart)) } catch {}
-  }, [cart, hydrated])
+  // Mirror of the latest cart so rapid adds never read a stale render's state.
+  useEffect(() => { cartRef.current = cart }, [cart])
 
-  useEffect(() => {
-    const frame = requestAnimationFrame(() => {
-      try { const s = localStorage.getItem(STORAGE_KEY_SAVED); if (s) setSavedQuotes(JSON.parse(s)) } catch {}
-      setSavedHydrated(true)
-    })
-    return () => cancelAnimationFrame(frame)
-  }, [])
-  useEffect(() => {
-    if (!savedHydrated) return
-    try { localStorage.setItem(STORAGE_KEY_SAVED, JSON.stringify(savedQuotes)) } catch {}
-  }, [savedQuotes, savedHydrated])
-
+  // ── Body scroll lock + announce open state ──
   useEffect(() => {
     document.body.style.overflow = !embedded && isOpen ? "hidden" : ""
     if (!embedded) announceCalculatorState(isOpen)
     return () => { document.body.style.overflow = ""; if (!embedded) announceCalculatorState(false) }
   }, [embedded, isOpen])
 
+  // ── Back button + Escape (floating mode only) ──
   const wasOpenRef = useRef(false)
   useEffect(() => {
     if (!embedded && isOpen && !wasOpenRef.current) window.history.pushState({ abhCalc: true }, "")
@@ -122,6 +111,7 @@ export function QuoteCalculatorWidget({ embedded = false }: { embedded?: boolean
     return () => cancelAnimationFrame(frame)
   }, [isOpen, cart.length])
 
+  // ── Scroll newly added chip into view ──
   useEffect(() => {
     if (!highlightId) return
     const id = highlightId
@@ -143,6 +133,7 @@ export function QuoteCalculatorWidget({ embedded = false }: { embedded?: boolean
     }
   }, [])
 
+  // ── Colours ──
   const getAccent = (id: HubId) => { const c = HUB_COLORS[id as HubKey]; return isDark ? c.accentDark : c.accentLight }
   const getSolid  = (id: HubId) => HUB_COLORS[id as HubKey].accentLight
   const titleAccent = isDark ? HUB_COLORS.design.accentDark : HUB_COLORS.design.accentLight
@@ -151,17 +142,17 @@ export function QuoteCalculatorWidget({ embedded = false }: { embedded?: boolean
 
   const hubsInCart = useMemo(() => Array.from(new Set(cart.map(i => i.hubId))), [cart])
 
+  // ── Cart actions ──
+  // AUDIT FIX: the old version read `nextQty` right after setCart(updater), but
+  // the updater hasn't run yet at that point, so the announcement always said
+  // "now 1 in your quote". The count now comes from the cart ref.
   const addItem = useCallback((hubId: HubId, sectionTitle: string, name: string, price: string) => {
-    const { amount, unit } = parsePrice(price)
-    const id = `${hubId}-${sectionTitle}-${name}`
-    let nextQty = 1
-    setCart(prev => {
-      const ex = prev.find(i => i.id === id)
-      if (ex) { nextQty = ex.qty + 1; return prev.map(i => i.id === id ? { ...i, qty: nextQty } : i) }
-      return [...prev, { id, hubId, sectionTitle, name, unitPrice: amount, unit, qty: 1 }]
-    })
-    setHighlightId(id)
-    setAnnounce(`${getDisplayName(sectionTitle, name)} added — now ${nextQty} in your quote`)
+    const next = cartWithItem(cartRef.current, hubId, sectionTitle, name, price)
+    cartRef.current = next.items
+    setCart(next.items)
+    setHighlightId(next.id)
+    setAnnounce(`${getDisplayName(sectionTitle, name)} added — now ${next.qty} in your quote`)
+    announceQuoteItemAdded(hubId)
   }, [])
 
   const removeItem = useCallback((id: string) => {
@@ -178,7 +169,7 @@ export function QuoteCalculatorWidget({ embedded = false }: { embedded?: boolean
     if (!undoStack) return
     if (undoStack.kind === "remove") {
       setCart(prev => { const next = [...prev]; next.splice(Math.min(undoStack.index, next.length), 0, undoStack.item); return next })
-    } else if (undoStack.kind === "clear") {
+    } else if (undoStack.kind === "clear" || undoStack.kind === "load") {
       setCart(undoStack.items)
     } else {
       setSavedQuotes(prev => { const next = [...prev]; next.splice(Math.min(undoStack.index, next.length), 0, undoStack.quote); return next })
@@ -188,44 +179,33 @@ export function QuoteCalculatorWidget({ embedded = false }: { embedded?: boolean
   }
 
   const stepQty = useCallback((id: string, delta: number) => {
-    const item = cart.find(i => i.id === id)
+    const current = cartRef.current
+    const item = current.find(i => i.id === id)
     if (!item) return
-    const newQty = (item.qty || 1) + delta
+    const newQty = Math.min(100000, item.qty + delta)
     if (newQty < 1) {
-      const index = cart.findIndex(i => i.id === id)
-      setCart(prev => prev.filter(i => i.id !== id))
+      const index = current.findIndex(i => i.id === id)
+      cartRef.current = current.filter(i => i.id !== id)
+      setCart(cartRef.current)
       setUndoStack({ kind: "remove", item, index })
       if (undoTimerRef.current) clearTimeout(undoTimerRef.current)
       undoTimerRef.current = setTimeout(() => setUndoStack(null), 6000)
       return
     }
-    setCart(prev => prev.map(i => i.id === id ? { ...i, qty: newQty } : i))
-  }, [cart])
+    cartRef.current = current.map(i => i.id === id ? { ...i, qty: newQty } : i)
+    setCart(cartRef.current)
+  }, [])
 
-  useEffect(() => {
-    const handler = (e: Event) => { const { hubId, sectionTitle, name, price } = (e as CustomEvent).detail; addItem(hubId, sectionTitle, name, price) }
-    window.addEventListener("abh:add-to-quote", handler)
-    return () => window.removeEventListener("abh:add-to-quote", handler)
-  }, [addItem])
+  // ── Window events (add / remove / step / open) ──
+  const openCalculator = useCallback(() => setIsOpen(true), [setIsOpen])
+  const activateQuoteCart = useCallback((items: CartItem[]) => {
+    cartRef.current = items
+    setCart(items)
+    setCartOwnerActive(true)
+  }, [])
+  useQuoteEventBus({ enabled: hydrated, addItem, stepQty, openCalculator, onActivate: activateQuoteCart })
 
-  useEffect(() => {
-    const handler = (e: Event) => { const { hubId, sectionTitle, name } = (e as CustomEvent).detail; stepQty(`${hubId}-${sectionTitle}-${name}`, -1) }
-    window.addEventListener("abh:remove-from-quote", handler)
-    return () => window.removeEventListener("abh:remove-from-quote", handler)
-  }, [stepQty])
-
-  useEffect(() => {
-    const handler = (e: Event) => { const { id, delta } = (e as CustomEvent).detail; stepQty(id, delta) }
-    window.addEventListener("abh:step-quote-qty", handler)
-    return () => window.removeEventListener("abh:step-quote-qty", handler)
-  }, [stepQty])
-
-  useEffect(() => {
-    const handler = () => setIsOpen(true)
-    window.addEventListener("abh:open-quote-calculator", handler)
-    return () => window.removeEventListener("abh:open-quote-calculator", handler)
-  }, [setIsOpen])
-
+  // ── Long-press steppers ──
   const HOLD_DELAY = 420
   const REPEAT_MS  = 90
   const clearPress = (id: string) => {
@@ -258,26 +238,13 @@ export function QuoteCalculatorWidget({ embedded = false }: { embedded?: boolean
     undoTimerRef.current = setTimeout(() => setUndoStack(null), 6000)
   }
 
+  // ── Totals ──
   const { total, savings: totalSavings, count: itemCount } = useMemo(() => quoteTotals(cart), [cart])
   const hubSubtotal = (hubId: HubId) => { const items = cart.filter(i => i.hubId === hubId); return items.length === 0 ? null : quoteTotals(items) }
   const sectionSubtotal = (hubId: HubId, sectionTitle: string) => { const items = cart.filter(i => i.hubId === hubId && i.sectionTitle === sectionTitle); return items.length === 0 ? null : quoteTotals(items) }
   const getItemQty = (id: string) => cart.find(i => i.id === id)?.qty ?? 0
 
-  const buildQuoteMessage = (items: CartItem[]) => {
-    const t = quoteTotals(items)
-    let msg = `Hi ${BIZ.name}! I'd like a quote for:\n\n`
-    items.forEach(item => {
-      const qty = item.qty || 1
-      const effRate = getEffectiveRate(item.id, item.name, qty, item.unitPrice)
-      const qtyLabel = item.unit ? `${qty} ${item.unit}${qty > 1 ? "s" : ""}` : `x${qty}`
-      const label = `${getDisplayName(item.sectionTitle, item.name)} - ${item.sectionTitle} (${HUBS[item.hubId].title})`
-      msg += `• ${label} — ${qtyLabel} @ R${effRate} = R${effRate * qty}\n`
-    })
-    msg += `\nTotal: R${t.total}`
-    if (t.savings > 0) msg += ` (saved R${t.savings} with bulk pricing)`
-    return msg
-  }
-
+  // ── Send / export ──
   const sendQuote = () => {
     const handoff = window.open(waLink(buildQuoteMessage(cart)), "_blank", "noopener,noreferrer")
     setAnnounce(handoff ? "WhatsApp opened with your quote ready to send." : "WhatsApp was blocked. Allow pop-ups or copy the quote and contact us directly.")
@@ -289,10 +256,29 @@ export function QuoteCalculatorWidget({ embedded = false }: { embedded?: boolean
       : mode === "view" ? "Quote preview could not open. Allow pop-ups and try again." : "Quote PDF could not be created. Please try again.")
   }
   const setQty = useCallback((id: string, qty: number) => {
-    if (qty < 1) { removeItem(id); return }
-    setCart(prev => prev.map(item => item.id === id ? { ...item, qty } : item))
+    if (!Number.isFinite(qty)) return
+    const nextQty = Math.min(100000, Math.max(0, Math.trunc(qty)))
+    if (nextQty < 1) { removeItem(id); return }
+    cartRef.current = cartRef.current.map(item => item.id === id ? { ...item, qty: nextQty } : item)
+    setCart(cartRef.current)
   }, [removeItem])
+  const setServiceQty = (hubId: HubId, sectionTitle: string, name: string, price: string, qty: number) => {
+    if (!Number.isFinite(qty)) return
+    const nextQty = Math.min(100000, Math.max(0, Math.trunc(qty)))
+    const id = `${hubId}-${sectionTitle}-${name}`
+    if (cartRef.current.some(item => item.id === id)) {
+      setQty(id, nextQty)
+    } else if (nextQty > 0) {
+      const next = cartWithItem(cartRef.current, hubId, sectionTitle, name, price)
+      cartRef.current = next.items.map(item => item.id === id ? { ...item, qty: nextQty } : item)
+      setCart(cartRef.current)
+      setAnnounce(`${getDisplayName(sectionTitle, name)} added — now ${nextQty} in your quote`)
+      announceQuoteItemAdded(hubId)
+    }
+  }
   const toggleSection = (hubId: HubId, sIdx: number) => setOpenSections(prev => ({ ...prev, [hubId]: prev[hubId] === sIdx ? null : sIdx }))
+
+  // ── Swipe between hubs ──
   const handleBodyTouchStart = (event: React.TouchEvent<HTMLDivElement>) => {
     if (!openHub || (event.target as HTMLElement).closest("[data-calculator-cart-area], input, textarea, [data-calculator-swipe-block]")) {
       hubSwipeStart.current = null
@@ -315,13 +301,24 @@ export function QuoteCalculatorWidget({ embedded = false }: { embedded?: boolean
     setOpenHub(HUB_ORDER[nextIndex])
   }
 
+  // ── Saved quotes ──
   const confirmSaveQuote = () => {
     if (cart.length === 0) return
     const name = saveNameDraft.trim() || `Quote — ${new Date().toLocaleDateString()}`
     setSavedQuotes(prev => [{ id: `q-${Date.now()}`, name, savedAt: Date.now(), items: cart }, ...prev])
     setSaveNameDraft(""); setShowSaveForm(false)
   }
-  const loadSavedQuote = (q: SavedQuote) => { setCart(q.items); setShowSavedList(false) }
+  // Loading a saved quote used to replace the current quote with no way back.
+  // Now the current quote goes onto the undo stack first.
+  const loadSavedQuote = (q: SavedQuote) => {
+    if (cart.length > 0) {
+      setUndoStack({ kind: "load", items: cart })
+      if (undoTimerRef.current) clearTimeout(undoTimerRef.current)
+      undoTimerRef.current = setTimeout(() => setUndoStack(null), 8000)
+    }
+    setCart(q.items)
+    setShowSavedList(false)
+  }
   const deleteSavedQuote = (id: string) => {
     const index = savedQuotes.findIndex(q => q.id === id)
     if (index === -1) return
@@ -358,13 +355,13 @@ export function QuoteCalculatorWidget({ embedded = false }: { embedded?: boolean
       {isOpen && (
         <div
           ref={calculatorRef}
-          role="dialog"
-          aria-modal="true"
+          role={embedded ? "region" : "dialog"}
+          aria-modal={embedded ? undefined : true}
           aria-label="Quotation Calculator"
           className={cn(
             embedded
-              ? "abh-quote-calculator relative mx-auto min-h-[680px] w-full max-w-[1440px] rounded-[14px] flex flex-col overflow-hidden"
-              : "pointer-events-auto fixed inset-0 left-auto z-[9995] md:inset-auto md:bottom-24 md:right-5 abh-quote-calculator w-full h-full md:w-[min(600px,calc(100vw-2rem))] md:max-w-[calc(100vw-2rem)] md:max-h-[82vh] rounded-none md:rounded-[14px] flex flex-col overflow-hidden",
+              ? "abh-quote-calculator relative flex w-full flex-col"
+              : "pointer-events-auto fixed inset-0 left-auto z-[9995] md:inset-auto md:bottom-24 md:right-5 abh-quote-calculator w-full h-full md:w-[min(600px,calc(100vw-2rem))] md:max-w-[calc(100vw-2rem)] md:max-h-[82vh] rounded-none md:rounded-lg flex flex-col overflow-hidden",
             "transform-gpu will-change-transform abh-calc-anim",
             embedded ? "border-0 bg-background shadow-none" : GLASS.panel,
             embedded ? "" : "md:-none"
@@ -374,22 +371,25 @@ export function QuoteCalculatorWidget({ embedded = false }: { embedded?: boolean
 
           <div
             className={cn(
-              "flex-1 min-h-0 overscroll-contain scroll-smooth px-1 md:px-2 [scrollbar-width:thin]",
-              embedded ? "overflow-visible" : "overflow-y-auto",
-              embedded ? "flex flex-col md:grid md:grid-cols-[minmax(0,0.68fr)_minmax(0,0.86fr)_minmax(520px,1.55fr)] md:items-start md:gap-0" : ""
+              "min-h-0 flex-1 overscroll-contain scroll-smooth [scrollbar-width:thin]",
+              embedded ? "flex flex-col gap-4 md:gap-6 lg:grid lg:grid-cols-[minmax(0,2fr)_minmax(20rem,1fr)] lg:items-start" : "overflow-y-auto px-1 md:px-2"
             )}
             style={{ WebkitOverflowScrolling: "touch", touchAction: openHub ? "pan-y" : "auto" }}
             onTouchStart={handleBodyTouchStart}
             onTouchEnd={handleBodyTouchEnd}
           >
-            <div data-calculator-cart-area className={embedded ? "order-2 sticky bottom-0 z-20 min-w-0 bg-card md:static md:col-start-3 md:row-start-1 md:min-w-0 md:overflow-hidden md:rounded-[18px] md:shadow-[var(--ui-shadow-popup)]" : ""}>
+            <div
+              id={embedded ? "abh-quote-panel" : undefined}
+              data-calculator-cart-area
+              data-keep-border
+              className={embedded ? "order-2 min-w-0 scroll-mt-24 overflow-hidden rounded-lg border border-[var(--line-rule)] bg-card text-card-foreground lg:sticky lg:top-24 lg:col-start-2 lg:row-start-1 lg:max-h-[calc(100vh-7rem)] lg:overflow-y-auto" : ""}
+            >
             <CartSummaryBar
               embedded={embedded}
               isDark={isDark}
               fabColor={fabColor}
               fabTextColor={fabTextColor}
               itemCount={itemCount}
-              total={total}
               cart={cart}
               showSaveForm={showSaveForm}
               setShowSaveForm={setShowSaveForm}
@@ -412,7 +412,7 @@ export function QuoteCalculatorWidget({ embedded = false }: { embedded?: boolean
               hasItems={cart.length > 0}
               totalSavings={totalSavings}
               total={total}
-              itemCount={itemCount}
+              itemCount={cart.length}
               fabColor={fabColor}
               onExportPdf={() => { void exportPdf("download") }}
               onViewQuote={() => { void exportPdf("view") }}
@@ -423,7 +423,7 @@ export function QuoteCalculatorWidget({ embedded = false }: { embedded?: boolean
             />
             </div>
 
-            <div className={embedded ? "order-1 min-w-0 md:col-span-2 md:col-start-1 md:row-start-1" : ""}>
+            <div className={embedded ? "order-1 min-w-0 space-y-4 md:space-y-6 lg:col-start-1 lg:row-start-1" : ""}>
             <SavedQuotesPanel
               savedQuotes={savedQuotes}
               showSavedList={showSavedList}
@@ -432,6 +432,7 @@ export function QuoteCalculatorWidget({ embedded = false }: { embedded?: boolean
               fabTextColor={fabTextColor}
               onLoad={loadSavedQuote}
               onDelete={deleteSavedQuote}
+              embedded={embedded}
             />
 
             <HubBrowser
@@ -447,13 +448,23 @@ export function QuoteCalculatorWidget({ embedded = false }: { embedded?: boolean
               getItemQty={getItemQty}
               onAddItem={addItem}
               onStepQty={stepQty}
-              onSetQty={setQty}
+              onSetServiceQty={setServiceQty}
             />
             </div>
           </div>
 
         </div>
       )}
+
+      {embedded && cart.length > 0 && (
+        <MobileQuoteBar
+          itemCount={itemCount}
+          total={total}
+          fabColor={fabColor}
+          fabTextColor={fabTextColor}
+          targetId="abh-quote-panel"
+        />
+      )}
     </>
   )
-      }
+}

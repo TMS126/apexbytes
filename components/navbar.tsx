@@ -6,7 +6,7 @@ import { useTheme } from "next-themes"
 import { useRouter, usePathname } from "next/navigation"
 import Image from "next/image"
 import Link from "next/link"
-import { Sun, Moon, CaretDown, Calculator, FilePdf, FileText, ClipboardText } from "@phosphor-icons/react"
+import { Sun, Moon, CaretDown, Calculator, FilePdf, FileText, ClipboardText, ArrowRight } from "@phosphor-icons/react"
 import { NAV_ITEMS, HUB_NAMES } from "@/lib/brand"
 import { HUB_ORDER, hubRouteFor, serviceRouteFor } from "@/components/services-page/lib"
 import { HUBS } from "@/lib/data"
@@ -15,7 +15,9 @@ import { cn } from "@/lib/utils"
 import { useCalculatorOpen } from "@/hooks/use-calculator-open"
 import { useNavVisibility, useMobileMenu, useNavContrast } from "@/hooks/use-navbar"
 import { MobileMenu } from "@/components/navbar/mobile-menu"
+import { NavQuoteCta } from "@/components/navbar/quote-cta"
 import { DesktopMenu } from "@/components/navbar/desktop-menu"
+import { ChristmasHat } from "@/components/christmas-hat"
 
 // Shared by both the logo icon's neutral color and the nav-controls'
 // neutral color — previously duplicated as two near-identical ternary
@@ -139,9 +141,8 @@ export function Navbar() {
             onClick={() => setActiveSubmenu(null)}
           />
         )}
-        <div className="flex h-[var(--nav-h)] items-center justify-center px-5 md:px-10">
-          <div className="relative grid w-full max-w-[1320px] grid-cols-[auto_1fr_auto] items-center gap-4 xl:grid-cols-[1fr_auto_1fr]">
-            {/* Logo */}
+        <div className="abh-layout-container flex h-[var(--nav-h)] items-center justify-center">
+<div className="abh-nav-capsule relative grid w-full grid-cols-[auto_1fr_auto] items-center gap-4 xl:grid-cols-[1fr_auto_1fr]">            {/* Logo */}
             <button
               type="button"
               aria-label="ApexBytesHub — go to homepage"
@@ -155,14 +156,17 @@ export function Navbar() {
               style={{ transition: "opacity 300ms, transform 300ms" }}
               onClick={() => navigate("/")}
             >
-              <Image
-                src="/logo.png"
-                alt="ApexBytesHub home"
-                width={36}
-                height={36}
-                className="relative w-8 h-8 md:w-9 md:h-9 shrink-0 object-contain transition-[filter] duration-300"
-                style={{ filter: useLightLogoIcon ? "brightness(0) invert(1)" : "brightness(0)" }}
-              />
+              <span className="relative inline-flex shrink-0">
+                <Image
+                  src="/logo.png"
+                  alt="ApexBytesHub home"
+                  width={36}
+                  height={36}
+                  className="relative block w-8 h-8 md:w-9 md:h-9 object-contain transition-[filter] duration-300"
+                  style={{ filter: useLightLogoIcon ? "brightness(0) invert(1)" : "brightness(0)" }}
+                />
+                <ChristmasHat />
+              </span>
               <div
                 className="flex max-w-[200px] items-center overflow-hidden font-sans text-[1rem] font-medium min-[360px]:text-[1.12rem] leading-none tracking-tight"
               >
@@ -197,44 +201,75 @@ export function Navbar() {
                     <Link
                       href={item.path}
                       aria-current={active ? "page" : undefined}
-                      className={cn("abh-link-underline whitespace-nowrap py-3 text-[0.9rem] font-semibold text-muted-foreground hover:text-foreground", active && "text-foreground")}
+                      className={cn("abh-link-underline whitespace-nowrap py-3 text-[0.9rem] font-semibold text-muted-foreground", active && "text-foreground")}
                     >
                       {item.label}
                     </Link>
                     {submenu && <CaretDown size={12} weight="bold" aria-hidden="true" className={cn("transition-transform", activeSubmenu === item.id && "rotate-180")} />}
                     {submenu && activeSubmenu === item.id && (
                       <div
-                        className={cn("abh-navbar-submenu absolute left-1/2 top-full z-50 mt-3 -translate-x-1/2 p-5 shadow-xl", item.id === "services" ? "grid w-[min(1120px,calc(100vw-3rem))] grid-cols-5 gap-5" : "flex w-max flex-row items-center gap-6")}
+                        className={cn("abh-navbar-submenu absolute left-1/2 top-full z-50 mt-3 -translate-x-1/2 p-5 shadow-xl", item.id === "services" ? "w-[min(1120px,calc(100vw-3rem))]" : "flex w-[min(280px,calc(100vw-3rem))] flex-col gap-1")}
                         onMouseEnter={() => openSubmenu(item.id as "services" | "tools")}
                         onMouseLeave={closeSubmenuSoon}
                       >
-                        {item.id === "services" ? HUB_ORDER.map((hubId) => {
-                          const hub = HUBS[hubId]
-                          return (
-                            <div key={hubId} className="min-w-0">
-                              <Link href={hubRouteFor(hubId)} className="abh-link-underline mb-3 inline-flex items-center gap-2 text-sm font-semibold text-foreground">
-                                <HubIcon id={hubId} size={20} weight="regular" />
-                                {HUB_NAMES[hubId]}
-                              </Link>
-                              <div className="space-y-1">
-                                {hub.sections.flatMap((section) => section.items.map((service) => ({ ...service, sectionTitle: section.title }))).slice(0, 5).map((service) => (
-                                  <Link key={`${service.sectionTitle}-${service.name}`} href={serviceRouteFor(hubId, service.sectionTitle, service.name)} className="abh-link-underline block w-fit py-1 text-sm text-muted-foreground hover:text-foreground">
-                                    {service.name}
-                                  </Link>
-                                ))}
-                              </div>
+                        {item.id === "services" ? (
+                          <>
+                            <div className="grid grid-cols-5 gap-5">
+                              {HUB_ORDER.map((hubId) => {
+                                const hub = HUBS[hubId]
+                                return (
+                                  <div key={hubId} className="min-w-0">
+                                    <Link
+                                      href={hubRouteFor(hubId)}
+                                      aria-current={pathname === hubRouteFor(hubId) || pathname.startsWith(`${hubRouteFor(hubId)}/`) ? "page" : undefined}
+                                      className="abh-link-underline mb-3 inline-flex items-center gap-2 text-sm font-semibold text-foreground"
+                                    >
+                                      <HubIcon id={hubId} size={20} weight="regular" />
+                                      {HUB_NAMES[hubId]}
+                                    </Link>
+                                    <div className="space-y-1">
+                                      {hub.sections.flatMap((section) => section.items.map((service) => ({ ...service, sectionTitle: section.title }))).slice(0, 5).map((service) => (
+                                        <Link
+                                          key={`${service.sectionTitle}-${service.name}`}
+                                          href={serviceRouteFor(hubId, service.sectionTitle, service.name)}
+                                          aria-current={pathname === serviceRouteFor(hubId, service.sectionTitle, service.name) ? "page" : undefined}
+                                              className="abh-link-underline block w-fit py-1 text-sm text-muted-foreground hover:font-bold"
+                                        >
+                                          {service.name}
+                                        </Link>
+                                      ))}
+                                    </div>
+                                  </div>
+                                )
+                              })}
                             </div>
-                          )
-                        }) : toolNavItems.map((subitem) => {
-                          const selected = pathname === subitem.path || pathname.startsWith(`${subitem.path}/`)
-                          const ToolIcon = subitem.Icon
-                          return (
-                          <Link key={subitem.path} href={subitem.path} aria-current={selected ? "page" : undefined} className={cn("abh-link-underline flex w-fit items-center gap-3 px-1 py-2.5 text-sm text-muted-foreground transition-colors hover:text-foreground", selected && "font-semibold text-foreground")}>
-                            <ToolIcon size={20} weight="regular" aria-hidden="true" />
-                            <span>{subitem.label}</span>
-                          </Link>
-                          )
-                        })}
+                            <div className="mt-5 flex justify-end border-t border-border/60 pt-4">
+                              <Link
+                                href="/services"
+                                className="abh-link-underline inline-flex items-center gap-1.5 text-sm font-semibold text-foreground"
+                              >
+                                View all services
+                                <ArrowRight size={14} weight="bold" aria-hidden="true" />
+                              </Link>
+                            </div>
+                          </>
+                        ) : (
+                          toolNavItems.map((subitem) => {
+                            const selected = pathname === subitem.path || pathname.startsWith(`${subitem.path}/`)
+                            const ToolIcon = subitem.Icon
+                            return (
+                              <Link
+                                key={subitem.path}
+                                href={subitem.path}
+                                aria-current={selected ? "page" : undefined}
+                                className={cn("abh-link-underline flex w-fit items-center gap-2 py-1 text-sm text-muted-foreground hover:font-bold", selected && "font-bold text-foreground")}
+                              >
+                                <ToolIcon size={16} weight="regular" aria-hidden="true" />
+                                <span>{subitem.label}</span>
+                              </Link>
+                            )
+                          })
+                        )}
                       </div>
                     )}
                   </div>
@@ -289,6 +324,7 @@ export function Navbar() {
                 pathname={pathname}
                 navigate={navigate}
                 neutralColor={neutralColor}
+                theme={theme}
                 triggerRef={menuToggleRef}
                 ctaPulse={ctaPulse}
               />
@@ -301,8 +337,7 @@ export function Navbar() {
                 <button type="button" onClick={handleThemeToggle} className="flex size-9 items-center justify-center text-muted-foreground transition-colors hover:text-foreground" aria-label="Toggle theme">
                   {mounted && (theme === "dark" ? <Moon size={18} weight="fill" /> : <Sun size={18} weight="fill" />)}
                 </button>
-                <Link href="/tools/quote" aria-current={pathname === "/tools/quote" ? "page" : undefined} className="abh-navbar-quote-cta inline-flex items-center rounded-full px-5 py-2.5 text-sm font-bold transition-transform">Get a quote</Link>
-              </div>
+                <NavQuoteCta pathname={pathname} />              </div>
             </div>
           </div>
         </div>
@@ -312,3 +347,4 @@ export function Navbar() {
     </>
   )
      } 
+ 

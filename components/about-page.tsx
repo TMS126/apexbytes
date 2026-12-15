@@ -12,8 +12,6 @@ import { AboutStandards } from "@/components/about/about-standards"
 import { AboutTestimonials } from "@/components/about/about-testimonials"
 import { AboutMission } from "@/components/about/about-mission"
 
-const ABOUT_NEUTRAL = { light: BRAND.dark100, dark: BRAND.techGreyDark }
-
 export function AboutPage() {
   const { resolvedTheme } = useTheme()
   const mounted = useMounted()
@@ -22,18 +20,17 @@ export function AboutPage() {
   const cardBg = isDark ? THEME_BG.dark.card : THEME_BG.light.card
   const blueColor = isDark ? BRAND.lightBlue : BRAND.blue
   const orangeColor = isDark ? BRAND.lightOrange : BRAND.orangeDark
-  const neutralColor = isDark ? ABOUT_NEUTRAL.dark : ABOUT_NEUTRAL.light
 
   const blueOnCard = ensureAccessible(blueColor, cardBg, 4.5)
   const orangeOnCard = ensureAccessible(orangeColor, cardBg, 4.5)
 
   return (
     <div className="min-h-screen bg-background transition-colors duration-300">
-      <main id="main-content" className="mx-auto max-w-[1240px] px-4 md:px-8">
+      <main id="main-content" className="abh-layout-container">
         <AboutHeader />
         <AboutStory blueColor={blueColor} blueOnCard={blueOnCard} orangeOnCard={orangeOnCard} cardBg={cardBg} />
         <AboutTeam blueColor={blueColor} />
-        <AboutStandards neutralColor={neutralColor} />
+        <AboutStandards />
         <AboutTestimonials />
         <AboutMission />
       </main>

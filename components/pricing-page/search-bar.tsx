@@ -16,7 +16,7 @@ export function PricingSearchInput({ query, setQuery }: { query: string; setQuer
     <ExpandingSearch
       id="pricing-search"
       label="Search any service or price"
-      placeholder=""
+      placeholder="Search a service or price"
       value={query}
       expanded={expanded}
       onChange={setQuery}

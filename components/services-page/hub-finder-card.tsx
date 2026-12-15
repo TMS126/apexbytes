@@ -3,8 +3,7 @@
 
 import { useState } from "react"
 import { Compass, ArrowRight } from "@phosphor-icons/react"
-import { cn } from "@/lib/utils"
-import { HUB_COLORS, HUB_ON_COLOR, BIZ } from "@/lib/brand"
+import { HUB_COLORS, BIZ } from "@/lib/brand"
 import { HUBS, HubId } from "@/lib/data"
 import { HUB_ICON } from "./mobile-hub-card"
 
@@ -33,10 +32,10 @@ export function HubFinderCard({ onSelectHub }: HubFinderCardProps) {
   const Icon = picked ? HUB_ICON[picked] : Compass
 
   return (
-    <div className="relative flex h-full min-h-[240px] w-full flex-col overflow-hidden rounded-[14px] bg-card p-6 text-foreground">
+    <div className="abh-bordered-card relative flex h-full min-h-[240px] w-full flex-col overflow-hidden p-6 text-foreground">
       <div className="mb-1 flex items-center gap-2">
         <Compass size={22} weight="bold" aria-hidden="true" className="text-muted-foreground" />
-        <h3 className="font-sans text-[1.15rem] font-medium leading-tight">Not sure where to start?</h3>
+        <h2 className="font-sans text-[1.15rem] font-medium leading-tight">Not sure where to start?</h2>
       </div>
       <p className="mb-3 text-[0.82rem] leading-snug text-muted-foreground">
         Tell us what you need and we&apos;ll point you to the right hub.
@@ -51,15 +50,9 @@ export function HubFinderCard({ onSelectHub }: HubFinderCardProps) {
               type="button"
               aria-pressed={isOn}
               onClick={() => setPicked(isOn ? null : need.hubId)}
-              className={cn(
-                "rounded-full border px-3 py-1.5 text-[0.78rem] font-medium transition-colors duration-150 active:scale-95 motion-reduce:transition-none",
-                !isOn && "border-border text-muted-foreground hover:bg-muted hover:text-foreground"
-              )}
-              style={
-                isOn
-                  ? { backgroundColor: HUB_COLORS[need.hubId].primary, borderColor: HUB_COLORS[need.hubId].primary, color: HUB_ON_COLOR[need.hubId] }
-                  : undefined
-              }
+              data-keep-border
+              className="abh-filter-control"
+              style={{ ["--abh-filter-accent" as string]: HUB_COLORS[need.hubId].primary }}
             >
               {need.label}
             </button>
@@ -81,7 +74,7 @@ export function HubFinderCard({ onSelectHub }: HubFinderCardProps) {
             <button
               type="button"
               onClick={() => onSelectHub(picked)}
-              className="inline-flex shrink-0 items-center gap-1 rounded-[14px] border border-border bg-background px-3.5 py-2 text-[0.8rem] font-semibold text-foreground transition-colors duration-150 hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-border bg-background px-3.5 py-2 text-[0.8rem] font-semibold text-foreground transition-colors duration-150 hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               style={{ borderColor: HUB_COLORS[picked].primary }}
             >
               Open

@@ -35,7 +35,6 @@ export function TheNakedTradersZAReveal({
   const closeModal = useCallback(() => {
     setAnimateIn(false)
     setModalOpen(false)
-    triggerRef.current?.focus({ preventScroll: true })
   }, [setModalOpen])
 
   useEffect(() => {
@@ -51,7 +50,6 @@ export function TheNakedTradersZAReveal({
     }
     document.addEventListener("keydown", handleKey)
     document.body.style.overflow = "hidden"
-    closeBtnRef.current?.focus()
     return () => {
       document.removeEventListener("keydown", handleKey)
       document.body.style.overflow = ""
@@ -91,9 +89,9 @@ export function TheNakedTradersZAReveal({
       {thumbnailOpen && (
         <span
           id="nt-thumb-preview"
-          className="absolute left-1/2 top-full z-[70] mt-2 block w-[min(15rem,calc(100vw-2rem))] -translate-x-1/2 rounded-[14px] border border-border bg-background p-2 text-left shadow-xl"
+          className="absolute left-1/2 top-full z-[70] mt-2 block w-[min(15rem,calc(100vw-2rem))] -translate-x-1/2 rounded-lg border border-border bg-background p-2 text-left shadow-xl"
         >
-          <span className="relative block aspect-square overflow-hidden rounded-[10px] bg-black">
+          <span className="relative block aspect-square overflow-hidden rounded-lg bg-black">
             <Image
               src="/nto.webp"
               alt="The Naked Traders ZA original logo thumbnail"
@@ -133,7 +131,7 @@ export function TheNakedTradersZAReveal({
       )}
 
       {modalOpen && (
-        <div role="dialog" aria-modal="true" aria-labelledby="nt-modal-title" className="fixed inset-0 z-[10000] flex items-center justify-center p-4">
+        <div role="dialog" aria-modal="true" aria-labelledby="nt-modal-title" tabIndex={-1} className="fixed inset-0 z-[10000] flex items-center justify-center p-4">
           <div
             className="absolute inset-0 bg-black/20 transition-opacity duration-500 ease-out"
             style={{ opacity: animateIn ? 1 : 0 }}
@@ -142,7 +140,7 @@ export function TheNakedTradersZAReveal({
           />
           <div
             ref={dialogRef}
-            className="relative w-full max-w-sm rounded-[14px] bg-[var(--surface-modal)] p-3 shadow-2xl sm:max-w-xl sm:p-5 transition-all duration-500"
+            className="relative w-full max-w-sm rounded-lg bg-[var(--surface-modal)] p-3 shadow-2xl sm:max-w-xl sm:p-5 transition-all duration-500"
             style={{
               opacity: animateIn ? 1 : 0,
               transform: animateIn ? "translateY(0) scale(1)" : "translateY(8px) scale(0.94)",
@@ -155,14 +153,14 @@ export function TheNakedTradersZAReveal({
                 type="button"
                 onClick={closeModal}
                 aria-label="Close logo preview"
-                className="abh-close-chip flex size-9 items-center justify-center rounded-full bg-muted text-muted-foreground transition-colors hover:bg-muted/80 hover:text-foreground outline-none focus-visible:ring-2"
+                className="abh-close-chip flex size-9 items-center justify-center rounded-full bg-muted text-muted-foreground transition-colors outline-none focus-visible:ring-2"
                 style={{ ["--tw-ring-color" as string]: accentColor }}
               >
                 <X size={16} weight="regular" aria-hidden="true" />
               </button>
             </div>
 
-            <div className="relative aspect-square w-full overflow-hidden rounded-[14px] bg-black p-5 shadow-xl ring-1 ring-white/15 sm:p-8">
+            <div className="relative aspect-square w-full overflow-hidden rounded-lg bg-black p-5 shadow-xl ring-1 ring-white/15 sm:p-8">
               <Image src="/nto.webp" alt="The Naked Traders ZA original logo" fill sizes="(max-width: 768px) 92vw, 560px" className="object-contain p-5 transition-transform duration-700 ease-out sm:p-8" />
             </div>
             <div className="px-1 pb-1 pt-5 sm:px-2 sm:pt-6">

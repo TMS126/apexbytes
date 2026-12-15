@@ -1,7 +1,8 @@
 // components/services-page/search-bar.tsx
 "use client"
 
-import { useState, useMemo } from "react"
+import { useState, useMemo, useRef, useEffect, useLayoutEffect, useSyncExternalStore } from "react"
+import { createPortal } from "react-dom"
 import { ExpandingSearch } from "@/components/expanding-search"
 import { useTheme } from "next-themes"
 import { HUB_COLORS, HubKey } from "@/lib/brand"
@@ -23,6 +24,57 @@ export function InlineSearchBar({ onSelect }: { onSelect: (svc: SelectedService)
     return index.filter((s) => s.name.toLowerCase().includes(q) || s.description.toLowerCase().includes(q)).slice(0, 8)
   }, [query, index])
 
+  const isResultsOpen = focused && expanded && query.trim().length > 0
+
+  // AUDIT FIX: this bar lives inside a ScrollBounce wrapper, which sets
+  // `will-change: transform` permanently (not just mid-animation). That
+  // alone creates a new CSS stacking context, so no z-index on the old
+  // absolutely-positioned results box could ever paint above the hub
+  // cards grid that follows it in the DOM. Portaling to document.body
+  // (same fix already used by components/ui/simple-dropdown.tsx for the
+  // same class of bug) sidesteps the trap entirely. We anchor with
+  // `bottom` instead of `top` so the panel grows upward from the input
+  // regardless of how many results it ends up holding.
+  const containerRef = useRef<HTMLDivElement>(null)
+  const panelRef = useRef<HTMLDivElement>(null)
+  const [rect, setRect] = useState<{ bottom: number; left: number; width: number } | null>(null)
+  const mounted = useSyncExternalStore(() => () => {}, () => true, () => false)
+
+  useLayoutEffect(() => {
+    if (!isResultsOpen) return
+    const update = () => {
+      if (!containerRef.current) return
+      const r = containerRef.current.getBoundingClientRect()
+      setRect({ bottom: window.innerHeight - r.top + 8, left: r.left, width: r.width })
+    }
+    update()
+    window.addEventListener("resize", update)
+    window.addEventListener("scroll", update, true)
+    return () => {
+      window.removeEventListener("resize", update)
+      window.removeEventListener("scroll", update, true)
+    }
+  }, [isResultsOpen])
+
+  // FIX: `focused` was set on focus but never cleared, so the results panel
+  // stayed open after clicking away. Close on outside press and on Escape;
+  // typing again re-opens it (see onChange below).
+  useEffect(() => {
+    if (!isResultsOpen) return
+    const onPointerDown = (e: PointerEvent) => {
+      const t = e.target as Node
+      if (containerRef.current?.contains(t) || panelRef.current?.contains(t)) return
+      setFocused(false)
+    }
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setFocused(false) }
+    document.addEventListener("pointerdown", onPointerDown)
+    document.addEventListener("keydown", onKey)
+    return () => {
+      document.removeEventListener("pointerdown", onPointerDown)
+      document.removeEventListener("keydown", onKey)
+    }
+  }, [isResultsOpen])
+
   const pick = (s: SearchableService) => {
     onSelect({ name: s.name, price: s.price, hubId: s.hubId, sectionTitle: s.sectionTitle, requirements: s.requirements, desc: s.description, turnaround: s.turnaround })
     setQuery("")
@@ -31,28 +83,36 @@ export function InlineSearchBar({ onSelect }: { onSelect: (svc: SelectedService)
   }
 
   return (
-    <ExpandingSearch
-      id="inline-search-input"
-      label="Find a service"
-      placeholder=""
-      value={query}
-      expanded={expanded}
-      onChange={setQuery}
-      onExpandedChange={(next) => {
-        setExpanded(next)
-        if (!next) setFocused(false)
-      }}
-      onFocus={() => setFocused(true)}
-    >
-      {focused && expanded && query.trim().length > 0 && (
-        <div className="abh-reference-search-results absolute left-0 right-0 top-full z-30 animate-in fade-in zoom-in-95 duration-150">
+    <div ref={containerRef}>
+      <ExpandingSearch
+        id="inline-search-input"
+        label="Find a service"
+        placeholder="Search a service"
+        className="abh-services-search"
+        value={query}
+        expanded={expanded}
+        onChange={(v) => { setQuery(v); setFocused(true) }}
+        onExpandedChange={(next) => {
+          setExpanded(next)
+          if (!next) setFocused(false)
+        }}
+        onFocus={() => setFocused(true)}
+      />
+
+      {isResultsOpen && rect && mounted && createPortal(
+        <div
+          ref={panelRef}
+          style={{ position: "fixed", bottom: rect.bottom, left: rect.left, width: rect.width }}
+          className="abh-reference-search-results z-[9990] animate-in fade-in zoom-in-95 duration-150"
+        >
+          <p role="status" aria-live="polite" className="sr-only">{results.length ? `${results.length} matching services.` : "No matching services found."}</p>
           {results.length > 0 ? (
             <div className="max-h-[320px] overflow-y-auto p-2">
               {results.map((s, idx) => {
                 const colors = HUB_COLORS[s.hubId as HubKey]
                 const accent = isDark ? colors.accentDark : colors.accentLight
                 return (
-                  <button key={`${s.hubId}-${s.name}-${idx}`} onClick={() => pick(s)} className="abh-reference-search-row">
+                  <button key={`${s.hubId}-${s.name}-${idx}`} type="button" data-keep-border onClick={() => pick(s)} className="abh-reference-search-row abh-filter-option">
                     <span className="flex size-8 shrink-0 items-center justify-center rounded-full" style={{ backgroundColor: `color-mix(in srgb, ${accent} 12%, var(--card))`, color: accent }}>
                       <HubIcon id={s.hubId} size={17} color="currentColor" />
                     </span>
@@ -71,8 +131,9 @@ export function InlineSearchBar({ onSelect }: { onSelect: (svc: SelectedService)
               <p className="text-sm font-medium text-muted-foreground dark:text-muted-foreground mt-1">Try a different word, or WhatsApp us directly.</p>
             </div>
           )}
-        </div>
+        </div>,
+        document.body
       )}
-    </ExpandingSearch>
+    </div>
   )
-} 
+    } 

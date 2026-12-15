@@ -1,7 +1,7 @@
 // components/tools/intake-form.tsx
 "use client"
 
-import { Fragment, useEffect, useMemo, useState } from "react"
+import { Fragment, startTransition, useEffect, useMemo, useState } from "react"
 import type { CSSProperties, FormEvent } from "react"
 import { PaperPlaneTilt, CheckCircle, DownloadSimple } from "@phosphor-icons/react"
 import { Navbar } from "@/components/navbar"
@@ -9,12 +9,13 @@ import { Footer } from "@/components/footer"
 import { BIZ, HUB_HEX_COLORS, HUB_ON_COLOR, waChatLink } from "@/lib/brand"
 import { HUBS } from "@/lib/data"
 import { HUB_ORDER } from "@/components/quote-calculator/lib"
-import { ToolBackLink } from "@/components/tools/tool-back-link"
+import { ToolPageHeader } from "@/components/tools/tool-page-header"
 import { ToolHelpAccordion } from "@/components/tools/tool-help-accordion"
 import { ErrorAlert } from "@/components/ui/error-alert"
 import { DatePicker, formatPickerValue, todayValue } from "./date-picker"
 import { SERVICE_OPTIONS, buildIntakeFields, displayFieldValue, visibleFields, type Field } from "./intake-fields"
 import { buildIntakePdf } from "./intake-pdf"
+import { fieldMaxLength, fieldMaxValue, validateFields } from "./intake-validation"
 
 const INTAKE_HELP = [
   { question: "Why do I choose a service first?", answer: "Choosing a service lets us show only the questions needed for that request, keeping the form shorter and easier to complete." },
@@ -24,25 +25,8 @@ const INTAKE_HELP = [
   { question: "Is my information sent automatically?", answer: "No. You choose whether to download or send your completed details. The form does not send anything without your action." },
 ]
 
-const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
-
 type Theme = { accent: string; onAccent: string }
 type Notice = { tone: "error" | "info"; text: string }
-
-function validateFields(fields: Field[], values: Record<string, string>): Record<string, string> {
-  const errors: Record<string, string> = {}
-  for (const field of fields) {
-    const value = (values[field.id] ?? "").trim()
-    if (field.required && !value) {
-      errors[field.id] = "This field is required."
-      continue
-    }
-    if (!value) continue
-    if (field.type === "email" && !EMAIL_PATTERN.test(value)) errors[field.id] = "Enter a valid email address."
-    else if (field.type === "tel" && value.replace(/\D/g, "").length < 9) errors[field.id] = "Enter a valid phone number."
-  }
-  return errors
-}
 
 function fieldDisplay(field: Field, values: Record<string, string>): string {
   const raw = values[field.id] ?? ""
@@ -155,9 +139,9 @@ function InputField({ field, value, error, theme, onChange }: { field: Field; va
     <div className={`intake-field ${field.multiline ? "sm:col-span-2" : ""}`}>
       <label htmlFor={field.id} className="intake-field-label">{labelText}</label>
       {field.multiline ? (
-        <textarea id={field.id} aria-invalid={invalid} value={value} onChange={(event) => onChange(event.target.value)} placeholder={field.placeholder} rows={4} className={`${controlBase} min-h-24 placeholder:text-muted-foreground ${validClass}`} />
+              <textarea id={field.id} aria-invalid={invalid} maxLength={fieldMaxLength(field)} value={value} onChange={(event) => onChange(event.target.value)} placeholder={field.placeholder} rows={4} className={`${controlBase} min-h-24 placeholder:text-muted-foreground ${validClass}`} />
       ) : (
-        <input id={field.id} aria-invalid={invalid} type={field.type ?? "text"} value={value} onChange={(event) => onChange(event.target.value)} placeholder={field.placeholder} className={`${controlBase} placeholder:text-muted-foreground ${validClass}`} />
+                <input id={field.id} aria-invalid={invalid} type={field.type ?? "text"} inputMode={field.type === "number" ? "numeric" : field.type === "tel" ? "tel" : field.type === "email" ? "email" : undefined} min={field.type === "number" ? 1 : undefined} max={field.type === "number" ? fieldMaxValue(field) : undefined} step={field.type === "number" ? 1 : undefined} maxLength={fieldMaxLength(field)} value={value} onChange={(event) => onChange(event.target.value)} placeholder={field.placeholder} className={`${controlBase} placeholder:text-muted-foreground ${validClass}`} />
       )}
       {helpNode}
       {errorNode}
@@ -169,9 +153,8 @@ function ToolShell({ title, children }: { title: string; children: React.ReactNo
   return (
     <div className="min-h-screen bg-background">
       <Navbar />
-      <main id="main-content" className="mx-auto w-full max-w-6xl px-5 pb-20 pt-[calc(var(--nav-h)+2.5rem)] text-center md:px-8">
-        <ToolBackLink />
-        <div className="mx-auto mb-9 max-w-3xl"><h1 className="abh-page-title mb-3">{title}</h1></div>
+      <main id="main-content" className="abh-layout-container pb-28 pt-[calc(var(--nav-h)+2rem)] lg:pb-20">
+        <ToolPageHeader title={title} />
         {children}
         <ToolHelpAccordion title="Intake Form help" items={INTAKE_HELP} />
       </main>
@@ -200,13 +183,10 @@ export function IntakeTool() {
   }, [fallbackUrl])
 
   useEffect(() => {
-    const frame = requestAnimationFrame(() => {
-      const requested = new URLSearchParams(window.location.search).get("service")
-      if (!requested) return
-      if (!SERVICE_OPTIONS.some((option) => option.value === requested)) return
-      setValues({ service: requested })
-    })
-    return () => cancelAnimationFrame(frame)
+    const requested = new URLSearchParams(window.location.search).get("service")
+    if (!requested) return
+    if (!SERVICE_OPTIONS.some((option) => option.value === requested)) return
+    startTransition(() => setValues({ service: requested }))
   }, [])
 
   const theme: Theme = selected
@@ -299,34 +279,32 @@ export function IntakeTool() {
     }
   }
 
-  const whatsappHref = selected
-    ? waChatLink(
-        selected.label,
-        fields
-          .filter((field) => (values[field.id] ?? "").trim())
-          .map((field) => `${field.label}: ${fieldDisplay(field, values)}`)
-          .join("\n")
-      )
-    : "#"
+  // Do not put the completed intake payload into an external URL. This form
+  // can contain identity, banking, tax, address, and eFiling information;
+  // WhatsApp URLs are visible in browser history, logs, and referrers.
+  const whatsappHref = selected ? waChatLink(selected.label) : "#"
 
   const solidButton = "inline-flex min-h-11 min-w-0 items-center justify-center gap-2 rounded-full py-2.5 text-sm font-semibold disabled:opacity-60"
   const solidStyle: CSSProperties = { backgroundColor: theme.accent, color: theme.onAccent }
 
   return (
-    <ToolShell title="Tell us what you need">
+    <ToolShell title="Service Intake Form">
       <div style={wrapperStyle}>
-        <div className="intake-document mx-auto max-w-5xl p-5 text-left md:p-8">
+                <div className="abh-card intake-document p-5 text-left md:p-8">
           <div className="intake-document-header" style={tint}>
             <div>
-              <p className="intake-brand-line" style={selected ? { color: theme.accent } : undefined}>A P E X B Y T E S H U B</p>
-              <p className="intake-brand-tagline">DESIGN · PRINT · UPGRADE</p>
+              <p className="intake-brand-line uppercase" style={selected ? { color: theme.accent } : undefined}>
+                {selected ? HUBS[selected.hubId].title : "Service request"}
+              </p>
+              <p className="intake-brand-tagline">{selected ? selected.sectionTitle : "Pick a service below to begin"}</p>
             </div>
             <div className="intake-contact-line">WhatsApp &amp; enquiries: {BIZ.whatsappPhone}</div>
           </div>
           <div className="intake-document-title-row">
             <div>
-              <h2 className="intake-document-title">{selected ? `${selected.label} Intake Form` : "Client Service Intake Form"}</h2>
-              <p className="intake-document-note">Please complete the form clearly. Fields marked * are required.</p>
+                <p className="intake-form-label">Intake Form</p>
+                <h2 className="intake-document-title">{selected ? selected.label : "Choose a service"}</h2>
+                <p className="intake-document-note">Share the details we need to prepare this service request. Required fields are marked *.</p>
             </div>
             <label htmlFor="service" className="intake-service-picker">
               <span>Service *</span>
@@ -350,9 +328,7 @@ export function IntakeTool() {
                 <p className="intake-prep-copy">{selected.description}</p>
               </div>
               {selected.requirements.length > 0 && (
-                <ul className="intake-prep-list">
-                  {selected.requirements.map((item) => <li key={item}>{item}</li>)}
-                </ul>
+                <p className="intake-prep-items" aria-label="Items to prepare">{selected.requirements.join(" · ")}</p>
               )}
             </div>
           )}
@@ -398,30 +374,48 @@ export function IntakeTool() {
         ))}
 
         {submitted && selected && (
-          <section id="intake-review" className="abh-card mt-8 p-5 text-center md:p-8" aria-live="polite">
-            <h2 className="text-2xl font-semibold" style={{ color: theme.accent }}>{selected.label}</h2>
-            <dl className="mt-6 grid gap-4 text-center sm:grid-cols-2">
-              {fields.map((field) => (
-                <div key={field.id}>
-                  <dt className="text-xs font-bold uppercase tracking-wide text-muted-foreground">{field.label}</dt>
-                  <dd className="mt-1 whitespace-pre-line break-words text-sm text-foreground">{fieldDisplay(field, values) || "Not provided"}</dd>
-                </div>
-              ))}
-            </dl>
-            <div className="mt-7 grid grid-cols-2 items-stretch gap-2 sm:flex sm:flex-wrap sm:justify-center sm:gap-3">
-              <button type="button" data-no-lift onClick={() => void downloadPdf()} disabled={busy !== null} className="abh-site-cta inline-flex min-h-11 w-full min-w-0 items-center justify-center gap-1.5 px-2 py-2 text-center text-[0.78rem] font-medium leading-tight disabled:opacity-60 sm:w-auto sm:gap-2 sm:px-4 sm:py-2.5 sm:text-sm" aria-label="Download fillable PDF">
+          <section id="intake-review" className="abh-card mt-8 overflow-hidden rounded-lg border border-border p-0 text-left shadow-[var(--shadow-card-lift)]" aria-live="polite">
+            <div className="flex items-start gap-4 border-b border-border/70 bg-secondary/45 p-5 md:p-7" style={{ borderTopColor: theme.accent }}>
+              <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-background text-foreground" style={{ color: theme.accent }} aria-hidden="true">
+                <CheckCircle size={22} weight="fill" />
+              </span>
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-[0.16em] text-muted-foreground">Final check</p>
+                <h2 className="mt-1 font-heading text-2xl font-semibold tracking-tight text-foreground md:text-3xl">Review your request</h2>
+                <p className="mt-1 text-sm leading-relaxed text-muted-foreground">Make sure everything looks right before you download or send it.</p>
+              </div>
+            </div>
+            <div className="grid gap-3 p-5 sm:grid-cols-2 md:gap-4 md:p-7">
+              <div className="rounded-lg border border-border/70 bg-background p-4 sm:col-span-2">
+                <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">Selected service</p>
+                <p className="mt-1 font-heading text-xl font-semibold" style={{ color: theme.accent }}>{selected.label}</p>
+                <p className="mt-1 text-sm text-muted-foreground">{HUBS[selected.hubId].title} · {selected.sectionTitle}</p>
+              </div>
+              <dl className="contents">
+                {fields.map((field) => (
+                  <div key={field.id} className="min-w-0 rounded-lg border border-border/70 bg-background p-4">
+                    <dt className="text-[0.68rem] font-semibold uppercase tracking-[0.12em] text-muted-foreground">{field.label}</dt>
+                    <dd className="mt-1 whitespace-pre-line break-words text-sm leading-relaxed text-foreground">{fieldDisplay(field, values) || "Not provided"}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+            <div className="border-t border-border/70 bg-secondary/25 p-5 md:p-7">
+            <div className="abh-intake-review-actions grid grid-cols-2 items-stretch gap-2 text-[0.78rem] sm:flex sm:flex-wrap sm:justify-center sm:gap-3 sm:text-sm">
+              <button type="button" data-no-lift onClick={() => void downloadPdf()} disabled={busy !== null} className="abh-site-cta inline-flex min-h-11 w-full min-w-0 items-center justify-center gap-1.5 px-2 py-2 text-center font-medium leading-tight disabled:opacity-60 sm:w-auto sm:gap-2 sm:px-4 sm:py-2.5" aria-label="Download fillable PDF">
                 <DownloadSimple size={16} className="shrink-0 sm:size-[17px]" aria-hidden="true" />
                 <span className="text-center">{busy === "download" ? "Preparing…" : <><span className="sm:hidden">Download PDF</span><span className="hidden sm:inline">Download fillable PDF</span></>}</span>
               </button>
-              <a href={whatsappHref} target="_blank" rel="noopener noreferrer" className="abh-wa-btn inline-flex min-h-11 w-full min-w-0 items-center justify-center gap-1.5 px-2 py-2 text-center text-[0.78rem] font-medium leading-tight sm:w-auto sm:gap-2 sm:px-4 sm:py-2.5 sm:text-sm" aria-label="Send details to ApexBytesHub on WhatsApp">
+              <a href={whatsappHref} target="_blank" rel="noopener noreferrer" className="abh-wa-btn inline-flex min-h-11 w-full min-w-0 items-center justify-center gap-1.5 px-2 py-2 text-center font-medium leading-tight sm:w-auto sm:gap-2 sm:px-4 sm:py-2.5" aria-label="Send details to ApexBytesHub on WhatsApp">
                 <PaperPlaneTilt size={16} className="shrink-0 sm:size-[17px]" aria-hidden="true" />
                 <span className="text-center">Send to ApexBytesHub</span>
               </a>
             </div>
-            <p className="mt-4 text-sm text-muted-foreground">The PDF has editable fields. If your phone viewer cannot edit them, open it in Adobe Acrobat Reader or Google Drive before sending it to ApexBytesHub.</p>
+              <p className="mt-4 text-sm text-muted-foreground">The PDF has editable fields. If your phone viewer cannot edit them, open it in Adobe Acrobat Reader or Google Drive before sending it to ApexBytesHub.</p>
+            </div>
           </section>
         )}
       </div>
     </ToolShell>
   )
-}
+    } 

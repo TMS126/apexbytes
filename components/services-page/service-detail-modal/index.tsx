@@ -2,7 +2,7 @@
 "use client"
 
 import { useState, useEffect, useRef, type ChangeEvent, type TouchEvent } from "react"
-import { X, ShareNetwork, Clock, Lightbulb, WarningCircle } from "@phosphor-icons/react"
+import { X, Clock, Lightbulb, WarningCircle } from "@phosphor-icons/react"
 import { useTheme } from "next-themes"
 import { cn } from "@/lib/utils"
 import { HUB_COLORS, HubKey, BIZ, BRAND, waLink } from "@/lib/brand"
@@ -10,7 +10,8 @@ import { HUBS } from "@/lib/data"
 import { useFocusTrap, HubIcon } from "../shared"
 import {
   SelectedService, naturalServiceLabel, formatAcceptHint,
-  HUB_ACCEPT, MAX_UPLOAD_MB, ALLOWED_UPLOAD_MIME_TYPES, trackEvent,
+  HUB_ACCEPT, MAX_UPLOAD_MB, ALLOWED_UPLOAD_MIME_TYPES, trackEvent, serviceRouteFor,
+  hasAllowedUploadExtension,
 } from "../lib"
 import { getCartQtyForItem, getEffectiveRate, getBulkHint, parsePrice, itemHasBulk } from "@/components/quote-calculator/lib"
 import { UploadButton, UploadStatus } from "./UploadControl"
@@ -19,6 +20,7 @@ import { BulkHint } from "./BulkHint"
 import { TipsModal } from "./TipsModal"
 import { TurnstileWidget } from "./TurnstileWidget"
 import { getServiceTips } from "./fallback-tips"
+import { ServiceSharePanel } from "./ServiceSharePanel"
 
 // ── Layout constants ──
 const HEADER_GRID = "grid grid-cols-[36px_1fr_36px] gap-2"
@@ -76,7 +78,6 @@ export function ServiceDetailModal({ svc, onClose }: { svc: SelectedService | nu
   const [uploadErr, setUploadErr] = useState<string | null>(null)
   const [previewUrl, setPreviewUrl] = useState<string | null>(null)
 
-  const [shareCopied, setShareCopied] = useState(false)
   const [tipsCopied, setTipsCopied] = useState(false)
   const [quoteQty, setQuoteQty] = useState(0)
 
@@ -170,7 +171,8 @@ export function ServiceDetailModal({ svc, onClose }: { svc: SelectedService | nu
   const handleFilePick = (e: ChangeEvent<HTMLInputElement>) => {
     const f = e.target.files?.[0]
     if (!f) return
-    if (!ALLOWED_UPLOAD_MIME_TYPES.has(f.type)) {
+    const genericMime = !f.type || f.type === "application/octet-stream"
+    if (!ALLOWED_UPLOAD_MIME_TYPES.has(f.type) && !(genericMime && hasAllowedUploadExtension(f.name))) {
       setUploadErr("Only PDF, JPG, PNG, WEBP, DOC, and DOCX files are accepted.")
       setUploadPhase("error")
       return
@@ -222,6 +224,19 @@ export function ServiceDetailModal({ svc, onClose }: { svc: SelectedService | nu
 
   const { tips, isGeneric } = getServiceTips(svc.hubId, svc.sectionTitle, svc.name, svc.tips)
   const tabs: Tab[] = ["bring", "about"]
+  const handleTabKeyDown = (event: React.KeyboardEvent<HTMLButtonElement>, current: Tab) => {
+    const index = tabs.indexOf(current)
+    const nextIndex = event.key === "ArrowRight" ? (index + 1) % tabs.length
+      : event.key === "ArrowLeft" ? (index + tabs.length - 1) % tabs.length
+      : event.key === "Home" ? 0
+      : event.key === "End" ? tabs.length - 1
+      : -1
+    if (nextIndex < 0) return
+    event.preventDefault()
+    const next = tabs[nextIndex]
+    setTab(next)
+    document.getElementById(`svc-tab-${next}`)?.focus()
+  }
 
   const { amount: baseUnitPrice, unit: priceUnit } = parsePrice(svc.price)
   const effectiveQty = Math.max(quoteQty, 1)
@@ -229,27 +244,9 @@ export function ServiceDetailModal({ svc, onClose }: { svc: SelectedService | nu
   const isBulkDiscount = effRate < baseUnitPrice
   const bulkHint = getBulkHint(itemId, svc.name, effectiveQty, effRate, baseUnitPrice)
 
-  const handleShare = async () => {
-    const shareText = `${naturalLabel} — ${svc.price} at ${BIZ.name}`
-    const shareUrl = typeof window !== "undefined"
-      ? `${window.location.origin}/services?${new URLSearchParams({
-          hub: svc.hubId,
-          section: svc.sectionTitle,
-          service: svc.name,
-        }).toString()}`
-      : ""
-    if (typeof navigator !== "undefined" && navigator.share) {
-      try {
-        await navigator.share({ title: `${naturalLabel} — ${BIZ.name}`, text: shareText, url: shareUrl })
-      } catch {}
-      return
-    }
-    if (typeof navigator !== "undefined" && navigator.clipboard) {
-      await navigator.clipboard.writeText(`${shareText}\n${shareUrl}`)
-      setShareCopied(true)
-      setTimeout(() => setShareCopied(false), 2000)
-    }
-  }
+  const shareUrl = typeof window !== "undefined"
+    ? new URL(serviceRouteFor(svc.hubId, svc.sectionTitle, svc.name), window.location.origin).toString()
+    : ""
 
   const handleCopyTips = async () => {
     if (!tips.length) return
@@ -323,29 +320,15 @@ export function ServiceDetailModal({ svc, onClose }: { svc: SelectedService | nu
         role="dialog"
         aria-modal="true"
               aria-label={naturalLabel}
-        className="relative flex w-full max-w-lg flex-col overflow-hidden rounded-[14px] border border-border bg-[var(--surface-modal)] outline-none animate-in fade-in duration-150 md:max-w-2xl md:max-h-[86vh]"
+        className="relative flex w-full max-w-lg flex-col overflow-hidden rounded-lg border border-border bg-[var(--surface-modal)] outline-none animate-in fade-in duration-150 md:max-w-2xl md:max-h-[86vh]"
         style={{ boxShadow: "var(--shadow-modal)" }}
       >
-        {hasBulk && (
-          <div className="absolute top-0 left-0 w-[104px] h-[104px] overflow-hidden pointer-events-none z-10" aria-hidden="true">
-            <span
-              className="abh-bulk-label absolute block text-center text-[0.66rem] font-medium uppercase"
-              style={{
-top: "28px", left: "-34px", width: "150px", transform: "rotate(-45deg)",
-                    padding: "6px 0",
-                    boxShadow: "var(--shadow-soft)",
-              }}
-            >
-              Bulk
-            </span>
-          </div>
-        )}
 
         {/* ══════════════════ TOP-RIGHT ICON STACK ══════════════════ */}
         <div
           className={cn(
             "absolute right-5 z-20 flex flex-col items-center gap-1.5",
-            hasBulk ? "top-28" : "top-5"
+            "top-5"
           )}
         >
           <button
@@ -354,36 +337,14 @@ top: "28px", left: "-34px", width: "150px", transform: "rotate(-45deg)",
             aria-label="View helpful tips"
             title="View helpful tips"
             className={cn(
-              "w-9 h-9 rounded-full flex items-center justify-center text-muted-foreground dark:text-muted-foreground hover:text-zinc-600 dark:hover:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors duration-150 active:scale-95",
+              "w-9 h-9 rounded-full flex items-center justify-center text-muted-foreground dark:text-muted-foreground hover:text-muted-foreground dark:hover:text-muted-foreground hover:bg-muted dark:hover:bg-secondary transition-colors duration-150 active:scale-95",
               ICON_BTN_FOCUS
             )}
           >
             <Lightbulb size={18} weight="fill" aria-hidden="true" />
           </button>
 
-          <div className="relative">
-            <button
-              type="button"
-              onClick={handleShare}
-              aria-label="Share this service"
-              title="Share this service"
-              className={cn(
-                "w-9 h-9 rounded-full flex items-center justify-center bg-zinc-100 dark:bg-zinc-800 text-muted-foreground dark:text-muted-foreground hover:text-zinc-800 dark:hover:text-zinc-200 transition-colors duration-150 active:scale-95",
-                ICON_BTN_FOCUS
-              )}
-            >
-              <ShareNetwork size={16} weight="bold" aria-hidden="true" />
-            </button>
-            {shareCopied && (
-              <span
-                role="status"
-                aria-live="polite"
-                className="absolute top-1/2 -translate-y-1/2 right-11 whitespace-nowrap text-[0.74rem] font-medium uppercase tracking-widest text-white bg-zinc-900 dark:bg-zinc-50 dark:text-zinc-900 px-2.5 py-1 rounded-full shadow-lg animate-in fade-in zoom-in-95 duration-150"
-              >
-                Copied!
-              </span>
-            )}
-          </div>
+          <ServiceSharePanel serviceName={naturalLabel} price={svc.price} shareUrl={shareUrl} />
 
           <button
             type="button"
@@ -391,7 +352,7 @@ top: "28px", left: "-34px", width: "150px", transform: "rotate(-45deg)",
             aria-label="Close"
             title="Close service details"
             className={cn(
-              "w-9 h-9 rounded-full flex items-center justify-center bg-zinc-100 dark:bg-zinc-800 text-muted-foreground dark:text-muted-foreground hover:text-zinc-800 dark:hover:text-zinc-200 transition-colors duration-150 active:scale-95",
+              "w-9 h-9 rounded-full flex items-center justify-center bg-muted dark:bg-secondary text-muted-foreground dark:text-muted-foreground hover:text-foreground dark:hover:text-foreground transition-colors duration-150 active:scale-95",
               ICON_BTN_FOCUS
             )}
           >
@@ -408,12 +369,15 @@ top: "28px", left: "-34px", width: "150px", transform: "rotate(-45deg)",
                 <HubIcon id={svc.hubId} size={11} color={accent} />
                 <span className="text-[0.72rem] font-medium uppercase tracking-widest" style={{ color: accent }}>{hubTitle}</span>
               </div>
-              <h3 className="abh-card-heading text-[1.28rem] leading-tight">{naturalLabel}</h3>
+              <div className="flex flex-wrap items-center justify-center gap-2">
+                <h3 className="abh-card-heading text-[1.28rem] leading-tight">{naturalLabel}</h3>
+                {hasBulk && <span className="abh-bulk-label inline-flex h-[19px] shrink-0 items-center rounded-lg px-2 text-[0.58rem] font-semibold uppercase tracking-wide">Bulk</span>}
+              </div>
             </div>
             <div aria-hidden="true" />
           </div>
 
-          <div className="h-px bg-zinc-100 dark:bg-zinc-800 mb-4" />
+          <div className="h-px bg-muted dark:bg-secondary mb-4" />
 
           <div className={cn(HEADER_GRID, "items-start")}>
             <div aria-hidden="true" />
@@ -437,7 +401,7 @@ top: "28px", left: "-34px", width: "150px", transform: "rotate(-45deg)",
         <div className="shrink-0 px-6 pt-1">
           <div className={cn(HEADER_GRID, "items-center")}>
             <div aria-hidden="true" />
-            <div role="tablist" aria-label="Service info sections" className="flex items-center justify-center gap-6 border-b border-zinc-100 dark:border-zinc-800">
+            <div role="tablist" aria-label="Service info sections" className="flex items-center justify-center gap-2">
               {tabs.map((t) => {
                 const isActive = tab === t
                 const label = t === "bring" ? "Needs" : "Description"
@@ -451,11 +415,10 @@ top: "28px", left: "-34px", width: "150px", transform: "rotate(-45deg)",
                     aria-controls={`svc-tabpanel-${t}`}
                     tabIndex={isActive ? 0 : -1}
                     onClick={() => setTab(t)}
-                    className={cn(
-                      "py-2.5 text-[0.95rem] font-medium uppercase tracking-wider transition-colors duration-200 border-b-2 -mb-px focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--surface-modal)]",
-                      isActive ? "border-current" : "border-transparent text-muted-foreground dark:text-muted-foreground hover:text-zinc-600 dark:hover:text-zinc-300"
-                    )}
-                    style={isActive ? { color: accent } : undefined}
+                    onKeyDown={(event) => handleTabKeyDown(event, t)}
+                    data-keep-border
+                    className="abh-filter-control min-w-[6.5rem] shrink-0 focus:outline-none"
+                    style={{ ["--abh-filter-accent" as string]: accent }}
                   >
                     {label}
                   </button>
@@ -508,7 +471,7 @@ top: "28px", left: "-34px", width: "150px", transform: "rotate(-45deg)",
         </div>
 
         {/* ══════════════════ FOOTER ══════════════════ */}
-        <div className="shrink-0 space-y-2 border-t border-zinc-100 px-5 pb-4 pt-2.5 dark:border-zinc-800">
+        <div className="shrink-0 space-y-2 border-t border-border/70 px-5 pb-4 pt-2.5 dark:border-border/70">
           <input ref={fileRef} type="file" accept={HUB_ACCEPT[svc.hubId]} onChange={handleFilePick} className="hidden" />
 
           {TURNSTILE_SITE_KEY ? (
@@ -554,7 +517,6 @@ top: "28px", left: "-34px", width: "150px", transform: "rotate(-45deg)",
           {bulkHint && (
             <BulkHint
               hint={bulkHint}
-              accent={accent}
               isDiscount={isBulkDiscount}
               baseUnitPrice={baseUnitPrice}
               effRate={effRate}
@@ -574,6 +536,17 @@ top: "28px", left: "-34px", width: "150px", transform: "rotate(-45deg)",
             onRetry={() => { setUploadPhase("idle"); setUploadErr(null); fileRef.current?.click() }}
           />
 
+          {svc.notice && (
+            <div
+              role="status"
+              className="flex items-start gap-2.5 rounded-lg px-3.5 py-3"
+              style={{ backgroundColor: `color-mix(in srgb, ${BRAND.orange} 7%, transparent)` }}
+            >
+              <WarningCircle size={16} weight="fill" className="mt-0.5 shrink-0" style={{ color: BRAND.orange }} aria-hidden="true" />
+              <p className="text-[0.82rem] leading-relaxed" style={{ color: BRAND.orange }}>{svc.notice}</p>
+            </div>
+          )}
+
           {/* NEW — NSFAS application-window closure notice. Only renders
               for the "NSFAS Application" item, and only once the
               self-updating date window says the cycle is closed — see
@@ -585,7 +558,7 @@ top: "28px", left: "-34px", width: "150px", transform: "rotate(-45deg)",
               consistency. */}
           {showNsfasClosedNotice && (
             <div
-              className="flex items-start gap-2.5 px-3.5 py-3 rounded-[14px]"
+              className="flex items-start gap-2.5 px-3.5 py-3 rounded-lg"
               style={{ backgroundColor: `color-mix(in srgb, ${BRAND.orange} 7%, transparent)` }}
             >
               <WarningCircle size={16} weight="fill" className="shrink-0 mt-0.5" style={{ color: BRAND.orange }} aria-hidden="true" />

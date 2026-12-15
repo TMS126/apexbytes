@@ -4,7 +4,7 @@
 import { useRef, useState } from "react"
 import { useMounted } from "@/hooks/use-mounted"
 import { useTheme } from "next-themes"
-import { UploadSimple, FilePdf, Download, Plus } from "@phosphor-icons/react"
+import { UploadSimple, Download, Plus } from "@phosphor-icons/react"
 import { THEME_HEX, HEX } from "@/lib/brand"
 import { ensureAccessible } from "@/lib/color"
 import { ScrollBounce } from "@/components/scroll-bounce"
@@ -20,7 +20,7 @@ import { ReconvertBanner } from "./reconvert-banner"
 import { ResultsPanel } from "./results-panel"
 import { HistoryPanel } from "./history-panel"
 import { ACCEPT_ATTRIBUTE, PAGE_TIPS, WHATSAPP_MAGIC_PHRASES } from "./constants"
-import { ToolBackLink } from "@/components/tools/tool-back-link"
+import { ToolPageHeader } from "@/components/tools/tool-page-header"
 import { ErrorAlert } from "@/components/ui/error-alert"
 import { ToolHelpAccordion } from "@/components/tools/tool-help-accordion"
 
@@ -81,25 +81,9 @@ export default function JpgToPdfPage() {
     <div className="min-h-screen bg-background">
       <Navbar />
 
-      <main id="main-content" className="flex flex-col min-h-[calc(100vh-var(--nav-h))">
-        {/* HERO HEADER */}
-        <section className="abh-editorial-hero abh-tool-hero w-full !pt-[calc(var(--nav-h)+2rem)]">
-          <div className="max-w-2xl mx-auto px-4 md:px-6 text-center">
-            <ToolBackLink />
-            
-            <div className="flex justify-center mb-5">
-              <FilePdf weight="fill" size={40} className="text-muted-foreground" aria-hidden="true" />
-            </div>
-            
-            <h1 className="abh-page-title mb-3">
-              JPG to PDF
-            </h1>
-          </div>
-        </section>
-
-        {/* MAIN CONTENT */}
-        <section className="flex-1 w-full px-4 md:px-6 pb-12">
-          <div className="max-w-2xl mx-auto">
+      <main id="main-content" className="abh-layout-container flex min-h-[calc(100vh-var(--nav-h))] flex-col pb-20 pt-[calc(var(--nav-h)+2rem)] lg:pb-20">
+        <ToolPageHeader title="JPG to PDF" />
+        <section className="w-full flex-1 pb-12">
             {t.images.length === 0 ? (
               // EMPTY STATE
               <>
@@ -118,15 +102,14 @@ export default function JpgToPdfPage() {
                         inputRef.current?.click()
                       }
                     }}
-                    aria-label="Upload images: drag and drop, or press Enter to browse"
-                    className={`group relative w-full rounded-[14px] border-2 bg-card/55 transition-colors duration-200 cursor-pointer flex flex-col items-center justify-center py-20 px-6 focus:outline-none focus:ring-2 focus:ring-offset-2 ${
+                    className={`group relative w-full rounded-lg border-2 bg-card/55 transition-colors duration-200 cursor-pointer flex flex-col items-center justify-center py-20 px-6 focus:outline-none focus:ring-2 focus:ring-offset-2 ${
                       isDragging
                         ? "border-solid bg-primary/8 border-primary"
                         : "border-dashed border-border hover:border-primary/50 hover:bg-primary/3"
                     }`}
                   >
                     <div 
-                      className="w-20 h-20 rounded-[14px] flex items-center justify-center mb-6 transition-colors"
+                      className="w-20 h-20 rounded-lg flex items-center justify-center mb-6 transition-colors"
                       style={{ backgroundColor: `color-mix(in srgb, var(--secondary) 72%, transparent)`, ["--tool-accent" as string]: accentColor }}
                     >
                       <UploadSimple 
@@ -203,13 +186,14 @@ accept={ACCEPT_ATTRIBUTE}
                 <div className="mb-8">
                   {/* Controls Bar */}
                   <div className="flex items-center justify-between mb-6 pb-4 border-b border-border/50">
-                    <div className="text-sm font-medium text-foreground">
+                    <div className="text-sm font-medium text-foreground" aria-live="polite" aria-atomic="true">
                       {t.selectedCount} of {t.images.length} selected
                     </div>
                     <div className="flex items-center gap-3">
                       <button 
                         type="button" 
                         onClick={() => t.selectAll(!allSelected)} 
+                        aria-pressed={allSelected}
                         className="text-sm font-medium transition-colors hover:text-primary"
                         style={{ color: allSelected ? accentColor : "inherit" }}
                       >
@@ -251,7 +235,7 @@ accept={ACCEPT_ATTRIBUTE}
                   {/* Add More Button */}
                   <button
                     onClick={() => inputRef.current?.click()}
-                    className="w-full mt-4 rounded-[14px] border-2 border-dashed border-border hover:border-primary/50 hover:bg-primary/3 py-8 px-4 transition-colors flex flex-col items-center justify-center gap-2"
+                    className="w-full mt-4 rounded-lg border-2 border-dashed border-border hover:border-primary/50 hover:bg-primary/3 py-8 px-4 transition-colors flex flex-col items-center justify-center gap-2"
                   >
                     <Plus size={24} className="text-muted-foreground" weight="bold" />
                     <span className="text-sm font-medium text-foreground">Add More Images</span>
@@ -301,18 +285,19 @@ accept={ACCEPT_ATTRIBUTE}
                 </div>
 
                 {/* Results Panel */}
-                <ResultsPanel
+                                <ResultsPanel
                   convertedFiles={t.convertedFiles}
                   sendNotice={t.sendNotice}
                   accentColor={accentColor}
                   onSend={t.handleSend}
-                  />
+                  onDownload={t.downloadFile}
+                  onDownloadAll={t.downloadAll}
+                />
 
                 {/* History Panel */}
                 <HistoryPanel history={t.history} onClear={t.clearRecents} />
               </>
             )}
-          </div>
         </section>
 
         <ToolHelpAccordion title="JPG to PDF help" items={JPG_TO_PDF_HELP} />

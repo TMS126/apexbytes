@@ -1,0 +1,16 @@
+/* Home cards use the site-wide interactive-card contract with the home accent. */
+:root:root:root:root:root:root:root:root .abh-homepage-layout .abh-home-card {
+  --abh-card-hover-border: var(--home-link);
+  --abh-card-hover-fill: color-mix(in srgb, var(--home-link) 8%, var(--home-paper));
+}
+
+/* The row owns its outline; keep the nested hub link unboxed. */
+:root:root:root:root:root:root:root:root .abh-homepage-layout .abh-home-card-link,
+:root:root:root:root:root:root:root:root .abh-homepage-layout .abh-home-card-link:is(:hover, :focus-visible, :active) {
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  transform: none !important;
+}

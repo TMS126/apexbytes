@@ -10,6 +10,7 @@ import { HUBS, HubId } from "@/lib/data"
 import { useExclusiveWidget } from "@/hooks/use-exclusive-widget"
 import { useCalculatorOpen } from "@/hooks/use-calculator-open"
 import { buildSearchIndex, type SearchableService, type SelectedService } from "@/components/services-page/lib"
+import { useFocusTrap } from "@/components/services-page/shared"
 
 const FLY_DURATION = 340
 const FADE_DURATION = 200
@@ -76,6 +77,8 @@ export function FloatingSearchWidget() {
 
   const hasQuery = query.trim().length > 0
   const isServicesPage = pathname === "/services"
+
+  useFocusTrap(isOpen, modalRef)
 
   useEffect(() => {
     if (!isServicesPage && isOpen) {
@@ -187,7 +190,16 @@ export function FloatingSearchWidget() {
     document.addEventListener("keydown", fn)
     return () => document.removeEventListener("keydown", fn)
   }, [isOpen, handleClose])
-
+useEffect(() => {
+  if (!isOpen) return
+  const onPointerDown = (e: PointerEvent) => {
+    const t = e.target as Node
+    if (modalRef.current?.contains(t) || fabRef.current?.contains(t)) return
+    handleClose()
+  }
+  document.addEventListener("pointerdown", onPointerDown)
+  return () => document.removeEventListener("pointerdown", onPointerDown)
+}, [isOpen, handleClose])
   const results = useMemo((): SearchResult[] => {
     const q = query.trim().toLowerCase()
     if (!q) return []
@@ -208,9 +220,7 @@ export function FloatingSearchWidget() {
       name: s.name, price: s.price, hubId: s.hubId,
       sectionTitle: s.sectionTitle, requirements: s.requirements, desc: s.description,
     })
-    setIsOpen(false)
-    setQuery("")
-    pushedRef.current = false
+    handleClose()
   }
 
   const fabVisible = isServicesPage && !isOpen && !isOtherOpen && !inlineSearchVisible
@@ -273,8 +283,9 @@ onClick={isOpen ? handleClose : handleOpen}
                 id="floating-search-input"
                 ref={inputRef}
                 type="text"
+                maxLength={100}
                 value={query}
-                onChange={e => setQuery(e.target.value)}
+                onChange={e => setQuery(e.target.value.slice(0, 100))}
                 placeholder="Search a service"
                 /* AUDIT FIX: the border-color swap on the pill container above
                    is meant to be the ONLY focus indicator here — added
@@ -299,13 +310,16 @@ onClick={isOpen ? handleClose : handleOpen}
             {hasQuery && (
               <div className="abh-reference-search-results animate-in fade-in slide-in-from-top-1 duration-150 ease-out motion-reduce:animate-none">
                 <div className="max-h-[55vh] overflow-y-auto p-2">
+                  <p role="status" aria-live="polite" className="sr-only">{results.length ? `${results.length} matching services.` : "No matching services found."}</p>
                   {results.length > 0 ? (
-                    <div className="divide-y divide-zinc-100 dark:divide-white/10">
+                    <div>
                       {results.map((s, idx) => (
                         <button
                           key={`${s.hubId}-${s.name}-${idx}`}
+                          type="button"
+                          data-keep-border
                           onClick={() => pick(s)}
-                          className="abh-reference-search-row"
+                          className="abh-reference-search-row abh-filter-option"
                         >
                           <div
                             className="flex size-8 shrink-0 items-center justify-center rounded-full"

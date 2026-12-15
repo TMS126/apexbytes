@@ -38,7 +38,7 @@ export function AbhLoader({ size = 28, color }: { size?: number; color?: string 
 export function DragHandle() {
   return (
     <div className="flex justify-center pt-2.5 pb-0.5 shrink-0" aria-hidden="true">
-      <div className="w-9 h-1 rounded-full bg-zinc-200 dark:bg-zinc-700" />
+      <div className="w-9 h-1 rounded-full bg-secondary dark:bg-secondary" />
     </div>
   )
 }

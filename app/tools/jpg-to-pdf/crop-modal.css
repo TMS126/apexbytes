@@ -1,0 +1,45 @@
+/* app/tools/jpg-to-pdf/crop-modal.css */
+/* The crop screen is always dark, in both themes. The "theme" layer is first in
+   the order, so its !important rules beat no-borders.css and pills.css. */
+@layer theme {
+  /* Unselected controls: translucent white */
+  .abh-crop-modal :is(.abh-crop-mode-toggle, .abh-crop-aspect-preset, [data-crop-control]) {
+    color: var(--brand-white) !important;
+    background: color-mix(in srgb, var(--brand-white) 14%, transparent) !important;
+    border: 1px solid color-mix(in srgb, var(--brand-white) 35%, transparent) !important;
+  }
+
+  /* Selected shape: white pill, dark text */
+  .abh-crop-modal .abh-crop-mode-toggle[aria-selected="true"] {
+    color: var(--on-brand-orange) !important;
+    background: var(--brand-white) !important;
+    border-color: var(--brand-white) !important;
+  }
+
+  /* Selected ratio and Apply: orange, dark text */
+  .abh-crop-modal :is(.abh-crop-aspect-preset[aria-pressed="true"], [data-crop-control="apply"]) {
+    color: var(--on-brand-orange) !important;
+    background: var(--brand-orange) !important;
+    border-color: var(--brand-orange) !important;
+  }
+
+  .abh-crop-modal button:focus-visible {
+    outline: 2px solid var(--brand-orange) !important;
+    outline-offset: 2px;
+  }
+
+  /* Crop box, corner handles, magnifier */
+  .abh-crop-modal .abh-crop-frame {
+    border: 2px solid var(--brand-orange) !important;
+    box-shadow: 0 0 0 2px black, 0 0 0 4px var(--brand-white) !important;
+  }
+  .abh-crop-modal .abh-crop-handle {
+    border: 2px solid var(--brand-white) !important;
+    background: var(--brand-orange) !important;
+    box-shadow: 0 0 0 2px black !important;
+  }
+  .abh-crop-modal .abh-crop-magnifier {
+    border-color: var(--brand-white) !important;
+    box-shadow: 0 0 0 2px black !important;
+  }
+}

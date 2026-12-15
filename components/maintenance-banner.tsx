@@ -49,7 +49,8 @@ export function MaintenanceBanner() {
       role="region"
       aria-label="Site notice"
       data-maintenance-banner="true"
-      className="fixed bottom-4 left-4 z-[10000] w-[min(22rem,calc(100vw-2rem))] rounded-[14px] px-4 pb-4 pt-5 shadow-[0_18px_46px_-18px_rgba(0,0,0,0.7)] animate-in slide-in-from-bottom-3 fade-in duration-300 sm:bottom-6 sm:left-6"
+      data-keep-border="true"
+      className="fixed bottom-4 left-4 z-[10000] w-[min(22rem,calc(100vw-2rem))] rounded-lg border border-white/30 px-4 pb-4 pt-5 shadow-[0_18px_46px_-18px_rgba(0,0,0,0.7)] animate-in slide-in-from-bottom-3 fade-in duration-300 sm:bottom-6 sm:left-6"
       style={{ color: "var(--maintenance-text)", background: "linear-gradient(135deg, var(--maintenance-bg-start) 0%, var(--maintenance-bg-end) 100%)" }}
     >
       <button
@@ -57,7 +58,7 @@ export function MaintenanceBanner() {
         onClick={handleDismiss}
         aria-label="Dismiss notice"
         data-no-lift="true"
-        className="abh-close-chip abh-maintenance-close-chip absolute right-3 top-3 flex size-8 items-center justify-center rounded-full bg-red-600 text-white shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+        className="abh-close-chip absolute right-3 top-3 flex size-8 items-center justify-center rounded-full bg-red-600 text-white shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
       >
         <X size={15} weight="bold" />
       </button>

@@ -1,0 +1,138 @@
+/* app/layout-system.css (replace the whole file) */
+/* ApexBytes layout system
+ *
+ * The visual language remains editorial, but page geometry now comes from one
+ * measurable system: a 4px base unit, 16/32px gutters, 16px module gaps,
+ * and one 1300px content frame. Every page-level layout uses the same geometry.
+ */
+:root {
+  --abh-unit: 0.25rem;
+  --abh-gutter-mobile: calc(var(--abh-unit) * 4);
+  --abh-gutter-tablet: calc(var(--abh-unit) * 6);
+  --abh-gutter-desktop: calc(var(--abh-unit) * 8);
+  --abh-gutter: var(--abh-gutter-mobile);
+  --abh-container-narrow: 81.25rem;
+  --abh-container-standard: 81.25rem; /* 1300px, same as testimonials */
+  --abh-container-wide: 81.25rem;
+  --abh-module-gap: calc(var(--abh-unit) * 4);
+  --abh-section-gap: calc(var(--abh-unit) * 16);
+}
+
+.abh-layout-container {
+  width: 100%;
+  max-width: calc(var(--abh-container-standard) + var(--abh-gutter) * 2);
+  margin-inline: auto;
+  padding-inline: var(--abh-gutter);
+}
+
+/* Full frame width for blocks already inside a padded parent. */
+.abh-frame {
+  width: 100%;
+  max-width: var(--abh-container-standard);
+  margin-inline: auto;
+}
+
+/* A padded section inside a container must not add a second gutter. */
+.abh-layout-container section:has(> .abh-frame),
+.abh-layout-container section:has(> .abh-action-panel) {
+  width: 100%;
+  margin-inline: 0;
+  padding-inline: 0;
+}
+
+.abh-layout-container .abh-layout-container { padding-inline: 0; }
+
+.abh-layout-container__inner { width: 100%; max-width: var(--abh-container-standard); margin-inline: auto; }
+.abh-nav-capsule { max-width: var(--abh-container-wide); }
+
+.abh-layout-section {
+  padding-block: var(--abh-section-gap);
+}
+
+.abh-layout-grid {
+  display: grid;
+  gap: var(--abh-module-gap);
+  align-items: stretch;
+}
+
+/* The shared grid display rule must not defeat the desktop-only Services
+   variant's mobile visibility. */
+.abh-services-desktop-hub-grid { display: none; }
+
+/* Base page grid: 4 columns on phones, 8 on tablets, 12 on desktop. */
+.abh-layout-grid--system { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+.abh-layout-grid--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.abh-layout-grid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.abh-layout-grid--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.abh-layout-grid--5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.abh-layout-grid--gallery { grid-template-columns: 1fr; }
+
+.abh-layout-grid--stats,
+.abh-layout-grid--strip {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.abh-layout-grid--auto {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+}
+
+/* Shared table geometry. Feature tables can add their own semantic columns,
+   but row/header alignment should always inherit the same gap and gutters. */
+.abh-layout-table-row {
+  display: grid;
+  column-gap: var(--abh-module-gap);
+  align-items: center;
+}
+
+@media (min-width: 48rem) {
+  :root { --abh-gutter: var(--abh-gutter-desktop); }
+  .abh-services-desktop-hub-grid { display: grid; }
+}
+
+@media (min-width: 64rem) {
+  .abh-layout-grid--gallery { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media (max-width: 47.999rem) {
+  .abh-layout-grid--2,
+  .abh-layout-grid--3,
+  .abh-layout-grid--4,
+  .abh-layout-grid--5 {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 47.999rem) {
+  .abh-layout-grid--stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .abh-layout-grid--strip { grid-template-columns: 1fr; }
+}
+
+@media (min-width: 40rem) {
+  .abh-layout-grid--gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (min-width: 48rem) {
+  .abh-layout-grid--system { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+
+  .abh-layout-grid--stats,
+  .abh-layout-grid--strip { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+@media (min-width: 64rem) {
+  .abh-layout-grid--system { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+}
+
+@media (min-width: 40rem) and (max-width: 63.999rem) {
+  .abh-layout-grid--3,
+  .abh-layout-grid--4,
+  .abh-layout-grid--5,
+  .abh-layout-grid--strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .abh-layout-grid,
+  .abh-layout-container { scroll-behavior: auto; }
+}

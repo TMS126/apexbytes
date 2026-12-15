@@ -51,7 +51,7 @@ export function TipsPanel({ tips, isGeneric, accent, copied, onCopy }: {
               <span className="shrink-0 w-1.5 h-1.5 rounded-full mt-2" style={{ backgroundColor: accent }} aria-hidden="true" />
               <span className="abh-body text-base">
                 {heading && (
-                  <strong className="font-medium text-zinc-800 dark:text-zinc-100">{heading}: </strong>
+                  <strong className="font-medium text-foreground dark:text-foreground">{heading}: </strong>
                 )}
                 {rest}
               </span>

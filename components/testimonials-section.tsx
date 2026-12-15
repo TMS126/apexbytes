@@ -46,14 +46,14 @@ export const SAMPLE_REVIEWS: Review[] = [
 
 function Stars({ rating, color }: { rating: number; color: string }) {
   return (
-    <div className="flex items-center justify-center gap-0.5" aria-label={`${rating} out of 5 stars`}>
+    <div role="img" className="flex items-center justify-center gap-0.5" aria-label={`${rating} out of 5 stars`}>
       {Array.from({ length: 5 }).map((_, i) => (
         <Star
           key={i}
           size={13}
           weight="fill"
           style={{ ["--testimonial-accent" as string]: color }}
-          className={i < rating ? "text-muted-foreground transition-colors group-hover:text-[var(--testimonial-accent)]" : "text-zinc-200 dark:text-zinc-700"}
+          className={i < rating ? "text-muted-foreground transition-colors group-hover:text-[var(--testimonial-accent)]" : "text-muted-foreground/40 dark:text-muted-foreground"}
           aria-hidden="true"
         />
       ))}
@@ -88,14 +88,14 @@ export function TestimonialsSection({
   }
 
   return (
-    <section className="px-4 py-16 md:px-8">
+    <section className="abh-home-testimonials px-4 py-16 md:px-8">
       <div className="mx-auto max-w-[1300px]">
         <ScrollBounce>
           <div className="mb-12 text-center">
             <p className="abh-eyebrow mb-2">
               Testimonials
             </p>
-            <h2 className="mb-3 font-sans text-[1.8rem] font-medium text-zinc-900 dark:text-zinc-50 md:text-[2.25rem]">{title}</h2>
+            <h2 className="mb-3 font-sans text-[1.8rem] font-medium text-foreground dark:text-foreground md:text-[2.25rem]">{title}</h2>
             <p className="mx-auto mb-5 max-w-xl text-[1.05rem] font-medium text-muted-foreground dark:text-muted-foreground md:text-[1.2rem]">{subtitle}</p>
           </div>
         </ScrollBounce>
@@ -108,12 +108,12 @@ export function TestimonialsSection({
               <ScrollBounce key={review.name + index} delay={index * 0.08} className="h-full">
                 <article className="group abh-card flex h-full min-h-[360px] flex-col items-center justify-center overflow-hidden px-7 py-8 text-center" style={{ ["--testimonial-accent" as string]: accent }}>
                   <Quotes size={22} weight="fill" className="mb-4 shrink-0 text-muted-foreground opacity-50 transition-colors group-hover:text-[var(--testimonial-accent)]" aria-hidden="true" />
-                  <p className="mb-6 max-w-[32ch] text-[1.05rem] font-medium leading-relaxed text-zinc-700 dark:text-zinc-300">{review.quote}</p>
+                  <p className="mb-6 max-w-[32ch] text-[1.05rem] font-medium leading-relaxed text-muted-foreground dark:text-muted-foreground">{review.quote}</p>
                   <div className="mt-auto flex flex-col items-center">
                     <div className="mb-2 flex h-10 w-10 items-center justify-center rounded-full text-[0.9rem] font-medium text-white" style={{ backgroundColor: solid }}>
                       {review.initials}
                     </div>
-                    <p className="text-[1.05rem] font-medium text-zinc-800 dark:text-zinc-200">{review.name}</p>
+                    <p className="text-[1.05rem] font-medium text-foreground dark:text-foreground">{review.name}</p>
                     <span className="mt-2 rounded-full px-3.5 py-1.5 text-[0.76rem] font-medium" style={{ backgroundColor: solid, color: "var(--text-on-hub-tag)" }}>
                       {HUB_NAMES[review.hubId as HubKey]}
                     </span>
@@ -131,7 +131,7 @@ export function TestimonialsSection({
             href={`https://wa.me/${BIZ.whatsappPhoneE164.replace("+", "")}?text=${encodeURIComponent("Hi ApexBytesHub! I'd like to share my experience with you.")}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="abh-wa-btn inline-flex min-h-11 items-center justify-center gap-2 px-5 py-2.5 text-sm font-medium"
+            className="abh-wa-btn inline-flex h-12 w-[190px] shrink-0 items-center justify-center gap-2 px-5 text-sm font-medium"
           >
             <WhatsappLogo size={17} weight="fill" aria-hidden="true" />
             Share on WhatsApp

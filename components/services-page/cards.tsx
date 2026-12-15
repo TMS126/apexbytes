@@ -1,13 +1,12 @@
 // components/services-page/cards.tsx
 "use client"
 
+// ── Imports ────────────────────────────────────────────────────────────────
 import { ArrowRight, CaretRight } from "@phosphor-icons/react"
 import { HUBS, HubId } from "@/lib/data"
 import { ServiceIcon } from "./shared"
 
-// ============================================================
-// CLOSING TAGLINE
-// ============================================================
+// ── Closing tagline ────────────────────────────────────────────────────────
 export function ClosingTagline() {
   return (
     <div className="mt-2 mb-4 text-center px-6 py-6">
@@ -20,9 +19,7 @@ export function ClosingTagline() {
   )
 }
 
-// ============================================================
-// LEVEL 1 — SECTION CARD (desktop drill-down)
-// ============================================================
+// ── Level 1 — section card (desktop drill-down) ────────────────────────────
 export function SectionCard({
   section, accent, onClick,
 }: {
@@ -35,10 +32,10 @@ export function SectionCard({
       type="button"
       onClick={onClick}
       style={{ ["--card-accent" as string]: accent }}
-      className="min-h-[190px] overflow-hidden rounded-[14px] border border-border bg-card p-6 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+      className="abh-bordered-card abh-interactive-card group min-h-[190px] overflow-hidden p-6 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
     >
       <div className="flex items-start justify-between gap-2 mb-3">
-          <h4 className="flex items-center gap-2 font-medium text-[1.08rem] text-foreground leading-tight break-words">
+        <h4 className="flex items-center gap-2 font-medium text-[1.08rem] text-foreground leading-tight break-words">
           <ServiceIcon name={section.title} size={20} />
           <span>{section.title}</span>
         </h4>
@@ -65,44 +62,41 @@ export function SectionCard({
   )
 }
 
-// ============================================================
-// LEVEL 2 — SERVICE CARD (desktop drill-down)
-// ============================================================
+// ── Level 2 — service card (desktop drill-down) ────────────────────────────
 export function ServiceCard({
-  item, accent, hasBulk = false, onClick,
+  item, accent, hasBulk = false, onAccent = "var(--on-brand-blue)", onClick,
 }: {
   item: { name: string; price: string; description?: string }
   accent: string
   hasBulk?: boolean
+  onAccent?: string
   onClick: () => void
 }) {
   return (
     <button
       type="button"
       onClick={onClick}
-      style={{ ["--card-accent" as string]: accent }}
-      className="group/svccard min-h-[184px] flex flex-col overflow-hidden rounded-[14px] border border-border bg-card p-5 text-left transition-[background-color,color] duration-200 hover:bg-[var(--card-accent)] hover:text-[var(--on-brand-blue)] active:scale-[0.98]"
+      style={{ ["--card-accent" as string]: accent, ["--hub-on" as string]: onAccent }}
+      className="abh-bordered-card abh-interactive-card group/svccard min-h-[184px] flex flex-col overflow-hidden p-5 text-left active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--card-accent)]"
     >
-      <div className="relative mb-3 min-h-[2.6rem]">
-        <span className="flex min-w-0 items-start gap-2 pr-14 text-[0.98rem] font-medium leading-snug text-foreground transition-colors group-hover/svccard:text-[var(--on-brand-blue)]">
+      <div className="mb-3 flex min-h-[2.6rem] items-start gap-2">
+        <span className="flex min-w-0 flex-1 items-start gap-2 text-[0.98rem] font-medium leading-snug text-foreground">
           <ServiceIcon name={item.name} size={19} />
           <span className="break-words">{item.name}</span>
         </span>
         {hasBulk && (
-          <span className="absolute right-0 top-0 rounded-full bg-slate-600 px-2 py-1 text-[0.58rem] font-medium leading-none tracking-wide text-slate-50">
+          <span className="abh-bulk-label inline-flex h-[19px] shrink-0 items-center rounded-lg px-2 text-[0.58rem] font-semibold uppercase leading-none tracking-wide">
             Bulk
           </span>
         )}
       </div>
 
-      <p className="mb-5 flex-1 text-[0.9rem] leading-relaxed text-muted-foreground transition-colors group-hover/svccard:text-[var(--on-brand-blue)]/80">
+      <p className="mb-5 flex-1 text-[0.9rem] leading-relaxed text-muted-foreground">
         {item.description || "Tap to view full pricing and details."}
       </p>
 
-      <span
-        className="inline-flex items-center gap-1 text-[0.78rem] font-medium text-[var(--card-accent)] transition-colors duration-200 group-hover/svccard:text-[var(--on-brand-blue)]"
-      >
-        View details
+      <span className="inline-flex items-center gap-1 text-[0.78rem] font-medium text-[var(--card-accent)]">
+        <span className="abh-card-link">View details</span>
         <ArrowRight
           size={11}
           weight="bold"
@@ -112,4 +106,4 @@ export function ServiceCard({
       </span>
     </button>
   )
-}
+} 

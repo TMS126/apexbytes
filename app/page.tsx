@@ -1,6 +1,9 @@
 // app/page.tsx
 "use client"
 
+import "./homepage.css"
+import "./homepage-windows-cards.css"
+
 import { Navbar } from "@/components/navbar"
 import { HeroSection } from "@/components/hero-section"
 import { CoreHubGrid } from "@/components/core-hub-grid"
@@ -14,7 +17,7 @@ import { PageNoticeBell } from "@/components/page-notice-bell"
 
 export default function HomeRoute() {
   return (
-    <div className="min-h-screen bg-background">
+    <div className="abh-homepage-layout min-h-screen bg-background">
       <Navbar />
       <PageNoticeBell page="home" />
       <main id="main-content">

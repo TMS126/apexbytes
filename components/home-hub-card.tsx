@@ -30,8 +30,8 @@ export function HomeHubCard({ hubId }: { hubId: HubId }) {
   const card = (
     <Link
       href={hubRouteFor(hubId)}
-      className="group/hub-icon relative flex min-h-[120px] w-full flex-col items-center justify-center gap-3 rounded-[14px] px-3 py-5 text-center transition-colors duration-200 ease-out hover:bg-[color-mix(in_srgb,var(--hub-primary)_6%,transparent)] focus-visible:outline-none sm:min-h-[148px] sm:px-5 sm:py-6"
-      aria-label={`Explore ${hub.title}`}
+      data-card
+      className="abh-hub-card abh-interactive-card abh-home-card-link group/hub-icon relative flex min-h-[120px] w-full flex-col items-center justify-center gap-3 rounded-lg px-3 py-5 text-center transition-colors duration-200 ease-out hover:bg-[color-mix(in_srgb,var(--hub-primary)_6%,transparent)] focus-visible:outline-none sm:min-h-[148px] sm:px-5 sm:py-6"
     >
       <span className="flex size-12 items-center justify-center sm:size-14">
         <Icon size={38} weight="regular" aria-hidden="true" className="text-muted-foreground transition-colors duration-200 group-hover/hub-icon:text-[var(--hub-primary)] sm:size-11" />
@@ -45,9 +45,8 @@ export function HomeHubCard({ hubId }: { hubId: HubId }) {
   const description = (
     <div className="flex min-h-[120px] flex-col items-start justify-center px-1 py-5 text-left sm:min-h-[148px] sm:px-4 sm:py-6 md:px-8">
       <p className="mt-3 max-w-2xl text-[1.125rem] leading-7 text-muted-foreground sm:mt-4 sm:leading-8">{BLURB[hubId]}</p>
-      <Link href={hubRouteFor(hubId)} className="group/cta relative mt-7 w-fit px-0 py-1.5 text-sm font-semibold text-foreground transition-colors duration-200 hover:text-[var(--hub-primary)] focus-visible:text-[var(--hub-primary)] sm:text-base">
-        Explore hub
-        <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-0.5 origin-left scale-x-0 bg-[var(--hub-primary)] transition-transform duration-250 ease-out group-hover/cta:scale-x-100 group-focus-visible/cta:scale-x-100" />
+      <Link href={hubRouteFor(hubId)} className="abh-flat-control group/cta relative mt-7 w-fit px-0 py-1.5 text-sm font-medium text-foreground transition-colors duration-200 hover:text-[var(--hub-primary)] focus-visible:text-[var(--hub-primary)] sm:text-base">
+            <span className="abh-card-link">Explore hub</span>
       </Link>
     </div>
   )

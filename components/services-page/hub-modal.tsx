@@ -107,7 +107,7 @@ export function HubModal({ hubId, onClose, onSelectService, onSwitchHub }: {
         animate={{ scale: 1, opacity: 1 }}
         exit={{ scale: 0.96, opacity: 0 }}
         transition={{ type: "tween", duration: 0.28, ease: [0.32, 0.72, 0, 1] }}
-        className="relative z-10 w-full max-w-2xl rounded-[14px] bg-[var(--surface-modal)] shadow-2xl border border-border max-h-[76vh] flex flex-col outline-none overflow-hidden"
+        className="relative z-10 w-full max-w-2xl rounded-lg bg-[var(--surface-modal)] shadow-2xl border border-border max-h-[76vh] flex flex-col outline-none overflow-hidden"
         style={{ boxShadow: "0 45px 100px -20px rgba(0,0,0,0.55), 0 20px 48px -14px rgba(0,0,0,0.4)" }}
       >
         <div
@@ -117,7 +117,7 @@ export function HubModal({ hubId, onClose, onSelectService, onSwitchHub }: {
           <div className="relative px-6 pb-5 pt-7 text-center md:px-8 md:pt-8">
             <div className="flex min-w-0 flex-col items-center gap-3">
               <HubIcon id={hubId} size={42} color={accent} />
-              <h2 className="font-heading text-3xl font-semibold tracking-tight text-zinc-900 dark:text-zinc-50 sm:text-4xl">
+              <h2 className="font-heading text-3xl font-semibold tracking-tight text-foreground dark:text-foreground sm:text-4xl">
                 {hub.title}
               </h2>
             </div>
@@ -125,7 +125,7 @@ export function HubModal({ hubId, onClose, onSelectService, onSwitchHub }: {
             <div className="absolute right-4 top-4 flex items-center gap-2">
               <Link
                 href={`/gallery?hub=${hubId}`}
-                className="flex items-center gap-1.5 rounded-[14px] px-3 py-1.5 text-[0.8rem] font-medium text-muted-foreground transition-colors duration-150 whitespace-nowrap hover:bg-muted hover:text-foreground"
+                className="flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-[0.8rem] font-medium text-muted-foreground transition-colors duration-150 whitespace-nowrap hover:bg-muted hover:text-foreground"
               >
                 Gallery
                 <ArrowSquareOut size={11} weight="bold" aria-hidden="true" />
@@ -134,7 +134,7 @@ export function HubModal({ hubId, onClose, onSelectService, onSwitchHub }: {
               <button
                 onClick={onClose}
                 aria-label="Close"
-                className="flex size-9 items-center justify-center rounded-[14px] bg-muted text-muted-foreground transition-colors duration-150 hover:text-foreground shrink-0"
+                className="flex size-9 items-center justify-center rounded-lg bg-muted text-muted-foreground transition-colors duration-150 hover:text-foreground shrink-0"
               >
                 <XIcon size={18} weight="bold" aria-hidden="true" />
               </button>
@@ -142,23 +142,23 @@ export function HubModal({ hubId, onClose, onSelectService, onSwitchHub }: {
           </div>
 
           {/* ── Service sections as a compact accordion ── */}
-          <div aria-label="Service categories" className="space-y-1 border-b border-zinc-100 px-5 pb-3 dark:border-zinc-800 md:px-8">
+          <div aria-label="Service categories" className="space-y-1 border-b border-border/70 px-5 pb-3 dark:border-border/70 md:px-8">
             {hub.sections.map((section, sIdx) => {
               const isOpen = openSectionIdx === sIdx
               const hasBulk = sectionHasBulk(hubId, section.title, section.items)
 
               return (
-                <div key={sIdx} className="overflow-hidden rounded-[14px] border border-border/60 bg-card/25">
+                <div key={sIdx} data-keep-border data-selected={isOpen} className="abh-filter-row overflow-hidden" style={{ ["--abh-filter-accent" as string]: accent }}>
                   <button
                     type="button"
                     aria-expanded={isOpen}
                     aria-controls={`hub-section-${sIdx}`}
                     onClick={() => setOpenSectionIdx(isOpen ? null : sIdx)}
-                    className="flex w-full items-center justify-between gap-3 px-4 py-3 text-left transition-colors hover:bg-muted/50"
+                    className="abh-filter-row__trigger"
                   >
-                    <span className="text-[0.98rem] font-semibold tracking-tight" style={{ color: isOpen ? accent : undefined }}>
+                    <span className={`text-[0.98rem] font-semibold tracking-tight ${isOpen ? "text-foreground" : "text-muted-foreground"}`}>
                       {section.title}
-                      {hasBulk && <span className="ml-2 rounded-full border border-border/70 px-2 py-0.5 text-[0.62rem] font-medium uppercase tracking-[0.12em] text-muted-foreground">Bulk deals</span>}
+                      {hasBulk && <span className="abh-bulk-label ml-2 inline-flex h-[19px] shrink-0 items-center rounded-lg px-2 align-middle text-[0.58rem] font-semibold uppercase tracking-wide">Bulk deals</span>}
                     </span>
                     <CaretDown size={16} weight="bold" className={`shrink-0 text-muted-foreground transition-transform duration-200 ${isOpen ? "rotate-180" : ""}`} aria-hidden="true" />
                   </button>
@@ -187,14 +187,14 @@ export function HubModal({ hubId, onClose, onSelectService, onSwitchHub }: {
           className="flex-1 overflow-y-auto overscroll-contain p-5 md:p-8"
         >
           {activeSection && (
-            <div key={`items-${openSectionIdx}`} className="abh-shadow-nested-group rounded-[14px] bg-muted/45 p-3 md:p-4 grid grid-cols-1 gap-2">
+            <div key={`items-${openSectionIdx}`} className="abh-shadow-nested-group rounded-lg bg-muted/45 p-3 md:p-4 grid grid-cols-1 gap-2">
               {sortItemsByPrice(activeSection.items).map((item, iIdx) => {
                 const priceKey = `${activeSection.title}|${item.name}`
                 const isRevealed = revealedPrices.has(priceKey)
                 return (
                   <div
                     key={iIdx}
-                    className="flex w-full items-center justify-between rounded-[14px] bg-card px-2 py-2 transition-colors duration-150 hover:bg-background"
+                    className="flex w-full items-center justify-between rounded-lg bg-card px-2 py-2 transition-colors duration-150 hover:bg-background"
                   >
                     <button
                       type="button"
@@ -208,11 +208,11 @@ export function HubModal({ hubId, onClose, onSelectService, onSwitchHub }: {
                         turnaround: getTurnaround(activeSection.title, item.name),
                         tips: item.tips ? [...item.tips] : undefined,
                       })}
-                      className="flex min-w-0 flex-1 items-center gap-2 rounded-[10px] px-2 py-1.5 text-left text-[1.02rem] font-medium text-zinc-700 dark:text-zinc-200"
+                      className="flex min-w-0 flex-1 items-center gap-2 rounded-lg px-2 py-1.5 text-left text-[1.02rem] font-medium text-muted-foreground dark:text-foreground"
                     >
                       {itemHasBulk(hubId, activeSection.title, item.name) && (
-                        <span className="shrink-0 text-[0.58rem] font-medium uppercase tracking-wide text-muted-foreground">
-                          Bulk ·
+                        <span className="abh-bulk-label inline-flex h-[19px] shrink-0 items-center rounded-lg px-2 text-[0.58rem] font-semibold uppercase tracking-wide">
+                          Bulk
                         </span>
                       )}
                       <span className="truncate">{item.name}</span>
@@ -222,7 +222,7 @@ export function HubModal({ hubId, onClose, onSelectService, onSwitchHub }: {
                       type="button"
                       onClick={() => togglePriceReveal(priceKey)}
                       aria-label={isRevealed ? `Hide price for ${item.name}` : `View pricing for ${item.name}`}
-                      className="ml-3 shrink-0 rounded-[10px] px-2 py-1 text-[1.02rem] font-medium transition-colors duration-150"
+                      className="ml-3 shrink-0 rounded-lg px-2 py-1 text-[1.02rem] font-medium transition-colors duration-150"
                       style={{ color: accent }}
                     >
                       {isRevealed ? item.price : (
@@ -247,7 +247,7 @@ export function HubModal({ hubId, onClose, onSelectService, onSwitchHub }: {
             at the panel's top-right when opening, and smoothly reforms
             it back into the ℹ️ pill on close. */}
         {hubDisclaimer && (
-          <div className="relative shrink-0 border-t border-zinc-100 dark:border-zinc-800 bg-[var(--surface-modal)]">
+          <div className="relative shrink-0 border-t border-border/70 dark:border-border/70 bg-[var(--surface-modal)]">
             <AnimatePresence initial={false} mode="popLayout">
               {!noticeOpen ? (
                 <motion.div
@@ -286,7 +286,8 @@ export function HubModal({ hubId, onClose, onSelectService, onSwitchHub }: {
                     onClick={() => setNoticeOpen(false)}
                     aria-label="Hide turnaround notice"
                     aria-expanded={true}
-                    className="absolute top-3 right-3 w-8 h-8 rounded-full flex items-center justify-center bg-muted text-muted-foreground hover:text-foreground transition-colors duration-150"
+                    data-no-pill="true"
+                    className="abh-close-x-hover absolute top-3 right-3 w-8 h-8 rounded-full flex items-center justify-center bg-muted text-muted-foreground hover:text-foreground transition-colors duration-150"
                   >
                     <XIcon size={15} weight="bold" aria-hidden="true" />
                   </motion.button>
@@ -314,20 +315,21 @@ export function HubModal({ hubId, onClose, onSelectService, onSwitchHub }: {
           <p className="text-[0.72rem] font-medium uppercase tracking-widest text-muted-foreground dark:text-muted-foreground mb-2.5">
             More Hubs
           </p>
-          <div className="abh-shadow-popover flex flex-wrap justify-center gap-2 rounded-[14px] bg-card p-3">
+          <div role="group" aria-label="Switch to another service hub" className="abh-shadow-popover flex flex-wrap justify-center gap-2 rounded-lg bg-card p-3">
             {otherHubs.map((id) => {
               const otherColors = HUB_COLORS[id as HubKey]
               const otherAccent = isDark ? otherColors.accentDark : otherColors.accentLight
               return (
                 <button
                   key={id}
+                  type="button"
                   onClick={() => onSwitchHub(id)}
-                  aria-label={`Switch to ${HUBS[id].title}`}
-                  title={HUBS[id].title}
-                  className="group/otherhub shrink-0 w-11 h-11 flex items-center justify-center rounded-[14px] bg-white dark:bg-zinc-900 border border-zinc-100 dark:border-zinc-800 text-muted-foreground dark:text-muted-foreground hover:text-[var(--hub-accent)] transition-all duration-150 active:scale-95"
-                  style={{ ["--hub-accent" as unknown as keyof import("react").CSSProperties]: otherAccent }}
+                  data-keep-border
+                  className="abh-filter-control shrink-0"
+                  style={{ ["--abh-filter-accent" as string]: otherAccent }}
                 >
-                  <HubIcon id={id} size={18} color="currentColor" />
+                  <HubIcon id={id} size={16} color="currentColor" />
+                  <span>{HUBS[id].title.replace(" Hub", "")}</span>
                 </button>
               )
             })}
@@ -336,4 +338,4 @@ export function HubModal({ hubId, onClose, onSelectService, onSwitchHub }: {
       )}
     </div>
   )
-      } 
+                          } 

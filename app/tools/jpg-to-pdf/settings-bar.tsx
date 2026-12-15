@@ -27,11 +27,12 @@ const QUALITY_OPTIONS = [
   { value: 0.95, label: "Print-ready", description: "Keeps the most detail" },
 ]
 
-function OptionCard({ selected, onClick, title, description, accentColor }: {
+function OptionCard({ selected, onClick, title, description, meta, accentColor }: {
   selected: boolean
   onClick: () => void
   title: string
   description: string
+  meta?: string
   accentColor: string
 }) {
   return (
@@ -39,8 +40,8 @@ function OptionCard({ selected, onClick, title, description, accentColor }: {
       type="button"
       aria-pressed={selected}
       onClick={onClick}
-      className="relative rounded-[14px] border px-3 py-3 text-left transition-[border-color,background-color,box-shadow] hover:border-primary/50 hover:bg-primary/5"
-      style={selected ? { borderColor: accentColor, backgroundColor: `${accentColor}12`, boxShadow: `0 0 0 2px ${accentColor}24` } : undefined}
+      className="relative rounded-lg border px-3 py-3 text-left transition-[border-color,background-color,box-shadow] hover:border-primary/50 hover:bg-primary/5"
+      style={selected ? { borderColor: accentColor, backgroundColor: `${accentColor}12` } : undefined}
     >
       <span className="flex items-center gap-2 text-sm font-medium text-foreground">
         <span className="flex size-4 items-center justify-center rounded-full border" style={{ borderColor: selected ? accentColor : "var(--border)" }} aria-hidden="true">
@@ -48,6 +49,7 @@ function OptionCard({ selected, onClick, title, description, accentColor }: {
         </span>
         {title}
       </span>
+      {meta && <span className="mt-1 block text-xs font-medium text-foreground/80">{meta}</span>}
       <span className="mt-1 block text-xs leading-relaxed text-muted-foreground">{description}</span>
     </button>
   )
@@ -134,6 +136,8 @@ export function SettingsBar({
   estimatedBytes: number | null
   accentColor: string
 }) {
+  const selectedPage = PAGE_SIZES[pageSize]
+  const pageDimensions = `${selectedPage.w} × ${selectedPage.h} mm`
   const [openSection, setOpenSection] = useState<"output" | "page-size" | null>("output")
   const sizeGroups: { label: string; options: PageSizeOption[] }[] = [
     { label: "Standard", options: Object.values(PAGE_SIZES).filter((option) => ["a4", "letter", "legal"].includes(option.value)) },
@@ -142,14 +146,14 @@ export function SettingsBar({
   ]
 
   return (
-    <div className="flex flex-col rounded-[14px] border border-border/70 bg-card p-4 md:p-5">
+    <div className="abh-card flex flex-col p-4 md:p-5">
       <section aria-labelledby="pdf-output-heading" className="pb-5">
         <button
           type="button"
           onClick={() => setOpenSection((current) => (current === "output" ? null : "output"))}
           aria-expanded={openSection === "output"}
           aria-controls="pdf-output-content"
-          className="group flex w-full items-center justify-between gap-4 rounded-[14px] border border-border/70 bg-background/45 px-3 py-3 text-left transition-[background-color,border-color] hover:border-primary/40 hover:bg-secondary/55 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
+          className="group flex w-full items-center justify-between gap-4 rounded-lg border border-border/70 bg-background/45 px-3 py-3 text-left transition-[background-color,border-color] hover:border-primary/40 hover:bg-secondary/55 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
         >
           <span>
             <span id="pdf-output-heading" className="block text-sm font-medium text-foreground">Output</span>
@@ -184,11 +188,11 @@ export function SettingsBar({
           onClick={() => setOpenSection((current) => (current === "page-size" ? null : "page-size"))}
           aria-expanded={openSection === "page-size"}
           aria-controls="pdf-size-content"
-          className="group flex w-full items-center justify-between gap-4 rounded-[14px] border border-border/70 bg-background/45 px-3 py-3 text-left transition-[background-color,border-color] hover:border-primary/40 hover:bg-secondary/55 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
+          className="group flex w-full items-center justify-between gap-4 rounded-lg border border-border/70 bg-background/45 px-3 py-3 text-left transition-[background-color,border-color] hover:border-primary/40 hover:bg-secondary/55 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
         >
           <span>
             <span id="pdf-size-heading" className="block text-sm font-medium text-foreground">Page size</span>
-            <span className="mt-1 block text-xs text-muted-foreground">{PAGE_SIZES[pageSize].label}</span>
+            <span className="mt-1 block text-xs font-medium text-foreground/80">{selectedPage.label} · {pageDimensions}</span>
           </span>
           <CaretDown size={16} weight="bold" aria-hidden="true" className={`shrink-0 text-muted-foreground transition-transform duration-200 ${openSection === "page-size" ? "rotate-180" : ""}`} />
         </button>
@@ -208,7 +212,7 @@ export function SettingsBar({
                   <p className="mb-2 text-[0.65rem] font-medium uppercase tracking-[0.14em] text-muted-foreground">{group.label}</p>
                   <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
                     {group.options.map((option) => (
-                      <OptionCard key={option.value} selected={pageSize === option.value} onClick={() => setPageSize(option.value)} title={option.label} description={option.description} accentColor={accentColor} />
+                      <OptionCard key={option.value} selected={pageSize === option.value} onClick={() => setPageSize(option.value)} title={option.label} meta={`${option.w} × ${option.h} mm`} description={option.description} accentColor={accentColor} />
                     ))}
                   </div>
                 </div>
@@ -235,11 +239,10 @@ export function SettingsBar({
           <QualitySlider quality={quality} setQuality={setQuality} accentColor={accentColor} />
           <div className="flex justify-between text-[0.7rem] text-muted-foreground"><span>Smaller file</span><span>High quality</span></div>
         </div>
-        {originalBytes !== null && (
-          <p className="mt-3 text-center text-xs text-muted-foreground" aria-live="polite">
-            Original {formatBytes(originalBytes)} → Estimated {estimatedBytes !== null ? formatBytes(estimatedBytes) : "…"}
-          </p>
-        )}
+        <div className="mt-4 grid grid-cols-2 gap-2 rounded-lg border border-border/70 bg-background/45 p-3 text-xs" aria-live="polite">
+          <div><span className="block text-muted-foreground">Original size</span><span className="mt-0.5 block font-medium text-foreground">{originalBytes !== null ? formatBytes(originalBytes) : "—"}</span></div>
+          <div><span className="block text-muted-foreground">Estimated PDF</span><span className="mt-0.5 block font-medium text-foreground">{estimatedBytes !== null ? formatBytes(estimatedBytes) : "—"}</span></div>
+        </div>
       </section>
     </div>
   )

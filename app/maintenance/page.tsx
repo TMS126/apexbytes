@@ -1,8 +1,4 @@
 import { headers } from 'next/headers'
-import { DM_Sans, Manrope } from 'next/font/google'
-
-const dmSans = DM_Sans({ subsets: ['latin'], weight: ['400', '500', '600', '700'], display: 'swap' })
-const manrope = Manrope({ subsets: ['latin'], weight: ['500', '600', '700', '800'], display: 'swap' })
 
 export default async function MaintenancePage() {
   const nonce = (await headers()).get('x-nonce') ?? undefined
@@ -13,13 +9,14 @@ export default async function MaintenancePage() {
         * { box-sizing: border-box; margin: 0; padding: 0; }
 
         body {
-          font-family: ${dmSans.style.fontFamily}, sans-serif;
-          background: var(--brand-dark-100);
+          font-family: var(--font-dm-sans), sans-serif;
+          background: linear-gradient(135deg, var(--maintenance-bg-start), var(--maintenance-bg-end));
           min-height: 100dvh;
           display: flex;
           align-items: center;
           justify-content: center;
-          overflow: hidden;
+          overflow-x: hidden;
+          overflow-y: auto;
         }
 
         .page {
@@ -105,7 +102,7 @@ export default async function MaintenancePage() {
         }
         .badge-text {
           color: var(--brand-light-blue);
-          font-size: 0.72rem;
+          font-size: 0.78rem;
           font-weight: 500;
           letter-spacing: 0.12em;
           text-transform: uppercase;
@@ -117,7 +114,7 @@ export default async function MaintenancePage() {
         }
 
         h1 {
-          font-family: ${manrope.style.fontFamily}, sans-serif;
+          font-family: var(--font-dm-sans), sans-serif;
           max-width: 16ch;
           margin: 0 auto 14px;
           font-weight: 500;
@@ -130,14 +127,14 @@ export default async function MaintenancePage() {
 
         .sub {
           color: var(--brand-neutral-300);
-          font-size: 0.93rem;
+          font-size: 1rem;
           font-weight: 400;
           line-height: 1.65;
           margin-bottom: 6px;
         }
         .location {
-          color: var(--brand-neutral-400);
-          font-size: 0.78rem;
+          color: var(--brand-light-blue);
+          font-size: 0.9rem;
           font-weight: 500;
           margin-bottom: 32px;
           letter-spacing: 0.04em;
@@ -161,7 +158,7 @@ export default async function MaintenancePage() {
           max-width: 130px;
           background: color-mix(in srgb, var(--card) 45%, transparent);
           border: 1px solid color-mix(in srgb, var(--foreground) 10%, transparent);
-          border-radius: 14px;
+          border-radius: var(--ui-radius-surface);
           padding: 14px 10px;
           text-align: center;
         }
@@ -170,8 +167,8 @@ export default async function MaintenancePage() {
           margin-bottom: 6px;
         }
         .card-label {
-          color: var(--brand-neutral-400);
-          font-size: 0.6rem;
+          color: var(--brand-light-blue);
+          font-size: 0.72rem;
           font-weight: 500;
           text-transform: uppercase;
           letter-spacing: 0.1em;
@@ -179,13 +176,13 @@ export default async function MaintenancePage() {
         }
         .card-value {
           color: var(--brand-light-blue);
-          font-size: 0.75rem;
+          font-size: 0.85rem;
           font-weight: 500;
         }
 
         .wa-prompt {
-          color: var(--brand-neutral-400);
-          font-size: 0.78rem;
+          color: var(--brand-light-blue);
+          font-size: 0.9rem;
           font-weight: 400;
           margin-bottom: 14px;
         }
@@ -237,18 +234,26 @@ export default async function MaintenancePage() {
           to   { width: 60%; margin-left: 40%; }
         }
 
+        @media (prefers-reduced-motion: reduce) {
+          *, *::before, *::after {
+            animation-duration: 0.01ms !important;
+            animation-iteration-count: 1 !important;
+            scroll-behavior: auto !important;
+            transition-duration: 0.01ms !important;
+          }
+        }
+
         .footer {
-          color: var(--brand-neutral-500);
-          font-size: 0.65rem;
+          color: var(--brand-light-blue);
+          font-size: 0.75rem;
           font-weight: 500;
           letter-spacing: 0.08em;
         }
       `}</style>
 
-      <div className="page">
-        <div className="noise" />
-        <div className="glow" />
-        <div className="glow-green" />
+      <main className="page">
+        <div className="noise" aria-hidden="true" />
+        
 
         <div className="content">
 
@@ -258,7 +263,7 @@ export default async function MaintenancePage() {
           </div>
 
           <div className="badge">
-            <span className="badge-dot" />
+            <span className="badge-dot" aria-hidden="true" />
             <span className="badge-text">Maintenance in progress</span>
           </div>
 
@@ -269,27 +274,27 @@ export default async function MaintenancePage() {
           </p>
           <p className="location">ApexBytesHub · Kgotsong, Bothaville</p>
 
-          <div className="divider" />
+          <div className="divider" aria-hidden="true" />
 
           <div className="cards">
             <div className="card">
-              <div className="card-icon">🖨️</div>
+              <div className="card-icon" aria-hidden="true">🖨️</div>
               <div className="card-label">Still open</div>
               <div className="card-value">Print & Docs</div>
             </div>
             <div className="card">
-              <div className="card-icon">📱</div>
+              <div className="card-icon" aria-hidden="true">📱</div>
               <div className="card-label">Reach us</div>
               <div className="card-value">WhatsApp</div>
             </div>
             <div className="card">
-              <div className="card-icon">⚡</div>
+              <div className="card-icon" aria-hidden="true">⚡</div>
               <div className="card-label">Response</div>
               <div className="card-value">Under 30 min</div>
             </div>
           </div>
 
-          <div className="progress-wrap">
+          <div className="progress-wrap" aria-hidden="true">
             <div className="progress-bar" />
           </div>
 
@@ -307,7 +312,7 @@ export default async function MaintenancePage() {
           <p className="footer">© {new Date().getFullYear()} ApexBytesHub · All rights reserved</p>
 
         </div>
-      </div>
+      </main>
     </>
   )
       }

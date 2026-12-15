@@ -6,72 +6,57 @@ import { Navbar } from "@/components/navbar"
 import { Footer } from "@/components/footer"
 import { BIZ, WA } from "@/lib/brand"
 import { CtaBar } from "@/components/strip-section"
-import { EditorialScrollCue } from "@/components/editorial-scroll-cue"
-import { ScrollBounce } from "@/components/scroll-bounce"
+import { ToolPageHeader } from "@/components/tools/tool-page-header"
 import { pageMetadata } from "@/lib/seo"
 
 export const metadata: Metadata = pageMetadata({
   title: "Tools",
-  description: "Free tools from ApexBytesHub: convert JPG to PDF, prepare a CV, and send service intake details.",
+  description: "Free tools from ApexBytesHub: build a quote, convert JPG to PDF, prepare a CV, and send service intake details.",
   path: "/tools",
 })
 
 const TOOLS = [
-  { id: "jpg-to-pdf", name: "JPG to PDF", href: "/tools/jpg-to-pdf", Icon: FilePdf },
-  { id: "cv-writing", name: "CV Writer", href: "/tools/cv-writing", Icon: FileText },
-  { id: "intake-form", name: "Intake Form", href: "/tools/intake-form", Icon: ClipboardText },
-  { id: "quote", name: "Quote Calc", href: "/tools/quote", Icon: CurrencyDollar },
+  { id: "jpg-to-pdf", name: "JPG to PDF", href: "/tools/jpg-to-pdf", description: "Arrange images and download a polished PDF.", Icon: FilePdf },
+  { id: "cv-writing", name: "CV Writer", href: "/tools/cv-writing", description: "Build and review a clear, professional CV.", Icon: FileText },
+  { id: "intake-form", name: "Intake Form", href: "/tools/intake-form", description: "Share the details we need for your service request.", Icon: ClipboardText },
+  { id: "quote", name: "Quote Calculator", href: "/tools/quote", description: "Select services, adjust quantities, and prepare an estimate.", Icon: CurrencyDollar },
 ]
 
 export default function ToolsPage() {
   return (
     <div className="min-h-screen bg-background">
       <Navbar />
-      <main id="main-content">
-      <section className="abh-editorial-hero">
-        <div className="max-w-[720px] mx-auto text-center">
-          <ScrollBounce>
-            <h1 className="abh-page-title mb-3">Tools</h1>
-          </ScrollBounce>
-          <p className="abh-tagline mx-auto max-w-md">
-            Free, browser-based tools from {BIZ.name} — no sign-up, nothing leaves your device unless you choose to send it.
-          </p>
-          <div className="abh-divider mx-auto" />
-          <EditorialScrollCue />
+      <main id="main-content" className="abh-layout-container pb-28 pt-[calc(var(--nav-h)+2rem)] lg:pb-20">
+        <ToolPageHeader
+          title="Tools"
+          showBackLink={false}
+          description={`Free, browser-based tools from ${BIZ.name} — no sign-up. Your information stays on your device unless you choose to send it.`}
+        />
+        <div id="tool-grid" className="mb-12 grid scroll-mt-28 grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+          {TOOLS.map((tool) => (
+            <Link
+              key={tool.id}
+              href={tool.href}
+              className="abh-card abh-interactive-card group flex min-h-40 flex-col justify-between gap-6 p-5 text-left transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring active:translate-y-px"
+            >
+              <span className="flex size-11 items-center justify-center text-primary transition-colors group-hover:text-foreground">
+                <tool.Icon size={27} weight="regular" aria-hidden="true" />
+              </span>
+              <span className="block">
+                <span className="block font-semibold text-foreground">{tool.name}</span>
+                <span className="mt-1 block text-sm leading-relaxed text-muted-foreground">{tool.description}</span>
+              </span>
+            </Link>
+          ))}
         </div>
-      </section>
-
-      <div className="px-6 md:px-8 pb-24">
-        <div className="max-w-[720px] mx-auto">
-          <div id="tool-grid" className="grid scroll-mt-28 grid-cols-2 items-stretch gap-3 md:grid-cols-4">
-            {TOOLS.map((tool) => (
-              <ScrollBounce key={tool.id}>
-                <Link
-                    href={tool.href}
-                    className="group flex min-h-32 w-full items-center justify-center rounded-[14px] bg-card/70 p-5 text-center shadow-[var(--ui-shadow-popup)] transition-transform duration-150 hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring active:translate-y-px"
-                    aria-label={tool.name}
-                  >
-                    <span className="flex flex-col items-center gap-2 text-center">
-                      <span className="abh-tool-icon flex size-10 items-center justify-center text-primary transition-colors group-hover:text-foreground">
-                        <tool.Icon size={24} weight="regular" aria-hidden="true" />
-                      </span>
-                      <span className="text-sm font-medium text-foreground">{tool.name}</span>
-                    </span>
-                  </Link>
-              </ScrollBounce>
-            ))}
-          </div>
-
-        </div>
-      </div>
-      <CtaBar
-        badgeText="Need a hand?"
-        title="Simple tools, helpful people."
-        buttonText="Get in Touch"
-        buttonHref={WA.general}
-      />
+        <CtaBar
+          badgeText="Need a hand?"
+          title="Simple tools, helpful people."
+          buttonText="Get in Touch"
+          buttonHref={WA.general}
+        />
       </main>
       <Footer />
     </div>
   )
-} 
+}

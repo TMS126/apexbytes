@@ -2,8 +2,8 @@
 "use client"
 
 import { useEffect, useRef, useState } from "react"
-import { NAV_ITEMS, BRAND, TOKEN } from "@/lib/brand"
-import { HUB_ORDER, serviceRouteFor } from "@/components/services-page/lib"
+import { NAV_ITEMS, BRAND, HUB_COLORS } from "@/lib/brand"
+import { HUB_ORDER, hubRouteFor, serviceRouteFor } from "@/components/services-page/lib"
 import { HUBS } from "@/lib/data"
 import { cn } from "@/lib/utils"
 
@@ -13,7 +13,6 @@ import { cn } from "@/lib/utils"
 // Same verified pairing already used by MobileMenu and the header
 // controls — see navbar.tsx for the WCAG contrast history behind
 // these two values.
-const HOVER_TEXT = TOKEN.orangeText
 const HOVER_FILL = BRAND.orangeDark
 
 interface DesktopMenuProps {
@@ -22,6 +21,7 @@ interface DesktopMenuProps {
   pathname: string
   navigate: (path: string) => void
   neutralColor: string
+  theme: string | undefined
   triggerRef: React.RefObject<HTMLButtonElement | null>
   ctaPulse: boolean
 }
@@ -31,7 +31,7 @@ interface DesktopMenuProps {
 // ============================================================
 // Anchored under the header controls pill (top-right, where the
 // hamburger toggle lives) instead of centered like the mobile
-// full-screen overlay. Vertical list, 14px radii + the same
+// full-screen overlay. Vertical list, compact 8px radii + the same
 // --shadow-card-lift token the services/gallery cards use
 // everywhere else on the site. Hovering "Services" reveals a single
 // flyout of the five hubs; nothing nests beyond that one level.
@@ -41,6 +41,7 @@ export function DesktopMenu({
   pathname,
   navigate,
   neutralColor,
+  theme,
   triggerRef,
   ctaPulse,
 }: DesktopMenuProps) {
@@ -85,7 +86,7 @@ export function DesktopMenu({
       aria-hidden={!menuOpen}
       inert={!menuOpen}
       className={cn(
-        "hidden md:block absolute right-0 top-full mt-4 min-w-[230px] rounded-[14px] border border-border/60 bg-background p-3 shadow-[var(--shadow-card-lift)] transition-all duration-200 ease-out origin-top-right",
+        "hidden md:block absolute right-0 top-full mt-4 min-w-[230px] rounded-lg border border-border/60 bg-background p-3 shadow-[var(--shadow-card-lift)] transition-all duration-200 ease-out origin-top-right",
         menuOpen ? "opacity-100 scale-100 pointer-events-auto" : "opacity-0 scale-95 pointer-events-none"
       )}
     >
@@ -100,6 +101,10 @@ export function DesktopMenu({
             (item.path === "/services" && pathname.startsWith("/services")) ||
             (item.path === "/tools" && pathname.startsWith("/tools"))
           const isServices = item.id === "services"
+          const activeHubId = isServices ? HUB_ORDER.find((hubId) => pathname.startsWith(hubRouteFor(hubId))) : undefined
+          const underlineColor = activeHubId
+            ? theme === "dark" ? HUB_COLORS[activeHubId].accentDark : HUB_COLORS[activeHubId].accentLight
+            : "var(--line-rule)"
 
           if (item.isCta) {
             return (
@@ -140,17 +145,11 @@ export function DesktopMenu({
                 aria-current={isActive ? "page" : undefined}
                 aria-haspopup={isServices ? "true" : undefined}
                 aria-expanded={isServices ? servicesOpen : undefined}
-                style={{ color: isActive ? HOVER_TEXT : neutralColor }}
-                  className={cn(
-                    "relative w-full text-left px-4 py-2.5 text-base whitespace-nowrap transition-colors duration-150 after:absolute after:left-1/2 after:bottom-1 after:h-px after:w-[calc(100%-2rem)] after:-translate-x-1/2 after:origin-center after:bg-current after:transition-transform",
-                    isActive ? "font-semibold after:scale-x-100" : "font-semibold after:scale-x-0 hover:after:scale-x-100"
+                style={{ color: neutralColor, ["--link-underline-color" as string]: underlineColor }}
+                className={cn(
+                  "relative w-full text-left px-4 py-2.5 text-base whitespace-nowrap transition-colors duration-150 after:absolute after:left-1/2 after:bottom-1 after:h-px after:w-[calc(100%-2rem)] after:-translate-x-1/2 after:origin-center after:bg-[var(--link-underline-color)] after:transition-transform",
+                  isActive ? "font-semibold after:scale-x-100" : "font-semibold after:scale-x-0"
                 )}
-                onMouseEnter={(e) => {
-                  if (!isActive) (e.currentTarget as HTMLElement).style.color = HOVER_TEXT
-                }}
-                onMouseLeave={(e) => {
-                  if (!isActive) (e.currentTarget as HTMLElement).style.color = neutralColor
-                }}
               >
                 {item.label}
               </button>
@@ -161,7 +160,7 @@ export function DesktopMenu({
                     aria-label="Featured services"
                     aria-hidden={!servicesOpen}
                     className={cn(
-                    "absolute right-full top-0 mr-3 grid w-[min(360px,calc(100vw-2rem))] max-h-[min(70vh,620px)] overflow-y-auto grid-cols-2 gap-1.5 rounded-[14px] border border-border/60 bg-background p-3 shadow-[var(--shadow-card-lift)] transition-all duration-150 ease-out origin-top-right",
+                    "absolute right-full top-0 mr-3 grid w-[min(360px,calc(100vw-2rem))] max-h-[min(70vh,620px)] overflow-y-auto grid-cols-2 gap-1.5 rounded-lg border border-border/60 bg-background p-3 shadow-[var(--shadow-card-lift)] transition-all duration-150 ease-out origin-top-right",
                     servicesOpen ? "opacity-100 translate-x-0 pointer-events-auto" : "opacity-0 translate-x-1 pointer-events-none"
                   )}
                 >
@@ -176,8 +175,8 @@ export function DesktopMenu({
                         tabIndex={menuOpen && servicesOpen ? 0 : -1}
                         onClick={() => navigate(servicePath)}
                         aria-current={isServiceActive ? "page" : undefined}
-                        style={{ color: isServiceActive ? HOVER_TEXT : neutralColor }}
-                        className="w-full rounded-[14px] bg-card px-3 py-2.5 text-left text-sm font-medium transition-colors duration-150 hover:bg-muted"
+                        style={{ color: neutralColor }}
+                        className={cn("w-full rounded-lg bg-card px-3 py-2.5 text-left text-sm font-medium transition-colors duration-150 hover:bg-muted", isServiceActive && "font-semibold")}
                       >
                         <span className="block truncate">{service.name}</span>
                         <span className="mt-0.5 block truncate text-xs text-muted-foreground">{sectionTitle}</span>

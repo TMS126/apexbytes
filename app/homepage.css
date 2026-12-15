@@ -1,0 +1,819 @@
+/* Homepage-only Eloqwnt-inspired treatment. This layer changes presentation only;
+   all section components, links, controls and their behavior remain untouched. */
+.abh-homepage-layout {
+  --home-paper: var(--palette-page);
+  --home-ink: var(--palette-ink);
+  --home-muted: var(--palette-muted);
+  --home-link: var(--palette-blue-dark);
+  --home-focus: var(--palette-focus);
+  --home-rule: var(--palette-rule);
+  background: var(--home-paper);
+  color: var(--home-ink);
+}
+.dark .abh-homepage-layout {
+  --home-paper: var(--palette-page);
+  --home-ink: var(--palette-ink);
+  --home-muted: var(--palette-muted);
+  --home-link: var(--palette-blue-dark);
+  --home-focus: var(--palette-focus);
+  --home-rule: var(--palette-rule);
+  background: var(--background);
+  color: var(--foreground);
+}
+
+/* The fixed navigation stays legible over the dark hero, then returns to the
+   normal theme-aware surface when the existing scroll state changes. */
+.abh-homepage-layout .abh-site-header[data-nav-scrolled="false"] {
+  --foreground: #fff;
+  --muted-foreground: #e3e9eb;
+  --background: transparent;
+  --border: rgb(255 255 255 / 24%);
+  --line-rule: #fff;
+  color: #fff;
+}
+.abh-homepage-layout .abh-site-header[data-nav-scrolled="true"] {
+  background: color-mix(in srgb, var(--background) 96%, transparent);
+  border-bottom-color: var(--home-rule);
+}
+
+/* Dark-blue opening, with the original copy, CTAs, weather status, marquee
+   and scroll cue retained in their original component tree. */
+.abh-homepage-layout .abh-home-hero {
+  --background: #091a22;
+  --foreground: #fff;
+  --muted-foreground: #d4dfe3;
+  --ring: #fff;
+  min-height: max(690px, 100svh);
+  height: min(940px, 100svh);
+  align-items: stretch;
+  justify-content: flex-end;
+  padding: calc(var(--nav-h) + 24px) max(32px, calc((100vw - 1100px) / 2)) clamp(126px, 16vh, 170px);
+  color: #fff;
+  background:
+    radial-gradient(ellipse at 65% 34%, rgb(50 114 141 / 54%), transparent 48%),
+    radial-gradient(ellipse at 15% 85%, rgb(16 71 93 / 53%), transparent 45%),
+    linear-gradient(125deg, #06131b, #0b202b 62%, #091820);
+}
+.abh-homepage-layout .abh-home-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: .1;
+  background-image: repeating-linear-gradient(0deg, transparent 0 3px, rgb(255 255 255 / 2%) 3px 4px), repeating-linear-gradient(90deg, transparent 0 4px, rgb(255 255 255 / 1.2%) 4px 5px);
+}
+.abh-homepage-layout .abh-home-hero > div.relative.z-10 {
+  width: min(100%, 1100px);
+  max-width: 1100px;
+  margin: 0 auto;
+  align-items: stretch;
+  justify-content: flex-end;
+}
+.abh-homepage-layout .abh-home-hero > div.relative.z-10 > div {
+  width: 100%;
+  max-width: 850px;
+  align-items: flex-start;
+  text-align: left;
+}
+
+.abh-homepage-layout .abh-home-hero > div.relative.z-10 > div > p:first-of-type {
+  color: #c6dce4;
+  letter-spacing: .06em;
+}
+.abh-homepage-layout .abh-home-title {
+  max-width: 850px;
+  font-family: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
+  font-size: clamp(3.5rem, 8vw, 6.4rem);
+  font-weight: 500;
+  letter-spacing: -.078em;
+  line-height: .94;
+  text-align: left;
+}
+.abh-homepage-layout .abh-home-hero > div.relative.z-10 > div > p:nth-of-type(2) {
+  max-width: 390px;
+  color: rgb(227 233 235 / 82%);
+  font-size: clamp(1rem, 1.3vw, 1.125rem);
+  line-height: 1.65;
+}
+.abh-homepage-layout .abh-home-hero .abh-site-cta {
+  width: auto;
+  min-width: 7rem;
+  height: auto;
+  min-height: 2.75rem;
+  border: 0 !important;
+  border-bottom: 1px solid rgb(255 255 255 / 68%) !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: #fff !important;
+}
+.abh-homepage-layout .abh-home-hero .abh-site-cta:hover,
+.abh-homepage-layout .abh-home-hero .abh-site-cta:focus-visible {
+  border-bottom-color: #fff !important;
+  color: #fff !important;
+}
+.abh-homepage-layout .abh-home-hero .abh-scroll-cue {
+  margin-top: 2rem;
+  border: 1px solid rgb(255 255 255 / 48%) !important;
+  color: #fff;
+}
+.abh-homepage-layout .abh-home-marquee {
+  border-block: 1px solid rgb(255 255 255 / 19%);
+  color: #fff;
+}
+.abh-homepage-layout .abh-home-marquee::before,
+.abh-homepage-layout .abh-home-marquee::after {
+  background: linear-gradient(to right, #091a22, transparent);
+}
+.abh-homepage-layout .abh-home-marquee span { color: #fff; }
+.abh-homepage-layout .abh-home-marquee button {
+  border-color: rgb(255 255 255 / 42%) !important;
+  background: #091a22 !important;
+  color: #fff !important;
+}
+
+/* Shared editorial measure, straight section edges and quiet rules. */
+.abh-homepage-layout main > .animate-fade-up > section:not(.abh-home-hero) {
+  position: relative;
+  border-top: 1px solid var(--home-rule);
+  background-color: var(--home-paper);
+  color: var(--home-ink);
+}
+.abh-homepage-layout main > .animate-fade-up > section[aria-labelledby="core-hubs-title"],
+.abh-homepage-layout main > .animate-fade-up > section[aria-labelledby="how-it-works-title"],
+.abh-homepage-layout main > .animate-fade-up > section[aria-label="Why choose us"],
+.abh-homepage-layout main > .animate-fade-up > section[aria-label="Key stats"],
+
+.abh-homepage-layout main > .animate-fade-up > section[aria-label="Call to action"] {
+  padding-block: clamp(4.5rem, 9vw, 7.5rem);
+}
+.abh-homepage-layout main {
+  position: relative;
+  z-index: 1;
+  isolation: isolate;
+}
+.abh-homepage-layout footer {
+  position: relative;
+  z-index: 0;
+}
+.abh-homepage-layout section[aria-labelledby="how-it-works-title"] .abh-card {
+  isolation: isolate;
+  overflow: hidden;
+}
+.abh-homepage-layout main > .animate-fade-up > section[aria-labelledby="core-hubs-title"] > div,
+.abh-homepage-layout main > .animate-fade-up > section[aria-labelledby="how-it-works-title"] > div,
+.abh-homepage-layout main > .animate-fade-up > section[aria-label="Why choose us"] > div {
+  width: 100%;
+  max-width: calc(var(--abh-container-standard) + var(--abh-gutter) * 2);
+}
+/* Core hubs: the parent section already supplies the gutter. */
+.abh-homepage-layout main > .animate-fade-up > section[aria-labelledby="core-hubs-title"] > div {
+  max-width: var(--abh-container-standard);
+  padding-inline: 0;
+}
+.abh-homepage-layout .abh-section-heading,
+.abh-homepage-layout main h2 {
+  font-family: Arial, Helvetica, var(--font-manrope), system-ui, sans-serif;
+  font-weight: 500;
+  letter-spacing: -.055em;
+}
+.abh-homepage-layout .abh-section-heading {
+  font-size: clamp(2.4rem, 5vw, 4.1rem);
+  line-height: .99;
+}
+.abh-homepage-layout .abh-eyebrow {
+  font-size: .68rem;
+  letter-spacing: .14em;
+}
+.abh-homepage-layout .abh-tagline,
+.abh-homepage-layout .abh-body {
+  line-height: 1.7;
+}
+
+/* Home row spacing stays here; shared card borders and hover states live in
+   homepage-windows-cards.css. */
+.abh-homepage-layout #core-hubs-title + * { color: var(--muted-foreground); }
+.abh-homepage-layout [aria-labelledby="core-hubs-title"] ul > li {
+  padding: 0 clamp(.25rem, 1vw, 1rem);
+}
+.abh-homepage-layout [aria-label="Key stats"] [role="list"] > * + * {
+  border-left: 1px solid var(--home-rule);
+}
+.abh-homepage-layout [aria-label="Key stats"] [role="list"] > * {
+  border-bottom: 1px solid var(--home-rule);
+}
+.abh-homepage-layout [aria-label="Why choose us"] .h-full {
+  padding: 1.25rem;
+}
+.abh-homepage-layout [aria-label="Call to action"] {
+  overflow: hidden;
+  border-bottom: 1px solid var(--home-rule);
+  background: var(--home-paper) !important;
+}
+.abh-homepage-layout [aria-label="Call to action"] > div[aria-hidden="true"] {
+  display: none;
+}
+.abh-homepage-layout [aria-label="Call to action"] .abh-wa-btn {
+  box-shadow: none !important;
+}
+
+.abh-homepage-layout main .abh-home-testimonials {
+  padding-block: clamp(4.5rem, 9vw, 7.5rem);
+}
+.abh-homepage-layout footer > div:first-child,
+.abh-homepage-layout footer .abh-footer-legal-row {
+  border-top-color: var(--home-rule) !important;
+}
+.abh-homepage-layout a:focus-visible,
+.abh-homepage-layout button:focus-visible,
+.abh-homepage-layout [tabindex="0"]:focus-visible {
+  outline-offset: 3px;
+}
+@media (max-width: 760px) {
+  .abh-homepage-layout .abh-home-hero {
+    min-height: max(650px, 92svh);
+    height: auto;
+    padding: calc(var(--nav-h) + 24px) 20px 130px;
+  }
+  .abh-homepage-layout .abh-home-hero > div.relative.z-10 { width: 100%; }
+  .abh-homepage-layout .abh-home-title { font-size: clamp(3.25rem, 13vw, 5.25rem); }
+  .abh-homepage-layout .abh-home-hero > div.relative.z-10 > div > p:nth-of-type(2) { max-width: 32ch; }
+  .abh-homepage-layout [aria-label="Key stats"] [role="list"] > * + * { border-left: 0; }
+  .abh-homepage-layout [aria-label="Key stats"] [role="list"] > *:nth-child(even) { border-left: 1px solid var(--home-rule); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .abh-homepage-layout .abh-home-hero::after { opacity: 0; }
+}
+/* Homepage-only contrast and layout corrections. Keep this stylesheet scoped
+   to the root wrapper so shared routes and interactive mechanics stay intact. */
+.abh-homepage-layout {
+  --home-paper: var(--palette-page);
+  --home-ink: var(--palette-ink);
+  --home-muted: var(--palette-muted);
+  --home-link: var(--palette-blue-dark);
+  --home-focus: var(--palette-focus);
+  --home-rule: var(--palette-rule);
+  --nav-acrylic-tint: color-mix(in srgb, var(--home-paper) 94%, transparent);
+  --foreground: var(--home-ink);
+  --muted-foreground: var(--home-muted);
+  --ring: var(--home-focus);
+  background: var(--home-paper);
+  color: var(--home-ink);
+}
+
+.dark .abh-homepage-layout {
+  --home-hero-base: #091a22;
+  --nav-acrylic-tint: color-mix(in srgb, var(--home-hero-base) 94%, transparent);
+  --foreground: var(--home-ink);
+  --muted-foreground: var(--home-muted);
+  --ring: var(--home-focus);
+  background: var(--home-paper);
+  color: var(--home-ink);
+}
+
+/* Static, restrained brand-color ambience over the light-blue / navy hero.
+   Pointer movement is deliberately reserved for the slogan glyphs. */
+.abh-homepage-layout .abh-home-hero {
+  --background: var(--home-paper);
+  --foreground: var(--home-ink);
+  --muted-foreground: var(--home-muted);
+  --ring: var(--home-link);
+  color: var(--home-ink);
+  background:
+    radial-gradient(ellipse 30% 34% at 77% 21%, rgb(249 115 22 / 10%), transparent 100%),
+    radial-gradient(ellipse 35% 40% at 14% 80%, rgb(34 197 94 / 8%), transparent 100%),
+    radial-gradient(ellipse 42% 45% at 52% 45%, rgb(59 130 246 / 9%), transparent 100%),
+    linear-gradient(125deg, #e4f1fa 0%, #edf7fc 54%, var(--home-paper) 100%);
+}
+.dark .abh-homepage-layout .abh-home-hero {
+  --background: var(--home-hero-base);
+  --foreground: var(--home-ink);
+  --muted-foreground: var(--home-muted);
+  --ring: var(--home-link);
+  color: var(--home-ink);
+  background:
+    radial-gradient(ellipse 31% 36% at 77% 23%, rgb(249 115 22 / 15%), transparent 100%),
+    radial-gradient(ellipse 37% 41% at 15% 82%, rgb(34 197 94 / 13%), transparent 100%),
+    radial-gradient(ellipse 43% 48% at 52% 45%, rgb(59 130 246 / 16%), transparent 100%),
+    linear-gradient(125deg, #06131b, #0b202b 62%, #091820);
+}
+
+/* A static transparent wash keeps the rotating scenery soft, without any
+   pointer-tracking behavior on the background. */
+.abh-homepage-layout .abh-home-hero__color-wash {
+  background:
+    linear-gradient(90deg, var(--home-paper) 0%, color-mix(in srgb, var(--home-paper) 98%, transparent) 26%, color-mix(in srgb, var(--home-paper) 85%, transparent) 43%, color-mix(in srgb, var(--home-paper) 40%, transparent) 62%, color-mix(in srgb, var(--home-paper) 8%, transparent) 100%),
+    linear-gradient(0deg, color-mix(in srgb, var(--home-paper) 20%, transparent) 0%, transparent 32%, transparent 78%, color-mix(in srgb, var(--home-paper) 22%, transparent) 100%);
+}
+.dark .abh-homepage-layout .abh-home-hero__color-wash {
+  background:
+    linear-gradient(90deg, var(--home-hero-base) 0%, color-mix(in srgb, var(--home-hero-base) 97%, transparent) 26%, color-mix(in srgb, var(--home-hero-base) 83%, transparent) 44%, color-mix(in srgb, var(--home-hero-base) 37%, transparent) 64%, color-mix(in srgb, var(--home-hero-base) 9%, transparent) 100%),
+    linear-gradient(0deg, color-mix(in srgb, var(--home-hero-base) 19%, transparent) 0%, transparent 32%, transparent 78%, color-mix(in srgb, var(--home-hero-base) 20%, transparent) 100%);
+}
+
+/* Give the two-line slogan comfortable line boxes; no clipping at hover or
+   narrow widths, including descenders and its attached punctuation. */
+.abh-homepage-layout .abh-home-title,
+.abh-homepage-layout .abh-home-title__visual {
+  overflow: visible;
+  line-height: 1.04;
+}
+
+.abh-homepage-layout .abh-home-hero > div.relative.z-10 > div > p:first-of-type {
+  color: var(--home-muted);
+}
+.abh-homepage-layout .abh-home-hero > div.relative.z-10 > div > p:nth-of-type(2) {
+  color: var(--home-muted);
+}
+.dark .abh-homepage-layout .abh-home-hero > div.relative.z-10 > div > p:first-of-type,
+.dark .abh-homepage-layout .abh-home-hero > div.relative.z-10 > div > p:nth-of-type(2) {
+  color: var(--home-muted);
+}
+
+.abh-homepage-layout .abh-home-hero .abh-site-cta,
+.abh-homepage-layout .abh-home-hero .abh-site-cta:hover,
+.abh-homepage-layout .abh-home-hero .abh-site-cta:focus-visible {
+  border-bottom-color: var(--home-link) !important;
+  color: var(--home-ink) !important;
+}
+.dark .abh-homepage-layout .abh-home-hero .abh-site-cta,
+.dark .abh-homepage-layout .abh-home-hero .abh-site-cta:hover,
+.dark .abh-homepage-layout .abh-home-hero .abh-site-cta:focus-visible {
+  border-bottom-color: var(--home-link) !important;
+  color: var(--home-ink) !important;
+}
+.abh-homepage-layout .abh-home-hero .abh-site-cta:hover,
+.abh-homepage-layout .abh-home-hero .abh-site-cta:focus-visible {
+  color: var(--home-link) !important;
+  border-bottom-width: 3px !important;
+}
+.dark .abh-homepage-layout .abh-home-hero .abh-site-cta:hover,
+.dark .abh-homepage-layout .abh-home-hero .abh-site-cta:focus-visible {
+  color: var(--home-link) !important;
+  border-bottom-width: 3px !important;
+}
+.abh-homepage-layout .abh-home-hero .abh-scroll-cue {
+  border-color: var(--home-link) !important;
+  color: var(--home-ink);
+}
+.dark .abh-homepage-layout .abh-home-hero .abh-scroll-cue {
+  border-color: var(--home-link) !important;
+  color: var(--home-ink);
+}
+
+.abh-homepage-layout .abh-home-marquee {
+  border-color: rgb(15 63 102 / 42%);
+  color: var(--home-ink);
+}
+.abh-homepage-layout .abh-home-marquee span { color: var(--home-ink); }
+.abh-homepage-layout .abh-home-marquee button {
+  border-color: var(--home-link) !important;
+  background: var(--home-paper) !important;
+  color: var(--home-ink) !important;
+}
+.dark .abh-homepage-layout .abh-home-marquee {
+  border-color: color-mix(in srgb, var(--home-link) 48%, transparent);
+  color: var(--home-ink);
+}
+.dark .abh-homepage-layout .abh-home-marquee span { color: var(--home-ink); }
+.dark .abh-homepage-layout .abh-home-marquee button {
+  border-color: var(--home-link) !important;
+  background: var(--home-hero-base) !important;
+  color: var(--home-ink) !important;
+}
+
+/* Set the homepage header's theme colors while preserving its existing pill
+   geometry, scroll states, mobile order, menus and pointer behavior. */
+.abh-homepage-layout .abh-site-header[data-nav-scrolled="false"] {
+  --background: var(--home-paper);
+  --foreground: var(--home-ink);
+  --muted-foreground: var(--home-muted);
+  --border: var(--home-rule);
+  --line-rule: var(--home-link);
+  color: var(--home-ink);
+}
+.dark .abh-homepage-layout .abh-site-header[data-nav-scrolled="false"] {
+  --background: var(--home-hero-base);
+  --foreground: var(--home-ink);
+  --muted-foreground: var(--home-muted);
+  --border: var(--home-rule);
+  --line-rule: var(--home-link);
+  color: var(--home-ink);
+}
+.abh-homepage-layout .abh-site-header[data-nav-scrolled="true"] {
+  --background: var(--home-paper);
+  --foreground: var(--home-ink);
+  --muted-foreground: var(--home-muted);
+  --border: var(--home-rule);
+  color: var(--home-ink);
+}
+.dark .abh-homepage-layout .abh-site-header[data-nav-scrolled="true"] {
+  --background: var(--home-paper);
+  --foreground: var(--home-ink);
+  --muted-foreground: var(--home-muted);
+  --border: var(--home-rule);
+  color: var(--home-ink);
+}
+.abh-homepage-layout .abh-site-header[data-nav-scrolled="false"] img[alt="ApexBytesHub home"] {
+  filter: brightness(0) !important;
+}
+.dark .abh-homepage-layout .abh-site-header[data-nav-scrolled="false"] img[alt="ApexBytesHub home"] {
+  filter: brightness(0) invert(1) !important;
+}
+.abh-homepage-layout .abh-site-header::before,
+.abh-homepage-layout .abh-nav-capsule::before,
+.abh-homepage-layout .abh-mobile-nav {
+  background: var(--nav-acrylic-tint) !important;
+}
+
+/* Hub links stay in their original DOM/mobile order. On desktop only, place
+   the linked icon/titles at the card's right edge beside left-aligned copy. */
+@media (min-width: 761px) {
+  .abh-homepage-layout [aria-labelledby="core-hubs-title"] ul > li > div > div.grid {
+    grid-template-columns: minmax(0, 1fr) minmax(190px, 240px) !important;
+  }
+  .abh-homepage-layout [aria-labelledby="core-hubs-title"] ul > li > div > div.grid > a[class~="group/hub-icon"] {
+    grid-column: 2;
+    grid-row: 1;
+    text-align: center;
+  }
+  .abh-homepage-layout [aria-labelledby="core-hubs-title"] ul > li > div > div.grid > div {
+    grid-column: 1;
+    grid-row: 1;
+  }
+}
+
+.abh-homepage-layout [aria-labelledby="core-hubs-title"] a[class~="group/cta"]:hover,
+.abh-homepage-layout [aria-labelledby="core-hubs-title"] a[class~="group/cta"]:focus-visible {
+  color: var(--home-link) !important;
+}
+
+.abh-homepage-layout a:focus-visible,
+.abh-homepage-layout button:focus-visible,
+.abh-homepage-layout [tabindex="0"]:focus-visible {
+  outline: 3px solid var(--home-focus) !important;
+  outline-offset: 3px;
+}
+
+
+/* Responsive immersive hero: the slideshow is an unframed right-side scene,
+   fading into the theme's static gradient while the original controls stay put. */
+.abh-homepage-layout .abh-home-hero {
+  height: auto;
+  min-height: max(690px, 100svh);
+  align-items: stretch;
+  justify-content: flex-start;
+  padding: calc(var(--nav-h) + 24px) max(32px, calc((100vw - 1100px) / 2)) clamp(126px, 16vh, 170px);
+}
+.abh-homepage-layout .abh-home-hero__photo-stack {
+  inset-block: 0;
+  inset-inline: auto 0;
+  width: 64%;
+  opacity: .68;
+}
+.dark .abh-homepage-layout .abh-home-hero__photo-stack { opacity: .58; }
+.abh-homepage-layout .abh-home-hero > div.relative.z-10.abh-home-hero__inner {
+  width: min(100%, 1100px);
+  max-width: 1100px;
+  margin-inline: auto;
+  align-items: flex-start;
+  justify-content: center;
+}
+.abh-homepage-layout .abh-home-hero > div.relative.z-10 > .abh-home-hero__content {
+  width: min(100%, 620px);
+  max-width: 620px;
+  align-items: flex-start;
+  text-align: left;
+}
+.abh-homepage-layout .abh-home-hero .abh-home-hero__headline-row {
+  width: 100%;
+  align-items: flex-start;
+  justify-content: flex-start;
+}
+.abh-homepage-layout .abh-home-hero__copy { width: 100%; }
+.abh-homepage-layout .abh-home-hero .abh-home-title {
+  max-width: 100%;
+  font-size: clamp(3.5rem, 8vw, 7.5rem) !important;
+  line-height: 1.04;
+  letter-spacing: -.055em;
+}
+:root:root:root .abh-homepage-layout .abh-home-hero .abh-home-title {
+  font-size: clamp(3.5rem, 8vw, 7.5rem) !important;
+}
+.abh-homepage-layout .abh-home-hero .abh-home-hero__copy p {
+  max-width: 40ch;
+  margin-left: 0;
+  margin-right: 0;
+}
+.abh-homepage-layout .abh-home-hero__actions {
+  align-items: flex-start;
+  justify-content: flex-start;
+}
+.abh-homepage-layout .abh-home-hero__scroll {
+  position: relative;
+  left: calc((100vw - 100%) / 2);
+  margin-top: 2rem;
+}
+
+@media (max-width: 900px) {
+  .abh-homepage-layout .abh-home-hero__scroll { left: 0; }
+  .abh-homepage-layout .abh-home-hero__photo-stack {
+    width: 100%;
+    opacity: .35;
+  }
+  .dark .abh-homepage-layout .abh-home-hero__photo-stack { opacity: .32; }
+  .abh-homepage-layout .abh-home-hero__color-wash {
+    background:
+      linear-gradient(90deg, var(--home-paper) 0%, color-mix(in srgb, var(--home-paper) 97%, transparent) 28%, color-mix(in srgb, var(--home-paper) 84%, transparent) 52%, color-mix(in srgb, var(--home-paper) 45%, transparent) 78%, color-mix(in srgb, var(--home-paper) 18%, transparent) 100%),
+      linear-gradient(0deg, color-mix(in srgb, var(--home-paper) 13%, transparent) 0%, transparent 34%, transparent 76%, color-mix(in srgb, var(--home-paper) 22%, transparent) 100%);
+  }
+  .dark .abh-homepage-layout .abh-home-hero__color-wash {
+    background:
+      linear-gradient(90deg, var(--home-hero-base) 0%, color-mix(in srgb, var(--home-hero-base) 96%, transparent) 28%, color-mix(in srgb, var(--home-hero-base) 82%, transparent) 52%, color-mix(in srgb, var(--home-hero-base) 42%, transparent) 78%, color-mix(in srgb, var(--home-hero-base) 17%, transparent) 100%),
+      linear-gradient(0deg, color-mix(in srgb, var(--home-hero-base) 13%, transparent) 0%, transparent 34%, transparent 76%, color-mix(in srgb, var(--home-hero-base) 20%, transparent) 100%);
+  }
+  .abh-homepage-layout .abh-home-hero > div.relative.z-10 > .abh-home-hero__content {
+    width: 100%;
+    max-width: 620px;
+  }
+  .abh-homepage-layout .abh-home-hero .abh-home-title {
+    font-size: clamp(2.4rem, 12vw, 4.5rem) !important;
+    letter-spacing: -.05em;
+  }
+  :root:root:root .abh-homepage-layout .abh-home-hero .abh-home-title {
+    font-size: clamp(2.4rem, 12vw, 4.5rem) !important;
+  }
+}
+
+@media (max-width: 760px) {
+  .abh-homepage-layout .abh-home-hero {
+    --hero-cta-rest: color-mix(in srgb, var(--foreground) 9%, var(--background));
+    min-height: max(690px, 100svh);
+    height: auto;
+    padding: calc(var(--nav-h) + 24px) clamp(18px, 6vw, 24px) 156px;
+  }
+  .abh-homepage-layout .abh-home-hero__inner,
+  .abh-homepage-layout .abh-home-hero > div.relative.z-10 > .abh-home-hero__content {
+    width: 100%;
+    max-width: none;
+  }
+  .abh-homepage-layout .abh-home-hero .abh-home-hero__headline-row { gap: 0; }
+  .abh-homepage-layout .abh-home-hero .abh-home-hero__copy p { max-width: 38ch; }
+  .abh-homepage-layout .abh-home-hero__actions {
+    width: 100%;
+    align-items: stretch;
+    margin-top: 1.5rem;
+  }
+  .abh-homepage-layout .abh-home-hero__scroll { margin-top: 1.5rem; }
+}
+
+/* Mobile only: keep the scene visible beneath a calm, readable copy area. */
+@media (max-width: 760px) {
+  .abh-homepage-layout .abh-home-hero__photo-stack { opacity: .82; }
+  .dark .abh-homepage-layout .abh-home-hero__photo-stack { opacity: .72; }
+  .abh-homepage-layout .abh-home-hero__color-wash {
+    background: linear-gradient(180deg, color-mix(in srgb, var(--home-paper) 88%, transparent) 0%, color-mix(in srgb, var(--home-paper) 78%, transparent) 32%, color-mix(in srgb, var(--home-paper) 35%, transparent) 68%, color-mix(in srgb, var(--home-paper) 65%, transparent) 100%);
+  }
+  .dark .abh-homepage-layout .abh-home-hero__color-wash {
+    background: linear-gradient(180deg, color-mix(in srgb, var(--home-hero-base) 90%, transparent) 0%, color-mix(in srgb, var(--home-hero-base) 82%, transparent) 32%, color-mix(in srgb, var(--home-hero-base) 43%, transparent) 68%, color-mix(in srgb, var(--home-hero-base) 72%, transparent) 100%);
+  }
+  .abh-homepage-layout .abh-home-hero__actions {
+    flex-direction: row;
+    align-items: stretch;
+    gap: .75rem;
+  }
+  .abh-homepage-layout .abh-home-hero__actions a { flex: 1 1 0; min-width: 0; }
+}
+
+/* Align the hero and primary homepage sections with the shared footer frame. */
+.abh-homepage-layout .abh-home-hero {
+  align-items: center;
+  justify-content: center;
+  padding: calc(var(--nav-h) + 2rem) 0 9rem;
+}
+.abh-homepage-layout .abh-home-hero > div.relative.z-10.abh-home-hero__inner {
+  width: 100%;
+  max-width: calc(var(--abh-container-standard) + var(--abh-gutter) * 2);
+  align-items: center;
+  justify-content: space-between;
+  gap: clamp(2rem, 5vw, 5rem);
+}
+
+.abh-homepage-layout .abh-home-hero > div.relative.z-10 > .abh-home-hero__content {
+  flex: 1 1 0;
+  width: auto;
+  min-width: 0;
+  max-width: none;
+}
+.abh-homepage-layout .abh-home-hero__image {
+  position: relative;
+  flex: 1 1 0;
+  width: 50%;
+  min-width: 0;
+  height: clamp(20rem, 40vw, 32rem);
+  overflow: hidden;
+  border-radius: 1.5rem;
+}
+.abh-homepage-layout .abh-home-hero__image .abh-home-hero__photo-stack {
+  inset: 0;
+  width: 100%;
+  opacity: 1;
+}
+:root:root:root .abh-homepage-layout .abh-home-hero .abh-home-title {
+  font-size: clamp(3.5rem, 6vw, 6rem) !important;
+}
+.abh-homepage-layout .abh-home-hero__scroll {
+  left: 0;
+  flex: none;
+  align-self: center;
+  margin: 2rem auto 0;
+}
+
+@media (min-width: 48rem) {
+  .abh-homepage-layout .abh-home-hero > div.relative.z-10.abh-home-hero__inner {
+    width: calc(100% - 4rem);
+  }
+}
+@media (max-width: 760px) {
+  .abh-homepage-layout .abh-home-hero {
+    padding: calc(var(--nav-h) + 1.5rem) 0 9rem;
+  }
+  .abh-homepage-layout .abh-home-hero > div.relative.z-10.abh-home-hero__inner {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1.5rem;
+  }
+  .abh-homepage-layout .abh-home-hero > div.relative.z-10 > .abh-home-hero__content {
+    width: 100%;
+  }
+  .abh-homepage-layout .abh-home-hero__image {
+    flex: none;
+    width: 100%;
+    height: clamp(12rem, 48vw, 20rem);
+  }
+  :root:root:root .abh-homepage-layout .abh-home-hero .abh-home-title {
+    font-size: clamp(2.4rem, 12vw, 4.5rem) !important;
+  }
+  .abh-homepage-layout .abh-home-hero__scroll { margin-top: 1.5rem; }
+}
+/* app/homepage.css (paste at the end, after line 654) */
+
+/* ── Floating hero drawings + calmer orange ── */
+.abh-homepage-layout .abh-home-hero > .abh-home-hero__inner.relative { z-index: auto; align-items: stretch; }
+.abh-homepage-layout .abh-home-hero__photo-light { display: block !important; }
+.abh-homepage-layout .abh-home-hero__photo-dark { display: none !important; }
+.dark .abh-homepage-layout .abh-home-hero__photo-light { display: none !important; }
+.dark .abh-homepage-layout .abh-home-hero__photo-dark { display: block !important; }
+.abh-homepage-layout .abh-home-hero__image {
+  align-self: stretch;
+  height: auto;
+  border-radius: 0;
+  mix-blend-mode: multiply;
+  filter: grayscale(1) brightness(1.08) contrast(1.35);
+  opacity: .6;
+}
+.dark .abh-homepage-layout .abh-home-hero__image {
+  mix-blend-mode: screen;
+  filter: brightness(.95) contrast(1.35);
+  opacity: .45;
+}
+.abh-homepage-layout .abh-home-hero__image .abh-home-hero__photo-stack { opacity: 1; }
+.abh-homepage-layout .abh-home-hero__image img { object-position: center !important; transform: scale(1.8); }
+
+/* Phones: equal rows, so the drawing area matches the slogan block. */
+@media (max-width: 767px) {
+  .abh-homepage-layout .abh-home-hero > .abh-home-hero__inner.relative { display: grid; grid-template-columns: minmax(0, 1fr); grid-auto-rows: 1fr; }
+  .abh-homepage-layout .abh-home-hero__image { width: 100%; height: auto; min-height: 0; }
+}
+
+.abh-homepage-layout .abh-home-hero {
+  background:
+    radial-gradient(ellipse 30% 34% at 77% 21%, rgb(249 115 22 / 3%), transparent 100%),
+    radial-gradient(ellipse 35% 40% at 14% 80%, rgb(34 197 94 / 8%), transparent 100%),
+    radial-gradient(ellipse 42% 45% at 52% 45%, rgb(59 130 246 / 9%), transparent 100%),
+    linear-gradient(125deg, #e4f1fa 0%, #edf7fc 54%, var(--home-paper) 100%);
+}
+.dark .abh-homepage-layout .abh-home-hero {
+  background:
+    radial-gradient(ellipse 31% 36% at 77% 23%, rgb(249 115 22 / 4%), transparent 100%),
+    radial-gradient(ellipse 37% 41% at 15% 82%, rgb(34 197 94 / 13%), transparent 100%),
+    radial-gradient(ellipse 43% 48% at 52% 45%, rgb(59 130 246 / 16%), transparent 100%),
+    linear-gradient(125deg, #06131b, #0b202b 62%, #091820);
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .abh-homepage-layout .abh-home-title:hover .abh-home-title__visual {
+    background-image:
+      radial-gradient(ellipse 9em 5em at var(--hero-text-pointer-x, 50%) var(--hero-text-pointer-y, 42%), var(--slogan-glow-blue) 0%, var(--slogan-glow-blue) 30%, var(--slogan-glow-orange) 42%, var(--slogan-glow-green) 66%, transparent 100%),
+      linear-gradient(105deg, var(--brand-blue-text) 4%, var(--brand-blue-text) 40%, var(--brand-orange-text) 52%, var(--brand-green-text) 68%);
+  }
+}
+
+
+/* Current hero scene: the hub tint is a quiet focal dot, never a second image wash. */
+.abh-homepage-layout .abh-home-hero__backdrop {
+  pointer-events: none;
+  overflow: hidden;
+}
+.abh-homepage-layout .abh-home-hero__hub-glow {
+  position: absolute;
+  inset: 50% 25% auto auto;
+  width: min(22rem, 42vw);
+  aspect-ratio: 1;
+  border-radius: 9999px;
+  background: radial-gradient(circle, color-mix(in srgb, var(--hero-hub-color) 18%, transparent) 0%, color-mix(in srgb, var(--hero-hub-color) 7%, transparent) 28%, transparent 68%);
+  filter: blur(10px);
+  mix-blend-mode: soft-light;
+  opacity: .68;
+  transform: translate(50%, -50%);
+  transition: background 900ms ease, opacity 900ms ease;
+}
+.abh-homepage-layout .abh-home-hero__photo-stack > div { will-change: opacity; }
+.abh-homepage-layout .abh-home-hero__actions {
+  align-items: center;
+  justify-content: center;
+  margin-inline: auto;
+}
+@media (max-width: 760px) {
+  .abh-homepage-layout .abh-home-hero__hub-glow { inset: 23% 50% auto auto; width: min(18rem, 70vw); opacity: .55; }
+  .abh-homepage-layout .abh-home-hero__actions { justify-content: center; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .abh-homepage-layout .abh-home-hero__hub-glow { transition: none; }
+}
+
+/* Hero alignment: artwork shares the slogan/subhead row; CTAs stay centered
+   under the text column, and the illustration is omitted on phone layouts. */
+.abh-homepage-layout .abh-home-hero > div.relative.z-10.abh-home-hero__inner {
+  display: block !important;
+  width: min(100%, calc(var(--abh-container-standard) + var(--abh-gutter) * 2));
+}
+.abh-homepage-layout .abh-home-hero > div.relative.z-10 > .abh-home-hero__content {
+  display: flex;
+  width: 100%;
+  max-width: none;
+  flex-direction: column;
+  align-items: stretch;
+}
+.abh-homepage-layout .abh-home-hero__headline-row {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: stretch;
+  column-gap: clamp(1.5rem, 4vw, 4rem);
+}
+.abh-homepage-layout .abh-home-hero__copy {
+  grid-column: 1;
+  grid-row: 1;
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  justify-content: center;
+}
+.abh-homepage-layout .abh-home-hero__image {
+  position: relative;
+  grid-column: 2;
+  grid-row: 1;
+  align-self: stretch;
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  height: auto;
+  overflow: hidden;
+  border-radius: 0;
+}
+.abh-homepage-layout .abh-home-hero__actions {
+  width: 100%;
+  justify-content: center;
+  margin: 1.5rem auto 0;
+}
+.abh-homepage-layout .abh-home-hero__actions a {
+  width: min(11.5rem, calc((100% - .75rem) / 2)) !important;
+  min-width: 0;
+  flex: 0 1 auto !important;
+}
+
+@media (max-width: 760px) {
+  .abh-homepage-layout .abh-home-hero > div.relative.z-10.abh-home-hero__inner {
+    width: 100%;
+  }
+  .abh-homepage-layout .abh-home-hero__headline-row {
+    display: block !important;
+  }
+  .abh-homepage-layout .abh-home-hero__image {
+    display: none !important;
+  }
+  .abh-homepage-layout .abh-home-hero__copy {
+    width: 100%;
+  }
+  .abh-homepage-layout .abh-home-hero__copy p {
+    margin-right: 0;
+    margin-left: 0;
+  }
+  .abh-homepage-layout .abh-home-hero__actions {
+    align-self: stretch;
+    width: 100%;
+    justify-content: center;
+    margin-top: 1.5rem;
+  }
+}

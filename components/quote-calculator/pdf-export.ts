@@ -54,15 +54,20 @@ export async function exportQuotePdf(cart: CartItem[], mode: "download" | "view"
       ? nextDownloadedDocumentNumber("quote", now)
       : baseDocumentNumber("quote", now)
     const dateStr = `${two(now.getDate())}/${two(now.getMonth() + 1)}/${now.getFullYear()}`
+    const timeStr = `${two(now.getHours())}:${two(now.getMinutes())}`
     const t = quoteTotals(cart)
 
     // ---------- header (repeated on every page) ----------
     const drawHeader = () => {
+       // Small corner timestamp (device local time), repeated on every page
+      doc.setFont("helvetica", "normal")
+      doc.setFontSize(7.5)
+      doc.setTextColor(...SLATE_400)
+      doc.text(`Quoted: ${timeStr}`, R, 11.5, { align: "right" })
       doc.setFont("helvetica", "bold")
       doc.setFontSize(23)
       doc.setTextColor(...INK)
       doc.text(BIZ.name, M, 25.2)
-
       doc.setFontSize(12.5)
       doc.setTextColor(...SLATE_500)
       doc.text("QUOTATION", M, 33, { charSpace: 0.5 })
@@ -221,7 +226,10 @@ export async function exportQuotePdf(cart: CartItem[], mode: "download" | "view"
 
     if (mode === "view") {
       const url = URL.createObjectURL(doc.output("blob"))
-      const preview = window.open(url, "_blank", "noopener,noreferrer")
+      // `noopener` makes window.open() return null even when the tab opens.
+      // Open first so popup blocking is detectable, then sever the opener.
+      const preview = window.open(url, "_blank")
+      if (preview) preview.opener = null
       window.setTimeout(() => URL.revokeObjectURL(url), 60_000)
       return !!preview
     } else {

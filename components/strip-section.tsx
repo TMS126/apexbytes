@@ -4,12 +4,12 @@
 import { Rocket, CurrencyDollar, HandHeart, MapPin, WhatsappLogo } from "@phosphor-icons/react"
 import { WA, STRIP_ITEMS } from "@/lib/brand"
 import { ScrollBounce } from "@/components/scroll-bounce"
-import { cn } from "@/lib/utils"
+import { EditorialActionPanel } from "@/components/editorial-action-panel"
 
 export function StripSection() {
   return (
-    <section aria-label="Why choose us" className="bg-background py-12 md:py-16 px-4 md:px-8 transition-colors duration-300">
-      <div className="max-w-[1080px] mx-auto">
+    <section aria-label="Why choose us" className="bg-background py-12 md:py-16 transition-colors duration-300">
+      <div className="abh-layout-container">
         <ScrollBounce>
           <div className="text-center mb-10">
             <p className="abh-eyebrow mb-2">
@@ -20,7 +20,7 @@ export function StripSection() {
             </h2>
           </div>
         </ScrollBounce>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
+        <div className="abh-layout-grid abh-layout-grid--strip items-stretch">
           {STRIP_ITEMS.map((item, index) => (
             <ScrollBounce key={index} delay={index * 0.08} className="h-full">
               <StripCard item={item} />
@@ -34,13 +34,9 @@ export function StripSection() {
 
 function StripCard({ item }: { item: (typeof STRIP_ITEMS)[number] }) {
   return (
-    <div
-      tabIndex={0}
-      aria-label={item.title}
-      className="relative h-full border-l-2 abh-line-left py-3 pl-6 pr-4 transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue/60"
-    >
+    <div className="abh-card relative h-full py-3 pl-2 pr-4">
       <div className="relative z-10">
-        <div className="mb-5 flex h-9 w-9 items-center justify-center rounded-xl border border-border/60 bg-transparent text-foreground">
+        <div className="mb-5 flex h-9 w-9 items-center justify-center rounded-xl bg-transparent text-foreground">
           {item.iconName === "Rocket" && <Rocket weight="regular" className="w-6 h-6" aria-hidden="true" />}
           {item.iconName === "CurrencyDollar" && <CurrencyDollar weight="regular" className="w-6 h-6" aria-hidden="true" />}
           {item.iconName === "HandHeart" && <HandHeart weight="regular" className="w-6 h-6" aria-hidden="true" />}
@@ -66,7 +62,6 @@ export function CtaBar({
   buttonHref,
   onButtonClick,
   badgeText = "Get In Touch",
-  variant = "default",
   fullBleed = false,
 }: {
   variant?: "default" | "flat"
@@ -76,48 +71,23 @@ export function CtaBar({
   buttonText: string
   buttonHref?: string
   onButtonClick?: () => void
-  /** Defaults to "Get In Touch" — Home/Services keep their existing text
-   *  unless a caller (e.g. Gallery) needs different framing. */
+  /** Defaults to "Get In Touch"; pages can supply their own framing. */
   badgeText?: string
 }) {
   return (
-    <section
-      aria-label="Call to action"
-      className={cn(
-        cn(
-          "relative overflow-hidden px-4 py-16 text-center transition-colors duration-300 md:px-8 md:py-20",
-          variant === "flat" ? "bg-transparent" : "bg-background/30",
-        ),
-        fullBleed && "-mx-4 w-[calc(100%+2rem)] md:-mx-8 md:w-[calc(100%+4rem)]",
-      )}
-      style={{ backgroundColor: "color-mix(in srgb, var(--brand-blue) 4%, transparent)" }}
-    >
-      <div className="absolute top-0 right-0 w-64 h-64 bg-brand-blue rounded-full blur-[100px] opacity-10 -mr-32 -mt-32" aria-hidden="true" />
-      <div className="absolute bottom-0 left-0 w-56 h-56 bg-brand-blue rounded-full blur-[100px] opacity-[0.06] -ml-28 -mb-28" aria-hidden="true" />
-
-      <ScrollBounce className="max-w-[750px] mx-auto relative z-10">
-        <span
-          className="abh-eyebrow mb-6"
-        >
-          {badgeText}
-        </span>
-
-        <h2 className="abh-section-heading text-3xl mb-4">{title}</h2>
-        {description ? <p className="abh-body text-xl max-w-[500px] mx-auto mb-10">{description}</p> : <div className="mb-8" aria-hidden="true" />}
-
-        <div className="flex justify-center">
-          <a
-            href={buttonHref || WA.general}
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={onButtonClick}
-            className="abh-wa-btn text-lg px-8 py-4 shadow-xl active:scale-95"
-          >
-            <WhatsappLogo weight="fill" className="w-6 h-6 shrink-0" aria-hidden="true" />
-            {buttonText}
-          </a>
-        </div>
-      </ScrollBounce>
-    </section>
+    <EditorialActionPanel
+      ariaLabel="Call to action"
+      badgeText={badgeText}
+      title={title}
+      description={description}
+      fullBleed={fullBleed}
+      actions={[{
+        label: buttonText,
+        href: buttonHref || WA.general,
+        variant: "whatsapp",
+        icon: <WhatsappLogo weight="fill" className="h-6 w-6 shrink-0" aria-hidden="true" />,
+        onClick: onButtonClick,
+      }]}
+    />
   )
 }

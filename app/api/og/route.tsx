@@ -41,9 +41,9 @@ export async function GET() {
           }}
         />
         <div style={{ display: 'flex', gap: '14px', marginBottom: '36px' }}>
-          <div style={{ width: '18px', height: '18px', borderRadius: '5px', backgroundColor: OG_COLORS.green }} />
-          <div style={{ width: '18px', height: '18px', borderRadius: '5px', backgroundColor: OG_COLORS.orange }} />
-          <div style={{ width: '18px', height: '18px', borderRadius: '5px', backgroundColor: OG_COLORS.white }} />
+          <div style={{ width: '18px', height: '18px', borderRadius: '2px', backgroundColor: OG_COLORS.green }} />
+          <div style={{ width: '18px', height: '18px', borderRadius: '2px', backgroundColor: OG_COLORS.orange }} />
+          <div style={{ width: '18px', height: '18px', borderRadius: '2px', backgroundColor: OG_COLORS.white }} />
         </div>
         <div style={{ display: 'flex', fontSize: '76px', fontWeight: 500, color: OG_COLORS.white, letterSpacing: '-0.02em', lineHeight: 1.05 }}>
           {BIZ.name}

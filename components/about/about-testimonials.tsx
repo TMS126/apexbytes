@@ -5,29 +5,34 @@ import { Quotes, Star, UserCircle } from "@phosphor-icons/react"
 import { SAMPLE_REVIEWS } from "@/components/testimonials-section"
 import { ScrollBounce } from "@/components/scroll-bounce"
 import { ReviewModal } from "@/components/review-modal"
+import { motion } from "framer-motion"
 
 function CompactTestimonials() {
   return (
     <ul className="grid auto-rows-fr grid-cols-1 items-stretch gap-5 sm:grid-cols-3" aria-label="What clients say">
       {SAMPLE_REVIEWS.map((r, i) => {
         return (
-          <ScrollBounce key={r.name + i} delay={i * 0.1} className="h-full">
-            <li
-              className="abh-card abh-card-rule flex h-full min-w-0 flex-col items-center p-5 text-center"
+            <motion.li
+              key={r.name + i}
+              className="abh-card abh-card-rule abh-interactive-card flex h-full min-w-0 flex-col items-center p-5 text-center"
+              style={{ willChange: "transform, opacity" }}
+              initial={false}
+              whileInView={{ opacity: 1, y: 0, scale: 1 }}
+              viewport={{ once: true, amount: 0, margin: "0px 0px 200px 0px" }}
+              transition={{ duration: 0.5, ease: [0.05, 0.7, 0.1, 1], delay: i * 0.1 }}
             >
               <Quotes size={16} weight="regular" className="mb-2 text-muted-foreground" aria-hidden="true" />
-              <p className="text-[0.92rem] font-normal text-zinc-600 dark:text-zinc-300 leading-relaxed mb-3">{r.quote}</p>
+              <p className="text-[0.92rem] font-normal text-muted-foreground leading-relaxed mb-3">{r.quote}</p>
               <div className="abh-icon-chip flex h-12 w-12 items-center justify-center mb-1.5 bg-background text-muted-foreground dark:text-muted-foreground" aria-hidden="true">
                 <UserCircle size={30} weight="regular" />
               </div>
               <p className="abh-card-heading text-[0.9rem] truncate max-w-full">{r.name}</p>
               <div className="flex items-center gap-0.5 mt-1">
                 {Array.from({ length: 5 }).map((_, si) => (
-                  <Star key={si} size={11} weight="regular" className={si < r.rating ? "text-muted-foreground dark:text-muted-foreground" : "text-zinc-200 dark:text-zinc-700"} />
+                  <Star key={si} size={11} weight="regular" className={si < r.rating ? "text-muted-foreground" : "text-border"} />
                 ))}
               </div>
-            </li>
-          </ScrollBounce>
+            </motion.li>
         )
       })}
     </ul>
@@ -36,8 +41,8 @@ function CompactTestimonials() {
 
 export function AboutTestimonials() {
   return (
-    <section className="py-14 md:py-16 px-4 md:px-8 border-t border-zinc-100 dark:border-zinc-800/60" aria-labelledby="about-testimonials-title">
-      <div className="max-w-[980px] mx-auto">
+    <section className="py-14 md:py-16" aria-labelledby="about-testimonials-title">
+      <div className="abh-card p-5 md:p-8">
         <ScrollBounce>
           <div className="text-center mb-10">
             <h2 id="about-testimonials-title" className="abh-section-heading text-3xl md:text-4xl mb-3">What Our Clients Say</h2>

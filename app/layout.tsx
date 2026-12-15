@@ -1,6 +1,6 @@
 // app/layout.tsx
 import type { Metadata, Viewport } from 'next'
-import { DM_Sans, Manrope } from 'next/font/google'
+import { DM_Sans } from 'next/font/google'
 import Script from 'next/script'
 import { ThemeProvider } from '@/components/theme-provider'
 import { Analytics } from '@vercel/analytics/next'
@@ -14,21 +14,30 @@ import { MaintenanceBanner } from '@/components/maintenance-banner'
 import { SiteScrollDownCue } from '@/components/site-scroll-down-cue'
 import { isChristmasHatSeason } from '@/lib/season'
 import { headers } from 'next/headers'
+import { QuoteCartBridge } from '@/components/quote-calculator/cart-bridge'
 import './globals.css'
 import './christmas-hat.css'
 import './no-borders.css'
 import './pills.css'
+import './quote-cta-ring.css'
+import './card-link-underline.css'
 import './gallery-case.css'
+import './chrome-buttons.css'
+import './hero-cta-rest.css'
+import './typography-unified.css'
+// Single source of truth for borders, rings and focus. Must stay last.
+import './flat-ui.css'
+// Typography scale must load after route-specific component CSS.
+import './typography-consistency.css'
 
 // The middleware generates a per-request CSP nonce and forwards it to Next.js.
 // Request-time rendering is required so inline bootstrap/flight scripts receive that nonce.
 export const dynamic = 'force-dynamic'
 
 const GA_MEASUREMENT_ID = process.env.NEXT_PUBLIC_GA_ID
-const dmSans = DM_Sans({ subsets: ['latin'], variable: '--font-dm-sans', weight: ['400', '500', '600', '700'] })
-const manrope = Manrope({ subsets: ['latin'], variable: '--font-manrope', weight: ['400', '500', '600', '700', '800'] })
+const dmSans = DM_Sans({ subsets: ['latin'], variable: '--font-dm-sans', weight: ['400', '500', '600', '700', '800'] })
 
-const SITE_TITLE = `${SITE_NAME} | Print, CV & Tech Help in Bothaville`
+const SITE_TITLE = `${SITE_NAME} | Print, CV & Tech Services`
 const SITE_DESCRIPTION = 'Printing, CV writing, graphic design, SASSA/SARS help and computer repair at Sitla Street, Mpumalanga Section, Bothaville. Friendly, fast service.'
 const GOOGLE_VERIFICATION = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION
 const BING_VERIFICATION = process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION
@@ -85,7 +94,9 @@ export const viewport: Viewport = {
 }
 
 export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  const nonce = (await headers()).get('x-nonce') ?? undefined
+  const requestHeaders = await headers()
+  const nonce = requestHeaders.get('x-nonce') ?? undefined
+  const isMaintenanceRoute = requestHeaders.get('x-pathname') === '/maintenance'
   const isProd = process.env.NODE_ENV === 'production'
   const christmasHat = isChristmasHatSeason()
 
@@ -94,27 +105,34 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
       lang="en"
       suppressHydrationWarning
       data-christmas={christmasHat ? 'true' : undefined}
-      className={`${dmSans.variable} ${manrope.variable}`}
+      className={dmSans.variable}
     >
       <body className="font-sans antialiased min-h-screen bg-background text-foreground transition-colors duration-300 text-base leading-relaxed">
-        <a href="#main-content" className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[99999] focus:px-4 focus:py-2 focus:bg-background focus:text-brand-blue focus:font-medium focus:rounded-lg focus:shadow-lg focus:outline-none">
+        {!isMaintenanceRoute && <a href="#main-content" className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[99999] focus:px-4 focus:py-2 focus:bg-background focus:text-brand-blue focus:font-medium focus:rounded-lg focus:shadow-lg focus:outline-none">
           Skip to main content
-        </a>
+        </a>}
 
-        <MaintenanceBanner />
+        {isMaintenanceRoute ? (
+          <ThemeProvider nonce={nonce} attribute="class" defaultTheme="light" enableSystem disableTransitionOnChange={false}>
+            <div id="site-shell">{children}</div>
+          </ThemeProvider>
+        ) : (
+          <>
+            <MaintenanceBanner />
+            <LocalBusinessJsonLd nonce={nonce ?? ""} />
+            <ThemeProvider nonce={nonce} attribute="class" defaultTheme="light" enableSystem disableTransitionOnChange={false}>
+              <InstanceGuardProvider><div id="site-shell">{children}</div></InstanceGuardProvider>
+              <SiteScrollDownCue />
+              <div className="abh-floating-search pointer-events-none fixed right-3 z-[9992] md:right-5" style={{ bottom: "calc(env(safe-area-inset-bottom, 0px) + 14rem)" }}>
+                <FloatingSearchWidget />
+              </div>
+              <QuoteCartBridge />
+              {/* WhatsApp FAB intentionally disabled until we bring it back. */}
+            </ThemeProvider>
+          </>
+        )}
 
-        <LocalBusinessJsonLd nonce={nonce ?? ""} />
-
-        <ThemeProvider nonce={nonce} attribute="class" defaultTheme="light" enableSystem disableTransitionOnChange={false}>
-          <InstanceGuardProvider><div id="site-shell">{children}</div></InstanceGuardProvider>
-          <SiteScrollDownCue />
-          <div className="abh-floating-search pointer-events-none fixed right-3 z-[9992] md:right-5" style={{ bottom: "calc(env(safe-area-inset-bottom, 0px) + 14rem)" }}>
-            <FloatingSearchWidget />
-          </div>
-          {/* WhatsApp FAB intentionally disabled until we bring it back. */}
-        </ThemeProvider>
-
-        {isProd && GA_MEASUREMENT_ID && (
+        {!isMaintenanceRoute && isProd && GA_MEASUREMENT_ID && (
           <>
             <Analytics />
             <SpeedInsights />
@@ -125,4 +143,4 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
       </body>
     </html>
   )
-      }
+}

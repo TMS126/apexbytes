@@ -1,0 +1,11 @@
+/* Use one UI family while retaining dedicated mono and CV document rules. */
+:root {
+  --font-manrope: var(--font-dm-sans);
+}
+
+/* The homepage sketches explicitly name Arial before their fallback stack. */
+.abh-homepage-layout .abh-home-title,
+.abh-homepage-layout .abh-section-heading,
+.abh-homepage-layout main h2 {
+  font-family: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif !important;
+}

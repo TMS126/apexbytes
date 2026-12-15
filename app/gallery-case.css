@@ -20,9 +20,9 @@
 
 .gallery-case-container {
   width: 100%;
-  max-width: 1120px;
+  max-width: calc(var(--abh-container-standard) + var(--abh-gutter) * 2);
   margin-inline: auto;
-  padding-inline: 1rem;
+  padding-inline: var(--abh-gutter);
 }
 
 /* --------------------------------------------------------------------------
@@ -55,18 +55,16 @@
   align-items: center;
   justify-content: center;
   padding: 0 !important;
-  border: 1px solid var(--pill-border) !important;
   border-radius: 9999px !important;
   background: var(--pill-bg) !important;
   color: var(--pill-text) !important;
   box-shadow: none !important;
-  transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease;
+  transition: background-color 180ms ease, color 180ms ease;
 }
 
 .gallery-case-menu-btn:hover,
 .gallery-case-menu-btn:focus-visible,
 .gallery-case-menu-btn[aria-expanded="true"] {
-  border-color: var(--hub-accent, var(--pill-border-hover)) !important;
   background: var(--pill-bg-hover) !important;
   color: var(--hub-accent, var(--pill-text)) !important;
 }
@@ -78,8 +76,7 @@
   z-index: 60;
   width: 15rem;
   padding: 0.35rem;
-  border: 1px solid var(--border);
-  border-radius: 14px;
+  border-radius: var(--ui-radius-surface);
   background: var(--popover);
   color: var(--popover-foreground);
   box-shadow: 0 20px 44px -24px rgba(15, 23, 42, 0.42);
@@ -96,7 +93,7 @@
   gap: 0.6rem;
   padding: 0.55rem 0.6rem !important;
   border: 0 !important;
-  border-radius: 9px !important;
+  border-radius: var(--ui-radius-surface) !important;
   background: transparent !important;
   color: var(--popover-foreground) !important;
   font-size: 0.8rem !important;
@@ -213,7 +210,7 @@
 .gallery-case-section {
   padding: 1.15rem 1.2rem;
   border: 1px solid var(--border);
-  border-radius: 14px;
+  border-radius: var(--ui-radius-surface);
   background: var(--card);
 }
 
@@ -300,7 +297,7 @@
   overflow: hidden;
   padding: 0 !important;
   border: 0 !important;
-  border-radius: 14px;
+  border-radius: var(--ui-radius-surface);
   background: var(--muted);
   cursor: zoom-in;
   transition: box-shadow 240ms ease;
@@ -332,18 +329,16 @@
   justify-content: center;
   padding: 0 !important;
   transform: translateY(-50%);
-  border: 1px solid var(--border) !important;
   border-radius: 9999px !important;
   background: color-mix(in srgb, var(--background) 92%, transparent) !important;
   color: var(--foreground) !important;
   box-shadow: 0 6px 16px -10px rgba(15, 23, 42, 0.5) !important;
   backdrop-filter: blur(6px);
-  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease, opacity 160ms ease;
+  transition: background-color 160ms ease, color 160ms ease, opacity 160ms ease;
 }
 
 .gallery-case-arrow:hover,
 .gallery-case-arrow:focus-visible {
-  border-color: var(--hub-accent, var(--border)) !important;
   color: var(--hub-accent, var(--foreground)) !important;
 }
 
@@ -370,17 +365,29 @@
 }
 
 .gallery-case-dot {
-  width: 0.45rem;
-  height: 0.45rem;
+  position: relative;
+  display: grid;
+  width: 24px;
+  height: 24px;
+  flex: 0 0 24px;
+  place-items: center;
   padding: 0 !important;
   border: 0 !important;
-  border-radius: 9999px !important;
-  background: var(--border) !important;
+  border-radius: 50% !important;
+  background: transparent !important;
   box-shadow: none !important;
+}
+
+.gallery-case-dot::before {
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 9999px;
+  background: var(--border);
+  content: "";
   transition: background-color 180ms ease, transform 180ms ease;
 }
 
-.gallery-case-dot[aria-current="true"] {
+.gallery-case-dot[aria-pressed="true"]::before {
   background: var(--foreground) !important;
   transform: scale(1.08);
 }
@@ -409,11 +416,9 @@
   }
 }
 
-@media (min-width: 640px) {
-  .gallery-case-container {
-    padding-inline: 1.5rem;
-  }
 
+
+@media (min-width: 640px) {
   .gallery-case-cta {
     width: auto;
     align-self: start;
@@ -425,13 +430,10 @@
   }
 }
 
+
 @media (min-width: 900px) {
   .gallery-case-page-main {
     padding-top: calc(var(--nav-h, 74px) + 2rem);
-  }
-
-  .gallery-case-container {
-    padding-inline: 2rem;
   }
 
   .gallery-case-hero {

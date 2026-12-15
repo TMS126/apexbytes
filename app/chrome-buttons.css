@@ -1,0 +1,622 @@
+/* app/chrome-buttons.css */
+/* Loaded last. Lives in the same "base" layer as pills.css / no-borders.css so its
+   !important beats theirs; the 8x :root prefix beats their specificity. */
+
+:root {
+  --chrome-rest: color-mix(in srgb, var(--foreground) 6%, transparent);
+  --chrome-hover: color-mix(in srgb, var(--foreground) 9%, transparent);
+  --chrome-press: color-mix(in srgb, var(--foreground) 16%, transparent);
+  --chrome-ease: 160ms cubic-bezier(0.2, 0, 0, 1);
+
+  /* Accessible orange fill and foreground pair for quote actions. */
+  --accent-quote: var(--brand-orange);
+  --accent-whatsapp: var(--brand-whatsapp, #25d366);
+  --on-accent-quote: var(--on-brand-orange, #111827);
+
+  /* Real brand colours for other companies' buttons (text and icon only). */
+  --brand-facebook: #1877f2;
+  --brand-instagram: #e4405f;
+  --brand-linkedin: #0a66c2;
+  --brand-youtube: #ff0000;
+  --brand-adobe: var(--brand-adobe-pdf-red, #ec1c24);
+
+  /* Flat acrylic nav: dark see-through tint + medium blur. No sheen, no glow. */
+  --nav-acrylic-tint: color-mix(in srgb, var(--background) 42%, transparent);
+  --nav-acrylic-blur: 12px;
+
+  /* Pop-up drop shadow: used by the two home hero buttons only. */
+  --btn-hover-shadow: 0 14px 28px -12px rgba(0, 0, 0, 0.28), 0 4px 10px -5px rgba(0, 0, 0, 0.16);
+
+  /* Coloured action shadows were glows, so they are off. */
+  --shadow-action-brand: none;
+  --shadow-action-whatsapp: none;
+}
+:root.dark {
+  --chrome-rest: color-mix(in srgb, var(--foreground) 9%, transparent);
+  --chrome-hover: color-mix(in srgb, var(--foreground) 13%, transparent);
+  --chrome-press: color-mix(in srgb, var(--foreground) 21%, transparent);
+  --accent-quote: var(--brand-orange);
+  --on-accent-quote: var(--on-brand-orange, #fff);
+  --nav-acrylic-tint: color-mix(in srgb, var(--background) 56%, transparent);
+  --btn-hover-shadow: 0 14px 28px -12px rgba(0, 0, 0, 0.66), 0 4px 10px -5px rgba(0, 0, 0, 0.42);
+  --shadow-action-brand: none;
+  --shadow-action-whatsapp: none;
+}
+
+@layer base {
+  /* ── 1. Nav bar: flat acrylic blur ─────────────────────────────────────────
+     Blur sits on a ::before, never on the header or capsule themselves:
+     backdrop-filter on an ancestor would break the fixed backdrop and the
+     mega-menu inside it. Hero images show through behind the glass. */
+  :root:root:root:root:root:root:root:root .abh-site-header {
+    background: transparent !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+    box-shadow: none !important;
+  }
+
+  /* Mobile / tablet: full-width flat acrylic bar. */
+  :root:root:root:root:root:root:root:root .abh-site-header::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: var(--nav-acrylic-tint);
+    -webkit-backdrop-filter: blur(var(--nav-acrylic-blur)) saturate(125%);
+    backdrop-filter: blur(var(--nav-acrylic-blur)) saturate(125%);
+    box-shadow: none;
+  }
+  :root:root:root:root:root:root:root:root .abh-mobile-nav {
+    background: var(--nav-acrylic-tint) !important;
+    -webkit-backdrop-filter: blur(var(--nav-acrylic-blur)) saturate(125%) !important;
+    backdrop-filter: blur(var(--nav-acrylic-blur)) saturate(125%) !important;
+    box-shadow: none !important;
+  }
+
+  /* Desktop: a centred, slimmer capsule from the logo to the Get Quote button.
+     The full-width bar is switched off; the capsule carries the glass instead. */
+  @media (min-width: 1280px) {
+    :root:root:root:root:root:root:root:root .abh-site-header::before {
+      display: none;
+    }
+    :root:root:root:root:root:root:root:root .abh-nav-capsule {
+      isolation: isolate;
+      width: 100% !important;
+      max-width: none !important;
+      height: 52px;
+      margin-inline: auto;
+      padding-inline: 1.5rem;
+      border-radius: 9999px;
+    }
+    :root:root:root:root:root:root:root:root .abh-nav-capsule::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      border-radius: inherit;
+      background: var(--nav-acrylic-tint);
+      -webkit-backdrop-filter: blur(var(--nav-acrylic-blur)) saturate(125%);
+      backdrop-filter: blur(var(--nav-acrylic-blur)) saturate(125%);
+      box-shadow: none;
+    }
+  }
+
+  /* ── 2. No glows, anywhere ───────────────────────────────────────────────── */
+  :root:root:root:root:root:root:root:root :is(.abh-cta-pulse, .abh-inquire-glow-active, .abh-edge-glow) {
+    animation: none !important;
+  }
+
+  /* ── 3. ONE hover language for everything clickable: the Chrome toolbar look ─
+     This is how the back / forward / reload buttons behave in desktop Chrome.
+     At rest: nothing but the text or icon (no border, no fill, no shadow).
+     On hover / keyboard focus ONLY: a soft rounded highlight fades in behind
+     it. Pressing darkens it. Disabled buttons never react.
+     Applies to every button, role="button", capsule / pill link, and every
+     plain text link outside the main nav: theme toggle, notification bell,
+     scroll cues and arrows, back-to-hubs / tools, CV continue / back, +/-
+     steppers, view PDF, send, download, price-list downloads, tools...
+     Colour also shows on HOVER ONLY: brand buttons take their brand colour,
+     hub buttons their hub colour, and the highlight is tinted to match.
+     Left alone on purpose:
+       - checkboxes, switches, radios (their border IS the control)
+       - selected / active tabs, chips and toggles
+       - cards, and image / video / photo-overlay buttons
+       - the per-notice "Dismiss this update" links in the bell
+       - the main nav links (they keep their own hover); the two home hero buttons (section 5)
+     Order matters: later rules win. */
+  :root:root:root:root:root:root:root:root :is(
+    button, [role="button"],
+    a.abh-site-cta, a.abh-site-cta-primary, a.abh-site-cta-secondary,
+    a.abh-navbar-quote-cta, a.abh-service-request-cta, a.abh-btn-primary, a.abh-btn-cta,
+    a.abh-line-cta, a.abh-wa-btn, a.abh-identity-btn, a.abh-mission-cta, a.abh-map-action,
+    a.abh-pill-action, a[data-pill], a[class*="rounded-full"],
+    a[class*="rounded"][class*="border"][class*="inline-flex"]
+  ):not(:is(
+    [role="checkbox"], [role="switch"], [role="radio"],
+    [aria-pressed="true"], [aria-selected="true"],
+    [data-state="active"], [data-state="on"], [data-state="checked"],
+    .abh-card, [data-card], .abh-hub-card, .abh-service-card,
+    .abh-service-info-card, .abh-card-rule, .abh-shadow-card,
+    .abh-shadow-contact-card, .abh-shadow-project-card,
+    .abh-shadow-nested-group, .abh-shadow-nested-item, .abh-shadow-tile,
+    .abh-shadow-elevated, .abh-qr-panel, .abh-footer-qr-panel,
+    .abh-modal-surface, .abh-faq-item, .gallery-case-frame,
+    [class*="aspect-"], :has(img), :has(video),
+    [class*="bg-white/"], [class*="bg-black/"],
+    [class*="underline-offset"],
+    .gallery-case-frame, .gallery-case-cta, .gallery-case-menu-btn, .gallery-case-arrow,
+    .abh-faq-trigger,
+    .abh-navbar-quote-cta, .abh-service-request-cta,
+    .abh-home-hero a.abh-site-cta
+  )):not(.abh-close-chip):not(.abh-close-x-hover):not(.abh-notice-dismiss):not(.abh-dismiss-action):not([data-slot="dialog-close"]):not([aria-label^="Close"]):not([aria-label^="Cancel"]):not([aria-label^="Dismiss"]):not([aria-label^="Remove"]):not([aria-label^="Delete"]):not([aria-label^="Clear"]) {
+    background: transparent !important;
+    border-color: transparent !important;
+    box-shadow: none !important;
+    transition: background-color var(--chrome-ease), color var(--chrome-ease);
+  }
+
+  /* Former solid buttons stay readable on a transparent background. */
+  :root:root:root:root:root:root:root:root :is(
+    .abh-btn-primary, .abh-btn-cta, .abh-line-cta, .abh-identity-btn, .abh-mission-cta,
+    .abh-map-action, .abh-pill-action, .abh-site-cta-primary, .abh-wa-btn,
+    button[class*="text-white"], button[class*="text-primary-foreground"], button[class*="text-background"],
+    a[class*="text-white"], a[class*="text-primary-foreground"], a[class*="text-background"]
+  ):not(:is(
+    [role="checkbox"], [role="switch"], [role="radio"],
+    [aria-pressed="true"], [aria-selected="true"],
+    [data-state="active"], [data-state="on"], [data-state="checked"],
+    .abh-card, [data-card], .abh-hub-card, .abh-service-card,
+    .abh-service-info-card, .abh-card-rule, .abh-shadow-card,
+    .abh-shadow-contact-card, .abh-shadow-project-card,
+    .abh-shadow-nested-group, .abh-shadow-nested-item, .abh-shadow-tile,
+    .abh-shadow-elevated, .abh-qr-panel, .abh-footer-qr-panel,
+    .abh-modal-surface, .abh-faq-item, .gallery-case-frame,
+    [class*="aspect-"], :has(img), :has(video),
+    [class*="bg-white/"], [class*="bg-black/"],
+    [class*="underline-offset"],
+    .gallery-case-frame, .gallery-case-cta, .gallery-case-menu-btn, .gallery-case-arrow,
+    .abh-faq-trigger,
+    .abh-home-hero a.abh-site-cta
+  )) {
+    color: var(--foreground) !important;
+  }
+
+  /* Quote CTAs stay plain at rest with the AA-safe text token. Dedicated hover
+     and focus rules supply their interactive chip colors. */
+  :root:root:root:root:root:root:root:root:root:root:root:root :is(.abh-navbar-quote-cta, .abh-service-request-cta):not(:hover):not(:focus-visible) {
+    background: transparent !important;
+    color: var(--brand-orange-text) !important;
+  }
+
+  /* HOVER: buttons, pills, capsules. */
+  :root:root:root:root:root:root:root:root :is(
+    button, [role="button"],
+    a.abh-site-cta, a.abh-site-cta-primary, a.abh-site-cta-secondary,
+    a.abh-navbar-quote-cta, a.abh-service-request-cta, a.abh-btn-primary, a.abh-btn-cta,
+    a.abh-line-cta, a.abh-wa-btn, a.abh-identity-btn, a.abh-mission-cta, a.abh-map-action,
+    a.abh-pill-action, a[data-pill], a[class*="rounded-full"],
+    a[class*="rounded"][class*="border"][class*="inline-flex"]
+  ):not(:is(
+    [role="checkbox"], [role="switch"], [role="radio"],
+    [aria-pressed="true"], [aria-selected="true"],
+    [data-state="active"], [data-state="on"], [data-state="checked"],
+    .abh-card, [data-card], .abh-hub-card, .abh-service-card,
+    .abh-service-info-card, .abh-card-rule, .abh-shadow-card,
+    .abh-shadow-contact-card, .abh-shadow-project-card,
+    .abh-shadow-nested-group, .abh-shadow-nested-item, .abh-shadow-tile,
+    .abh-shadow-elevated, .abh-qr-panel, .abh-footer-qr-panel,
+    .abh-modal-surface, .abh-faq-item, .gallery-case-frame,
+    [class*="aspect-"], :has(img), :has(video),
+    [class*="bg-white/"], [class*="bg-black/"],
+    [class*="underline-offset"],
+    .gallery-case-frame, .gallery-case-cta, .gallery-case-menu-btn, .gallery-case-arrow,
+    .abh-faq-trigger,
+    .abh-navbar-quote-cta, .abh-service-request-cta,
+    .abh-home-hero a.abh-site-cta
+  )):not(.abh-close-chip):not(.abh-close-x-hover):not(.abh-notice-dismiss):not(.abh-dismiss-action):not([data-slot="dialog-close"]):not([aria-label^="Close"]):not([aria-label^="Cancel"]):not([aria-label^="Dismiss"]):not([aria-label^="Remove"]):not([aria-label^="Delete"]):not([aria-label^="Clear"]):not(:disabled):not([aria-disabled="true"]):is(:hover, :focus-visible) {
+    background: color-mix(in srgb, currentColor 13%, transparent) !important;
+    box-shadow: none !important;
+    transform: none !important; /* the nav Quote button used to lift 2px */
+  }
+  :root:root:root:root:root:root:root:root :is(
+    button, [role="button"],
+    a.abh-site-cta, a.abh-site-cta-primary, a.abh-site-cta-secondary,
+    a.abh-navbar-quote-cta, a.abh-service-request-cta, a.abh-btn-primary, a.abh-btn-cta,
+    a.abh-line-cta, a.abh-wa-btn, a.abh-identity-btn, a.abh-mission-cta, a.abh-map-action,
+    a.abh-pill-action, a[data-pill], a[class*="rounded-full"],
+    a[class*="rounded"][class*="border"][class*="inline-flex"]
+  ):not(:is(
+    [role="checkbox"], [role="switch"], [role="radio"],
+    [aria-pressed="true"], [aria-selected="true"],
+    [data-state="active"], [data-state="on"], [data-state="checked"],
+    .abh-card, [data-card], .abh-hub-card, .abh-service-card,
+    .abh-service-info-card, .abh-card-rule, .abh-shadow-card,
+    .abh-shadow-contact-card, .abh-shadow-project-card,
+    .abh-shadow-nested-group, .abh-shadow-nested-item, .abh-shadow-tile,
+    .abh-shadow-elevated, .abh-qr-panel, .abh-footer-qr-panel,
+    .abh-modal-surface, .abh-faq-item, .gallery-case-frame,
+    [class*="aspect-"], :has(img), :has(video),
+    [class*="bg-white/"], [class*="bg-black/"],
+    [class*="underline-offset"],
+    .gallery-case-frame, .gallery-case-cta, .gallery-case-menu-btn, .gallery-case-arrow,
+    .abh-faq-trigger,
+    .abh-navbar-quote-cta, .abh-service-request-cta,
+    .abh-home-hero a.abh-site-cta
+  )):not(.abh-close-chip):not(.abh-close-x-hover):not(.abh-notice-dismiss):not(.abh-dismiss-action):not([data-slot="dialog-close"]):not([aria-label^="Close"]):not([aria-label^="Cancel"]):not([aria-label^="Dismiss"]):not([aria-label^="Remove"]):not([aria-label^="Delete"]):not([aria-label^="Clear"]):not(:disabled):not([aria-disabled="true"]):active {
+    background: color-mix(in srgb, currentColor 22%, transparent) !important;
+  }
+
+  /* HOVER: plain text links (not nav, not inline prose, not cards).
+     The highlight is painted with side spread, so nothing shifts. */
+  :root:root:root:root:root:root:root:root :is(
+    a[href]:not(:is(
+    .abh-site-header *, .abh-mobile-nav *,
+    .abh-card, [data-card], .abh-hub-card, .abh-service-card,
+    .abh-service-info-card, .abh-card-rule, .abh-shadow-card,
+    .abh-shadow-contact-card, .abh-shadow-project-card,
+    .abh-shadow-nested-group, .abh-shadow-nested-item, .abh-shadow-tile,
+    .abh-shadow-elevated, .abh-qr-panel, .abh-footer-qr-panel,
+    .abh-modal-surface, .abh-faq-item, .gallery-case-frame,
+    :has(img), :has(video), :has(h1, h2, h3, h4, h5, h6),
+    p a, blockquote a, [class*="rounded"], [class*="underline"], .abh-link-underline, .abh-flat-control, .abh-review-link,
+    [aria-current], nav[aria-label="Footer navigation"] *
+  ))
+  ):is(:hover, :focus-visible) {
+    --chrome-fill: color-mix(in srgb, currentColor 11%, transparent);
+    background: var(--chrome-fill) !important;
+    border-radius: var(--ui-radius-surface);
+    box-shadow: -0.4rem 0 0 var(--chrome-fill), 0.4rem 0 0 var(--chrome-fill) !important;
+    transition: background-color var(--chrome-ease), box-shadow var(--chrome-ease);
+  }
+
+  /* HOVER: muted icon / ghost buttons brighten to full foreground, like the toggle always did. */
+  :root:root:root:root:root:root:root:root :is(button, [role="button"], a[class*="rounded-full"])[class*="text-muted-foreground"]:not([class*="hover:text-"]):not(:disabled):not([aria-disabled="true"]):hover {
+    color: var(--foreground) !important;
+  }
+
+  /* HOVER: hub-scoped buttons turn their hub colour. */
+  :root:root:root:root:root:root:root:root [data-hub] :is(
+    button, [role="button"],
+    a.abh-site-cta, a.abh-site-cta-primary, a.abh-site-cta-secondary,
+    a.abh-navbar-quote-cta, a.abh-service-request-cta, a.abh-btn-primary, a.abh-btn-cta,
+    a.abh-line-cta, a.abh-wa-btn, a.abh-identity-btn, a.abh-mission-cta, a.abh-map-action,
+    a.abh-pill-action, a[data-pill], a[class*="rounded-full"],
+    a[class*="rounded"][class*="border"][class*="inline-flex"]
+  ):not(:is(
+    [role="checkbox"], [role="switch"], [role="radio"],
+    [aria-pressed="true"], [aria-selected="true"],
+    [data-state="active"], [data-state="on"], [data-state="checked"],
+    .abh-card, [data-card], .abh-hub-card, .abh-service-card,
+    .abh-service-info-card, .abh-card-rule, .abh-shadow-card,
+    .abh-shadow-contact-card, .abh-shadow-project-card,
+    .abh-shadow-nested-group, .abh-shadow-nested-item, .abh-shadow-tile,
+    .abh-shadow-elevated, .abh-qr-panel, .abh-footer-qr-panel,
+    .abh-modal-surface, .abh-faq-item, .gallery-case-frame,
+    [class*="aspect-"], :has(img), :has(video),
+    [class*="bg-white/"], [class*="bg-black/"],
+    [class*="underline-offset"],
+    .gallery-case-frame, .gallery-case-cta, .gallery-case-menu-btn, .gallery-case-arrow,
+    .abh-faq-trigger,
+    .abh-home-hero a.abh-site-cta
+  )):not(:is(.abh-wa-btn, .abh-navbar-quote-cta, .abh-service-request-cta, [href*="wa.me"], [href*="whatsapp.com"], [href*="facebook.com"], [href*="instagram.com"], [href*="linkedin.com"], [href*="youtube.com"], [href*="adobe.com"])):not(:disabled):not([aria-disabled="true"]):is(:hover, :focus-visible) {
+    color: var(--hub-accent) !important;
+  }
+
+  /* HOVER: real brand colours (text / icon), only while hovered. */
+  :root:root:root:root:root:root:root:root:root:root:root:root :is(.abh-wa-btn, a[href*="wa.me"], a[href*="whatsapp.com"], :is(a, button)[aria-label*="WhatsApp" i]):is(:hover, :focus-visible) {
+    color: var(--accent-whatsapp) !important;
+  }
+  :root:root:root:root:root:root:root:root:root:root:root:root :is(a[href*="facebook.com"], a[href*="fb.com"], a[href*="fb.me"], :is(a, button)[aria-label*="Facebook" i]):is(:hover, :focus-visible) {
+    color: var(--brand-facebook) !important;
+  }
+  :root:root:root:root:root:root:root:root:root:root:root:root :is(a[href*="instagram.com"], :is(a, button)[aria-label*="Instagram" i]):is(:hover, :focus-visible) {
+    color: var(--brand-instagram) !important;
+  }
+  :root:root:root:root:root:root:root:root:root:root:root:root :is(a[href*="linkedin.com"], :is(a, button)[aria-label*="LinkedIn" i]):is(:hover, :focus-visible) {
+    color: var(--brand-linkedin) !important;
+  }
+  :root:root:root:root:root:root:root:root:root:root:root:root :is(a[href*="youtube.com"], a[href*="youtu.be"], :is(a, button)[aria-label*="YouTube" i]):is(:hover, :focus-visible) {
+    color: var(--brand-youtube) !important;
+  }
+  :root:root:root:root:root:root:root:root:root:root:root:root :is(a[href*="adobe.com"], :is(a, button)[aria-label*="Adobe" i]):is(:hover, :focus-visible) {
+    color: var(--brand-adobe) !important;
+  }
+
+  /* HOVER: Get a Quote fills with the accessible orange accent in both themes. */
+  :root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root :is(a.abh-navbar-quote-cta, a.abh-service-request-cta, button.abh-service-request-cta):not(:disabled):not([aria-disabled="true"]):is(:hover, :focus-visible) {
+    background: var(--accent-quote) !important;
+    color: var(--on-accent-quote) !important;
+  }
+
+  /* Hero CTAs are identical at rest; Quote is orange and Services is blue on hover. */
+  :root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .abh-home-hero a.abh-site-cta-primary:is(:hover, :focus-visible) {
+    background: color-mix(in srgb, var(--brand-orange-text) 15%, transparent) !important;
+    color: var(--brand-orange-text) !important;
+  }
+  :root:root:root:root:root:root:root:root:root:root:root:root:root:root:root:root .abh-home-hero a.abh-site-cta-secondary:is(:hover, :focus-visible) {
+    background: color-mix(in srgb, var(--brand-blue) 15%, transparent) !important;
+    color: var(--brand-blue) !important;
+  }
+
+  /* ── 3b. Nav: ONLY the sublinks get the hover highlight ────────────────────
+     The main links (Home, Services, Tools...) are back to their own styling.
+     The highlight uses each hub's colour and is painted with side spread, so
+     it never shifts the layout. */
+  :root:root:root:root:root:root:root:root .abh-navbar-submenu a.abh-link-underline:is(:hover, :focus-visible) {
+    --sub-tint: var(--link-underline-color, currentColor);
+    background: color-mix(in srgb, var(--sub-tint) 14%, transparent) !important;
+    border-radius: 9999px;
+    box-shadow: -8px 0 0 color-mix(in srgb, var(--sub-tint) 14%, transparent), 8px 0 0 color-mix(in srgb, var(--sub-tint) 14%, transparent) !important;
+    color: var(--foreground) !important;
+  }
+
+  /* ── 4. Capsules that adapt to their content ───────────────────────────────
+     True pills and count badges retain the pill token; action controls are
+     excluded below and use the compact surface radius. */
+  :root:root:root:root:root:root:root:root :is(
+    a[class*="rounded-full"], button[class*="rounded-full"], [data-pill]
+  ):not([class*="size-"]):not(:is(
+    .abh-site-cta, .abh-site-cta-primary, .abh-site-cta-secondary,
+    .abh-navbar-quote-cta, .abh-service-request-cta, .abh-btn-primary,
+    .abh-btn-cta, .abh-line-cta, .abh-wa-btn, .abh-identity-btn,
+    .abh-mission-cta, .abh-map-action, .abh-pill-action, .cv-secondary-button
+  )) {
+    border-radius: var(--ui-radius-pill) !important;
+    text-wrap: balance;
+  }
+  :root:root:root:root:root:root:root:root :is(
+    .abh-site-cta, .abh-site-cta-primary, .abh-site-cta-secondary,
+    .abh-navbar-quote-cta, .abh-service-request-cta, .abh-btn-primary,
+    .abh-btn-cta, .abh-line-cta, .abh-wa-btn, .abh-identity-btn,
+    .abh-mission-cta, .abh-map-action, .abh-pill-action, .cv-secondary-button
+  ):not([class*="size-"]) {
+    border-radius: var(--ui-radius-surface) !important;
+    text-wrap: balance;
+  }
+  :root:root:root:root:root:root:root:root :is(a, button)[class*="rounded-full"]:not(:is(
+    [role="checkbox"], [role="switch"], [role="radio"],
+    [aria-pressed="true"], [aria-selected="true"],
+    [data-state="active"], [data-state="on"], [data-state="checked"],
+    .abh-card, [data-card], .abh-hub-card, .abh-service-card,
+    .abh-service-info-card, .abh-card-rule, .abh-shadow-card,
+    .abh-shadow-contact-card, .abh-shadow-project-card,
+    .abh-shadow-nested-group, .abh-shadow-nested-item, .abh-shadow-tile,
+    .abh-shadow-elevated, .abh-qr-panel, .abh-footer-qr-panel,
+    .abh-modal-surface, .abh-faq-item, .gallery-case-frame,
+    [class*="aspect-"], :has(img), :has(video),
+    [class*="bg-white/"], [class*="bg-black/"],
+    [class*="underline-offset"],
+    .gallery-case-frame, .gallery-case-cta, .gallery-case-menu-btn, .gallery-case-arrow,
+    .abh-faq-trigger,
+    .abh-home-hero a.abh-site-cta
+  )) {
+    padding-block: 0.5rem;
+  }
+  :root:root:root:root:root:root:root:root :is(a, button)[class*="rounded-full"][class~="h-7"]  { height: auto; min-height: 1.75rem; }
+  :root:root:root:root:root:root:root:root :is(a, button)[class*="rounded-full"][class~="h-8"]  { height: auto; min-height: 2rem; }
+  :root:root:root:root:root:root:root:root :is(a, button)[class*="rounded-full"][class~="h-9"]  { height: auto; min-height: 2.25rem; }
+  :root:root:root:root:root:root:root:root :is(a, button)[class*="rounded-full"][class~="h-10"] { height: auto; min-height: 2.5rem; }
+  :root:root:root:root:root:root:root:root :is(a, button)[class*="rounded-full"][class~="h-11"] { height: auto; min-height: 2.75rem; }
+  :root:root:root:root:root:root:root:root :is(a, button)[class*="rounded-full"][class~="h-12"] { height: auto; min-height: 3rem; }
+  :root:root:root:root:root:root:root:root :is(a, button)[class*="rounded-full"][class~="h-14"] { height: auto; min-height: 3.5rem; }
+
+  :root:root:root:root:root:root:root:root :is(span, div)[class*="rounded-full"]:is([class~="size-4"], [class~="size-5"], [class~="size-6"], [class~="size-7"]):not(:has(> svg:only-child)) {
+    width: auto !important;
+    height: auto !important;
+    min-width: 1.25rem;
+    min-height: 1.25rem;
+    padding-inline: 0.35rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1.1;
+  }
+
+  /* ── 4b. Hub cards: a calm hub-colour tint on hover (was a full colour flood) ─
+     Text keeps its normal colour; the card gets a soft tint, its hub-colour
+     border and the standard card lift. */
+  :root:root:root:root:root:root:root:root .abh-hub-card {
+    --hub-on: var(--foreground) !important;
+  }
+  :root:root:root:root:root:root:root:root .abh-hub-card:not(.abh-home-card-link):is(:hover, :focus-visible) {
+    background: color-mix(in srgb, var(--hub-fill, var(--hub-accent)) 9%, var(--card)) !important;
+    color: var(--foreground) !important;
+    box-shadow: var(--shadow-card-lift) !important;
+  }
+
+  /* ── 4c. Bulk marks on the quote page: same colour as the service bulk pills ─
+     Dark theme was a flat pale chip; it now matches the orange bulk pill
+     (blue in light mode stays as it was). */
+  :root:root:root:root:root:root:root:root.dark .abh-calc-bulk-label {
+    background: var(--brand-orange) !important;
+    color: var(--on-brand-orange, #fff) !important;
+  }
+
+  /* ── 5. The two home hero buttons: transparent at rest, pop-up shadow on hover ──
+     Quote and Services share the same resting surface; their accents appear
+     only on hover or keyboard focus. */
+  :root:root:root:root:root:root:root:root:root:root:root:root .abh-home-hero a.abh-site-cta {
+    border-color: transparent !important;
+    transition: background-color 180ms ease, color 180ms ease, box-shadow 260ms cubic-bezier(0.2, 0, 0, 1);
+  }
+  :root:root:root:root:root:root:root:root:root:root:root:root .abh-home-hero a.abh-site-cta-primary:not(:hover):not(:focus-visible),
+  :root:root:root:root:root:root:root:root:root:root:root:root .abh-home-hero a.abh-site-cta-secondary:not(:hover):not(:focus-visible) {
+    background: transparent !important;
+  }
+   
+  :root:root:root:root:root:root:root:root:root:root:root:root .abh-home-hero a.abh-site-cta:hover,
+  :root:root:root:root:root:root:root:root:root:root:root:root .abh-home-hero a.abh-site-cta:focus-visible {
+    box-shadow: var(--btn-hover-shadow) !important;
+  }
+  /* ── 6. NO BORDERS ANYWHERE ────────────────────────────────────────────────
+     Every border on the site is transparent: buttons, pills, capsules, links,
+     cards, containers, panels, dividers made from borders. Only the border
+     COLOUR changes, so nothing shifts. Static rings (ring-1 and friends) are
+     hidden too, but keyboard focus rings stay.
+     Kept on purpose: text fields and dropdown inputs, checkboxes / switches /
+     radios (the border IS the control), table lines and hr dividers, the
+     selected-tab indicator, and spinners (they are drawn with borders).
+     Add data-keep-border to any element that must keep its border. */
+  :root:root:root:root:root:root:root:root :where(*):not(:is(
+    input, textarea, select, hr,
+    table, thead, tbody, tfoot, tr, th, td,
+    [role="checkbox"], [role="switch"], [role="radio"],
+    [aria-selected="true"], [data-state="active"], [aria-current="page"],
+    [class*="animate-spin"], [data-keep-border], .abh-card, .abh-bordered-card
+  )) {
+    border-color: transparent !important;
+  }
+  :root:root:root:root:root:root:root:root :where(*):not(:focus):not(:focus-visible):not(:is(input, textarea, select, [data-keep-border])) {
+    --tw-ring-color: transparent !important;
+  }
+
+  /* Keep a solid fallback for browsers without backdrop filtering. */
+  :root:root:root:root:root:root:root:root:root:root:root:root .abh-map-action:not(#abh-keep-out),
+  :root:root:root:root:root:root:root:root:root:root:root:root .abh-map-zoom-control,
+  :root:root:root:root:root:root:root:root:root:root:root:root .leaflet-control-layers {
+    background: var(--card) !important;
+    color: var(--foreground) !important;
+    box-shadow: 0 4px 14px rgb(0 0 0 / 25%) !important;
+  }
+  @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    :root:root:root:root:root:root:root:root:root:root:root:root .abh-map-action:not(#abh-keep-out),
+    :root:root:root:root:root:root:root:root:root:root:root:root .abh-map-zoom-control,
+    :root:root:root:root:root:root:root:root:root:root:root:root .leaflet-control-layers {
+      background: color-mix(in srgb, var(--card) 84%, transparent) !important;
+      -webkit-backdrop-filter: blur(14px) saturate(130%);
+      backdrop-filter: blur(14px) saturate(130%);
+    }
+  }
+  :root:root:root:root:root:root:root:root:root:root:root:root .abh-map-action:not(#abh-keep-out) {
+    font-size: 14px !important;
+  }
+  :root:root:root:root:root:root:root:root:root:root:root:root .abh-map-action:not(#abh-keep-out):is(:hover, :focus-visible),
+  :root:root:root:root:root:root:root:root:root:root:root:root .abh-map-zoom-control button:is(:hover, :focus-visible) {
+    background: color-mix(in srgb, var(--foreground) 12%, var(--card)) !important;
+    color: var(--foreground) !important;
+  }
+  @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    :root:root:root:root:root:root:root:root:root:root:root:root .abh-map-action:not(#abh-keep-out):is(:hover, :focus-visible) {
+      background: color-mix(in srgb, var(--foreground) 10%, color-mix(in srgb, var(--card) 90%, transparent)) !important;
+    }
+    :root:root:root:root:root:root:root:root:root:root:root:root .abh-map-zoom-control button:is(:hover, :focus-visible) {
+      background: color-mix(in srgb, var(--foreground) 12%, transparent) !important;
+    }
+  }
+  :root:root:root:root:root:root:root:root:root:root:root:root .abh-map-zoom-control button {
+    color: var(--foreground) !important;
+    font-size: 1.5rem !important;
+    line-height: 1 !important;
+  }
+  :root:root:root:root:root:root:root:root:root:root:root:root .abh-map-zoom-control button:focus-visible,
+  :root:root:root:root:root:root:root:root:root:root:root:root .abh-map-action:not(#abh-keep-out):focus-visible,
+  :root:root:root:root:root:root:root:root:root:root:root:root .leaflet-control-layers-toggle:focus-visible,
+  :root:root:root:root:root:root:root:root:root:root:root:root .leaflet-control-layers input:focus-visible {
+    outline: 2px solid var(--foreground) !important;
+    outline-offset: -3px;
+  }
+  :root:root:root:root:root:root:root:root:root:root:root:root .leaflet-control-layers {
+    border-radius: var(--ui-radius-surface) !important;
+  }
+  :root:root:root:root:root:root:root:root:root:root:root:root .leaflet-control-layers-toggle {
+    display: grid;
+    width: 44px;
+    height: 44px;
+    place-items: center;
+  }
+  :root:root:root:root:root:root:root:root:root:root:root:root .leaflet-control-layers-toggle::before {
+    content: "";
+    display: block;
+    width: 26px;
+    height: 26px;
+    margin: 9px auto;
+    background: var(--foreground);
+    mask: url('../node_modules/leaflet/dist/images/layers.png') center / contain no-repeat;
+  }
+  :root:root:root:root:root:root:root:root:root:root:root:root .leaflet-control-layers-expanded {
+    padding: 10px 14px;
+  }
+  :root:root:root:root:root:root:root:root:root:root:root:root .leaflet-control-layers label {
+    display: flex !important;
+    min-height: 36px;
+    align-items: center;
+    gap: 8px;
+    color: var(--foreground) !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    cursor: pointer;
+  }
+  :root:root:root:root:root:root:root:root:root:root:root:root .leaflet-control-layers input {
+    accent-color: var(--foreground);
+  }
+
+  /* The search pill only had a border, so it gets a soft fill to stay visible. */
+  :root:root:root:root:root:root:root:root .abh-reference-search {
+    background-color: var(--chrome-rest) !important;
+    box-shadow: none !important;
+  }
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --chrome-ease: 0ms; }
+}
+
+/* Share sheets are portaled to body and must not inherit the site's CTA or
+   hub/destructive fills. Keep the panel and every destination neutral; brand
+   colours are reserved for icons/text on interaction, never the surface. */
+:root:root:root:root:root:root:root:root .abh-share-sheet {
+  background: var(--popover) !important;
+  background-image: none !important;
+  color: var(--popover-foreground) !important;
+  isolation: isolate;
+}
+
+:root:root:root:root:root:root:root:root .abh-share-backdrop,
+:root:root:root:root:root:root:root:root .abh-share-backdrop:hover,
+:root:root:root:root:root:root:root:root .abh-share-backdrop:focus,
+:root:root:root:root:root:root:root:root .abh-share-backdrop:active {
+  background: rgba(0, 0, 0, 0.5) !important;
+  background-image: none !important;
+  color: transparent !important;
+  box-shadow: none !important;
+  transform: none !important;
+  outline: none !important;
+}
+
+:root:root:root:root:root:root:root:root .abh-share-sheet .abh-share-action {
+  background: var(--secondary) !important;
+  background-image: none !important;
+  color: var(--popover-foreground) !important;
+  box-shadow: none !important;
+  overflow: hidden;
+  white-space: nowrap;
+  transition: background-color 180ms ease, color 180ms ease, transform 180ms ease !important;
+}
+
+:root:root:root:root:root:root:root:root .abh-share-sheet .abh-share-more-action {
+  width: auto !important;
+}
+
+:root:root:root:root:root:root:root:root .abh-share-sheet .abh-share-action:hover,
+:root:root:root:root:root:root:root:root .abh-share-sheet .abh-share-action:focus-visible {
+  background: var(--muted) !important;
+  color: var(--foreground) !important;
+}
+
+:root:root:root:root:root:root:root:root .abh-share-sheet .abh-share-action:active {
+  background: var(--muted) !important;
+  transform: scale(0.98);
+}
+
+:root:root:root:root:root:root:root:root .abh-share-sheet .abh-share-action:focus-visible {
+  outline: 2px solid var(--ring) !important;
+  outline-offset: 2px;
+}
+
+:root:root:root:root:root:root:root:root .abh-share-sheet .abh-share-action svg {
+  color: currentColor !important;
+  flex: 0 0 auto;
+}

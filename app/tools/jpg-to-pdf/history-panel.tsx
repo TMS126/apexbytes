@@ -16,14 +16,14 @@ export function HistoryPanel({ history, onClear }: { history: HistoryEntry[]; on
               <ClockCounterClockwise weight="fill" size={14} aria-hidden="true" />
               Recent
             </span>
-            <button type="button" onClick={onClear} aria-label="Clear recent conversions" className="text-zinc-300 hover:text-red-500 transition-colors">
+            <button type="button" onClick={onClear} aria-label="Clear recent conversions" className="text-muted-foreground hover:text-red-500 transition-colors">
               <Trash weight="bold" className="w-4 h-4" />
             </button>
           </div>
           <ul className="flex flex-col gap-2">
             {history.map((entry, i) => (
               <li key={`${entry.fileName}-${i}`} className="flex items-center justify-between text-sm">
-                <span className="text-zinc-700 dark:text-zinc-300 truncate">{entry.fileName}</span>
+                <span className="text-muted-foreground dark:text-muted-foreground truncate">{entry.fileName}</span>
                 <span className="text-muted-foreground shrink-0 ml-3 text-xs">{formatLocalDateTime(entry.isoDate)}</span>
               </li>
             ))}

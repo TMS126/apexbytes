@@ -1,13 +1,14 @@
 // app/tools/jpg-to-pdf/image-grid.tsx
 "use client"
 
-import { memo } from "react"
+import { memo, useState } from "react"
 import Image from "next/image"
 import { motion, AnimatePresence } from "framer-motion"
 import { CheckCircle, ArrowsClockwise, ArrowCounterClockwise, Crop, X, WarningCircle, CircleNotch, Palette } from "@phosphor-icons/react"
-import { formatBytes } from "./utils"
+import { formatAspectRatio, formatBytes } from "./utils"
 import { FILTER_CYCLE, FILTER_LABELS } from "./constants"
 import type { ImageItem, ConvertError, ImageFilter } from "./types"
+import "./image-grid.css"
 
 function nextFilterIn(current: ImageFilter): ImageFilter {
   const idx = FILTER_CYCLE.indexOf(current)
@@ -15,11 +16,12 @@ function nextFilterIn(current: ImageFilter): ImageFilter {
 }
 
 function GridItem({
-  img, index, rotation, filter, err, isRetrying, wasConverted, accentColor,
+  img, index, imageCount, rotation, filter, err, isRetrying, wasConverted, accentColor,
   onToggleSelect, onRotate, onResetRotation, onRemove, onZoom, onCrop, onRetry, onReorder, onSetFilter,
 }: {
   img: ImageItem
   index: number
+  imageCount: number
   rotation: number
   filter: ImageFilter
   err: ConvertError | undefined
@@ -42,6 +44,13 @@ function GridItem({
   // still rotate live via CSS since nothing's baked in yet.
   const cssRotation = img.crop ? 0 : rotation
   const upcoming = nextFilterIn(filter)
+  const handleReorderKeyDown = (event: React.KeyboardEvent<HTMLButtonElement>) => {
+    if (!event.altKey || (event.key !== "ArrowUp" && event.key !== "ArrowDown")) return
+    event.preventDefault()
+    event.stopPropagation()
+    const targetIndex = index + (event.key === "ArrowUp" ? -1 : 1)
+    if (targetIndex >= 0 && targetIndex < imageCount) onReorder(index, targetIndex)
+  }
 
   return (
     <motion.li
@@ -54,10 +63,19 @@ function GridItem({
       onDragStart={(e) => (e as unknown as React.DragEvent<HTMLLIElement>).dataTransfer.setData("text/plain", String(index))}
       onDragOver={(e) => e.preventDefault()}
       onDrop={(e) => onReorder(Number(e.dataTransfer.getData("text/plain")), index)}
-      className={`relative w-full max-w-[11rem] rounded-[14px] overflow-hidden border bg-zinc-100 dark:bg-zinc-900 ${!img.selected ? "opacity-45" : ""} ${err ? "border-red-300 dark:border-red-800" : "border-zinc-200 dark:border-zinc-700"}`}
+      className={`abh-card abh-interactive-card relative w-full max-w-[11rem] overflow-hidden ${!img.selected ? "opacity-45" : ""}`}
     >
       {/* ─── IMAGE / ZOOM TRIGGER ────────────────────────────────────── */}
-      <button type="button" onClick={() => onZoom(img.id)} aria-label={`View ${img.file.name} full size`} className="relative block w-full aspect-square">
+      <button
+        type="button"
+        onClick={() => onZoom(img.id)}
+        onKeyDown={handleReorderKeyDown}
+        aria-label={`View ${img.file.name} full size, image ${index + 1} of ${imageCount}`}
+        aria-describedby="jpg-to-pdf-reorder-help"
+        aria-keyshortcuts="Alt+ArrowUp Alt+ArrowDown"
+        title="Use Alt + Up/Down Arrow to change PDF order"
+        className="relative block w-full aspect-square"
+      >
         <Image
           src={img.previewUrl}
           alt={img.file.name}
@@ -91,8 +109,8 @@ function GridItem({
         type="button"
         onClick={() => onRemove(img.id)}
         aria-label={`Remove ${img.file.name}`}
-        className="abh-close-chip absolute top-2 right-2 w-7 h-7 rounded-full bg-black/50 text-white flex items-center justify-center transition-colors"
-      >
+          className="abh-close-chip absolute top-2 right-2 w-7 h-7 rounded-full bg-black/50 text-white flex items-center justify-center transition-colors"
+    >
         <X size={14} weight="bold" aria-hidden="true" />
       </button>
 
@@ -123,10 +141,11 @@ function GridItem({
       )}
 
       {/* ─── BOTTOM OVERLAY: NAME, SIZE, ACTIONS ─────────────────────── */}
-      <div className="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/75 to-transparent px-2 pt-7 pb-1.5">
+      <div className="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/90 via-black/75 to-black/35 px-2 pt-7 pb-1.5">
         <p className="text-[0.68rem] font-medium text-white truncate mb-1">{img.file.name}</p>
-        <p className="text-[0.6rem] text-white/80 mb-1">
-          {formatBytes(img.file.size)}
+        <p className="text-[0.6rem] text-white mb-1" aria-label="Image dimensions and file size">
+          {img.width && img.height ? `${img.width} × ${img.height}px · ${formatAspectRatio(img.width, img.height)}` : "Reading dimensions…"}
+          <span className="text-white/85"> · {formatBytes(img.file.size)}</span>
           {filter !== "none" && <span className="text-white/85"> · {FILTER_LABELS[filter]}</span>}
         </p>
         <div className="flex items-center justify-between">
@@ -135,21 +154,22 @@ function GridItem({
             <button
               type="button"
               onClick={() => onSetFilter(img.id, upcoming)}
-              aria-label={`Filter for ${img.file.name}: ${FILTER_LABELS[filter]}. Tap for ${FILTER_LABELS[upcoming]}.`}
-              className="w-7 h-7 rounded-full flex items-center justify-center text-white/80 hover:text-white hover:bg-white/10 transition-colors"
+              aria-label={`Image filter for ${img.file.name}: ${FILTER_LABELS[filter]}. Activate to change to ${FILTER_LABELS[upcoming]}.`}
+              data-filter-active={filter !== "none"}
+              data-keep-border
+              className="abh-filter-overlay-control"
             >
               <Palette size={14} weight={filter !== "none" ? "fill" : "bold"} aria-hidden="true" />
             </button>
-            <button type="button" onClick={() => onCrop(img.id)} aria-label={`Crop ${img.file.name}`} className="w-7 h-7 rounded-full flex items-center justify-center text-white/80 hover:text-white hover:bg-white/10 transition-colors">
-              <Crop size={14} weight="bold" aria-hidden="true" />
+                         <button type="button" onClick={() => onCrop(img.id)} aria-label={`Crop ${img.file.name}`} data-no-pill="true" className="abh-card-control w-7 h-7 rounded-full flex items-center justify-center">
+                           <Crop size={14} weight="bold" aria-hidden="true" />
             </button>
             {rotation !== 0 && (
-              <button type="button" onClick={() => onResetRotation(img.id)} aria-label={`Reset rotation for ${img.file.name}`} className="w-7 h-7 rounded-full flex items-center justify-center text-white/80 hover:text-white hover:bg-white/10 transition-colors">
-                <ArrowCounterClockwise size={14} weight="bold" aria-hidden="true" />
+                              <button type="button" onClick={() => onResetRotation(img.id)} aria-label={`Reset rotation for ${img.file.name}`} data-no-pill="true" className="abh-card-control w-7 h-7 rounded-full flex items-center justify-center">
+                                <ArrowCounterClockwise size={14} weight="bold" aria-hidden="true" />
               </button>
             )}
-            <button type="button" onClick={() => onRotate(img.id)} aria-label={`Rotate ${img.file.name} 90 degrees`} className="w-7 h-7 rounded-full flex items-center justify-center text-white/80 hover:text-white hover:bg-white/10 transition-colors">
-              <ArrowsClockwise size={14} weight="bold" aria-hidden="true" />
+            <button type="button" onClick={() => onRotate(img.id)} aria-label={`Rotate ${img.file.name} 90 degrees`} data-no-pill="true" className="abh-card-control w-7 h-7 rounded-full flex items-center justify-center">              <ArrowsClockwise size={14} weight="bold" aria-hidden="true" />
             </button>
           </div>
         </div>
@@ -181,35 +201,46 @@ export function ImageGrid({
   onReorder: (from: number, to: number) => void
   onSetFilter: (id: string, filter: ImageFilter) => void
 }) {
+  const [reorderAnnouncement, setReorderAnnouncement] = useState("")
   const errorFor = (img: ImageItem) =>
     errors.find((e) => (e.id ? e.id === img.id : e.fileName === img.file.name))
+  const announceReorder = (from: number, to: number) => {
+    if (from === to || from < 0 || to < 0 || from >= images.length || to >= images.length) return
+    onReorder(from, to)
+    setReorderAnnouncement(`Moved ${images[from].file.name} to position ${to + 1} of ${images.length}.`)
+  }
 
   return (
-    <ul className="grid w-full grid-cols-[repeat(auto-fit,minmax(9rem,11rem))] justify-center gap-4" aria-label="Images to convert">
-      <AnimatePresence initial={false}>
-        {images.map((img, index) => (
-          <MemoGridItem
-            key={img.id}
-            img={img}
-            index={index}
-            rotation={rotations[img.id] || 0}
-            filter={filters[img.id] || "none"}
-            err={errorFor(img)}
-            isRetrying={retryingIds.has(img.id)}
-            wasConverted={convertedIds.has(img.id)}
-            accentColor={accentColor}
-            onToggleSelect={onToggleSelect}
-            onRotate={onRotate}
-            onResetRotation={onResetRotation}
-            onRemove={onRemove}
-            onZoom={onZoom}
-            onCrop={onCrop}
-            onRetry={onRetry}
-            onReorder={onReorder}
-            onSetFilter={onSetFilter}
-          />
-        ))}
-      </AnimatePresence>
-    </ul>
+    <>
+      <p id="jpg-to-pdf-reorder-help" className="sr-only">To change PDF page order, focus an image preview and press Alt plus Up Arrow or Down Arrow.</p>
+      <p className="sr-only" role="status" aria-live="polite" aria-atomic="true">{reorderAnnouncement}</p>
+      <ul className="grid w-full grid-cols-[repeat(auto-fit,minmax(9rem,11rem))] justify-center gap-4" aria-label="Images to convert">
+        <AnimatePresence initial={false}>
+          {images.map((img, index) => (
+            <MemoGridItem
+              key={img.id}
+              img={img}
+              index={index}
+              imageCount={images.length}
+              rotation={rotations[img.id] || 0}
+              filter={filters[img.id] || "none"}
+              err={errorFor(img)}
+              isRetrying={retryingIds.has(img.id)}
+              wasConverted={convertedIds.has(img.id)}
+              accentColor={accentColor}
+              onToggleSelect={onToggleSelect}
+              onRotate={onRotate}
+              onResetRotation={onResetRotation}
+              onRemove={onRemove}
+              onZoom={onZoom}
+              onCrop={onCrop}
+              onRetry={onRetry}
+              onReorder={announceReorder}
+              onSetFilter={onSetFilter}
+            />
+          ))}
+        </AnimatePresence>
+      </ul>
+    </>
   )
 }

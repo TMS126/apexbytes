@@ -109,7 +109,6 @@ async function render(input: IntakePdfInput, fillable: boolean): Promise<Blob> {
     pdf.text(pdfSafe(input.serviceLabel), left, 18)
     pdf.setFont("helvetica", "normal")
     pdf.setFontSize(8.5)
-    pdf.text(pdfSafe("Please print clearly in BLOCK LETTERS."), left, 26)
     const contactLine = pdfSafe(`WhatsApp ${BIZ.whatsappPhone}  /  Call ${BIZ.callPhone}`)
     pdf.text(contactLine, pageWidth - left - pdf.getTextWidth(contactLine), 26)
     pdf.setTextColor(30, 41, 59)
@@ -197,6 +196,25 @@ async function render(input: IntakePdfInput, fillable: boolean): Promise<Blob> {
     pdf.setTextColor(30, 41, 59)
   }
 
+  // Empty, editable box for the client's signature and the date. Only added in
+  // the fillable PDF; the printable fallback keeps the plain boxes for a pen.
+  const addBlankField = (name: string, x: number, boxY: number, width: number, height: number) => {
+    if (!TextField || !form.addField) return
+    const formField = new TextField()
+    formField.fieldName = name
+    formField.x = x
+    formField.y = boxY
+    formField.width = width
+    formField.height = height
+    formField.fontName = "helvetica"
+    formField.fontSize = 10
+    formField.required = false
+    formField.multiline = false
+    formField.value = ""
+    formField.defaultValue = ""
+    form.addField(formField)
+  }
+
   const rows = buildRows(input.fields)
   rows.forEach((row) => {
     if (row.kind === "full") {
@@ -241,6 +259,8 @@ async function render(input: IntakePdfInput, fillable: boolean): Promise<Blob> {
   pdf.setLineWidth(0.25)
   pdf.rect(left, y + 2, halfWidth, 10)
   pdf.rect(left + halfWidth + gap, y + 2, halfWidth, 10)
+  addBlankField("intake_client_signature", left, y + 2, halfWidth, 10)
+  addBlankField("intake_client_date", left + halfWidth + gap, y + 2, halfWidth, 10)
 
   const pageCount = pdf.getNumberOfPages()
   for (let page = 1; page <= pageCount; page++) {
@@ -262,4 +282,4 @@ export async function buildIntakePdf(input: IntakePdfInput): Promise<IntakePdfRe
     console.error("Fillable PDF failed, building a printable PDF instead", error)
     return { blob: await render(input, false), fillable: false }
   }
-                              }
+      } 

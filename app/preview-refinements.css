@@ -1,0 +1,83 @@
+.abh-home-title { font-weight: 700 !important; }
+  /* The title is keyboard-focusable so its pointer-only effect has an
+     equivalent keyboard trigger. Touch devices get the effect while pressed. */
+  .abh-home-title:focus-visible {
+    outline: 2px solid var(--brand-blue);
+    outline-offset: 0.22em;
+    border-radius: 0.12em;
+  }
+
+  .abh-home-title__text {
+    background-size: 200% 100%;
+    background-position: 0% 50%;
+  }
+
+  /* Keep a visible solid-color fallback if text background clipping is unavailable. */
+  .abh-home-title:focus-visible .abh-home-title__text,
+  .abh-home-title:active .abh-home-title__text {
+    color: var(--brand-blue);
+  }
+
+  @media (hover: hover) {
+    .abh-home-title:hover .abh-home-title__text {
+      color: var(--brand-blue);
+    }
+  }
+
+  @supports ((-webkit-background-clip: text) or (background-clip: text)) {
+    .abh-home-title:focus-visible .abh-home-title__text,
+    .abh-home-title:active .abh-home-title__text {
+      color: transparent;
+      background-image: linear-gradient(90deg, var(--brand-blue) 0%, var(--brand-orange) 50%, var(--brand-blue) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+    }
+
+    @media (hover: hover) {
+      .abh-home-title:hover .abh-home-title__text {
+        color: transparent;
+        background-image: linear-gradient(90deg, var(--brand-blue) 0%, var(--brand-orange) 50%, var(--brand-blue) 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+      }
+    }
+  }
+
+  /* Animate only during hover, keyboard focus, or touch press—not at rest. */
+  @media (prefers-reduced-motion: no-preference) {
+    .abh-home-title:focus-visible .abh-home-title__text,
+    .abh-home-title:active .abh-home-title__text {
+      animation: abh-home-title-gradient 2.4s ease-in-out infinite alternate;
+    }
+  }
+
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .abh-home-title:hover .abh-home-title__text {
+      animation: abh-home-title-gradient 2.4s ease-in-out infinite alternate;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .abh-home-title__text {
+      animation: none !important;
+    }
+  }
+
+  @keyframes abh-home-title-gradient {
+    to { background-position: 100% 50%; }
+  }
+
+
+/* QR guidance is viewport-positioned in code so its center tracks the QR while
+   remaining fully visible near screen edges and on small touch viewports. */
+.abh-qr-tooltip {
+  position: fixed;
+  z-index: 40;
+  max-width: calc(100vw - 24px);
+  overflow-wrap: anywhere;
+  transform: translateY(0.25rem);
+}
+.abh-qr-tooltip--open {
+  opacity: 1;
+  transform: translateY(0);
+}

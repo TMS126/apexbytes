@@ -14,10 +14,6 @@ export function HomeServiceMarquee() {
       aria-label="Our services"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
-      onTouchStart={(event) => {
-        event.stopPropagation()
-        setPaused((value) => !value)
-      }}
       className="abh-home-marquee relative isolate w-full overflow-hidden bg-transparent py-5 select-none group/marquee [mask-image:linear-gradient(to_right,transparent_0%,black_8%,black_92%,transparent_100%)]"
     >
       <button

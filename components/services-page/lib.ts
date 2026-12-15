@@ -48,6 +48,10 @@ export const ALLOWED_UPLOAD_MIME_TYPES = new Set([
   "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
 ])
 
+export function hasAllowedUploadExtension(fileName: string) {
+  return /\.(pdf|jpe?g|png|webp|docx?)$/i.test(fileName.trim())
+}
+
 export const HUB_ACCEPT: Record<HubId, string> = {
   print: ALLOWED_UPLOAD_EXTENSIONS,
   doc: ALLOWED_UPLOAD_EXTENSIONS,

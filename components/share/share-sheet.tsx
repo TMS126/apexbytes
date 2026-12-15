@@ -1,0 +1,194 @@
+// components/share/share-sheet.tsx
+"use client"
+
+// ── Imports ────────────────────────────────────────────────────────────────
+import { useEffect, useId, useMemo, useRef, useState, useSyncExternalStore } from "react"
+import { createPortal } from "react-dom"
+import { EnvelopeSimple, FacebookLogo, LinkedinLogo, ShareNetwork, TelegramLogo, TwitterLogo, WhatsappLogo, X } from "@phosphor-icons/react"
+import { useFocusTrap } from "@/components/services-page/shared"
+
+// ── Types ──────────────────────────────────────────────────────────────────
+export interface ShareSheetProps {
+  open: boolean
+  onClose: () => void
+  url: string
+  title: string
+  subtitle?: string
+  text?: string
+}
+
+// ── Client-only helpers (no hydration mismatch) ────────────────────────────
+const subscribe = () => () => {}
+const useIsClient = () => useSyncExternalStore(subscribe, () => true, () => false)
+
+// ── Branded share sheet ────────────────────────────────────────────────────
+// One share UI for the whole site: gallery cards, gallery viewer, project
+// menu and service modal. Portaled to <body> above every modal (z-11500) so
+// ScrollBounce stacking contexts and the gallery viewer can never cover it.
+export function ShareSheet({ open, onClose, url, title, subtitle, text }: ShareSheetProps) {
+  const mounted = useIsClient()
+  const [nativeShareUnavailable, setNativeShareUnavailable] = useState(false)
+  const panelRef = useRef<HTMLDivElement>(null)
+  const titleId = useId()
+
+  const href = useMemo(() => {
+    if (typeof window === "undefined") return url
+    try {
+      return new URL(url, window.location.origin).toString()
+    } catch {
+      return url
+    }
+  }, [url])
+  const message = text ?? `Check out "${title}" from ApexBytesHub`
+
+  // ── Focus trap, Escape, scroll lock ──
+  useFocusTrap(open && mounted, panelRef)
+
+  useEffect(() => {
+    if (!open) return
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return
+      // Capture + stop so an underlying viewer/modal doesn't close too.
+      event.stopPropagation()
+      onClose()
+    }
+    document.addEventListener("keydown", onKey, true)
+    return () => document.removeEventListener("keydown", onKey, true)
+  }, [open, onClose])
+
+  useEffect(() => {
+    if (!open) return
+    const root = document.documentElement
+    const alreadyLocked = root.hasAttribute("data-scroll-locked")
+    if (!alreadyLocked) root.setAttribute("data-scroll-locked", "")
+    return () => {
+      if (!alreadyLocked) root.removeAttribute("data-scroll-locked")
+    }
+  }, [open])
+
+  // ── Native share only ──
+  const nativeShare = async () => {
+    if (typeof navigator === "undefined" || typeof navigator.share !== "function") {
+      setNativeShareUnavailable(true)
+      return
+    }
+
+    const shareData = { title: `${title} | ApexBytesHub`, text: message, url: href }
+    const isDismissal = (error: unknown) => error instanceof DOMException && error.name === "AbortError"
+
+    try {
+      await navigator.share(shareData)
+      setNativeShareUnavailable(false)
+      onClose()
+      return
+    } catch (error) {
+      if (isDismissal(error)) return
+    }
+
+    try {
+      await navigator.share({ url: href })
+      setNativeShareUnavailable(false)
+      onClose()
+    } catch (error) {
+      if (!isDismissal(error)) setNativeShareUnavailable(true)
+    }
+  }
+
+  if (!open || !mounted) return null
+
+  const whatsappHref = `https://wa.me/?text=${encodeURIComponent(`${message}\n${href}`)}`
+  const facebookHref = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(href)}`
+  const twitterHref = `https://twitter.com/intent/tweet?text=${encodeURIComponent(message)}&url=${encodeURIComponent(href)}`
+  const linkedinHref = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(href)}`
+  const telegramHref = `https://t.me/share/url?url=${encodeURIComponent(href)}&text=${encodeURIComponent(message)}`
+  const emailHref = `mailto:?subject=${encodeURIComponent(`${title} | ApexBytesHub`)}&body=${encodeURIComponent(`${message}\n\n${href}`)}`
+  const rowClass = "abh-share-action grid h-11 w-full min-w-0 grid-cols-[1.25rem_minmax(0,1fr)] items-center gap-2 rounded-full px-3 text-center text-sm font-semibold"
+  const closeSheet = () => {
+    setNativeShareUnavailable(false)
+    onClose()
+  }
+
+  return createPortal(
+    // Stops clicks/keys from reaching React ancestors (gallery cards open on click).
+    <div
+      className="fixed inset-0 z-[11500] flex items-end justify-center sm:items-center"
+      onClick={(event) => event.stopPropagation()}
+      onKeyDown={(event) => event.stopPropagation()}
+    >
+      {/* ── Backdrop ── */}
+      <button
+        type="button"
+        tabIndex={-1}
+        aria-label="Close share panel"
+        onClick={closeSheet}
+        data-share-backdrop
+        className="abh-share-backdrop absolute inset-0 cursor-default bg-black/50 animate-in fade-in duration-150"
+      />
+
+      {/* ── Panel ── */}
+      <div
+        ref={panelRef}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby={titleId}
+        tabIndex={-1}
+        data-share-sheet
+        className="abh-share-sheet relative w-full max-w-md rounded-t-lg bg-popover p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] text-popover-foreground shadow-[var(--shadow-card-lift)] animate-in slide-in-from-bottom-4 duration-200 sm:rounded-lg sm:zoom-in-95 motion-reduce:animate-none"
+      >
+        <div className="flex items-start justify-between gap-3">
+          <div className="min-w-0">
+            <p className="text-[0.68rem] font-semibold uppercase tracking-[0.16em] text-muted-foreground">ApexBytesHub · Share</p>
+            <h2 id={titleId} className="mt-1 truncate text-base font-semibold">{title}</h2>
+            {subtitle && <p className="text-xs text-muted-foreground">{subtitle}</p>}
+          </div>
+          <button
+            type="button"
+            onClick={closeSheet}
+            aria-label="Close share panel"
+            className="abh-close-chip flex size-9 shrink-0 items-center justify-center rounded-full text-muted-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          >
+            <X size={16} aria-hidden="true" />
+          </button>
+        </div>
+
+        {/* ── Channels ── */}
+        <div className="mt-3 grid grid-cols-2 items-stretch gap-2">
+          <a href={whatsappHref} target="_blank" rel="noopener noreferrer" onClick={closeSheet} className={rowClass}>
+            <WhatsappLogo size={18} weight="fill" aria-hidden="true" />
+            Share on WhatsApp
+          </a>
+          <a href={facebookHref} target="_blank" rel="noopener noreferrer" onClick={closeSheet} className={rowClass}>
+            <FacebookLogo size={17} weight="fill" aria-hidden="true" />
+            Facebook
+          </a>
+          <a href={twitterHref} target="_blank" rel="noopener noreferrer" onClick={closeSheet} className={rowClass}>
+            <TwitterLogo size={17} weight="fill" aria-hidden="true" />
+            X / Twitter
+          </a>
+          <a href={linkedinHref} target="_blank" rel="noopener noreferrer" onClick={closeSheet} className={rowClass}>
+            <LinkedinLogo size={17} weight="fill" aria-hidden="true" />
+            LinkedIn
+          </a>
+          <a href={telegramHref} target="_blank" rel="noopener noreferrer" onClick={closeSheet} className={rowClass}>
+            <TelegramLogo size={17} weight="fill" aria-hidden="true" />
+            Telegram
+          </a>
+          <a href={emailHref} onClick={closeSheet} className={rowClass}>
+            <EnvelopeSimple size={17} aria-hidden="true" />
+            Email
+          </a>
+        </div>
+
+        <button type="button" onClick={() => void nativeShare()} className="abh-share-action abh-share-more-action mx-auto mt-3 inline-flex h-11 min-w-40 items-center justify-center gap-2 rounded-full px-5 text-sm font-semibold">
+          <ShareNetwork size={16} aria-hidden="true" />
+          More
+        </button>
+
+        <p role="status" aria-live="polite" className="mt-3 min-h-4 text-center text-xs text-muted-foreground">
+          {nativeShareUnavailable && "Native sharing is not available in this browser."}
+        </p>
+      </div>
+    </div>,
+    document.body
+  )
+}
