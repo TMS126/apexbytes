@@ -87,7 +87,7 @@ export function InlineSearchBar({ onSelect }: { onSelect: (svc: SelectedService)
       <ExpandingSearch
         id="inline-search-input"
         label="Find a service"
-        placeholder=""
+        placeholder="Search a service"
         className="abh-services-search"
         value={query}
         expanded={expanded}
