@@ -8,6 +8,7 @@ import { Navbar } from "@/components/navbar"
 import { Footer } from "@/components/footer"
 import { waChatLink } from "@/lib/brand"
 import { ToolPageHeader } from "@/components/tools/tool-page-header"
+import { ToolPageSurface } from "@/components/tools/tool-page-surface"
 import { ToolHelpAccordion } from "@/components/tools/tool-help-accordion"
 import { ErrorAlert } from "@/components/ui/error-alert"
 import { todayValue } from "./date-picker"
@@ -161,7 +162,8 @@ export function CvTool() {
           {notice && <ErrorAlert className="mx-auto mt-4 max-w-xl">{notice}</ErrorAlert>}
         </ToolPageHeader>
 
-        <div className="cv-editor grid gap-6 xl:grid-cols-[minmax(0,1fr)_minmax(660px,.9fr)] xl:items-start">
+        <ToolPageSurface className="mb-12 p-4 sm:p-6">
+          <div className="cv-editor grid gap-6 xl:grid-cols-[minmax(0,1fr)_minmax(660px,.9fr)] xl:items-start">
           <section className="min-w-0">
             <FormContext.Provider value={{ attempted, errors }}>
               {step === "style" && (
@@ -334,7 +336,8 @@ export function CvTool() {
               <CvPaper data={data} />
             </div>
           )}
-        </div>
+          </div>
+        </ToolPageSurface>
 
         <ToolHelpAccordion title="CV Writer help" items={CV_HELP} />
       </main>

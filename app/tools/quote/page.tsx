@@ -6,6 +6,7 @@ import { Footer } from "@/components/footer"
 import { BIZ } from "@/lib/brand"
 import { ToolPageHeader } from "@/components/tools/tool-page-header"
 import { ToolHelpAccordion } from "@/components/tools/tool-help-accordion"
+import { ToolPageSurface } from "@/components/tools/tool-page-surface"
 import { pageMetadata } from "@/lib/seo"
 
 export const metadata: Metadata = pageMetadata({
@@ -27,7 +28,9 @@ export default function QuotePage() {
       <Navbar />
       <main id="main-content" className="abh-layout-container pb-28 pt-[calc(var(--nav-h)+2rem)] lg:pb-20">
         <ToolPageHeader title="Build your quote" />
-        <QuoteCalculatorWidget embedded />
+        <ToolPageSurface className="mb-12 p-4 sm:p-6">
+          <QuoteCalculatorWidget embedded />
+        </ToolPageSurface>
         <ToolHelpAccordion title="Quote calculator help" items={QUOTE_HELP} />
       </main>
       <Footer />
