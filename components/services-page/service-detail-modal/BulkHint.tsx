@@ -6,6 +6,12 @@ import { Tag } from "@phosphor-icons/react"
 // Single unit: a high-contrast neutral label and hint pill, plus its
 // strikethrough price line underneath when a discount is active. Rendered as
 // one self-contained block, meant to sit on its own row.
+//
+// FIX: the label used to be <span><svg/>text</span>. The global rule in
+// app/no-borders.css (":has(> svg:only-child)") treats any element whose only
+// child element is an svg as an icon-only chip and strips its background, so
+// the dark "Bulk Deal" fill vanished. Wrapping the text in its own <span>
+// means the svg is no longer the only child, so the label keeps its fill.
 export function BulkHint({
   hint, isDiscount, baseUnitPrice, effRate, priceUnit, label = "Bulk Deal",
 }: {
@@ -20,13 +26,13 @@ export function BulkHint({
 
   return (
     <div className="animate-in fade-in duration-200 flex flex-col items-center gap-2 px-1">
-      <div className="inline-flex items-stretch rounded-full overflow-hidden shadow-sm">
+      <div className="inline-flex max-w-full items-stretch rounded-full overflow-hidden shadow-sm">
         <span
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-[0.65rem] font-medium uppercase tracking-wider whitespace-nowrap"
+          className="inline-flex shrink-0 items-center gap-1.5 px-3 py-1.5 text-[0.65rem] font-medium uppercase tracking-wider whitespace-nowrap"
           style={{ backgroundColor: "var(--foreground)", color: "var(--background)" }}
         >
           <Tag size={11} weight="fill" aria-hidden="true" />
-          {label}
+          <span>{label}</span>
         </span>
         <span
           className="inline-flex items-center px-3 py-1.5 text-[0.8rem] font-medium text-center"
