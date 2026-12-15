@@ -8,7 +8,6 @@ import { Navbar } from "@/components/navbar"
 import { Footer } from "@/components/footer"
 import { waChatLink } from "@/lib/brand"
 import { ToolPageHeader } from "@/components/tools/tool-page-header"
-import { ToolPageSurface } from "@/components/tools/tool-page-surface"
 import { ToolHelpAccordion } from "@/components/tools/tool-help-accordion"
 import { ErrorAlert } from "@/components/ui/error-alert"
 import { todayValue } from "./date-picker"
@@ -59,7 +58,7 @@ const REGION_NOTE: Record<CvData["region"], string> = {
 
 function CvCard({ title, subtitle, children }: { title: string; subtitle: string; children: ReactNode }) {
   return (
-    <div className="cv-editor-card rounded-lg p-5 shadow-[0_8px_28px_-22px_rgba(15,23,42,.55)] md:p-7">
+    <div className="abh-card cv-editor-card p-5 md:p-7">
       <h2 className="text-2xl font-bold">{title}</h2>
       <p className="mt-1 text-sm text-muted-foreground">{subtitle}</p>
       <div className="mt-6">{children}</div>
@@ -162,8 +161,7 @@ export function CvTool() {
           {notice && <ErrorAlert className="mx-auto mt-4 max-w-xl">{notice}</ErrorAlert>}
         </ToolPageHeader>
 
-        <ToolPageSurface className="mb-12 p-4 sm:p-6">
-          <div className="cv-editor grid gap-6 xl:grid-cols-[minmax(0,1fr)_minmax(660px,.9fr)] xl:items-start">
+        <div className="cv-editor grid gap-6 xl:grid-cols-[minmax(0,1fr)_minmax(660px,.9fr)] xl:items-start">
           <section className="min-w-0">
             <FormContext.Provider value={{ attempted, errors }}>
               {step === "style" && (
@@ -326,7 +324,7 @@ export function CvTool() {
             </FormContext.Provider>
           </section>
 
-          <aside className="cv-preview-panel hidden min-w-0 rounded-lg p-5 lg:block">
+          <aside className="abh-card cv-preview-panel hidden min-w-0 p-5 lg:block">
             <div className="mb-4 text-sm">A4 preview · updates as you type</div>
             <CvPaper data={data} />
           </aside>
@@ -336,8 +334,7 @@ export function CvTool() {
               <CvPaper data={data} />
             </div>
           )}
-          </div>
-        </ToolPageSurface>
+        </div>
 
         <ToolHelpAccordion title="CV Writer help" items={CV_HELP} />
       </main>
