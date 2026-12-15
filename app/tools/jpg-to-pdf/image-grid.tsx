@@ -55,7 +55,7 @@ function GridItem({
       onDragStart={(e) => (e as unknown as React.DragEvent<HTMLLIElement>).dataTransfer.setData("text/plain", String(index))}
       onDragOver={(e) => e.preventDefault()}
       onDrop={(e) => onReorder(Number(e.dataTransfer.getData("text/plain")), index)}
-      className={`relative w-full max-w-[11rem] rounded-lg overflow-hidden border bg-muted dark:bg-card ${!img.selected ? "opacity-45" : ""} ${err ? "border-red-300 dark:border-red-800" : "border-border/70 dark:border-border/70"}`}
+      className={`abh-card abh-interactive-card relative w-full max-w-[11rem] overflow-hidden ${!img.selected ? "opacity-45" : ""}`}
     >
       {/* ─── IMAGE / ZOOM TRIGGER ────────────────────────────────────── */}
       <button type="button" onClick={() => onZoom(img.id)} aria-label={`View ${img.file.name} full size`} className="relative block w-full aspect-square">

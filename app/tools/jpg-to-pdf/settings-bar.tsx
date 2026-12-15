@@ -146,7 +146,7 @@ export function SettingsBar({
   ]
 
   return (
-    <div className="flex flex-col rounded-lg border border-border/70 bg-card p-4 md:p-5">
+    <div className="abh-card flex flex-col p-4 md:p-5">
       <section aria-labelledby="pdf-output-heading" className="pb-5">
         <button
           type="button"
