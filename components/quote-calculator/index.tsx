@@ -48,7 +48,8 @@ export function QuoteCalculatorWidget({ embedded = false }: { embedded?: boolean
   const [openSections, setOpenSections] = useState<Record<HubId, number | null>>({} as Record<HubId, number | null>)
   const [cart, setCart] = useState<CartItem[]>([])
   const cartRef = useRef<CartItem[]>([])
-  const hydrated = useCartPersistence(cart, setCart)
+  const [cartOwnerActive, setCartOwnerActive] = useState(false)
+  const hydrated = useCartPersistence(cart, setCart, cartOwnerActive)
 
   const [highlightId, setHighlightId] = useState<string | null>(null)
   const chipRefs = useRef<Record<string, HTMLDivElement | null>>({})
@@ -197,7 +198,12 @@ export function QuoteCalculatorWidget({ embedded = false }: { embedded?: boolean
 
   // ── Window events (add / remove / step / open) ──
   const openCalculator = useCallback(() => setIsOpen(true), [setIsOpen])
-  useQuoteEventBus({ enabled: hydrated, addItem, stepQty, openCalculator })
+  const activateQuoteCart = useCallback((items: CartItem[]) => {
+    cartRef.current = items
+    setCart(items)
+    setCartOwnerActive(true)
+  }, [])
+  useQuoteEventBus({ enabled: hydrated, addItem, stepQty, openCalculator, onActivate: activateQuoteCart })
 
   // ── Long-press steppers ──
   const HOLD_DELAY = 420

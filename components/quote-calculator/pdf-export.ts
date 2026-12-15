@@ -226,7 +226,10 @@ export async function exportQuotePdf(cart: CartItem[], mode: "download" | "view"
 
     if (mode === "view") {
       const url = URL.createObjectURL(doc.output("blob"))
-      const preview = window.open(url, "_blank", "noopener,noreferrer")
+      // `noopener` makes window.open() return null even when the tab opens.
+      // Open first so popup blocking is detectable, then sever the opener.
+      const preview = window.open(url, "_blank")
+      if (preview) preview.opener = null
       window.setTimeout(() => URL.revokeObjectURL(url), 60_000)
       return !!preview
     } else {

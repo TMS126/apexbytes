@@ -186,13 +186,14 @@ accept={ACCEPT_ATTRIBUTE}
                 <div className="mb-8">
                   {/* Controls Bar */}
                   <div className="flex items-center justify-between mb-6 pb-4 border-b border-border/50">
-                    <div className="text-sm font-medium text-foreground">
+                    <div className="text-sm font-medium text-foreground" aria-live="polite" aria-atomic="true">
                       {t.selectedCount} of {t.images.length} selected
                     </div>
                     <div className="flex items-center gap-3">
                       <button 
                         type="button" 
                         onClick={() => t.selectAll(!allSelected)} 
+                        aria-pressed={allSelected}
                         className="text-sm font-medium transition-colors hover:text-primary"
                         style={{ color: allSelected ? accentColor : "inherit" }}
                       >

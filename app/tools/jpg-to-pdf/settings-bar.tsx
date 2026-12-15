@@ -41,7 +41,7 @@ function OptionCard({ selected, onClick, title, description, meta, accentColor }
       aria-pressed={selected}
       onClick={onClick}
       className="relative rounded-lg border px-3 py-3 text-left transition-[border-color,background-color,box-shadow] hover:border-primary/50 hover:bg-primary/5"
-      style={selected ? { borderColor: accentColor, backgroundColor: `${accentColor}12`, boxShadow: `0 0 0 2px ${accentColor}24` } : undefined}
+      style={selected ? { borderColor: accentColor, backgroundColor: `${accentColor}12` } : undefined}
     >
       <span className="flex items-center gap-2 text-sm font-medium text-foreground">
         <span className="flex size-4 items-center justify-center rounded-full border" style={{ borderColor: selected ? accentColor : "var(--border)" }} aria-hidden="true">

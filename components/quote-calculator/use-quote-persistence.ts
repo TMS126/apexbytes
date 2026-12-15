@@ -10,28 +10,23 @@ import {
 } from "./cart-store"
 
 // ── Cart persistence ───────────────────────────────────────────────────────
-// Hydrates from the shared cart, then registers as the cart owner. Events that
-// arrive before hydration are handled by the site-wide bridge, so nothing is
-// lost and nothing is handled twice.
-export function useCartPersistence(cart: CartItem[], setCart: Dispatch<SetStateAction<CartItem[]>>) {
+// Hydrates from the shared cart. The site-wide bridge remains the owner until
+// the calculator has refreshed storage and attached its own event handlers.
+// This avoids both dropped events and stale-cart writes during handoff.
+export function useCartPersistence(cart: CartItem[], setCart: Dispatch<SetStateAction<CartItem[]>>, ownerActive: boolean) {
   const [hydrated, setHydrated] = useState(false)
 
   useEffect(() => {
-    let release: (() => void) | undefined
     const frame = requestAnimationFrame(() => {
       setCart(readQuoteCart())
       setHydrated(true)
-      release = registerQuoteWidget()
     })
-    return () => {
-      cancelAnimationFrame(frame)
-      release?.()
-    }
+    return () => cancelAnimationFrame(frame)
   }, [setCart])
 
   useEffect(() => {
-    if (hydrated) writeQuoteCart(cart)
-  }, [cart, hydrated])
+    if (hydrated && ownerActive) writeQuoteCart(cart)
+  }, [cart, hydrated, ownerActive])
 
   // A second tab/window can change the saved quote. Pull that change in, so this
   // tab never writes its older copy over the newer one (that lost orders).
@@ -89,11 +84,16 @@ interface QuoteEventHandlers {
   addItem: (hubId: HubId, sectionTitle: string, name: string, price: string) => void
   stepQty: (id: string, delta: number) => void
   openCalculator: () => void
+  onActivate: (items: CartItem[]) => void
 }
 
-export function useQuoteEventBus({ enabled, addItem, stepQty, openCalculator }: QuoteEventHandlers) {
+export function useQuoteEventBus({ enabled, addItem, stepQty, openCalculator, onActivate }: QuoteEventHandlers) {
   useEffect(() => {
     if (!enabled) return
+    // The global bridge remains the cart owner until these handlers are ready.
+    // Refresh from storage to include any bridge-managed events received since
+    // the initial hydration, then attach listeners before claiming ownership.
+    onActivate(readQuoteCart())
     const onAdd = (event: Event) => {
       const detail = (event as CustomEvent).detail
       if (isItemAdd(detail)) addItem(detail.hubId, detail.sectionTitle, detail.name, detail.price)
@@ -110,11 +110,13 @@ export function useQuoteEventBus({ enabled, addItem, stepQty, openCalculator }: 
     window.addEventListener("abh:remove-from-quote", onRemove)
     window.addEventListener("abh:step-quote-qty", onStep)
     window.addEventListener("abh:open-quote-calculator", openCalculator)
+    const release = registerQuoteWidget()
     return () => {
       window.removeEventListener("abh:add-to-quote", onAdd)
       window.removeEventListener("abh:remove-from-quote", onRemove)
       window.removeEventListener("abh:step-quote-qty", onStep)
       window.removeEventListener("abh:open-quote-calculator", openCalculator)
+      release()
     }
-  }, [enabled, addItem, stepQty, openCalculator])
+  }, [enabled, addItem, stepQty, openCalculator, onActivate])
 }

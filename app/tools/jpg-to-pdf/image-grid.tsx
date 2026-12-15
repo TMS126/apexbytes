@@ -1,7 +1,7 @@
 // app/tools/jpg-to-pdf/image-grid.tsx
 "use client"
 
-import { memo } from "react"
+import { memo, useState } from "react"
 import Image from "next/image"
 import { motion, AnimatePresence } from "framer-motion"
 import { CheckCircle, ArrowsClockwise, ArrowCounterClockwise, Crop, X, WarningCircle, CircleNotch, Palette } from "@phosphor-icons/react"
@@ -16,11 +16,12 @@ function nextFilterIn(current: ImageFilter): ImageFilter {
 }
 
 function GridItem({
-  img, index, rotation, filter, err, isRetrying, wasConverted, accentColor,
+  img, index, imageCount, rotation, filter, err, isRetrying, wasConverted, accentColor,
   onToggleSelect, onRotate, onResetRotation, onRemove, onZoom, onCrop, onRetry, onReorder, onSetFilter,
 }: {
   img: ImageItem
   index: number
+  imageCount: number
   rotation: number
   filter: ImageFilter
   err: ConvertError | undefined
@@ -43,6 +44,13 @@ function GridItem({
   // still rotate live via CSS since nothing's baked in yet.
   const cssRotation = img.crop ? 0 : rotation
   const upcoming = nextFilterIn(filter)
+  const handleReorderKeyDown = (event: React.KeyboardEvent<HTMLButtonElement>) => {
+    if (!event.altKey || (event.key !== "ArrowUp" && event.key !== "ArrowDown")) return
+    event.preventDefault()
+    event.stopPropagation()
+    const targetIndex = index + (event.key === "ArrowUp" ? -1 : 1)
+    if (targetIndex >= 0 && targetIndex < imageCount) onReorder(index, targetIndex)
+  }
 
   return (
     <motion.li
@@ -58,7 +66,16 @@ function GridItem({
       className={`abh-card abh-interactive-card relative w-full max-w-[11rem] overflow-hidden ${!img.selected ? "opacity-45" : ""}`}
     >
       {/* ─── IMAGE / ZOOM TRIGGER ────────────────────────────────────── */}
-      <button type="button" onClick={() => onZoom(img.id)} aria-label={`View ${img.file.name} full size`} className="relative block w-full aspect-square">
+      <button
+        type="button"
+        onClick={() => onZoom(img.id)}
+        onKeyDown={handleReorderKeyDown}
+        aria-label={`View ${img.file.name} full size, image ${index + 1} of ${imageCount}`}
+        aria-describedby="jpg-to-pdf-reorder-help"
+        aria-keyshortcuts="Alt+ArrowUp Alt+ArrowDown"
+        title="Use Alt + Up/Down Arrow to change PDF order"
+        className="relative block w-full aspect-square"
+      >
         <Image
           src={img.previewUrl}
           alt={img.file.name}
@@ -184,35 +201,46 @@ export function ImageGrid({
   onReorder: (from: number, to: number) => void
   onSetFilter: (id: string, filter: ImageFilter) => void
 }) {
+  const [reorderAnnouncement, setReorderAnnouncement] = useState("")
   const errorFor = (img: ImageItem) =>
     errors.find((e) => (e.id ? e.id === img.id : e.fileName === img.file.name))
+  const announceReorder = (from: number, to: number) => {
+    if (from === to || from < 0 || to < 0 || from >= images.length || to >= images.length) return
+    onReorder(from, to)
+    setReorderAnnouncement(`Moved ${images[from].file.name} to position ${to + 1} of ${images.length}.`)
+  }
 
   return (
-    <ul className="grid w-full grid-cols-[repeat(auto-fit,minmax(9rem,11rem))] justify-center gap-4" aria-label="Images to convert">
-      <AnimatePresence initial={false}>
-        {images.map((img, index) => (
-          <MemoGridItem
-            key={img.id}
-            img={img}
-            index={index}
-            rotation={rotations[img.id] || 0}
-            filter={filters[img.id] || "none"}
-            err={errorFor(img)}
-            isRetrying={retryingIds.has(img.id)}
-            wasConverted={convertedIds.has(img.id)}
-            accentColor={accentColor}
-            onToggleSelect={onToggleSelect}
-            onRotate={onRotate}
-            onResetRotation={onResetRotation}
-            onRemove={onRemove}
-            onZoom={onZoom}
-            onCrop={onCrop}
-            onRetry={onRetry}
-            onReorder={onReorder}
-            onSetFilter={onSetFilter}
-          />
-        ))}
-      </AnimatePresence>
-    </ul>
+    <>
+      <p id="jpg-to-pdf-reorder-help" className="sr-only">To change PDF page order, focus an image preview and press Alt plus Up Arrow or Down Arrow.</p>
+      <p className="sr-only" role="status" aria-live="polite" aria-atomic="true">{reorderAnnouncement}</p>
+      <ul className="grid w-full grid-cols-[repeat(auto-fit,minmax(9rem,11rem))] justify-center gap-4" aria-label="Images to convert">
+        <AnimatePresence initial={false}>
+          {images.map((img, index) => (
+            <MemoGridItem
+              key={img.id}
+              img={img}
+              index={index}
+              imageCount={images.length}
+              rotation={rotations[img.id] || 0}
+              filter={filters[img.id] || "none"}
+              err={errorFor(img)}
+              isRetrying={retryingIds.has(img.id)}
+              wasConverted={convertedIds.has(img.id)}
+              accentColor={accentColor}
+              onToggleSelect={onToggleSelect}
+              onRotate={onRotate}
+              onResetRotation={onResetRotation}
+              onRemove={onRemove}
+              onZoom={onZoom}
+              onCrop={onCrop}
+              onRetry={onRetry}
+              onReorder={announceReorder}
+              onSetFilter={onSetFilter}
+            />
+          ))}
+        </AnimatePresence>
+      </ul>
+    </>
   )
 }
