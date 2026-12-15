@@ -5,7 +5,6 @@ import { Navbar } from "@/components/navbar"
 import { Footer } from "@/components/footer"
 import { BIZ } from "@/lib/brand"
 import { ToolPageHeader } from "@/components/tools/tool-page-header"
-import { ToolPageSurface } from "@/components/tools/tool-page-surface"
 import { ToolHelpAccordion } from "@/components/tools/tool-help-accordion"
 import { pageMetadata } from "@/lib/seo"
 
@@ -28,9 +27,7 @@ export default function QuotePage() {
       <Navbar />
       <main id="main-content" className="abh-layout-container pb-28 pt-[calc(var(--nav-h)+2rem)] lg:pb-20">
         <ToolPageHeader title="Build your quote" />
-        <ToolPageSurface>
-          <QuoteCalculatorWidget embedded />
-        </ToolPageSurface>
+        <QuoteCalculatorWidget embedded />
         <ToolHelpAccordion title="Quote calculator help" items={QUOTE_HELP} />
       </main>
       <Footer />

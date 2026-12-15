@@ -21,7 +21,6 @@ import { ResultsPanel } from "./results-panel"
 import { HistoryPanel } from "./history-panel"
 import { ACCEPT_ATTRIBUTE, PAGE_TIPS, WHATSAPP_MAGIC_PHRASES } from "./constants"
 import { ToolPageHeader } from "@/components/tools/tool-page-header"
-import { ToolPageSurface } from "@/components/tools/tool-page-surface"
 import { ErrorAlert } from "@/components/ui/error-alert"
 import { ToolHelpAccordion } from "@/components/tools/tool-help-accordion"
 
@@ -85,7 +84,6 @@ export default function JpgToPdfPage() {
       <main id="main-content" className="abh-layout-container flex min-h-[calc(100vh-var(--nav-h))] flex-col pb-20 pt-[calc(var(--nav-h)+2rem)] lg:pb-20">
         <ToolPageHeader title="JPG to PDF" />
         <section className="w-full flex-1 pb-12">
-          <ToolPageSurface className="abh-frame">
             {t.images.length === 0 ? (
               // EMPTY STATE
               <>
@@ -299,7 +297,6 @@ accept={ACCEPT_ATTRIBUTE}
                 <HistoryPanel history={t.history} onClear={t.clearRecents} />
               </>
             )}
-          </ToolPageSurface>
         </section>
 
         <ToolHelpAccordion title="JPG to PDF help" items={JPG_TO_PDF_HELP} />
