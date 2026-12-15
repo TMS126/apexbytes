@@ -49,9 +49,11 @@ export function validateStep(step: StepId, data: CvData): Record<string, string>
 
   if (step === "skills") {
     if (!data.refsOnRequest) {
+      if (data.referees.length === 0) errors.referees = "Add at least one referee, or select references available on request."
       for (const ref of data.referees) {
         required(`ref-${ref.id}-name`, ref.name)
         required(`ref-${ref.id}-phone`, ref.phone)
+        if (ref.email.trim() && !EMAIL_PATTERN.test(ref.email.trim())) errors[`ref-${ref.id}-email`] = "Enter a valid email address."
       }
     }
   }

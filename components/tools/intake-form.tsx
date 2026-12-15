@@ -1,7 +1,7 @@
 // components/tools/intake-form.tsx
 "use client"
 
-import { Fragment, useEffect, useMemo, useState } from "react"
+import { Fragment, startTransition, useEffect, useMemo, useState } from "react"
 import type { CSSProperties, FormEvent } from "react"
 import { PaperPlaneTilt, CheckCircle, DownloadSimple } from "@phosphor-icons/react"
 import { Navbar } from "@/components/navbar"
@@ -15,6 +15,7 @@ import { ErrorAlert } from "@/components/ui/error-alert"
 import { DatePicker, formatPickerValue, todayValue } from "./date-picker"
 import { SERVICE_OPTIONS, buildIntakeFields, displayFieldValue, visibleFields, type Field } from "./intake-fields"
 import { buildIntakePdf } from "./intake-pdf"
+import { validateFields } from "./intake-validation"
 
 const INTAKE_HELP = [
   { question: "Why do I choose a service first?", answer: "Choosing a service lets us show only the questions needed for that request, keeping the form shorter and easier to complete." },
@@ -24,25 +25,8 @@ const INTAKE_HELP = [
   { question: "Is my information sent automatically?", answer: "No. You choose whether to download or send your completed details. The form does not send anything without your action." },
 ]
 
-const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
-
 type Theme = { accent: string; onAccent: string }
 type Notice = { tone: "error" | "info"; text: string }
-
-function validateFields(fields: Field[], values: Record<string, string>): Record<string, string> {
-  const errors: Record<string, string> = {}
-  for (const field of fields) {
-    const value = (values[field.id] ?? "").trim()
-    if (field.required && !value) {
-      errors[field.id] = "This field is required."
-      continue
-    }
-    if (!value) continue
-    if (field.type === "email" && !EMAIL_PATTERN.test(value)) errors[field.id] = "Enter a valid email address."
-    else if (field.type === "tel" && value.replace(/\D/g, "").length < 9) errors[field.id] = "Enter a valid phone number."
-  }
-  return errors
-}
 
 function fieldDisplay(field: Field, values: Record<string, string>): string {
   const raw = values[field.id] ?? ""
@@ -157,7 +141,7 @@ function InputField({ field, value, error, theme, onChange }: { field: Field; va
       {field.multiline ? (
         <textarea id={field.id} aria-invalid={invalid} value={value} onChange={(event) => onChange(event.target.value)} placeholder={field.placeholder} rows={4} className={`${controlBase} min-h-24 placeholder:text-muted-foreground ${validClass}`} />
       ) : (
-        <input id={field.id} aria-invalid={invalid} type={field.type ?? "text"} value={value} onChange={(event) => onChange(event.target.value)} placeholder={field.placeholder} className={`${controlBase} placeholder:text-muted-foreground ${validClass}`} />
+        <input id={field.id} aria-invalid={invalid} type={field.type ?? "text"} inputMode={field.type === "number" ? "numeric" : undefined} min={field.type === "number" ? 1 : undefined} step={field.type === "number" ? 1 : undefined} value={value} onChange={(event) => onChange(event.target.value)} placeholder={field.placeholder} className={`${controlBase} placeholder:text-muted-foreground ${validClass}`} />
       )}
       {helpNode}
       {errorNode}
@@ -199,13 +183,10 @@ export function IntakeTool() {
   }, [fallbackUrl])
 
   useEffect(() => {
-    const frame = requestAnimationFrame(() => {
-      const requested = new URLSearchParams(window.location.search).get("service")
-      if (!requested) return
-      if (!SERVICE_OPTIONS.some((option) => option.value === requested)) return
-      setValues({ service: requested })
-    })
-    return () => cancelAnimationFrame(frame)
+    const requested = new URLSearchParams(window.location.search).get("service")
+    if (!requested) return
+    if (!SERVICE_OPTIONS.some((option) => option.value === requested)) return
+    startTransition(() => setValues({ service: requested }))
   }, [])
 
   const theme: Theme = selected

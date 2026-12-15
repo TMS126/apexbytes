@@ -86,6 +86,7 @@ export function DatePicker({
   const [view, setView] = useState(() => ({ year: new Date().getFullYear(), month: new Date().getMonth() }))
   const triggerRef = useRef<HTMLButtonElement>(null)
   const dialogRef = useRef<HTMLDivElement>(null)
+  const overlayRef = useRef<HTMLDivElement>(null)
 
   const selected = parseValue(value, mode)
   const display = formatPickerValue(value, mode)
@@ -110,15 +111,40 @@ export function DatePicker({
       if (event.key === "Escape") {
         event.stopPropagation()
         close()
+        return
+      }
+      if (event.key !== "Tab") return
+      const dialog = dialogRef.current
+      if (!dialog) return
+      const focusable = Array.from(dialog.querySelectorAll<HTMLElement>("button:not([disabled]), select:not([disabled]), input:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex='-1'])"))
+      if (focusable.length === 0) {
+        event.preventDefault()
+        dialog.focus()
+        return
+      }
+      const first = focusable[0]
+      const last = focusable[focusable.length - 1]
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault()
+        last.focus()
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault()
+        first.focus()
       }
     }
     window.addEventListener("keydown", onKey, true)
     const previousOverflow = document.body.style.overflow
     document.body.style.overflow = "hidden"
-    dialogRef.current?.focus()
+    const background = Array.from(document.body.children).filter((child) => child !== overlayRef.current) as HTMLElement[]
+    const previousInert = background.map((element) => element.inert)
+    background.forEach((element) => { element.inert = true })
+    const firstFocusable = dialogRef.current?.querySelector<HTMLElement>("button:not([disabled]), select:not([disabled]), input:not([disabled]), textarea:not([disabled])")
+    firstFocusable?.focus()
+    if (!firstFocusable) dialogRef.current?.focus()
     return () => {
       window.removeEventListener("keydown", onKey, true)
       document.body.style.overflow = previousOverflow
+      background.forEach((element, index) => { element.inert = previousInert[index] })
     }
   }, [open, close])
 
@@ -166,6 +192,7 @@ export function DatePicker({
 
   const dialog = (
     <div
+      ref={overlayRef}
       className="fixed inset-0 z-[100000] flex items-end justify-center bg-black/55 p-3 sm:items-center"
       onClick={(event) => {
         if (event.target === event.currentTarget) close()

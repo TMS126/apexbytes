@@ -289,7 +289,7 @@ export function CvTool() {
                     <div className="sm:col-span-2">
                       <CheckField label="References available on request" checked={data.refsOnRequest} onChange={(checked) => set("refsOnRequest", checked)} />
                       {!data.refsOnRequest && (
-                        <div className="mt-3 space-y-5">
+                        <div id="cv-referees" tabIndex={-1} className="mt-3 space-y-5 outline-none">
                           {data.referees.map((item, index) => (
                             <RefereeEditor key={item.id} item={item} index={index} onChange={(patch) => updateReferee(item.id, patch)} onRemove={() => set("referees", data.referees.filter((entry) => entry.id !== item.id))} />
                           ))}
