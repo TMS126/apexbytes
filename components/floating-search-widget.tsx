@@ -283,8 +283,9 @@ onClick={isOpen ? handleClose : handleOpen}
                 id="floating-search-input"
                 ref={inputRef}
                 type="text"
+                maxLength={100}
                 value={query}
-                onChange={e => setQuery(e.target.value)}
+                onChange={e => setQuery(e.target.value.slice(0, 100))}
                 placeholder="Search a service"
                 /* AUDIT FIX: the border-color swap on the pill container above
                    is meant to be the ONLY focus indicator here — added

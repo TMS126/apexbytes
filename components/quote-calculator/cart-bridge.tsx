@@ -35,7 +35,7 @@ export function QuoteCartBridge() {
     const onStep = (event: Event) => {
       if (isQuoteWidgetMounted()) return
       const detail = (event as CustomEvent<{ id?: unknown; delta?: unknown }>).detail
-      if (typeof detail?.id !== "string" || typeof detail?.delta !== "number") return
+      if (typeof detail?.id !== "string" || typeof detail?.delta !== "number" || !Number.isSafeInteger(detail.delta) || Math.abs(detail.delta) > 100000) return
       writeQuoteCart(cartWithStep(readQuoteCart(), detail.id, detail.delta))
     }
 

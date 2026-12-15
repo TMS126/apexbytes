@@ -15,7 +15,7 @@ import { ErrorAlert } from "@/components/ui/error-alert"
 import { DatePicker, formatPickerValue, todayValue } from "./date-picker"
 import { SERVICE_OPTIONS, buildIntakeFields, displayFieldValue, visibleFields, type Field } from "./intake-fields"
 import { buildIntakePdf } from "./intake-pdf"
-import { validateFields } from "./intake-validation"
+import { fieldMaxLength, fieldMaxValue, validateFields } from "./intake-validation"
 
 const INTAKE_HELP = [
   { question: "Why do I choose a service first?", answer: "Choosing a service lets us show only the questions needed for that request, keeping the form shorter and easier to complete." },
@@ -139,9 +139,9 @@ function InputField({ field, value, error, theme, onChange }: { field: Field; va
     <div className={`intake-field ${field.multiline ? "sm:col-span-2" : ""}`}>
       <label htmlFor={field.id} className="intake-field-label">{labelText}</label>
       {field.multiline ? (
-        <textarea id={field.id} aria-invalid={invalid} value={value} onChange={(event) => onChange(event.target.value)} placeholder={field.placeholder} rows={4} className={`${controlBase} min-h-24 placeholder:text-muted-foreground ${validClass}`} />
+              <textarea id={field.id} aria-invalid={invalid} maxLength={fieldMaxLength(field)} value={value} onChange={(event) => onChange(event.target.value)} placeholder={field.placeholder} rows={4} className={`${controlBase} min-h-24 placeholder:text-muted-foreground ${validClass}`} />
       ) : (
-        <input id={field.id} aria-invalid={invalid} type={field.type ?? "text"} inputMode={field.type === "number" ? "numeric" : undefined} min={field.type === "number" ? 1 : undefined} step={field.type === "number" ? 1 : undefined} value={value} onChange={(event) => onChange(event.target.value)} placeholder={field.placeholder} className={`${controlBase} placeholder:text-muted-foreground ${validClass}`} />
+                <input id={field.id} aria-invalid={invalid} type={field.type ?? "text"} inputMode={field.type === "number" ? "numeric" : field.type === "tel" ? "tel" : field.type === "email" ? "email" : undefined} min={field.type === "number" ? 1 : undefined} max={field.type === "number" ? fieldMaxValue(field) : undefined} step={field.type === "number" ? 1 : undefined} maxLength={fieldMaxLength(field)} value={value} onChange={(event) => onChange(event.target.value)} placeholder={field.placeholder} className={`${controlBase} placeholder:text-muted-foreground ${validClass}`} />
       )}
       {helpNode}
       {errorNode}

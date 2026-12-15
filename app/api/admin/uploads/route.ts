@@ -17,7 +17,8 @@ export async function GET(request: NextRequest) {
   if (!hasAdminUploadAccess(request)) return unauthorized()
 
   const requestedLimit = Number(request.nextUrl.searchParams.get("limit") ?? "50")
-  const uploads = await listPendingUploads(Number.isFinite(requestedLimit) ? requestedLimit : 50)
+  const limit = Number.isSafeInteger(requestedLimit) ? Math.min(Math.max(requestedLimit, 1), 100) : 50
+  const uploads = await listPendingUploads(limit)
 
   // Metadata only: this endpoint intentionally never returns a delivery URL.
   return NextResponse.json({ uploads })

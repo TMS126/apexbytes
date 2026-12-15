@@ -65,11 +65,12 @@ export function ExpandingSearch({
           ref={inputRef}
           id={id}
           type="text"
+          maxLength={100}
           autoComplete="off"
           disabled={!expanded}
           tabIndex={expanded ? 0 : -1}
           value={value}
-          onChange={(event) => onChange(event.target.value)}
+          onChange={(event) => onChange(event.target.value.slice(0, 100))}
           onFocus={onFocus}
           onKeyDown={(event) => {
             if (event.key === "Escape") {

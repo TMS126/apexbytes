@@ -36,9 +36,9 @@ export function TextField({ id, label, value, onChange, placeholder, hint, type 
     <label className={`cv-editor-field block text-left text-sm font-medium text-foreground ${span2 ? "sm:col-span-2" : ""} ${valid ? "cv-editor-field-valid" : ""}`} htmlFor={`cv-${id}`}>
       <span className="mb-2 block">{label}{required ? " *" : ""}</span>
       {multiline ? (
-        <textarea id={`cv-${id}`} aria-invalid={error ? true : undefined} value={value} onChange={(event) => onChange(event.target.value)} placeholder={placeholder} rows={4} />
+        <textarea id={`cv-${id}`} aria-invalid={error ? true : undefined} aria-required={required || undefined} required={required} value={value} onChange={(event) => onChange(event.target.value)} placeholder={placeholder} rows={4} />
       ) : (
-        <input id={`cv-${id}`} aria-invalid={error ? true : undefined} type={type} inputMode={inputMode} value={value} onChange={(event) => onChange(event.target.value)} placeholder={placeholder} />
+        <input id={`cv-${id}`} aria-invalid={error ? true : undefined} aria-required={required || undefined} required={required} type={type} inputMode={inputMode} value={value} onChange={(event) => onChange(event.target.value)} placeholder={placeholder} />
       )}
       {hint && <span className="mt-1.5 block text-xs font-normal text-muted-foreground">{hint}</span>}
       <ErrorText error={error} />

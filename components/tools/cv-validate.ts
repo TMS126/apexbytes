@@ -6,6 +6,21 @@ import type { StepId } from "./cv-steps"
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
+function isValidPhone(value: string) {
+  const normalized = value.trim()
+  const digits = normalized.replace(/\D/g, "")
+  return /^[+0-9().\s-]+$/.test(normalized) && (!normalized.includes("+") || normalized.startsWith("+")) && digits.length >= 9 && digits.length <= 15
+}
+
+function isValidLink(value: string) {
+  try {
+    const url = new URL(/^https?:\/\//i.test(value) ? value : `https://${value}`)
+    return Boolean(url.hostname.includes("."))
+  } catch {
+    return false
+  }
+}
+
 // Required: full name; at least one of phone or email; a role's job title; an
 // education entry's level, institution and qualification; a referee's name and
 // phone (only when referees are listed). Everything else is optional.
@@ -20,8 +35,9 @@ export function validateStep(step: StepId, data: CvData): Record<string, string>
     const hasPhone = data.phone.trim() !== ""
     const hasEmail = data.email.trim() !== ""
     if (!hasPhone && !hasEmail) errors.phone = "Add a phone number or an email address."
-    if (hasPhone && data.phone.replace(/\D/g, "").length < 9) errors.phone = "Enter a valid phone number."
+    if (hasPhone && !isValidPhone(data.phone)) errors.phone = "Enter a valid phone number."
     if (hasEmail && !EMAIL_PATTERN.test(data.email.trim())) errors.email = "Enter a valid email address."
+    if (data.website.trim() && !isValidLink(data.website.trim())) errors.website = "Enter a valid website or LinkedIn link."
     if (data.region === "sa" && data.idNumber.trim() && !/^\d{13}$/.test(data.idNumber.replace(/\s/g, ""))) errors.idNumber = "A South African ID number has 13 digits."
   }
 
@@ -51,9 +67,12 @@ export function validateStep(step: StepId, data: CvData): Record<string, string>
     if (!data.refsOnRequest) {
       if (data.referees.length === 0) errors.referees = "Add at least one referee, or select references available on request."
       for (const ref of data.referees) {
-        required(`ref-${ref.id}-name`, ref.name)
-        required(`ref-${ref.id}-phone`, ref.phone)
-        if (ref.email.trim() && !EMAIL_PATTERN.test(ref.email.trim())) errors[`ref-${ref.id}-email`] = "Enter a valid email address."
+        const phone = ref.phone ?? ""
+        const email = ref.email ?? ""
+        required(`ref-${ref.id}-name`, ref.name ?? "")
+        required(`ref-${ref.id}-phone`, phone)
+        if (phone.trim() && !isValidPhone(phone)) errors[`ref-${ref.id}-phone`] = "Enter a valid phone number."
+        if (email.trim() && !EMAIL_PATTERN.test(email.trim())) errors[`ref-${ref.id}-email`] = "Enter a valid email address."
       }
     }
   }

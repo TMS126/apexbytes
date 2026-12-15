@@ -136,6 +136,7 @@ export function CartSummaryBar({
                 <input
                   id="save-quote-name"
                   autoFocus
+                  maxLength={80}
                   value={saveNameDraft}
                   onChange={e => setSaveNameDraft(e.target.value)}
                   onKeyDown={e => { if (e.key === "Enter" && !e.nativeEvent.isComposing && e.keyCode !== 229) confirmSaveQuote() }}

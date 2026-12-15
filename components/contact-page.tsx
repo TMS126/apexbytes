@@ -92,7 +92,11 @@ function ContactPageInner() {
   }, [prefilled, mounted])
 
   const isNameValid = (val: string) => val.trim().length >= 2
-  const isPhoneValid = (val: string) => /^[0-9+\s-]{10,15}$/.test(val.trim())
+  const isPhoneValid = (val: string) => {
+    const normalized = val.trim()
+    const digits = normalized.replace(/\D/g, "")
+    return /^[+0-9().\s-]+$/.test(normalized) && (!normalized.includes("+") || normalized.startsWith("+")) && digits.length >= 9 && digits.length <= 15
+  }
   const isMessageValid = (val: string) => val.trim().length >= 5
   const isFormValid = isNameValid(formData.name) && isPhoneValid(formData.phone) && isMessageValid(formData.message) && formData.service
 
@@ -391,7 +395,7 @@ function ContactPageInner() {
                         aria-invalid={err}
                         data-valid={f.validate(rawValue) || undefined}
                         aria-describedby={err ? `contact-${f.key}-error` : undefined}
-                        maxLength={f.key === "name" ? 80 : 20}
+                        maxLength={f.key === "name" ? 80 : 25}
                         className="w-full rounded-lg bg-card px-4 py-3 text-base font-normal text-foreground transition-colors outline-none placeholder:text-muted-foreground"
                         onBlur={() => setTouched({ ...touched, [f.key]: true })}
                         onChange={(e) => setFormData({ ...formData, [f.key]: e.target.value })}

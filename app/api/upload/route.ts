@@ -46,7 +46,7 @@ const ALLOWED_FILES = {
     extensions: ["docx"],
     mimeTypes: ["application/vnd.openxmlformats-officedocument.wordprocessingml.document"],
     resourceType: "raw" as const,
-    signature: (bytes: Uint8Array) => startsWith(bytes, [0x50, 0x4b, 0x03, 0x04]),
+    signature: isDocxPackage,
   },
 } as const
 
@@ -58,6 +58,12 @@ function startsWith(bytes: Uint8Array, prefix: number[]) {
 
 function readAscii(bytes: Uint8Array, start: number, length: number) {
   return String.fromCharCode(...bytes.slice(start, start + length))
+}
+
+function isDocxPackage(bytes: Uint8Array) {
+  if (!startsWith(bytes, [0x50, 0x4b, 0x03, 0x04])) return false
+  const packageText = new TextDecoder("latin1").decode(bytes)
+  return packageText.includes("[Content_Types].xml") && packageText.includes("word/document.xml")
 }
 
 function getExtension(filename: string) {

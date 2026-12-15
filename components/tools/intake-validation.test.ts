@@ -22,4 +22,13 @@ describe("intake field validation", () => {
       phone: "Enter a valid phone number.",
     })
   })
+
+  it("rejects quantities above the field ceiling and oversized notes", () => {
+    const fields: Field[] = [
+      { id: "pageCount", label: "Pages", placeholder: "", required: true, type: "number" },
+      { id: "notes", label: "Notes", placeholder: "", multiline: true },
+    ]
+    expect(validateFields(fields, { pageCount: "10001", notes: "x" })).toEqual({ pageCount: "Enter a number no greater than 10000." })
+    expect(validateFields(fields, { pageCount: "1", notes: "x".repeat(2001) }).notes).toContain("2000")
+  })
 })

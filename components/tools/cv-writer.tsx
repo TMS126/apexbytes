@@ -132,12 +132,24 @@ export function CvTool() {
     scrollToTop()
   }
 
-  const handlePhoto = (file?: File) => {
+  const handlePhoto = async (file?: File) => {
     if (!file) return
     const genericMime = !file.type || file.type === "application/octet-stream"
     const validType = ["image/jpeg", "image/png"].includes(file.type) || (genericMime && /\.(jpe?g|png)$/i.test(file.name.trim()))
     if (!validType || file.size > 2 * 1024 * 1024) {
       setNotice("Please choose a JPG or PNG photo under 2 MB.")
+      return
+    }
+    try {
+      const bytes = new Uint8Array(await file.arrayBuffer())
+      const jpeg = bytes[0] === 0xff && bytes[1] === 0xd8 && bytes[2] === 0xff
+      const png = [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a].every((value, index) => bytes[index] === value)
+      if (!jpeg && !png) {
+        setNotice("That file is not a valid JPG or PNG image.")
+        return
+      }
+    } catch {
+      setNotice("That photo could not be read. Try a different JPG or PNG.")
       return
     }
     setNotice(null)
