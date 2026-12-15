@@ -58,22 +58,22 @@ export function AboutStory({
                 aria-hidden="true"
               />
             </div>
-            <div className="bg-card px-6 py-3 sm:px-7 sm:py-8 md:p-8 -mt-px rounded-b-lg">
-              <h3 className="abh-card-heading text-xl mb-3">How It Started</h3>
-              <p className="abh-body text-base leading-relaxed">
+            <div className="bg-card px-6 py-6 text-center sm:px-7 sm:py-8 md:p-8 -mt-px rounded-b-lg">
+              <h3 className="abh-card-heading text-xl mb-3 text-center">How It Started</h3>
+              <p className="abh-body text-base leading-relaxed text-center">
                 There was no ApexBytesHub yet — just a phone, WhatsApp, and a status update. A friend spotted a
                 simple edited image Theji had posted and asked if he could design a logo. That request was for
                 &quot;<TheNakedTradersZAReveal accentColor={blueOnCard} accentOrange={orangeOnCard} />&quot; — the very
                 first thing Theji ever designed with a vector program, and the first logo he&apos;d ever made for
                 anyone.
               </p>
-              <p className="abh-body text-base leading-relaxed mt-3">
+              <p className="abh-body text-base leading-relaxed mt-3 text-center">
                 It was 2021, maybe early 2022. There was no plan, no brief, no clue where it would lead — just a
                 decision to give the person what they&apos;d asked for. That one logo turned into the realization that
                 this could be more than a favor. Theji kept going, kept learning, and kept saying yes to the next
                 request — until those requests became {BIZ.name}.
               </p>
-              <p className="abh-body text-base leading-relaxed mt-3">
+              <p className="abh-body text-base leading-relaxed mt-3 text-center">
                 Today he&apos;s the owner, the founder — the one who built this from a WhatsApp status into a real hub
                 for the community that asked for it first.
               </p>
@@ -84,43 +84,43 @@ export function AboutStory({
         <div className="grid md:grid-cols-2 gap-8 md:gap-12 items-stretch">
           <ul className="flex h-full flex-col divide-y divide-border/60" aria-label="Our values">
             {ABOUT_VALUES.map((item, index) => (
-              <li key={index} className="group flex min-w-0 flex-1 flex-row items-center gap-4 py-5 text-left first:pt-0 last:pb-0">
+              <li key={index} className="group flex min-w-0 flex-1 flex-col items-center justify-center gap-3 py-6 text-center first:pt-0 last:pb-0">
                 <div className="abh-icon-chip flex h-10 w-10 shrink-0 items-center justify-center bg-background text-muted-foreground transition-colors group-hover:text-[var(--about-accent)]" style={{ ["--about-accent" as string]: blueColor }} aria-hidden="true">
                   {renderIcon(item.iconName, "w-7 h-7")}
                 </div>
-                <div className="min-w-0">
-                  <h3 className="abh-card-heading text-base mb-1">{item.title}</h3>
-                  <p className="abh-body text-base">{item.desc}</p>
+                <div className="min-w-0 max-w-sm text-center">
+                  <h3 className="abh-card-heading text-base mb-1 text-center">{item.title}</h3>
+                  <p className="abh-body text-base text-center">{item.desc}</p>
                 </div>
               </li>
             ))}
           </ul>
 
-          <ScrollBounce delay={0.2}>
-            <div className="abh-card flex h-full flex-col rounded-lg p-5 md:p-6" aria-label="Business overview">
-              <div className="flex flex-col items-center gap-2 border-b border-border pb-6 text-center">
+          <ScrollBounce delay={0.2} className="h-full">
+            <div className="abh-card flex h-full flex-col items-center justify-center rounded-lg p-5 md:p-6" aria-label="Business overview">
+              <div className="flex flex-col items-center gap-2 pb-6 text-center">
                 <div className="group abh-icon-chip flex h-10 w-10 shrink-0 items-center justify-center bg-background text-muted-foreground transition-colors hover:text-[var(--about-accent)]" style={{ ["--about-accent" as string]: blueColor }}>
                   <UsersThree size={20} weight="regular" className="transition-colors group-hover:text-[var(--about-accent)]" />
                 </div>
-                <div>
-                  <p className="abh-card-heading text-base leading-none">{BIZ.name}</p>
-                  <p className="abh-eyebrow mt-1.5">Serving Kgotsong &amp; surrounds</p>
+                <div className="flex flex-col items-center text-center">
+                  <p className="abh-card-heading text-base leading-none text-center">{BIZ.name}</p>
+                  <p className="abh-eyebrow mt-1.5 justify-center text-center">Serving Kgotsong &amp; surrounds</p>
                 </div>
               </div>
 
-              <div className="mt-6 grid flex-1 grid-cols-2 gap-3">
+              <div className="grid w-full grid-cols-2 gap-3">
                 {[
                   { value: <WhatsappLogo weight="regular" className="w-6 h-6" aria-hidden="true" />, label: "WhatsApp Ready" },
                   { value: <ShieldCheck weight="regular" className="w-6 h-6" aria-hidden="true" />, label: "Community Trusted" },
                 ].map((stat, index) => (
-                    <div key={index} className="group flex flex-col items-center justify-center rounded-lg bg-background p-5 text-center" style={{ ["--about-accent" as string]: blueColor }}>
+                  <div key={index} className="group flex flex-col items-center justify-center rounded-lg bg-background p-5 text-center" style={{ ["--about-accent" as string]: blueColor }}>
                     <div className="abh-icon-chip mb-1 flex h-9 w-9 items-center justify-center bg-background text-muted-foreground transition-colors group-hover:text-[var(--about-accent)]">{stat.value}</div>
-                    <p className="abh-eyebrow text-center">{stat.label}</p>
+                    <p className="abh-eyebrow justify-center text-center">{stat.label}</p>
                   </div>
                 ))}
               </div>
 
-              <p className="abh-muted mt-6 text-center text-base">
+              <p className="abh-muted mt-6 max-w-sm text-center text-base">
                 Walk-ins welcome · WhatsApp orders accepted · Same-day service on most requests
               </p>
             </div>
@@ -129,4 +129,4 @@ export function AboutStory({
       </div>
     </section>
   )
-                } 
+}
