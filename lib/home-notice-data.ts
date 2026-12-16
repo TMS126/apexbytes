@@ -2,6 +2,7 @@ export type OfficialNoticeRecord = {
   id: string
   variant: "info" | "warning"
   icon: "info" | "megaphone" | "buildings"
+  category: string
   header: string
   body: string
   sourceLabel?: string
@@ -16,6 +17,7 @@ export const OFFICIAL_NOTICE_RECORDS: OfficialNoticeRecord[] = [
     id: "nsfas-2027-funding-applications-update-2026-12-10",
     variant: "warning",
     icon: "buildings",
+    category: "NSFAS",
     header: "NSFAS 2027 funding outcomes and appeals",
     body: "For new 2027 applicants marked Rejected as of 10 December, check the reason in myNSFAS. If an appeal button appears, submit the appeal and supporting documents within 15 days of your own status release. Continuing university outcomes are scheduled for 24 December; continuing TVET outcomes are scheduled for January 2027.",
     date: "NSFAS statement: 10 Dec 2026",
@@ -26,6 +28,7 @@ export const OFFICIAL_NOTICE_RECORDS: OfficialNoticeRecord[] = [
     id: "sars-facial-biometric-verification-2026-12",
     variant: "warning",
     icon: "megaphone",
+    category: "SARS",
     header: "SARS facial verification for selected taxpayers",
     body: "SARS may prompt affected eFiling or MobiApp users to complete facial verification after a profile-security risk is flagged. The phased rollout does not apply to all taxpayers. Follow the official prompt and confirm your security contact details; affected users without a camera-enabled device can use a SARS branch kiosk.",
     sourceLabel: "Official SARS facial biometric verification notice",
@@ -35,6 +38,7 @@ export const OFFICIAL_NOTICE_RECORDS: OfficialNoticeRecord[] = [
     id: "dpsa-circular-44-2026-12-04",
     variant: "info",
     icon: "info",
+    category: "DPSA",
     header: "DPSA vacancy circular: closing dates vary by post",
     body: "Circular 44 was issued on 4 December. Open examples include Agriculture (21 December at 16:00), Civilian Secretariat for Police Service (23 December), and an ORBIT TVET College extension (28 December). The circular also extends the IPID Director: Strategic Management post, Ref. Q9/2026/68, to 21 December; check the individual advert for its deadline.",
     date: "Issued 4 Dec 2026",
@@ -45,6 +49,7 @@ export const OFFICIAL_NOTICE_RECORDS: OfficialNoticeRecord[] = [
     id: "home-affairs-smart-id-naturalised-permanent-residents-2026-12-04",
     variant: "warning",
     icon: "buildings",
+    category: "Home Affairs",
     header: "Smart ID applications open to naturalised citizens and permanent residents",
     body: "From 4 December, naturalised South African citizens and permanent residents can apply for a Smart ID, including first-time applications and reissues. Complete the online eligibility check at myhomeaffairsonline.dha.gov.za first; upload a Permanent Residence Certificate if requested. After confirmation, apply at a participating bank branch or Home Affairs office.",
     date: "From 4 Dec 2026",
@@ -55,6 +60,7 @@ export const OFFICIAL_NOTICE_RECORDS: OfficialNoticeRecord[] = [
     id: "home-affairs-smart-id-bank-branches-2026-12-02",
     variant: "info",
     icon: "buildings",
+    category: "Home Affairs",
     header: "Smart ID replacements available at more bank branches",
     body: "Home Affairs added 906 bank branches to the Smart ID replacement service since March, bringing the total to 1,120 permanent service points. The 217 mobile units are separate. Participating branches require no prior booking or paperwork; use the official branch finder to locate a service point.",
     date: "Announced 2 Dec 2026",
@@ -65,6 +71,7 @@ export const OFFICIAL_NOTICE_RECORDS: OfficialNoticeRecord[] = [
     id: "sars-trust-itr12t-returns-2027-01",
     variant: "info",
     icon: "info",
+    category: "SARS",
     header: "Trust ITR12T returns due 22 January 2027",
     body: "Provisional and non-provisional trust ITR12T returns are due by 22 January 2027. SARS directs trustees to file through eFiling.",
     closingDate: "22 Jan 2027",
@@ -75,6 +82,7 @@ export const OFFICIAL_NOTICE_RECORDS: OfficialNoticeRecord[] = [
     id: "nsfas-nplus-appeal-propensity-form",
     variant: "warning",
     icon: "buildings",
+    category: "NSFAS",
     header: "NSFAS N+ appeals need the applicable institutional form",
     body: "Continuing students submitting an N+ appeal must include the applicable propensity form signed by their institution. University and TVET students use different forms and eligibility rules; check the official Appeals page and follow the appeal period stated for your result.",
     sourceLabel: "Official NSFAS Appeals guidance",
@@ -84,6 +92,7 @@ export const OFFICIAL_NOTICE_RECORDS: OfficialNoticeRecord[] = [
     id: "sars-practitioner-organisation-2fa-2026-11",
     variant: "warning",
     icon: "megaphone",
+    category: "SARS",
     header: "SARS 2FA required for practitioner and organisation profiles",
     body: "Mandatory two-factor authentication is active for Tax Practitioner and Organisation eFiling profiles. Keep the security contact details on those profiles current and ensure users are linked to the correct portfolio.",
     date: "Implemented 16 Nov 2026",
@@ -94,6 +103,7 @@ export const OFFICIAL_NOTICE_RECORDS: OfficialNoticeRecord[] = [
     id: "sars-deferral-payment-methods-2026-11",
     variant: "info",
     icon: "info",
+    category: "SARS",
     header: "SARS deferral arrangements: payment options changed",
     body: "When a Deferral of Payment Arrangement is initiated on SARS eFiling or MobiApp, the available payment methods are EFT and eFiling (EFL). Check the official guidance when submitting an arrangement.",
     date: "Announced 16 Nov 2026",
@@ -104,6 +114,7 @@ export const OFFICIAL_NOTICE_RECORDS: OfficialNoticeRecord[] = [
     id: "sars-online-estate-queries-2026-11",
     variant: "info",
     icon: "info",
+    category: "SARS",
     header: "Submit estate cases through SARS's online query system",
     body: "SARS's Online Query System for Estates supports reporting new estate cases and attaching supporting documents. Its guide lists appointed representative roles such as executor, estate administrator, liquidator, and tax practitioner; check the guide for the requirements that apply to your case.",
     date: "Service page updated 18 Nov 2026",
@@ -114,6 +125,7 @@ export const OFFICIAL_NOTICE_RECORDS: OfficialNoticeRecord[] = [
     id: "sassa-declare-changes-2026",
     variant: "warning",
     icon: "megaphone",
+    category: "SASSA",
     header: "Tell SASSA if your circumstances change",
     body: "Social-grant beneficiaries whose employment, income, marital status, or other personal or financial circumstances have materially changed in a way that may affect eligibility should tell SASSA. Update your information or request cancellation through a SASSA office or the services portal.",
     date: "Issued 12 Nov 2026",

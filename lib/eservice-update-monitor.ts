@@ -47,6 +47,7 @@ const CATALOG_ITEMS_BY_NOTICE: Record<string, string[]> = {
 export interface EserviceMonitorSource {
   id: string
   headline: string
+  category: string
   sourceLabel: string
   sourceUrl: string
   relatedCatalogItems: string[]
@@ -62,7 +63,7 @@ export interface EserviceSourceSnapshot {
 export interface EserviceBellUpdate {
   id: string
   variant: "info"
-  category: "Official eServices updates"
+  category: string
   header: string
   body: string
   sourceLabel: string
@@ -88,6 +89,7 @@ export function getEserviceMonitorSources(notices: readonly OfficialNoticeRecord
     return [{
       id: notice.id,
       headline: notice.header,
+      category: notice.category,
       sourceLabel: notice.sourceLabel,
       sourceUrl: notice.sourceUrl,
       relatedCatalogItems: CATALOG_ITEMS_BY_NOTICE[notice.id] ?? ["Review potential eServices catalog impact"],
@@ -222,6 +224,17 @@ function parseSnapshot(value: string | null): EserviceSourceSnapshot | null {
   }
 }
 
+export function resolveEserviceNoticeCategory(id: string, sourceUrl: string, category?: unknown) {
+  const matchingNotice = OFFICIAL_NOTICE_RECORDS.find((notice) =>
+    notice.sourceUrl === sourceUrl || id === notice.id || id.startsWith(`${notice.id}:`),
+  )
+  if (matchingNotice) return matchingNotice.category
+  if (typeof category === "string" && category.trim() && category.trim() !== "Official eServices updates") {
+    return category.trim()
+  }
+  return "Official eServices updates"
+}
+
 function parseBellUpdate(value: string): EserviceBellUpdate | null {
   try {
     const parsed = JSON.parse(value) as Partial<EserviceBellUpdate>
@@ -231,7 +244,7 @@ function parseBellUpdate(value: string): EserviceBellUpdate | null {
     return {
       id: parsed.id,
       variant: "info",
-      category: "Official eServices updates",
+      category: resolveEserviceNoticeCategory(parsed.id, parsed.sourceUrl, parsed.category),
       header: parsed.header,
       body: parsed.body,
       sourceLabel: parsed.sourceLabel,
@@ -248,7 +261,7 @@ function buildBellUpdate(source: EserviceMonitorSource, current: EserviceSourceS
   return {
     id: `${source.id}:${current.contentHash.slice(0, 12)}`,
     variant: "info",
-    category: "Official eServices updates",
+    category: source.category,
     header: `Official source update: ${source.headline}`,
     body: `The official ${source.sourceLabel} page changed on ${new Intl.DateTimeFormat("en-ZA", { dateStyle: "medium", timeZone: "Africa/Johannesburg" }).format(new Date(current.checkedAt))}. Check the linked guidance for current information relevant to: ${serviceList}. This alert confirms a source-page change, not that every related service requirement changed.`,
     sourceLabel: source.sourceLabel,

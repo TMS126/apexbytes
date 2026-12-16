@@ -36,6 +36,7 @@ type EserviceBellUpdatePayload = {
   sourceLabel: string
   sourceUrl: string
   createdAt: string
+  category?: string
 }
 
 // ─── LOOKUP TABLES ─────────────────────────────────────────────────────────
@@ -128,7 +129,7 @@ const PAGE_NOTICES: Record<Exclude<NoticePage, "home">, HomeNotice[]> = {
 function NoticeCard({ notice, onDismiss }: { notice: HomeNotice; onDismiss: (id: string) => void }) {
   const color = VARIANT_TEXT[notice.variant]
   return (
-    <article className="rounded-lg bg-card/55 px-4 py-3.5">
+    <article className="rounded-[var(--ui-radius-surface)] border border-[var(--border)] bg-card/55 px-4 py-3.5">
       <div className="flex items-start gap-3">
         <notice.Icon size={19} weight="bold" className="mt-0.5 shrink-0 text-muted-foreground" aria-hidden="true" />
         <div className="flex min-w-0 flex-col gap-1">
@@ -242,7 +243,9 @@ export function PageNoticeBell({ page, className }: { page: NoticePage; classNam
             id: update.id,
             variant: "info" as const,
             Icon: Megaphone,
-            category: "Official eServices updates",
+            category: typeof update.category === "string" && update.category.trim()
+              ? update.category.trim()
+              : "Official eServices updates",
             header: update.header,
             body: update.body,
             sourceLabel: update.sourceLabel,
