@@ -360,6 +360,12 @@ function ContactPageInner() {
                         <p className="mt-2 border-t border-border/60 pt-2 text-sm leading-6 text-muted-foreground">{HOURS.techDesignEservice.note}</p>
                       </div>
                     </div>
+                    {!cardPreviewOpen && (
+                      <button onClick={handleVCard} aria-label={vcardDone ? "Contact saved" : "Download contact card"} className="abh-btn-primary shrink-0 px-4 py-2.5 font-medium">
+                        <DownloadSimple size={16} weight="bold" aria-hidden="true" />
+                        <span className="abh-action-underline">{vcardDone ? "Saved!" : "Download"}</span>
+                      </button>
+                    )}
                   </div>
                 </div>
               </section>

@@ -1,0 +1,38 @@
+name: Delete Hero Images in public folder
+
+on:
+  workflow_dispatch:
+    inputs:
+      confirm:
+        description: 'Type YES to delete the images'
+        required: true
+        default: 'NO'
+
+permissions:
+  contents: write
+
+jobs:
+  delete:
+    if: github.event.inputs.confirm == 'YES'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Delete Hero images
+        run: |
+          for i in 1 2 3 4 5 6 7 8 9 10; do
+            rm -f "public/Hero ($i).webp"
+            rm -f "public/herolite$i.webp"
+          done
+
+          echo "Remaining Hero files:"
+          ls -1 public/ | grep -i hero || echo "No hero files left"
+
+      - name: Commit deletion
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@github.com"
+          git add -A
+          git diff --cached --quiet && echo "Nothing to delete" || git commit -m "Delete Hero (1-10).webp and herolite1-10.webp"
+          git push

@@ -6,7 +6,7 @@ import { useEffect, useId, useRef, useState } from "react"
 import { createPortal } from "react-dom"
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion"
 import { useMounted } from "@/hooks/use-mounted"
-import { Buildings, ChatCircleText, Image as ImageIcon, Lightning, SealPercent } from "@phosphor-icons/react"
+import { Buildings, ChatCircleText, Image as ImageIcon, Lightning, Megaphone, SealPercent } from "@phosphor-icons/react"
 import { TOKEN } from "@/lib/brand"
 import { cn } from "@/lib/utils"
 import { AnnouncementIconChip } from "@/components/announcement-icon-chip"
@@ -27,6 +27,15 @@ export interface HomeNotice {
   sourceUrl?: string
   date?: string
   closingDate?: string
+}
+
+type EserviceBellUpdatePayload = {
+  id: string
+  header: string
+  body: string
+  sourceLabel: string
+  sourceUrl: string
+  createdAt: string
 }
 
 // ─── LOOKUP TABLES ─────────────────────────────────────────────────────────
@@ -165,7 +174,12 @@ function NoticeCard({ notice, onDismiss }: { notice: HomeNotice; onDismiss: (id:
 // ─── PAGE NOTICE BELL ──────────────────────────────────────────────────────
 export function PageNoticeBell({ page, className }: { page: NoticePage; className?: string }) {
   // ── State & refs ──
-  const notices = page === "home" ? HOME_NOTICES : PAGE_NOTICES[page]
+  const [dailyEserviceNotices, setDailyEserviceNotices] = useState<HomeNotice[]>([])
+  const notices = page === "home"
+    ? [...HOME_NOTICES, ...dailyEserviceNotices]
+    : page === "services"
+      ? [...PAGE_NOTICES.services, ...dailyEserviceNotices]
+      : PAGE_NOTICES[page]
   const [open, setOpen] = useState(false)
   const mounted = useMounted()
   const [unread, setUnread] = useState(true)
@@ -193,6 +207,58 @@ export function PageNoticeBell({ page, className }: { page: NoticePage; classNam
   }
 
   // ── Effects (all hooks stay above the early return below) ──
+  // Daily official-source changes are published into the existing Home and
+  // Services bells. Static notices remain available if the feed is down.
+  useEffect(() => {
+    if (page !== "home" && page !== "services") {
+      return
+    }
+
+    let active = true
+    fetch("/api/eservice-updates", { cache: "no-store" })
+      .then(async (response) => {
+        if (!response.ok) return { updates: [] as EserviceBellUpdatePayload[] }
+        return await response.json() as { updates?: EserviceBellUpdatePayload[] }
+      })
+      .then((data) => {
+        if (!active || !Array.isArray(data.updates)) return
+        const updates = data.updates.flatMap((update) => {
+          if (
+            typeof update.id !== "string" ||
+            typeof update.header !== "string" ||
+            typeof update.body !== "string" ||
+            typeof update.sourceLabel !== "string" ||
+            typeof update.sourceUrl !== "string" ||
+            !update.sourceUrl.startsWith("https://") ||
+            typeof update.createdAt !== "string"
+          ) return []
+
+          const createdAt = new Date(update.createdAt)
+          const date = Number.isNaN(createdAt.getTime())
+            ? undefined
+            : `Official source updated ${new Intl.DateTimeFormat("en-ZA", { dateStyle: "medium", timeZone: "Africa/Johannesburg" }).format(createdAt)}`
+
+          return [{
+            id: update.id,
+            variant: "info" as const,
+            Icon: Megaphone,
+            category: "Official eServices updates",
+            header: update.header,
+            body: update.body,
+            sourceLabel: update.sourceLabel,
+            sourceUrl: update.sourceUrl,
+            date,
+          }]
+        })
+        setDailyEserviceNotices(updates)
+      })
+      .catch(() => {
+        if (active) setDailyEserviceNotices([])
+      })
+
+    return () => { active = false }
+  }, [page])
+
   // Escape closes (focus returns to the bell); clicking outside closes
   // without stealing focus from wherever the person clicked.
   useEffect(() => {

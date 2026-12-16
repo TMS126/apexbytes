@@ -14,6 +14,7 @@ interface FooterActionsProps {
   hasItems: boolean
   totalSavings: number
   total: number
+  itemCount: number
   fabColor: string
   onExportPdf: () => void
   onViewQuote: () => void

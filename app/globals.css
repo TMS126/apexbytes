@@ -63,6 +63,38 @@ html[data-scroll-locked] body { overflow: hidden; }
   font-weight: 700;
 }
 
+/* Same centre-out rule as the navbar links, for flat action labels such as
+   downloads and filters. Apply to the label span so the rule hugs the text
+   instead of the whole pill. */
+.abh-action-underline {
+  position: relative;
+  display: inline-block;
+}
+.abh-action-underline::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  width: 100%;
+  bottom: -0.18rem;
+  height: 2px;
+  border-radius: 9999px;
+  background: currentColor;
+  transform: translateX(-50%) scaleX(0);
+  transform-origin: center;
+  transition: transform 220ms ease-out;
+  pointer-events: none;
+}
+.abh-action-underline:hover::after,
+.abh-action-underline:focus-visible::after,
+button:not(:disabled):hover .abh-action-underline::after,
+button:not(:disabled):focus-visible .abh-action-underline::after,
+a:hover .abh-action-underline::after,
+a:focus-visible .abh-action-underline::after,
+.abh-action-underline[data-active="true"]::after { transform: translateX(-50%) scaleX(1); }
+@media (prefers-reduced-motion: reduce) {
+  .abh-action-underline::after { transition: none; }
+}
+
 .abh-gallery-viewer[role="dialog"] {
   isolation: isolate;
   border-radius: 0 !important;
@@ -301,6 +333,18 @@ textarea::placeholder { color: var(--muted-foreground); opacity: 1; }
 .abh-pricing-page .abh-pricing-addon { border-radius: 0; background: transparent; }
 .abh-pricing-page .abh-pricing-addon li { border-radius: 0; background: transparent; }
 
+
+/* Shared FAQ language: one divided list, one trigger, one answer surface. */
+.abh-faq-list { margin-inline: .5rem; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+.abh-faq-item + .abh-faq-item { border-top: 1px solid var(--border); }
+.abh-faq-trigger { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.25rem 0; text-align: left; color: var(--foreground); transition: color 160ms ease; }
+.abh-faq-trigger:hover, .abh-faq-trigger:focus-visible { color: var(--line-rule); }
+.abh-faq-trigger:focus-visible { outline: 2px solid var(--ring); outline-offset: 3px; }
+.abh-faq-question { display: flex; min-width: 0; align-items: flex-start; gap: .75rem; font-size: 1.15rem; font-weight: 600; line-height: 1.35; }
+.abh-faq-number { flex: 0 0 auto; color: var(--muted-foreground); font-size: .72rem; font-weight: 500; letter-spacing: .18em; }
+.abh-faq-answer { margin: 0 .25rem 1rem; border-radius: 14px; background: color-mix(in srgb, var(--muted) 50%, transparent); padding: .75rem 1rem; color: color-mix(in srgb, var(--foreground) 82%, transparent); font-size: 1rem; line-height: 1.65; white-space: pre-wrap; }
+@media (min-width: 768px) { .abh-faq-list { margin-inline: 1.5rem; } .abh-faq-answer { margin-inline: 2rem; } }
+@media (prefers-reduced-motion: reduce) { .abh-faq-trigger { transition: none; } }
 
 /* Site-wide text hierarchy: neutral copy stays readable and consistent;
    brand colors remain reserved for links, actions, and meaningful status. */

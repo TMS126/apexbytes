@@ -412,6 +412,7 @@ export function QuoteCalculatorWidget({ embedded = false }: { embedded?: boolean
               hasItems={cart.length > 0}
               totalSavings={totalSavings}
               total={total}
+              itemCount={cart.length}
               fabColor={fabColor}
               onExportPdf={() => { void exportPdf("download") }}
               onViewQuote={() => { void exportPdf("view") }}
