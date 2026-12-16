@@ -150,7 +150,7 @@ const GLUE = { "data-cv-unit": "", "data-cv-glue": "" } as const
 
 function SectionTitle({ children, centered = false }: { children: ReactNode; centered?: boolean }) {
   return (
-    <div {...GLUE} style={{ color: TEAL, fontSize: 9.5, fontWeight: 700, letterSpacing: "0.2em", textTransform: "uppercase", textAlign: centered ? "center" : "left", marginBottom: 6 }}>
+    <div {...GLUE} style={{ color: TEAL, fontSize: 10.5, fontWeight: 700, letterSpacing: "0.2em", textTransform: "uppercase", textAlign: centered ? "center" : "left", marginBottom: 7 }}>
       {children}
     </div>
   )
@@ -181,8 +181,8 @@ function Experience({ data, centered }: { data: CvData; centered: boolean }) {
           <div key={role.id} style={{ marginBottom: 10 }}>
             <div {...GLUE}>
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: 10 }}>
-                <div style={{ fontWeight: 700, fontSize: 11.5 }}>{role.title || "Job title"}</div>
-                <div style={{ color: TEAL, fontSize: 9.5, fontWeight: 600, whiteSpace: "nowrap" }}>{dateRange(role.startDate, role.endDate, role.current)}</div>
+                <div style={{ fontWeight: 700, fontSize: 12.5 }}>{role.title || "Job title"}</div>
+                <div style={{ color: TEAL, fontSize: 10.5, fontWeight: 600, whiteSpace: "nowrap" }}>{dateRange(role.startDate, role.endDate, role.current)}</div>
               </div>
               {sub && <div style={{ color: MUTED }}>{sub}</div>}
             </div>
@@ -207,15 +207,15 @@ function Education({ data, centered }: { data: CvData; centered: boolean }) {
           <div key={item.id} style={{ marginBottom: 8 }}>
             <div {...GLUE}>
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: 10 }}>
-                <div style={{ fontWeight: 700, fontSize: 11.5 }}>{item.qualification || item.type}</div>
-                <div style={{ color: TEAL, fontSize: 9.5, fontWeight: 600, whiteSpace: "nowrap" }}>{dateRange(item.startDate, item.endDate, item.current, "Studying")}</div>
+                <div style={{ fontWeight: 700, fontSize: 12.5 }}>{item.qualification || item.type}</div>
+                <div style={{ color: TEAL, fontSize: 10.5, fontWeight: 600, whiteSpace: "nowrap" }}>{dateRange(item.startDate, item.endDate, item.current, "Studying")}</div>
               </div>
               {sub && <div style={{ color: MUTED }}>{sub}</div>}
             </div>
             {subjects.length > 0 && (
               <div {...UNIT} style={{ display: "flex", flexWrap: "wrap", justifyContent: centered ? "center" : "flex-start", gap: 4, marginTop: 4 }}>
                 {subjects.map((subject) => (
-                  <span key={subject} style={{ background: MINT, color: TEAL, borderRadius: 999, padding: "1px 8px", fontSize: 8.5, fontWeight: 600 }}>{subject}</span>
+                  <span key={subject} style={{ background: MINT, color: TEAL, borderRadius: 999, padding: "1px 8px", fontSize: 9.5, fontWeight: 600 }}>{subject}</span>
                 ))}
               </div>
             )}
@@ -273,9 +273,9 @@ const LEVEL_BADGE: Record<string, { background: string; color: string; border?: 
 function LanguagePill({ item, block = false }: { item: CvLanguage; block?: boolean }) {
   const badge = LEVEL_BADGE[item.level]
   return (
-    <span style={{ display: block ? "flex" : "inline-flex", justifyContent: "space-between", alignItems: "center", gap: 8, border: `1px solid ${RULE}`, background: "#FFFFFF", borderRadius: 999, padding: badge ? "2px 3px 2px 10px" : "2px 10px", fontSize: 9.5, fontWeight: 600, color: INK }}>
+    <span style={{ display: block ? "flex" : "inline-flex", justifyContent: "space-between", alignItems: "center", gap: 8, border: `1px solid ${RULE}`, background: "#FFFFFF", borderRadius: 999, padding: badge ? "2px 3px 2px 10px" : "2px 10px", fontSize: 10.5, fontWeight: 600, color: INK }}>
       <span>{item.name}</span>
-      {badge && <span style={{ background: badge.background, color: badge.color, border: badge.border, borderRadius: 999, padding: "1px 8px", fontSize: 8.5, fontWeight: 700, whiteSpace: "nowrap" }}>{item.level}</span>}
+      {badge && <span style={{ background: badge.background, color: badge.color, border: badge.border, borderRadius: 999, padding: "1px 8px", fontSize: 9.5, fontWeight: 700, whiteSpace: "nowrap" }}>{item.level}</span>}
     </span>
   )
 }
@@ -288,9 +288,9 @@ function Traditional({ data }: { data: CvData }) {
     <div style={{ padding: "34px 32px 30px" }}>
       <div {...UNIT} style={{ textAlign: "center" }}>
         {photo && <div style={{ display: "flex", justifyContent: "center", marginBottom: 12 }}><PhotoCircle src={photo} size={76} /></div>}
-        <div style={{ fontFamily: SERIF, fontSize: 28, lineHeight: 1.1, fontWeight: 500, color: data.fullName ? INK : GHOST }}>{data.fullName || "Your full name"}</div>
-        <div style={{ marginTop: 8, color: data.professionalTitle ? TEAL : GHOST, letterSpacing: "0.2em", textTransform: "uppercase", fontSize: 10, fontWeight: 600 }}>{data.professionalTitle || "Professional title"}</div>
-        <div style={{ marginTop: 10, color: contact.length ? MUTED : GHOST, fontSize: 10 }}>{contact.length ? contact.join("  •  ") : "Phone  •  Email  •  Town or city"}</div>
+        <div style={{ fontFamily: SERIF, fontSize: 30, lineHeight: 1.1, fontWeight: 500, color: data.fullName ? INK : GHOST }}>{data.fullName || "Your full name"}</div>
+        <div style={{ marginTop: 8, color: data.professionalTitle ? TEAL : GHOST, letterSpacing: "0.2em", textTransform: "uppercase", fontSize: 11.5, fontWeight: 600 }}>{data.professionalTitle || "Professional title"}</div>
+        <div style={{ marginTop: 10, color: contact.length ? MUTED : GHOST, fontSize: 11.5 }}>{contact.length ? contact.join("  •  ") : "Phone  •  Email  •  Town or city"}</div>
       </div>
       <div {...UNIT} style={{ marginTop: 18, borderRadius: "var(--ui-radius-surface)", background: MINT, padding: "14px 18px" }}>
         <SectionTitle centered>Profile</SectionTitle>
@@ -303,7 +303,7 @@ function Traditional({ data }: { data: CvData }) {
           <SectionTitle centered>Skills</SectionTitle>
           <div {...UNIT} style={{ display: "flex", flexWrap: "wrap", justifyContent: "center", gap: 5 }}>
             {data.skills.map((skill) => (
-              <span key={skill} style={{ background: TEAL, color: "#FFFFFF", borderRadius: 999, padding: "3px 10px", fontSize: 9.5, fontWeight: 600 }}>{skill}</span>
+              <span key={skill} style={{ background: TEAL, color: "#FFFFFF", borderRadius: 999, padding: "3px 10px", fontSize: 10.5, fontWeight: 600 }}>{skill}</span>
             ))}
           </div>
         </Block>
@@ -323,7 +323,7 @@ function Traditional({ data }: { data: CvData }) {
           <div {...UNIT} style={{ display: "grid", gridTemplateColumns: "1fr", gap: 8 }}>
             {details.map((row) => (
               <div key={row.label}>
-                <div style={{ color: MUTED, fontSize: 9 }}>{row.label}</div>
+                <div style={{ color: MUTED, fontSize: 10.5 }}>{row.label}</div>
                 <div style={{ fontWeight: 600 }}>{row.value}</div>
               </div>
             ))}
@@ -351,7 +351,7 @@ function ModernSidebar({ data }: { data: CvData }) {
           <SectionTitle>Personal details</SectionTitle>
           {details.map((row) => (
             <div key={row.label} style={{ marginBottom: 5 }}>
-              <div style={{ color: MUTED, fontSize: 9 }}>{row.label}</div>
+              <div style={{ color: MUTED, fontSize: 10.5 }}>{row.label}</div>
               <div style={{ fontWeight: 600 }}>{row.value}</div>
             </div>
           ))}
@@ -379,8 +379,8 @@ function ModernMain({ data }: { data: CvData }) {
   return (
     <div style={{ padding: "30px 20px 28px" }}>
       <div {...UNIT}>
-        <div style={{ fontFamily: SERIF, fontSize: 25, lineHeight: 1.1, fontWeight: 500, color: data.fullName ? INK : GHOST }}>{data.fullName || "Your full name"}</div>
-        <div style={{ marginTop: 7, color: data.professionalTitle ? TEAL : GHOST, letterSpacing: "0.18em", textTransform: "uppercase", fontSize: 9.5, fontWeight: 600 }}>{data.professionalTitle || "Professional title"}</div>
+        <div style={{ fontFamily: SERIF, fontSize: 27, lineHeight: 1.1, fontWeight: 500, color: data.fullName ? INK : GHOST }}>{data.fullName || "Your full name"}</div>
+        <div style={{ marginTop: 7, color: data.professionalTitle ? TEAL : GHOST, letterSpacing: "0.18em", textTransform: "uppercase", fontSize: 11, fontWeight: 600 }}>{data.professionalTitle || "Professional title"}</div>
       </div>
       <div {...UNIT} style={{ marginTop: 16 }}>
         <SectionTitle>Profile</SectionTitle>
@@ -412,7 +412,7 @@ function CvSheet({ data, minHeight }: { data: CvData; minHeight?: number }) {
     background: "#FFFFFF",
     color: INK,
     fontFamily: SANS,
-    fontSize: 10.5,
+    fontSize: 12,
     lineHeight: 1.5,
     overflowWrap: "anywhere",
     textAlign: "left",

@@ -386,14 +386,14 @@ export function IntakeTool() {
               </div>
             </div>
             <div className="grid gap-3 p-5 sm:grid-cols-2 md:gap-4 md:p-7">
-              <div className="rounded-lg border border-border/70 bg-background p-4 sm:col-span-2">
+              <div className="abh-bordered-card rounded-lg border border-border/70 bg-background p-4 sm:col-span-2">
                 <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">Selected service</p>
                 <p className="mt-1 font-heading text-xl font-semibold" style={{ color: theme.accent }}>{selected.label}</p>
                 <p className="mt-1 text-sm text-muted-foreground">{HUBS[selected.hubId].title} · {selected.sectionTitle}</p>
               </div>
               <dl className="contents">
                 {fields.map((field) => (
-                  <div key={field.id} className="min-w-0 rounded-lg border border-border/70 bg-background p-4">
+                  <div key={field.id} className="abh-bordered-card min-w-0 rounded-lg border border-border/70 bg-background p-4">
                     <dt className="text-[0.68rem] font-semibold uppercase tracking-[0.12em] text-muted-foreground">{field.label}</dt>
                     <dd className="mt-1 whitespace-pre-line break-words text-sm leading-relaxed text-foreground">{fieldDisplay(field, values) || "Not provided"}</dd>
                   </div>
