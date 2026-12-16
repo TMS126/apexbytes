@@ -4,8 +4,8 @@ import PricingPage from '@/components/pricing-page'
 import { pageMetadata } from '@/lib/seo'
 
 export const metadata = pageMetadata({
-  title: "Pricing",
-  description: "Browse instant pricing across Print, Document, Design, E-Service, and Tech — every service, one price list, no hidden fees.",
+  title: "Services & Pricing in South Africa",
+  description: "Check ApexBytesHub pricing for printing, CV services, graphic design, e-services, and PC software support in Bothaville, South Africa.",
   path: "/pricing",
 })
 

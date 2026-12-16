@@ -8,8 +8,8 @@ import { PROJECTS } from "@/lib/data"
 import { pageMetadata } from "@/lib/seo"
 
 export const metadata = pageMetadata({
-  title: "Portfolio",
-  description: "Real client work, samples and practice projects from ApexBytesHub across all five hubs.",
+  title: "Print, Design & Tech Portfolio",
+  description: "Explore ApexBytesHub print, graphic design, document/CV, e-service and tech samples from Bothaville, South Africa.",
   path: "/gallery",
 })
 

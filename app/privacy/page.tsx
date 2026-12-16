@@ -5,7 +5,7 @@ import { PrivacyPage } from "@/components/privacy-page"
 import { pageMetadata } from "@/lib/seo"
 
 export const metadata = pageMetadata({
-  title:       "Privacy Policy",
+  title:       "Privacy & Data Protection",
   description: "How ApexBytesHub collects, uses, and protects your personal information in accordance with POPIA.",
   path:        "/privacy",
 })

@@ -7,8 +7,8 @@ import { PageNoticeBell } from "@/components/page-notice-bell"
 import { pageMetadata } from "@/lib/seo"
 
 export const metadata = pageMetadata({
-  title: "About Us",
-  description: "A local business built on community, trust, and real results.",
+  title: "Our Story & Founder Theji",
+  description: "Meet Theji, founder of ApexBytesHub (ABH), based in Bothaville and serving South Africa with print, design, CV/job help, e-services, and PC support.",
   path: "/about",
 })
 

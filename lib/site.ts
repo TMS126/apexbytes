@@ -1,10 +1,7 @@
 // lib/site.ts
-// Use the configured public origin when supplied, with the production domain
-// as the safe fallback. This keeps robots, sitemap, JSON-LD and OG URLs in
-// sync across explicitly configured environments.
-
-const configuredSiteUrl = process.env.NEXT_PUBLIC_SITE_URL?.trim() || "https://www.apexbytes.co.za"
-export const SITE_URL = configuredSiteUrl.replace(/\/+$/, "")
+// SEO absolute URLs always use the real public production host. A Preview
+// hostname must never leak into canonicals, the sitemap, robots, JSON-LD, or OG.
+export const SITE_URL = "https://www.apexbytes.co.za"
 export const SITE_HOST = new URL(SITE_URL).host
 export const SITE_NAME = "ApexBytesHub"
 

@@ -36,8 +36,8 @@ export const dynamic = 'force-dynamic'
 const GA_MEASUREMENT_ID = process.env.NEXT_PUBLIC_GA_ID
 const dmSans = DM_Sans({ subsets: ['latin'], variable: '--font-dm-sans', weight: ['400', '500', '600', '700', '800'] })
 
-const SITE_TITLE = `${SITE_NAME} | Print, CV & Tech Services`
-const SITE_DESCRIPTION = 'Printing, CV writing, graphic design, SASSA/SARS help and computer repair at Sitla Street, Mpumalanga Section, Bothaville. Friendly, fast service.'
+const SITE_TITLE = `${SITE_NAME} | Print, CV & Tech Services in South Africa`
+const SITE_DESCRIPTION = 'ApexBytesHub (ABH) by Theji serves South Africa nationwide with print, graphic design, CV/job applications, e-services and PC software setup/troubleshooting.'
 const GOOGLE_VERIFICATION = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION
 const BING_VERIFICATION = process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION
 
@@ -45,7 +45,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: SITE_TITLE,
   description: SITE_DESCRIPTION,
-  keywords: ['ApexBytesHub','printing Bothaville','CV writing Bothaville','SASSA help Kgotsong','graphic design Bothaville','computer repair Bothaville','Sitla Street Bothaville'],
+  keywords: ['ApexBytes', 'ApexBytesHub', 'ABH', 'Theji', 'Print South Africa', 'Graphic Design South Africa', 'Job Apps: CV and Job Application Help South Africa', 'PC Software Installation and Troubleshooting South Africa'],
   authors: [{ name: BIZ.name, url: SITE_URL }],
   creator: BIZ.name,
   publisher: BIZ.name,

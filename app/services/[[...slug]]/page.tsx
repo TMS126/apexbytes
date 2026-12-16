@@ -11,13 +11,36 @@ import { Navbar } from "@/components/navbar"
 import { TestimonialsSection } from "@/components/testimonials-section"
 import { Footer } from "@/components/footer"
 import { HUBS } from "@/lib/data"
-import { BIZ, waChatLink } from "@/lib/brand"
+import { BIZ, waChatLink, type HubKey } from "@/lib/brand"
 import { PageNoticeBell } from "@/components/page-notice-bell"
 import { hubSlugToId, resolveServiceRoute, serviceRouteFor, hubRouteFor } from "@/components/services-page/lib"
 import { pageMetadata } from "@/lib/seo"
 import { SITE_URL } from "@/lib/site"
 
 export const dynamic = "force-dynamic"
+
+const HUB_SEO: Record<HubKey, { title: string; description: string }> = {
+  print: {
+    title: "Print & Copy Services",
+    description: "Printing and photocopying in Bothaville, South Africa. Explore page printing, colour printing, copying and photo printing from ApexBytesHub.",
+  },
+  doc: {
+    title: "CV & Job Application Help",
+    description: "CV creation, CV updates, cover letters and job-application help in Bothaville, South Africa, through ApexBytesHub.",
+  },
+  design: {
+    title: "Graphic Design Services",
+    description: "Graphic design in Bothaville, South Africa, for logos, flyers, business cards, invitations and social media graphics from ApexBytesHub.",
+  },
+  eservice: {
+    title: "Job & Government e-Service Help",
+    description: "South African job, NSFAS, bursary and government e-service application help in Bothaville from ApexBytesHub.",
+  },
+  tech: {
+    title: "PC Software Installation & Troubleshooting",
+    description: "PC software installation and troubleshooting in Bothaville, South Africa, plus Windows, Microsoft 365 and computer setup from ApexBytesHub.",
+  },
+}
 
 type RouteParams = Promise<{ slug?: string[] }>
 type SearchParams = Promise<{ [key: string]: string | string[] | undefined }>
@@ -43,7 +66,7 @@ export async function generateMetadata({
         description,
         alternates: { canonical: pageUrl },
         openGraph: { title, description, url: pageUrl, images: [{ url: ogUrl, width: 1200, height: 630, alt: title }] },
-        twitter: { card: "summary_large_image", title, images: [ogUrl] },
+        twitter: { card: "summary_large_image", title, description, images: [ogUrl] },
       }
     }
   }
@@ -51,19 +74,18 @@ export async function generateMetadata({
   if (slug.length === 1) {
     const hubId = hubSlugToId(slug[0])
     if (hubId) {
-      const hub = HUBS[hubId]
-      const description = hub.desc || `Explore ${hub.title} services and pricing at ${BIZ.name}.`
+      const seo = HUB_SEO[hubId]
       return pageMetadata({
-        title: hub.title,
-        description,
+        title: seo.title,
+        description: seo.description,
         path: hubRouteFor(hubId),
       })
     }
   }
 
   return pageMetadata({
-    title: "Services",
-    description: "Printing, documents, design, government services and tech support — all in one place.",
+    title: "Services in South Africa",
+    description: "ApexBytesHub serves South Africa nationwide with printing, graphic design, CV/job help, e-services, and PC software installation and troubleshooting.",
     path: "/services",
   })
 }

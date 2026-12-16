@@ -4,8 +4,12 @@ import { Navbar } from "@/components/navbar"
 import { Footer } from "@/components/footer"
 
 export const metadata: Metadata = {
-  title: "Page not found",
+  title: "Page not found — ApexBytesHub",
+  description: "The page could not be found. Browse ApexBytesHub services or return to the homepage.",
   robots: { index: false, follow: false },
+  alternates: null,
+  openGraph: null,
+  twitter: null,
 }
 
 export default function NotFound() {

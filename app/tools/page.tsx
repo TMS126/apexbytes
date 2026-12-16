@@ -10,8 +10,8 @@ import { ToolPageHeader } from "@/components/tools/tool-page-header"
 import { pageMetadata } from "@/lib/seo"
 
 export const metadata: Metadata = pageMetadata({
-  title: "Tools",
-  description: "Free tools from ApexBytesHub: build a quote, convert JPG to PDF, prepare a CV, and send service intake details.",
+  title: "Online Tools & CV Writer",
+  description: "Use ApexBytesHub tools for CV writing, JPG-to-PDF conversion, service estimates, and sharing service-request details.",
   path: "/tools",
 })
 

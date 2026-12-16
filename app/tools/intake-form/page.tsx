@@ -3,7 +3,7 @@ import { ToolForm } from "@/components/tools/tool-form"
 import { pageMetadata } from "@/lib/seo"
 
 export const metadata: Metadata = pageMetadata({
-  title: "Intake Form",
+  title: "Service Request & Intake Form",
   description: "Choose a service first, answer only the useful follow-up questions, then review and share your intake as a PDF.",
   path: "/tools/intake-form",
 })

@@ -3,8 +3,8 @@ import { ToolForm } from "@/components/tools/tool-form"
 import { pageMetadata } from "@/lib/seo"
 
 export const metadata: Metadata = pageMetadata({
-  title: "CV Writer",
-  description: "Build and review a clear, sample-based CV with contact details, experience, skills, education, and optional supporting sections.",
+  title: "Online CV Writer",
+  description: "Build a clear CV online with work history, skills and education. ApexBytesHub also offers CV creation and job-application help in South Africa.",
   path: "/tools/cv-writing",
 })
 

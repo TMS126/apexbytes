@@ -4,8 +4,8 @@ import type { Metadata } from "next"
 import { pageMetadata } from "@/lib/seo"
 
 export const metadata: Metadata = pageMetadata({
-  title: "JPG to PDF",
-  description: "Convert JPG, PNG or WEBP images to a single PDF in your browser — reorder, rotate and crop first, with no uploads.",
+  title: "Convert JPG to PDF Online",
+  description: "Convert JPG, JPEG, PNG or WEBP images into a PDF in your browser. Reorder, rotate and crop files without uploading them.",
   path: "/tools/jpg-to-pdf",
 })
 

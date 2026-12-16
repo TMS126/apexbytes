@@ -14,9 +14,9 @@ export function LocalBusinessJsonLd({ nonce }: { nonce?: string }) {
         '@type': ['LocalBusiness', 'ProfessionalService'],
         '@id': businessId,
         name: BIZ.name,
-        alternateName: 'ApexBytes Hub',
+        alternateName: ['ApexBytes Hub', 'ApexBytes', 'ABH'],
         description:
-          'Printing, CV writing, graphic design, SASSA and SARS application help, and computer repair in Kgotsong, Bothaville.',
+          'ApexBytesHub (ABH), founded by Theji, provides printing, graphic design, CV and job-application help, e-services, and PC software installation and troubleshooting in South Africa.',
         image: `${SITE_URL}/logo.png`,
         logo: `${SITE_URL}/logo.png`,
         url: SITE_URL,
@@ -48,6 +48,7 @@ export function LocalBusinessJsonLd({ nonce }: { nonce?: string }) {
           { '@type': 'AdministrativeArea', name: 'Nala Local Municipality' },
           { '@type': 'AdministrativeArea', name: 'Lejweleputswa District Municipality' },
           { '@type': 'AdministrativeArea', name: 'Free State' },
+          { '@type': 'Country', name: 'South Africa' },
         ],
         openingHoursSpecification: [
           {
@@ -96,14 +97,14 @@ export function LocalBusinessJsonLd({ nonce }: { nonce?: string }) {
               name: 'Document Hub',
               itemListElement: [
                 { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Scanning, Typing, Laminating & Binding' } },
-                { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'CV Writing' } },
+                { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'CV Writing and Job-Application Assistance' } },
               ],
             },
             {
               '@type': 'OfferCatalog',
               name: 'E-Service Hub',
               itemListElement: [
-                { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'SASSA Applications' } },
+                { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'SASSA, Government Job, NSFAS and Bursary Applications' } },
                 { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'SARS eFiling Assistance' } },
                 { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Online Application Assistance' } },
               ],
@@ -112,8 +113,8 @@ export function LocalBusinessJsonLd({ nonce }: { nonce?: string }) {
               '@type': 'OfferCatalog',
               name: 'Tech Hub',
               itemListElement: [
-                { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Computer & Laptop Repairs' } },
-                { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Tech Support' } },
+                { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'PC Software Installation and Troubleshooting' } },
+                { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Computer and Laptop Support' } },
               ],
             },
           ],
@@ -123,10 +124,12 @@ export function LocalBusinessJsonLd({ nonce }: { nonce?: string }) {
         '@type': 'Organization',
         '@id': organizationId,
         name: SITE_NAME,
+        alternateName: ['ApexBytes', 'ABH'],
         url: SITE_URL,
         logo: `${SITE_URL}/logo.png`,
         image: `${SITE_URL}/logo.png`,
-        description: 'Local technology, print and document services in Kgotsong, Bothaville.',
+        description: 'ApexBytesHub (ABH), founded by Theji, serves South Africa with print, graphic design, CV and job-application assistance, e-services, and PC software installation and troubleshooting.',
+        founder: { '@type': 'Person', name: BIZ.founder.split(' ')[0] },
         sameAs: [BIZ.facebookUrl, BIZ.instagramUrl, BIZ.mapsUrl],
         contactPoint: {
           '@type': 'ContactPoint',
