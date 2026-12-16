@@ -2,12 +2,14 @@ import { createHash } from "node:crypto"
 import { Redis } from "@upstash/redis"
 import { OFFICIAL_NOTICE_RECORDS, type OfficialNoticeRecord } from "@/lib/home-notice-data"
 
-const REDIS_PREFIX = "apexbytes:eservice-update-review"
-const PROPOSALS_KEY = `${REDIS_PREFIX}:proposals`
-const MAX_PROPOSALS = 500
+const SOURCE_PREFIX = "apexbytes:eservice-update-review:source"
+const PUBLIC_UPDATES_KEY = "apexbytes:eservice-notice-updates"
+const MAX_PUBLIC_UPDATES = 60
+const DEFAULT_PUBLIC_UPDATE_LIMIT = 20
 const MAX_SOURCE_BYTES = 5 * 1024 * 1024
 const MAX_EXCERPT_LENGTH = 3_000
 const FETCH_TIMEOUT_MS = 12_000
+const NOTICE_RETENTION_DAYS = 30
 const OFFICIAL_HOSTS = ["gov.za", "nsfas.org.za", "sars.gov.za", "dpsa.gov.za", "sassa.gov.za"]
 
 const CATALOG_ITEMS_BY_NOTICE: Record<string, string[]> = {
@@ -45,7 +47,6 @@ const CATALOG_ITEMS_BY_NOTICE: Record<string, string[]> = {
 export interface EserviceMonitorSource {
   id: string
   headline: string
-  noticeBody: string
   sourceLabel: string
   sourceUrl: string
   relatedCatalogItems: string[]
@@ -58,28 +59,15 @@ export interface EserviceSourceSnapshot {
   excerpt: string
 }
 
-export interface EserviceUpdateProposal {
+export interface EserviceBellUpdate {
   id: string
-  sourceId: string
-  headline: string
-  noticeBody: string
+  variant: "info"
+  category: "Official eServices updates"
+  header: string
+  body: string
   sourceLabel: string
   sourceUrl: string
-  relatedCatalogItems: string[]
   createdAt: string
-  previousHash: string
-  currentHash: string
-  format: "html" | "pdf" | "other"
-  previousExcerpt: string
-  currentExcerpt: string
-  reviewPrompt: string
-}
-
-export type EserviceProposalStatus = "pending" | "reviewed" | "dismissed"
-
-export interface EserviceProposalForReview extends EserviceUpdateProposal {
-  status: EserviceProposalStatus
-  statusUpdatedAt?: string
 }
 
 function isAllowedOfficialSource(value: string) {
@@ -100,7 +88,6 @@ export function getEserviceMonitorSources(notices: readonly OfficialNoticeRecord
     return [{
       id: notice.id,
       headline: notice.header,
-      noticeBody: notice.body,
       sourceLabel: notice.sourceLabel,
       sourceUrl: notice.sourceUrl,
       relatedCatalogItems: CATALOG_ITEMS_BY_NOTICE[notice.id] ?? ["Review potential eServices catalog impact"],
@@ -212,8 +199,8 @@ async function fetchSnapshot(source: EserviceMonitorSource): Promise<EserviceSou
   const excerpt = isHtml
     ? normalizedText.slice(0, MAX_EXCERPT_LENGTH)
     : isPdf
-      ? "The official PDF changed. Open the source link to review the updated document; this monitor stores its checksum, not a parsed copy."
-      : "The official source changed. Open the source link to review it; this monitor stores a checksum only."
+      ? "Official PDF changed; check the linked source."
+      : "Official source changed; check the linked source."
 
   return { contentHash, checkedAt: new Date().toISOString(), format, excerpt }
 }
@@ -235,45 +222,52 @@ function parseSnapshot(value: string | null): EserviceSourceSnapshot | null {
   }
 }
 
-function parseProposal(value: string): EserviceUpdateProposal | null {
+function parseBellUpdate(value: string): EserviceBellUpdate | null {
   try {
-    const parsed = JSON.parse(value) as EserviceUpdateProposal
-    if (typeof parsed.id !== "string" || typeof parsed.sourceUrl !== "string") return null
-    return parsed
+    const parsed = JSON.parse(value) as Partial<EserviceBellUpdate>
+    if (typeof parsed.id !== "string" || typeof parsed.header !== "string" || typeof parsed.body !== "string") return null
+    if (typeof parsed.sourceUrl !== "string" || !isAllowedOfficialSource(parsed.sourceUrl)) return null
+    if (typeof parsed.sourceLabel !== "string" || typeof parsed.createdAt !== "string") return null
+    return {
+      id: parsed.id,
+      variant: "info",
+      category: "Official eServices updates",
+      header: parsed.header,
+      body: parsed.body,
+      sourceLabel: parsed.sourceLabel,
+      sourceUrl: parsed.sourceUrl,
+      createdAt: parsed.createdAt,
+    }
   } catch {
     return null
   }
 }
 
-async function saveProposal(redis: Redis, source: EserviceMonitorSource, previous: EserviceSourceSnapshot, current: EserviceSourceSnapshot) {
-  const id = `${source.id}:${current.contentHash.slice(0, 12)}`
-  const recent = await redis.lrange<string>(PROPOSALS_KEY, 0, MAX_PROPOSALS - 1)
-  if (recent.some((entry) => parseProposal(entry)?.id === id)) return false
-
-  const proposal: EserviceUpdateProposal = {
-    id,
-    sourceId: source.id,
-    headline: source.headline,
-    noticeBody: source.noticeBody,
+function buildBellUpdate(source: EserviceMonitorSource, current: EserviceSourceSnapshot): EserviceBellUpdate {
+  const serviceList = source.relatedCatalogItems.join(", ")
+  return {
+    id: `${source.id}:${current.contentHash.slice(0, 12)}`,
+    variant: "info",
+    category: "Official eServices updates",
+    header: `Official source update: ${source.headline}`,
+    body: `The official ${source.sourceLabel} page changed on ${new Intl.DateTimeFormat("en-ZA", { dateStyle: "medium", timeZone: "Africa/Johannesburg" }).format(new Date(current.checkedAt))}. Check the linked guidance for current information relevant to: ${serviceList}. This alert confirms a source-page change, not that every related service requirement changed.`,
     sourceLabel: source.sourceLabel,
     sourceUrl: source.sourceUrl,
-    relatedCatalogItems: source.relatedCatalogItems,
     createdAt: current.checkedAt,
-    previousHash: previous.contentHash,
-    currentHash: current.contentHash,
-    format: current.format,
-    previousExcerpt: previous.excerpt,
-    currentExcerpt: current.excerpt,
-    reviewPrompt: "Compare the changed official source with the linked notice and listed service descriptions, requirements, and links. Draft any proposed wording for human review. No notice or catalog text was changed, and prices/fees are not monitored or included.",
   }
+}
 
-  await redis.lpush(PROPOSALS_KEY, JSON.stringify(proposal))
-  await redis.ltrim(PROPOSALS_KEY, 0, MAX_PROPOSALS - 1)
+async function publishBellUpdate(redis: Redis, source: EserviceMonitorSource, current: EserviceSourceSnapshot) {
+  const update = buildBellUpdate(source, current)
+  const recent = await redis.lrange<string>(PUBLIC_UPDATES_KEY, 0, MAX_PUBLIC_UPDATES - 1)
+  if (recent.some((entry) => parseBellUpdate(entry)?.id === update.id)) return false
+  await redis.lpush(PUBLIC_UPDATES_KEY, JSON.stringify(update))
+  await redis.ltrim(PUBLIC_UPDATES_KEY, 0, MAX_PUBLIC_UPDATES - 1)
   return true
 }
 
 async function checkOneSource(redis: Redis, source: EserviceMonitorSource) {
-  const key = `${REDIS_PREFIX}:source:${source.id}`
+  const key = `${SOURCE_PREFIX}:${source.id}`
   const current = await fetchSnapshot(source)
   const previous = parseSnapshot(await redis.get<string>(key))
 
@@ -283,9 +277,9 @@ async function checkOneSource(redis: Redis, source: EserviceMonitorSource) {
   }
 
   if (previous.contentHash !== current.contentHash) {
-    const created = await saveProposal(redis, source, previous, current)
+    const published = await publishBellUpdate(redis, source, current)
     await redis.set(key, JSON.stringify(current))
-    return created ? "changed" as const : "unchanged" as const
+    return published ? "published" as const : "unchanged" as const
   }
 
   await redis.set(key, JSON.stringify(current))
@@ -315,47 +309,18 @@ export async function checkOfficialNoticeSources() {
     checkedAt: new Date().toISOString(),
     sourceCount: sources.length,
     baselineCount: results.filter((result) => "result" in result && result.result === "baselined").length,
-    changedCount: results.filter((result) => "result" in result && result.result === "changed").length,
+    publishedCount: results.filter((result) => "result" in result && result.result === "published").length,
     unchangedCount: results.filter((result) => "result" in result && result.result === "unchanged").length,
     failedSources,
   }
 }
 
-export async function listEserviceUpdateProposals(limit = 100): Promise<EserviceProposalForReview[]> {
+export async function listEserviceBellUpdates(limit = DEFAULT_PUBLIC_UPDATE_LIMIT): Promise<EserviceBellUpdate[]> {
   const redis = getRedis()
-  const entries = await redis.lrange<string>(PROPOSALS_KEY, 0, Math.min(Math.max(limit, 1), 100) - 1)
-  const proposals = entries.flatMap((entry) => {
-    const parsed = parseProposal(entry)
-    return parsed ? [parsed] : []
+  const entries = await redis.lrange<string>(PUBLIC_UPDATES_KEY, 0, Math.min(Math.max(limit, 1), DEFAULT_PUBLIC_UPDATE_LIMIT) - 1)
+  const oldestAllowed = Date.now() - NOTICE_RETENTION_DAYS * 24 * 60 * 60 * 1000
+  return entries.flatMap((entry) => {
+    const parsed = parseBellUpdate(entry)
+    return parsed && new Date(parsed.createdAt).getTime() >= oldestAllowed ? [parsed] : []
   })
-
-  return Promise.all(proposals.map(async (proposal) => {
-    let status: EserviceProposalStatus = "pending"
-    let statusUpdatedAt: string | undefined
-    const value = await redis.get<string>(`${REDIS_PREFIX}:status:${proposal.id}`)
-    if (value) {
-      try {
-        const parsed = JSON.parse(value) as { status?: EserviceProposalStatus; updatedAt?: string }
-        if (parsed.status === "reviewed" || parsed.status === "dismissed") {
-          status = parsed.status
-          statusUpdatedAt = parsed.updatedAt
-        }
-      } catch {
-        // An invalid status entry is treated as pending and can be reviewed again.
-      }
-    }
-    return { ...proposal, status, statusUpdatedAt }
-  }))
-}
-
-export async function updateEserviceProposalStatus(id: string, status: Exclude<EserviceProposalStatus, "pending">) {
-  if (!/^[a-z0-9-]+:[a-f0-9]{12}$/i.test(id)) return false
-
-  const redis = getRedis()
-  const entries = await redis.lrange<string>(PROPOSALS_KEY, 0, MAX_PROPOSALS - 1)
-  const exists = entries.some((entry) => parseProposal(entry)?.id === id)
-  if (!exists) return false
-
-  await redis.set(`${REDIS_PREFIX}:status:${id}`, JSON.stringify({ status, updatedAt: new Date().toISOString() }))
-  return true
 }

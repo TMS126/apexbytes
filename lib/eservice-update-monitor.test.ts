@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest"
 import { getEserviceMonitorSources, normalizeHtmlText } from "./eservice-update-monitor"
 
-describe("eServices official source monitor", () => {
+describe("eServices notice-bell source monitor", () => {
   it("normalizes readable HTML while ignoring scripts, styles, and markup noise", () => {
     expect(normalizeHtmlText("<main><h1>Service&nbsp; update</h1><script>dynamic()</script><style>.hidden{}</style><p>New &amp; useful</p></main>"))
       .toBe("Service update New & useful")
