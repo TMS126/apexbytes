@@ -122,7 +122,6 @@ export function ChipField({ id, label, hint, placeholder, chips, required = fals
             value={draft}
             placeholder={placeholder}
             onChange={(event) => setDraft(event.target.value)}
-            onBlur={add}
             onKeyDown={(event) => {
               if (event.key === "Enter") {
                 event.preventDefault()

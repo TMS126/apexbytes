@@ -123,6 +123,10 @@ export function personalDetails(data: CvData): Array<{ label: string; value: str
   return rows
 }
 
+export function shouldRenderReferences(data: Pick<CvData, "refsOnRequest" | "referees">): boolean {
+  return data.refsOnRequest || data.referees.some((ref) => Boolean(ref.name.trim()))
+}
+
 const roleHasContent = (role: CvRole) => Boolean(role.title.trim() || role.company.trim() || role.responsibilities.trim())
 const educationHasContent = (item: CvEducation) => Boolean(item.qualification.trim() || item.institution.trim() || item.type)
 
@@ -234,6 +238,7 @@ function Certifications({ data, centered }: { data: CvData; centered: boolean })
 }
 
 function References({ data, centered }: { data: CvData; centered: boolean }) {
+  if (!shouldRenderReferences(data)) return null
   return (
     <Block centered={centered} last>
       <SectionTitle centered={centered}>References</SectionTitle>

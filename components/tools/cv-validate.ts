@@ -126,6 +126,6 @@ export function buildCvMessage(data: CvData): string {
   add("Certificates", data.certifications.join(", "))
   if (data.refsOnRequest) lines.push("References: available on request")
   else data.referees.forEach((ref, index) => lines.push(`Referee ${index + 1}: ${ref.name}, ${ref.position}, ${ref.phone}${ref.email ? `, ${ref.email}` : ""}`))
-  lines.push(`Photo: ${data.region === "sa" && data.photo ? "Included in the CV preview" : "Not included"}`)
+  lines.push(`Photo: ${data.region === "sa" && data.photo ? "Shown in the CV preview only — attach it separately in WhatsApp" : "Not included"}`)
   return lines.join("\n")
 } 
