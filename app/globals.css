@@ -1038,6 +1038,13 @@ input:focus-visible, textarea:focus-visible, select:focus-visible {
   border-bottom-color: transparent !important;
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand-orange) 34%, transparent) !important;
 }
+/* Native select menus need the page theme explicitly; Windows/browser menus
+   otherwise may pair light option text with a light selected-row surface. */
+select { color-scheme: light; }
+.dark select { color-scheme: dark; }
+select option,
+select optgroup { background-color: var(--card); color: var(--foreground); }
+select option:checked { background-color: var(--accent); color: var(--accent-foreground); }
 @supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
   .abh-navbar-submenu {
     -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(140%);
@@ -2090,7 +2097,9 @@ button:not(:disabled):not([data-no-lift]):not(.abh-underline-button):focus-visib
 .cv-combobox-item { display: flex; align-items: flex-start; gap: .5rem; padding: .6rem .65rem; border-radius: var(--ui-radius-surface); font-size: .875rem; line-height: 1.35; cursor: pointer; }
 .cv-combobox-item[data-selected="true"] { background: var(--accent); color: var(--accent-foreground); }
 .cv-combobox-custom { display: flex; align-items: center; gap: .5rem; padding: .65rem; border-radius: var(--ui-radius-surface); font-size: .875rem; font-weight: 600; color: var(--brand-orange-text); cursor: pointer; }
-.cv-combobox-custom[data-selected="true"] { background: var(--accent); }
+.cv-combobox-custom[data-selected="true"] { background: var(--accent); color: var(--accent-foreground); }
+.cv-combobox-custom[data-selected="true"] svg,
+.cv-combobox-item[data-selected="true"] .cv-combobox-check { color: var(--accent-foreground); }
 .cv-combobox-check { flex-shrink: 0; margin-top: .15rem; color: var(--brand-orange-text); }
 .cv-combobox-note { padding: .7rem .75rem; font-size: .75rem; line-height: 1.4; color: var(--muted-foreground); }
 .cv-field-help { margin-top: .375rem; display: block; font-size: .75rem; font-weight: 400; line-height: 1.4; color: var(--muted-foreground); }
