@@ -1295,8 +1295,8 @@ body:has([role="dialog"]:not([aria-hidden="true"])) .abh-page-notice-bell {
 
   .abh-editorial-hero {
     position: relative;
-    min-height: 100svh;
-    padding: calc(var(--nav-h, 74px) + 2rem) 1.5rem 4rem;
+    min-height: var(--abh-page-hero-min-height);
+    padding: var(--abh-page-hero-padding-top) 1.5rem var(--abh-page-hero-padding-bottom);
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -1319,7 +1319,7 @@ body:has([role="dialog"]:not([aria-hidden="true"])) .abh-page-notice-bell {
   }
 
   /* Legal documents should reach their heading quickly on every viewport. */
-  .abh-legal-hero {
+  .abh-editorial-hero.abh-legal-hero {
     min-height: auto;
     padding: calc(var(--nav-h, 74px) + 2rem) 0 0;
     align-items: stretch;
@@ -1327,6 +1327,13 @@ body:has([role="dialog"]:not([aria-hidden="true"])) .abh-page-notice-bell {
   }
   .abh-legal-hero .abh-tagline {
     text-align: left;
+  }
+
+  /* Service search is the next clear action, so keep it in the header flow and
+     let its content define a compact height instead of pinning it to the fold. */
+  .abh-editorial-hero.abh-editorial-hero--search {
+    min-height: auto;
+    padding-bottom: var(--abh-page-hero-padding-bottom);
   }
 
   /* Keep non-home titles, supporting copy and the scroll cue together as one

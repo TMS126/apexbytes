@@ -1,7 +1,6 @@
 // components/services-page/index.tsx
 "use client"
 
-import { EditorialScrollCue } from "@/components/editorial-scroll-cue"
 import { useCallback, useEffect, useState } from "react"
 import { useParams, useRouter } from "next/navigation"
 import { AnimatePresence } from "framer-motion"
@@ -179,16 +178,15 @@ export function ServicesPage({ showServiceDetail = true }: { showServiceDetail?:
       >
 
         <ScrollBounce className="w-full">
-          <div className="abh-editorial-hero w-full">
+          <div className="abh-editorial-hero abh-editorial-hero--search w-full">
             <h1 className="abh-page-title mb-3">Our Service Hubs</h1>
             <p className="abh-tagline max-w-xl mx-auto">
               Explore our ecosystem. Tap a hub to view all available services and instant pricing.
             </p>
             <div className="abh-divider mx-auto" />
-            <div id="abh-inline-search" className="absolute bottom-[4.75rem] left-1/2 z-10 w-full max-w-[300px] -translate-x-1/2 px-1">
+            <div id="abh-inline-search" className="mt-6 w-full max-w-[300px] px-1">
               <InlineSearchBar onSelect={handleSelectService} />
             </div>
-            <EditorialScrollCue />
           </div>
         </ScrollBounce>
           <ScrollBounce delay={0.12} className="abh-frame relative z-0 mb-7">

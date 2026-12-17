@@ -341,7 +341,7 @@ export default function PricingPage({ nonce }: { nonce?: string }) {
           <CtaBar
             title="Not Sure What It'll Cost?"
             description="Send us your job and we'll quote it exactly — no guesswork, no hidden fees."
-            buttonText="Get a Quick Quote"
+            buttonText="Get a quote"
             buttonHref={waLink(
               `Hi ${BIZ.name}! I'd like a quote for a job — can you help me work out the price?`
             )}

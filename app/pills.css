@@ -33,6 +33,14 @@
   --abh-control-border: color-mix(in srgb, var(--border) 75%, var(--foreground) 25%);
   --abh-filter-height: 2.75rem;
   --abh-filter-hover: color-mix(in srgb, var(--foreground) 6%, var(--card));
+  --abh-action-height: 2.75rem;
+  --abh-action-height-compact: 2.5rem;
+  --abh-action-padding-block: 0.5rem;
+  --abh-action-padding-inline: 1.125rem;
+  --abh-action-padding-inline-compact: 1rem;
+  --abh-action-font-size: 0.9375rem;
+  --abh-action-font-size-compact: 0.875rem;
+  --abh-action-font-weight: 600;
 }
 
 .dark {
@@ -177,24 +185,31 @@
 .abh-site-cta,
 .abh-site-cta-primary,
 .abh-site-cta-secondary {
-  min-height: 2.5rem !important;
-  padding: 0.55rem 1rem !important;
-  font-size: 0.875rem !important;
-  font-weight: 500 !important;
+  min-height: var(--abh-action-height) !important;
+  padding: var(--abh-action-padding-block) var(--abh-action-padding-inline) !important;
+  font-size: var(--abh-action-font-size) !important;
+  font-weight: var(--abh-action-font-weight) !important;
 }
 
 .abh-navbar-quote-cta {
-  min-height: 2.25rem !important;
-  padding: 0.4rem 0.9rem !important;
-  font-size: 0.8rem !important;
-  font-weight: 500 !important;
+  min-height: var(--abh-action-height-compact) !important;
+  padding: var(--abh-action-padding-block) var(--abh-action-padding-inline-compact) !important;
+  font-size: var(--abh-action-font-size-compact) !important;
+  font-weight: var(--abh-action-font-weight) !important;
 }
 
 .abh-service-request-cta {
-  min-height: 2.5rem !important;
-  padding: 0.55rem 1rem !important;
-  font-size: 0.85rem !important;
-  font-weight: 500 !important;
+  min-height: var(--abh-action-height) !important;
+  padding: var(--abh-action-padding-block) var(--abh-action-padding-inline) !important;
+  font-size: var(--abh-action-font-size) !important;
+  font-weight: var(--abh-action-font-weight) !important;
+}
+
+.abh-action-panel .abh-wa-btn {
+  min-height: var(--abh-action-height) !important;
+  padding: var(--abh-action-padding-block) var(--abh-action-padding-inline) !important;
+  font-size: var(--abh-action-font-size) !important;
+  font-weight: var(--abh-action-font-weight) !important;
 }
 
 .abh-notice-dismiss-all {
