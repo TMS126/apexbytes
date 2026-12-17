@@ -11,7 +11,7 @@ import { cn } from "@/lib/utils"
 import { HUB_COLORS, HubKey, TOKEN } from "@/lib/brand"
 import { PROJECTS, ProjectData } from "@/lib/data"
 import { ScrollBounce } from "@/components/scroll-bounce"
-import { ROW_ORDER, HubId } from "@/lib/gallery-helpers"
+import { CLIENT_TYPE_LABEL, ROW_ORDER, HubId } from "@/lib/gallery-helpers"
 import { SafeImage } from "@/components/gallery/safe-image"
 import { LikeButton, ShareButton } from "@/components/gallery/like-share-buttons"
 import { HubFilterIcon } from "@/components/hub-filter-icon"
@@ -89,6 +89,7 @@ function ProjectCard({
       </div>
 
       <Link href={`/gallery/${p.id}`} className="mt-3 min-w-0 text-left px-0.5 active:scale-[0.99] transition-transform duration-150">
+        {p.clientType && <span className="mb-1 block text-[0.68rem] font-medium uppercase tracking-[0.12em] text-muted-foreground">{CLIENT_TYPE_LABEL[p.clientType]}</span>}
         <span className="block text-base md:text-lg font-medium text-foreground truncate leading-tight">{p.title}</span>
         <span className="mt-1 block text-xs md:text-sm uppercase tracking-[0.14em] text-muted-foreground">{p.tag}</span>
       </Link>
@@ -186,7 +187,7 @@ function GalleryPageInner() {
         <ScrollBounce>
           <div className="abh-editorial-hero mb-10">
             <h1 className="abh-page-title mb-4">Our Portfolio</h1>
-            <p className="abh-tagline max-w-2xl mx-auto">Real results for real clients. Select a category to explore our work in depth.</p>
+            <p className="abh-tagline max-w-2xl mx-auto">Explore work across our service hubs. Each project is labeled as client work, a representative example, or a practice project.</p>
             <div className="abh-divider" />
             <EditorialScrollCue />
           </div>

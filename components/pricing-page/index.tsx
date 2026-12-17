@@ -172,7 +172,7 @@ export default function PricingPage({ nonce }: { nonce?: string }) {
     <>
       <style nonce={nonce}>{`[data-widget="whatsapp-fab"] { display: none !important; }`}</style>
 
-      <div className="abh-pricing-page min-h-screen bg-background flex flex-col">
+      <div className="abh-pricing-page min-h-screen bg-background flex flex-col" data-service-category="Pricing enquiry">
         <Navbar />
         <PageNoticeBell page="pricing" />
 
@@ -185,7 +185,7 @@ export default function PricingPage({ nonce }: { nonce?: string }) {
                 <h1 className="abh-page-title mb-3">Pricing</h1>
               </ScrollBounce>
               <p className="abh-tagline max-w-xl mx-auto text-center">
-                All services across all hubs — clear prices, no surprises.
+                See listed prices for standard services. For custom design, device diagnosis, or unusual print specifications, we confirm the scope and quote before work begins.
               </p>
               <div className="abh-divider" />
               <EditorialScrollCue />

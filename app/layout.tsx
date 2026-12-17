@@ -15,6 +15,7 @@ import { SiteScrollDownCue } from '@/components/site-scroll-down-cue'
 import { isChristmasHatSeason } from '@/lib/season'
 import { headers } from 'next/headers'
 import { QuoteCartBridge } from '@/components/quote-calculator/cart-bridge'
+import { LeadIntentTracker } from '@/components/lead-intent-tracker'
 import './globals.css'
 import './christmas-hat.css'
 import './no-borders.css'
@@ -38,7 +39,7 @@ const GA_MEASUREMENT_ID = process.env.NEXT_PUBLIC_GA_ID
 const dmSans = DM_Sans({ subsets: ['latin'], variable: '--font-dm-sans', weight: ['400', '500', '600', '700', '800'] })
 
 const SITE_TITLE = `${SITE_NAME} | Print, CV & Tech Services in South Africa`
-const SITE_DESCRIPTION = 'ApexBytesHub (ABH) by Theji serves South Africa nationwide with print, graphic design, CV/job applications, e-services and PC software setup/troubleshooting.'
+const SITE_DESCRIPTION = 'ApexBytesHub (ABH) by Theji is based in Kgotsong, Bothaville, serving local walk-ins and customers across South Africa where services can be handled remotely. Print, design, CV/job applications, e-services and PC software support.'
 const GOOGLE_VERIFICATION = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION
 const BING_VERIFICATION = process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION
 
@@ -122,6 +123,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
             <LocalBusinessJsonLd nonce={nonce ?? ""} />
             <ThemeProvider nonce={nonce} attribute="class" defaultTheme="light" enableSystem disableTransitionOnChange={false}>
               <InstanceGuardProvider><div id="site-shell">{children}</div></InstanceGuardProvider>
+              <LeadIntentTracker />
               <SiteScrollDownCue />
               <div className="abh-floating-search pointer-events-none fixed right-3 z-[9992] md:right-5" style={{ bottom: "calc(env(safe-area-inset-bottom, 0px) + 14rem)" }}>
                 <FloatingSearchWidget />

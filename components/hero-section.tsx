@@ -90,6 +90,9 @@ export function HeroSection() {
                 </span>
               </h1>
               <p className="mt-5 max-w-xl font-heading text-base leading-relaxed text-muted-foreground md:text-lg">Design, print &amp; tech, without the hassle.</p>
+              <p className="mt-3 max-w-xl text-sm leading-relaxed text-muted-foreground md:text-base">
+                Printing, documents, design, CV and job-application help, e-services, and PC support in Kgotsong, Bothaville. Message us to check remote options.
+              </p>
             </div>
             <div aria-hidden="true" className="abh-home-hero__image">
               <HeroBackdrop />

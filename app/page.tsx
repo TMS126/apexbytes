@@ -7,6 +7,7 @@ import "./homepage-windows-cards.css"
 import { Navbar } from "@/components/navbar"
 import { HeroSection } from "@/components/hero-section"
 import { CoreHubGrid } from "@/components/core-hub-grid"
+import { HomeServicePathways } from "@/components/home-service-pathways"
 import { HowItWorks } from "@/components/how-it-works"
 import { StatsBar } from "@/components/stats-bar"
 import { TestimonialsSection } from "@/components/testimonials-section"
@@ -24,6 +25,7 @@ export default function HomeRoute() {
         <div className="animate-fade-up">
           <HeroSection />
           <CoreHubGrid />
+          <HomeServicePathways />
           <HowItWorks />
           <StatsBar />
           <TestimonialsSection />

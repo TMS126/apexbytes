@@ -133,7 +133,7 @@ function ContactPageInner() {
   }
 
   return (
-    <div className="min-h-screen bg-background pb-24 md:pb-0">
+    <div className="min-h-screen bg-background pb-24 md:pb-0" data-service-category="Contact page">
       <section className="abh-editorial-hero">
         <div className="max-w-[980px] mx-auto">
           <ScrollBounce>
@@ -173,7 +173,7 @@ function ContactPageInner() {
                 <p className="abh-eyebrow">Before you message</p>
                 <h2 id="contact-quick-start" className="mt-1 font-heading text-xl font-medium tracking-tight text-foreground">Send the right details first.</h2>
                 <p className="mt-1 max-w-xl text-sm leading-relaxed text-muted-foreground">
-                  Use the exact service intake form or build your CV online. It saves a back-and-forth and helps us quote accurately.
+                  Use the service intake form or build your CV online. For e-services, bring your supporting documents and enter passwords or one-time codes yourself; never send them over WhatsApp.
                 </p>
               </div>
             </div>
@@ -437,7 +437,7 @@ function ContactPageInner() {
                   )}
                 </div>
 
-                <button onClick={handleSubmit} disabled={!isFormValid} className="abh-wa-btn mt-2 w-full py-4 disabled:opacity-50 shadow-lg">
+                <button onClick={handleSubmit} disabled={!isFormValid} data-lead-method="whatsapp" data-service-category={formData.service || "general"} className="abh-wa-btn mt-2 w-full py-4 disabled:opacity-50 shadow-lg">
                   <WhatsappLogo size={18} weight="fill" aria-hidden="true" />
                   Send via WhatsApp
                 </button>

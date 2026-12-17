@@ -75,7 +75,7 @@ export function ServiceDetailPage({ service }: { service: SelectedService }) {
   )
 
   return (
-    <div data-hub={service.hubId} className="min-h-screen bg-background pb-24">
+    <div data-hub={service.hubId} data-service-category={hub.title} className="min-h-screen bg-background pb-24">
       <header className="abh-editorial-hero abh-service-detail-hero">
         <BackPill href={`/services/${service.hubId}`} label={`Back to ${hub.title}`} ariaLabel={`Back to ${hub.title}`} className="mb-8" />
         <span className="abh-eyebrow mb-2">
@@ -128,6 +128,11 @@ export function ServiceDetailPage({ service }: { service: SelectedService }) {
           <p className="abh-eyebrow mb-3">Service overview</p>
           <h2 id="service-overview" className="font-heading text-2xl font-medium tracking-tight text-foreground">How it works</h2>
           <p className="mt-6 text-sm leading-relaxed text-muted-foreground">{getHowItWorks(service)}</p>
+          {service.hubId === "eservice" && (
+            <p className="mt-5 border-t border-border/60 pt-4 text-sm leading-relaxed text-muted-foreground">
+              Keep your account secure: do not send passwords or one-time codes over WhatsApp or email. Stay present and enter them yourself when an official portal asks for them.
+            </p>
+          )}
           {service.tips?.length ? (
             <div className="mt-6 border-t border-border/60 pt-5">
               <h3 className="text-sm font-medium text-foreground">Helpful tips</h3>
