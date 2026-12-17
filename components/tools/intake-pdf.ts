@@ -191,9 +191,17 @@ async function render(input: IntakePdfInput, fillable: boolean): Promise<Blob> {
       pdf.setTextColor(20, 30, 45)
       pdf.setFontSize(9)
       const lines = pdf.splitTextToSize(text || " ", width - 4) as string[]
-      pdf.text(lines.slice(0, field.multiline ? 4 : 1), x + 2, boxY + 5.5)
+      pdf.text(lines, x + 2, boxY + 5.5)
     }
     pdf.setTextColor(30, 41, 59)
+  }
+
+  const fieldBoxHeight = (field: Field, width: number) => {
+    if (!field.multiline) return 10
+    pdf.setFontSize(9)
+    const text = pdfSafe(valueText(field, input.values))
+    const lines = pdf.splitTextToSize(text || " ", width - 4) as string[]
+    return Math.max(20, 6 + lines.length * 4)
   }
 
   // Empty, editable box for the client's signature and the date. Only added in
@@ -218,15 +226,17 @@ async function render(input: IntakePdfInput, fillable: boolean): Promise<Blob> {
   const rows = buildRows(input.fields)
   rows.forEach((row) => {
     if (row.kind === "full") {
+      const height = fieldBoxHeight(row.field, fieldWidth)
+      const headingHeight = row.field.section && row.field.section !== lastSection ? 14 : 0
+      ensureSpace(height + 12 + headingHeight)
       drawSectionHeading(row.field.section)
-      const height = row.field.multiline ? 20 : 10
-      ensureSpace(height + 12)
       drawFieldBox(left, y, fieldWidth, height, row.field)
       y += height + 12
     } else {
-      drawSectionHeading(row.left.section)
       const height = 10
-      ensureSpace(height + 12)
+      const headingHeight = row.left.section && row.left.section !== lastSection ? 14 : 0
+      ensureSpace(height + 12 + headingHeight)
+      drawSectionHeading(row.left.section)
       drawFieldBox(left, y, halfWidth, height, row.left)
       drawFieldBox(left + halfWidth + gap, y, halfWidth, height, row.right)
       y += height + 12
