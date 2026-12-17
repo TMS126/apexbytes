@@ -26,7 +26,7 @@ const HUB_SEO: Record<HubKey, { title: string; description: string }> = {
   },
   doc: {
     title: "CV & Job Application Help",
-    description: "CV creation, CV updates, cover letters and job-application help in Bothaville, South Africa, through ApexBytesHub.",
+    description: "Nationwide remote CV creation, CV updates, cover letters and job-application help from ApexBytesHub, based in Bothaville, South Africa.",
   },
   design: {
     title: "Graphic Design Services",
@@ -38,7 +38,7 @@ const HUB_SEO: Record<HubKey, { title: string; description: string }> = {
   },
   tech: {
     title: "PC Software Installation & Troubleshooting",
-    description: "PC software installation and troubleshooting in Bothaville, South Africa, plus Windows, Microsoft 365 and computer setup from ApexBytesHub.",
+    description: "PC software installation and troubleshooting in Bothaville, with nationwide remote support where tasks can be handled online.",
   },
 }
 
@@ -85,7 +85,7 @@ export async function generateMetadata({
 
   return pageMetadata({
     title: "Services in South Africa",
-    description: "ApexBytesHub serves South Africa nationwide with printing, graphic design, CV/job help, e-services, and PC software installation and troubleshooting.",
+    description: "ApexBytesHub is based in Bothaville, South Africa, with local in-person services and nationwide remote CV, job-application, and suitable PC software support.",
     path: "/services",
   })
 }

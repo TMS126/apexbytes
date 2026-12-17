@@ -253,7 +253,7 @@ function ContactPageInner() {
 
                 <p className="abh-muted flex items-center justify-center gap-1.5 mt-4 text-sm">
                   <Clock size={13} weight="bold" aria-hidden="true" />
-                  We usually reply within 15–30 minutes during business hours
+                  {HOURS.responseTime}
                 </p>
 
                 <div className="mt-5 grid gap-4 border-t border-border/70 pt-5 sm:grid-cols-[220px_minmax(0,1fr)] sm:items-center sm:gap-5">

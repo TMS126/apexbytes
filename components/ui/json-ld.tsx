@@ -16,7 +16,7 @@ export function LocalBusinessJsonLd({ nonce }: { nonce?: string }) {
         name: BIZ.name,
         alternateName: ['ApexBytes Hub', 'ApexBytes', 'ABH'],
         description:
-          'ApexBytesHub (ABH), founded by Theji, provides printing, graphic design, CV and job-application help, e-services, and PC software installation and troubleshooting in South Africa.',
+          'ApexBytesHub (ABH), founded by Theji, is based in Bothaville, South Africa. It provides local in-person services and nationwide remote CV and job-application help, plus PC software support where work can be handled online.',
         image: `${SITE_URL}/logo.png`,
         logo: `${SITE_URL}/logo.png`,
         url: SITE_URL,
@@ -128,7 +128,7 @@ export function LocalBusinessJsonLd({ nonce }: { nonce?: string }) {
         url: SITE_URL,
         logo: `${SITE_URL}/logo.png`,
         image: `${SITE_URL}/logo.png`,
-        description: 'ApexBytesHub (ABH), founded by Theji, serves South Africa with print, graphic design, CV and job-application assistance, e-services, and PC software installation and troubleshooting.',
+        description: 'ApexBytesHub (ABH), founded by Theji, is based in Bothaville and serves customers nationwide with remote CV and job-application help and PC software support where work can be handled online.',
         founder: { '@type': 'Person', name: BIZ.founder.split(' ')[0] },
         sameAs: [BIZ.facebookUrl, BIZ.instagramUrl, BIZ.mapsUrl],
         contactPoint: {

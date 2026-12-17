@@ -37,6 +37,10 @@ export function AboutStory({
               framework — Print, Docu, Design, E-Service, and Tech — serving Kgotsong and the greater Bothaville
               area since {BIZ.yearFounded}.
             </p>
+            <p className="abh-body mt-4 text-base max-w-lg mx-auto text-center">
+              We also help customers across South Africa with CVs and job applications remotely. For PC software
+              installation or troubleshooting, message us to check whether your issue can be handled remotely.
+            </p>
           </div>
         </ScrollBounce>
 
@@ -121,7 +125,7 @@ export function AboutStory({
               </div>
 
               <p className="abh-muted mt-6 max-w-sm text-center text-base">
-                Walk-ins welcome · WhatsApp orders accepted · Same-day service on most requests
+                Walk-ins welcome · WhatsApp orders accepted · Ask us for a service-specific turnaround estimate
               </p>
             </div>
           </ScrollBounce>

@@ -51,7 +51,7 @@ export function HomeServicePathways() {
             Know what to bring and what happens next
           </h2>
           <p className="abh-tagline mt-3 max-w-xl text-left">
-            Visit us in {BIZ.location}, or message first to check whether your task can be handled remotely.
+            Visit us in {BIZ.location}; get CV and job-application help remotely nationwide. Ask us whether your PC software issue can be handled online.
           </p>
         </div>
 

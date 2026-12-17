@@ -8,7 +8,7 @@ export const TERMS_SECTIONS = [
       { label: "Paper Types", text: "A4 paper in various gsm. Add lamination, paper-clipping or stapling." },
       { label: "Files & Proofing", text: "Submit files in PDF, DOCX, JPG, or PNG and proofread before sending — we're not responsible for errors in your original file." },
       { label: "Payment & Collection", text: "Large orders require full payment before collection. Laminated and bound items cannot be returned once completed." },
-      { label: "Turnaround", text: "Same-day, no exceptions." },
+      { label: "Turnaround", text: "Turnaround is an estimate based on the print service, order size, paper availability, and current workload. Ask us to confirm timing for bulk or specialty work." },
     ],
   },
   {
@@ -18,7 +18,7 @@ export const TERMS_SECTIONS = [
       { label: "Official Papers", text: "Affidavits, letters, and application documents typed to standard." },
       { label: "Confidentiality", text: "Sensitive personal information is handled with strict confidentiality at all times." },
       { label: "Submission", text: "Provide raw content and instructions in an editable format (DOCX, PDF, TXT) before work begins." },
-      { label: "Turnaround", text: "Same-day, no exceptions." },
+      { label: "Turnaround", text: "Turnaround is an estimate based on the service, document length, and current workload. Confirm your deadline with us before work begins." },
     ],
   },
   {
@@ -29,7 +29,7 @@ export const TERMS_SECTIONS = [
       { label: "Business Profile", text: "Full company profile documents, professionally branded and formatted for pitching, tenders, or registration." },
       { label: "Revisions & Ownership", text: "Revisions are limited to what's included in your package; extra rounds may cost more. Designs remain the property of ApexBytesHub until paid in full." },
       { label: "Approval", text: "Prompt approval of drafts is needed to keep your deadline on track. Final work is for legal, ethical use only." },
-      { label: "Turnaround", text: "2–3 business days, no exceptions." },
+      { label: "Turnaround", text: "Turnaround is an estimate based on the design type, brief, revisions, and current workload. Confirm your deadline before ordering." },
     ],
   },
   {

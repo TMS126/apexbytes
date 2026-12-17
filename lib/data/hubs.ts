@@ -5,7 +5,7 @@ import type { Hub } from './types'
 export const printHub: Hub = {
   iconName: 'Printer', iconColor: HUB_COLORS.print.light, title: HUB_NAMES.print, grad: HUB_COLORS.print.gradient,
   desc: `Fast, clear and affordable printing for every need — from a single page to bulk jobs.`,
-  turnaround: "Same-day, no exceptions.",
+  turnaround: "Most standard print and copy jobs are completed the same day; bulk orders and specialty paper may take longer. Check the service estimate and confirm timing with us.",
   tagStyle: { bg: HUB_COLORS.print.tagBg, color: HUB_COLORS.print.tagText },
   tagStyleDark: { bg: HUB_COLORS.print.tagBgDark, color: HUB_COLORS.print.tagTextDark },
   previews: ['B&W Printing', 'Colour Printing', 'Photo Prints'],
@@ -28,7 +28,7 @@ export const printHub: Hub = {
 export const docHub: Hub = {
   iconName: 'FileText', iconColor: HUB_COLORS.doc.light, title: HUB_NAMES.doc, grad: HUB_COLORS.doc.gradient,
   desc: `From typing and printing to professional CVs and laminating — we handle your paperwork.`,
-  turnaround: "Same-day, no exceptions.",
+  turnaround: "Timing varies by document service, length, and current workload. Check the service estimate and confirm your deadline with us.",
   tagStyle: { bg: HUB_COLORS.doc.tagBg, color: HUB_COLORS.doc.tagText },
   tagStyleDark: { bg: HUB_COLORS.doc.tagBgDark, color: HUB_COLORS.doc.tagTextDark },
   previews: ['CV Services', 'Typing & Documents', 'Laminating'],
@@ -86,7 +86,7 @@ export const docHub: Hub = {
 export const designHub: Hub = {
   iconName: 'PaintBrush', iconColor: HUB_COLORS.design.light, title: HUB_NAMES.design, grad: HUB_COLORS.design.gradient,
   desc: `Professional designs for your brand, events and marketing — eye-catching and print-ready.`,
-  turnaround: "2–3 business days, no exceptions.",
+  turnaround: "Timing varies by design type, project brief, revisions, and current workload. Check the service estimate and confirm your deadline with us.",
   tagStyle: { bg: HUB_COLORS.design.tagBg, color: HUB_COLORS.design.tagText },
   tagStyleDark: { bg: HUB_COLORS.design.tagBgDark, color: HUB_COLORS.design.tagTextDark },
   previews: ['Logo Design', 'Flyers & Posters', 'Invitations'],

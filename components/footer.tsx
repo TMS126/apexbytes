@@ -51,6 +51,9 @@ function FooterContent() {
                 <p className="max-w-xs text-base leading-relaxed text-muted-foreground dark:text-muted-foreground">
                   {BIZ.hubCount} hubs and {BIZ.serviceCount} services, all in one friendly place.
                 </p>
+                <p className="max-w-xs text-sm leading-relaxed text-muted-foreground dark:text-muted-foreground">
+                  Based in {BIZ.location}, with nationwide remote CV and job-application help. Ask us whether your PC software task can be handled remotely.
+                </p>
                 <a
                   href={BIZ.googleReviewUrl}
                   target="_blank"
