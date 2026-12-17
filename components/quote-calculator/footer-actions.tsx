@@ -6,7 +6,7 @@
    Send and the bottom close button (floating panel only).
    ============================================================ */
 
-import { SealPercent, FilePdf, Eye, WhatsappLogo, X } from "@phosphor-icons/react"
+import { SealPercent, FilePdf, DownloadSimple, Eye, WhatsappLogo, X } from "@phosphor-icons/react"
 import { cn } from "@/lib/utils"
 import { CARD_DIVIDER, GLASS, LABEL } from "./shared"
 
@@ -57,11 +57,18 @@ export function FooterActions({ hasItems, totalSavings, total, fabColor, onExpor
               </button>
               <button
                 onClick={onExportPdf}
-                className={cn("abh-press inline-flex min-h-11 items-center justify-center gap-1.5 rounded-full px-4 text-sm font-semibold transition-all duration-150", GLASS.btn)}
+                className={cn("group abh-press inline-flex min-h-11 items-center justify-center gap-1.5 rounded-full px-4 text-sm font-semibold transition-all duration-150", GLASS.btn)}
                 aria-label="Download quote as PDF"
                 title="Download quote as PDF"
               >
-                <FilePdf size={18} weight="bold" aria-hidden="true" /><span>PDF</span>
+                <span className="inline-flex items-center gap-1.5 group-hover:hidden group-focus-visible:hidden" aria-hidden="true">
+                  <FilePdf size={18} weight="bold" />
+                  <span>PDF</span>
+                </span>
+                <span className="hidden items-center gap-1.5 group-hover:inline-flex group-focus-visible:inline-flex" aria-hidden="true">
+                  <DownloadSimple size={18} weight="bold" />
+                  <span>Download</span>
+                </span>
               </button>
               <button
                 onClick={onSendQuote}
