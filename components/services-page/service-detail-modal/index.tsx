@@ -385,10 +385,10 @@ export function ServiceDetailModal({ svc, onClose }: { svc: SelectedService | nu
               <span className="text-5xl font-medium tracking-tighter" style={{ color: accent }}>{svc.price}</span>
               {svc.turnaround && (
                 <span
-                  className="flex items-center gap-1 text-[0.82rem] font-medium pb-0.5 border-b"
+                  className="flex items-center gap-2 text-base font-medium pb-0.5 border-b"
                   style={{ color: accent, borderColor: `color-mix(in srgb, ${accent} 31%, transparent)` }}
                 >
-                  <Clock size={12} weight="bold" aria-hidden="true" />
+                  <Clock size={16} weight="bold" aria-hidden="true" />
                   {svc.turnaround}
                 </span>
               )}
@@ -448,11 +448,11 @@ export function ServiceDetailModal({ svc, onClose }: { svc: SelectedService | nu
                     <span className="shrink-0 mt-1 text-muted-foreground" aria-hidden="true">
                       <WarningCircle size={13} weight="fill" />
                     </span>
-                    <span className="abh-body text-[0.95rem] leading-relaxed">{req}</span>
+                    <span className="abh-body text-base leading-relaxed">{req}</span>
                   </li>
                 ))}
               </ol>
-              <p className="abh-muted text-[0.88rem] mt-4 text-center">Not sure? Don&apos;t worry — just WhatsApp us first and we&apos;ll guide you step by step.</p>
+              <p className="abh-muted text-base mt-4 text-center">Not sure? Don&apos;t worry — just WhatsApp us first and we&apos;ll guide you step by step.</p>
             </div>
           )}
           {tab === "about" && (

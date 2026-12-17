@@ -38,9 +38,9 @@ export function ServiceHubRoutePage({ hubId }: { hubId: HubId }) {
       </header>
 
       <div className="abh-layout-container flex flex-col gap-14">
-        <p className="text-center text-sm text-muted-foreground">{hub.sections.length} service categories · {hub.turnaround}</p>
+        <p className="text-center text-base text-muted-foreground">{hub.sections.length} service categories · {hub.turnaround}</p>
         {hubId === "eservice" && (
-          <aside className="abh-bordered-card mx-auto max-w-3xl px-5 py-4 text-sm leading-relaxed text-muted-foreground" aria-label="Keep your e-service account secure">
+          <aside className="abh-bordered-card mx-auto max-w-3xl px-5 py-4 text-base leading-relaxed text-muted-foreground" aria-label="Keep your e-service account secure">
             Keep your account secure: do not send passwords or one-time codes over WhatsApp or email. Stay present and enter them yourself when an official portal asks for them.
           </aside>
         )}

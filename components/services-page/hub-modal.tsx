@@ -291,10 +291,10 @@ export function HubModal({ hubId, onClose, onSelectService, onSwitchHub }: {
                   >
                     <XIcon size={15} weight="bold" aria-hidden="true" />
                   </motion.button>
-                  <p className="text-[0.86rem] font-medium text-muted-foreground dark:text-muted-foreground mb-1 pr-8">
+                  <p className="text-base font-medium text-muted-foreground dark:text-muted-foreground mb-1 pr-8">
                     Please Note
                   </p>
-                  <p className="text-[0.86rem] font-medium text-muted-foreground dark:text-muted-foreground leading-relaxed pr-8">
+                  <p className="text-base font-medium text-muted-foreground dark:text-muted-foreground leading-relaxed pr-8">
                     {hubDisclaimer}
                   </p>
                 </motion.div>

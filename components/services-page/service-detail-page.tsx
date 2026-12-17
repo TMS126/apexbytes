@@ -88,7 +88,7 @@ export function ServiceDetailPage({ service }: { service: SelectedService }) {
 
       <div id="service-actions" className="abh-layout-container flex flex-wrap items-center justify-center gap-x-6 gap-y-3 py-10">
         <span className="font-heading text-3xl font-medium tracking-tight md:text-4xl" style={{ color: accent }}>{service.price}</span>
-        <span className="inline-flex items-center gap-2 text-sm text-muted-foreground"><Clock size={16} aria-hidden="true" />{turnaround}</span>
+        <span className="inline-flex items-center gap-2 text-base md:text-lg text-muted-foreground"><Clock size={16} aria-hidden="true" />{turnaround}</span>
         <button
           type="button"
           onClick={() => setRequestOpen(true)}
@@ -116,7 +116,7 @@ export function ServiceDetailPage({ service }: { service: SelectedService }) {
           <h2 id="service-requirements" className="font-heading text-2xl font-medium tracking-tight text-foreground">What to bring</h2>
           <ul className="mt-6 flex flex-col gap-3">
             {(service.requirements.length ? service.requirements : ["Bring your file, document or USB drive — we’ll guide you through the rest."]).map((requirement) => (
-              <li key={requirement} className="flex gap-3 text-sm leading-relaxed text-muted-foreground">
+              <li key={requirement} className="flex gap-3 text-base leading-relaxed text-muted-foreground">
                 <span className="mt-2 size-1.5 shrink-0 rounded-full" style={{ backgroundColor: accent }} aria-hidden="true" />
                 {requirement}
               </li>
@@ -127,9 +127,9 @@ export function ServiceDetailPage({ service }: { service: SelectedService }) {
         <section className="abh-service-info-card abh-card-rule abh-bordered-card p-6 md:p-8" aria-labelledby="service-overview">
           <p className="abh-eyebrow mb-3">Service overview</p>
           <h2 id="service-overview" className="font-heading text-2xl font-medium tracking-tight text-foreground">How it works</h2>
-          <p className="mt-6 text-sm leading-relaxed text-muted-foreground">{getHowItWorks(service)}</p>
+          <p className="mt-6 text-base leading-relaxed text-muted-foreground">{getHowItWorks(service)}</p>
           {service.hubId === "eservice" && (
-            <p className="mt-5 border-t border-border/60 pt-4 text-sm leading-relaxed text-muted-foreground">
+            <p className="mt-5 border-t border-border/60 pt-4 text-base leading-relaxed text-muted-foreground">
               Keep your account secure: do not send passwords or one-time codes over WhatsApp or email. Stay present and enter them yourself when an official portal asks for them.
             </p>
           )}

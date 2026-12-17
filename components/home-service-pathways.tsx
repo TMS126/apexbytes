@@ -77,11 +77,11 @@ export function HomeServicePathways() {
                 <div className="mt-4 space-y-3 border-t border-border/70 pt-4">
                   <div>
                     <h4 className="text-sm font-semibold text-foreground">What to bring</h4>
-                    <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{pathway.checklist}</p>
+                    <p className="mt-1 text-base leading-relaxed text-muted-foreground">{pathway.checklist}</p>
                   </div>
                   <div>
                     <h4 className="text-sm font-semibold text-foreground">What happens next</h4>
-                    <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{pathway.process}</p>
+                    <p className="mt-1 text-base leading-relaxed text-muted-foreground">{pathway.process}</p>
                   </div>
                 </div>
                 <div className="mt-auto flex flex-wrap items-center gap-x-4 gap-y-2 pt-5">
