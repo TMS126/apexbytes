@@ -1,36 +1,17 @@
-// components/hero-section.tsx
+// components/hero-section.tsx — full file
 "use client"
 
 import { useEffect, useState } from "react"
 import Link from "next/link"
-import { ArrowDown, Cloud, CloudFog, CloudLightning, CloudMoon, CloudRain, CloudSun, Moon, Snowflake, Sun } from "@phosphor-icons/react"
-import { WEATHER_THEME } from "@/lib/brand"
+import { ArrowDown } from "@phosphor-icons/react"
 import { getBusinessStatus, type BusinessStatus } from "@/lib/sa-time"
-import { getWeatherSnapshot, type WeatherCategory } from "@/lib/weather"
 import { HomeServiceMarquee } from "@/components/home-service-marquee"
 import { HeroBackdrop } from "@/components/hero-backdrop"
 import "./hero-cursor-gradient.css"
 
-const WEATHER_ICON_MAP: Record<WeatherCategory, { Icon: typeof Sun; color: string }> = {
-  "clear-day": { Icon: Sun, color: WEATHER_THEME.sun.light },
-  "clear-night": { Icon: Moon, color: WEATHER_THEME.moon.light },
-  "partly-cloudy-day": { Icon: CloudSun, color: WEATHER_THEME.sun.light },
-  "partly-cloudy-night": { Icon: CloudMoon, color: WEATHER_THEME.moon.dark },
-  cloudy: { Icon: Cloud, color: WEATHER_THEME.cloud.light },
-  fog: { Icon: CloudFog, color: WEATHER_THEME.cloud.light },
-  rain: { Icon: CloudRain, color: WEATHER_THEME.rain.light },
-  thunderstorm: { Icon: CloudLightning, color: WEATHER_THEME.storm.light },
-  snow: { Icon: Snowflake, color: WEATHER_THEME.snow.light },
-}
-
-function fallbackCategory(greeting: BusinessStatus["greeting"]): WeatherCategory {
-  return greeting === "morning" || greeting === "afternoon" ? "clear-day" : "clear-night"
-}
-
 export function HeroSection() {
   const [mounted, setMounted] = useState(false)
   const [status, setStatus] = useState<BusinessStatus | null>(null)
-  const [weatherCategory, setWeatherCategory] = useState<WeatherCategory | null>(null)
   useEffect(() => {
     const frame = requestAnimationFrame(() => {
       setMounted(true)
@@ -43,16 +24,7 @@ export function HeroSection() {
     }
   }, [])
 
-  useEffect(() => {
-    if (!status?.isHoliday) return
-    getWeatherSnapshot().then((snapshot) => {
-      if (snapshot) setWeatherCategory(snapshot.category)
-    })
-  }, [status?.isHoliday])
-
   const showHolidayBanner = mounted && status?.isHoliday
-  const displayCategory = weatherCategory ?? (status ? fallbackCategory(status.greeting) : "clear-day")
-  const { Icon: WeatherIcon, color: weatherIconColor } = WEATHER_ICON_MAP[displayCategory]
   const heroCtaClass = "abh-site-cta abh-flat-control group/hero-cta relative inline-flex h-12 w-full items-center justify-center rounded-full px-7 text-base font-medium focus-visible:outline-none sm:w-[184px]"
 
   return (
@@ -64,7 +36,6 @@ export function HeroSection() {
         <div className="abh-home-hero__content flex w-full flex-col items-start text-left">
           {showHolidayBanner && status && (
             <span className="sr-only">
-              <WeatherIcon size={16} style={{ color: weatherIconColor }} aria-hidden="true" />
               Tech, Design &amp; E-Service are closed today for {status.holidayName} — Print &amp; Docu is open as usual
             </span>
           )}
@@ -72,7 +43,6 @@ export function HeroSection() {
             <div className="abh-home-hero__copy">
               <h1
                 className="abh-home-title text-foreground"
-                tabIndex={0}
                 onPointerMove={(event) => {
                   if (event.pointerType !== "mouse" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
                   const visual = event.currentTarget.querySelector<HTMLElement>(".abh-home-title__visual")
@@ -99,7 +69,7 @@ export function HeroSection() {
             </div>
           </div>
         </div>
-        <div className="abh-home-hero__actions mt-8 flex w-full items-center justify-center gap-3 sm:flex-row">
+        <div className="abh-home-hero__actions mt-8 flex w-full items-center justify-center gap-3">
           <Link href="/tools/quote" className={`${heroCtaClass} abh-site-cta-primary`}>Get a quote</Link>
           <Link href="/services" className={`${heroCtaClass} abh-site-cta-secondary`}>Services</Link>
         </div>
