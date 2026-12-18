@@ -38,7 +38,7 @@ export function HowItWorks() {
               How It Works
             </h2>
             <p className="abh-tagline max-w-md mx-auto mt-3">
-              No forms, no waiting rooms — just WhatsApp and a plan.
+              No waiting rooms — just WhatsApp and a plan.
             </p>
           </div>
         </ScrollBounce>
