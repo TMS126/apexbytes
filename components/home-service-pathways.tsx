@@ -1,3 +1,4 @@
+"use client"
 import Link from "next/link"
 import { ArrowUpRight, Desktop, Globe, ReadCvLogo, WhatsappLogo } from "@phosphor-icons/react"
 import { BIZ, waLink } from "@/lib/brand"
