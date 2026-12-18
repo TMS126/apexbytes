@@ -1,7 +1,7 @@
-// components/scroll-bounce.tsx — full file, paste over the current one
+// components/scroll-bounce.tsx — full file
 "use client"
 
-import { motion } from "framer-motion"
+import { motion, MotionConfig } from "framer-motion"
 import type { ReactNode } from "react"
 
 interface ScrollBounceProps {
@@ -10,39 +10,29 @@ interface ScrollBounceProps {
   delay?: number
 }
 
-// Easing = Material Design 3's "Emphasized Decelerate" curve — the one
-// Android itself uses for content entering the screen (app icon reveals,
-// list items, cards). Cubic-bezier, not a spring: it decelerates into a
-// single soft overshoot and settles, rather than oscillating back and
-// forth like a spring can. That single-overshoot settle is the specific
-// "Android" bounce feel being asked for here.
+// Material Design 3 "Emphasized Decelerate": one soft settle, no oscillation.
 const ANDROID_EMPHASIZED_DECELERATE: [number, number, number, number] = [0.05, 0.7, 0.1, 1.0]
 
 export function ScrollBounce({ children, className, delay = 0 }: ScrollBounceProps) {
   return (
-    <motion.div
-      className={className}
-      style={{ willChange: "transform, opacity" }}
-      initial={false}
-      whileInView={{ opacity: 1, y: 0, scale: 1 }}
-      // FIX: was `margin: "0px 0px -80px 0px"`, which shrank the trigger
-      // zone from the bottom. On mobile, the initial viewport (toolbar
-      // visible) is shorter than the real one users see after their first
-      // scroll — shrinking it further left above/near-fold cards outside
-      // the zone until a scroll forced Framer to recalculate. A positive
-      // bottom margin does the opposite: it extends the zone past the
-      // visible edge, so content is considered "in view" a little before
-      // it's literally on screen — which also covers the mobile toolbar
-      // gap instead of getting caught by it. Lowered `amount` too, so a
-      // sliver of visibility is enough instead of needing 20% in frame.
-      viewport={{ once: true, amount: 0, margin: "0px 0px 200px 0px" }}
-      transition={{
-        duration: 0.5,
-        ease: ANDROID_EMPHASIZED_DECELERATE,
-        delay,
-      }}
-    >
-      {children}
-    </motion.div>
+    // reducedMotion="user": when the OS asks for reduced motion, framer skips
+    // the y/scale movement and only fades opacity. Content always ends visible.
+    <MotionConfig reducedMotion="user">
+      <motion.div
+        className={className}
+        initial={{ opacity: 0, y: 24, scale: 0.98 }}
+        whileInView={{ opacity: 1, y: 0, scale: 1 }}
+        // Positive bottom margin = counts as "in view" 200px before it is on
+        // screen, which covers the mobile toolbar gap near the fold.
+        viewport={{ once: true, amount: 0, margin: "0px 0px 200px 0px" }}
+        transition={{
+          duration: 0.5,
+          ease: ANDROID_EMPHASIZED_DECELERATE,
+          delay,
+        }}
+      >
+        {children}
+      </motion.div>
+    </MotionConfig>
   )
-} 
+}
