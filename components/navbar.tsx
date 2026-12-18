@@ -143,8 +143,8 @@ export function Navbar() {
         )}
         <div className="abh-layout-container flex h-[var(--nav-h)] items-center justify-center">
 <div className="abh-nav-capsule relative grid w-full grid-cols-[auto_1fr_auto] items-center gap-4 xl:grid-cols-[1fr_auto_1fr]">            {/* Logo */}
-            <button
-              type="button"
+                <Link
+              href="/"
               aria-label="ApexBytesHub — go to homepage"
               className={cn(
                 glassPillClass,
@@ -154,12 +154,15 @@ export function Navbar() {
                   : "opacity-100 translate-y-0 pointer-events-auto"
               )}
               style={{ transition: "opacity 300ms, transform 300ms" }}
-              onClick={() => navigate("/")}
+              onClick={() => {
+                setMenuOpen(false)
+                window.scrollTo({ top: 0, behavior: "smooth" })
+              }}
             >
               <span className="relative inline-flex shrink-0">
                 <Image
                   src="/logo.png"
-                  alt="ApexBytesHub home"
+                  alt=""
                   width={36}
                   height={36}
                   className="relative block w-8 h-8 md:w-9 md:h-9 object-contain transition-[filter] duration-300"
@@ -174,7 +177,7 @@ export function Navbar() {
                   ApexBytesHub
                 </span>
               </div>
-            </button>
+            </Link>
 
             <nav aria-label="Primary navigation" className="hidden items-center gap-8 pointer-events-auto xl:flex">
               {NAV_ITEMS.filter((item) => !item.isCta).map((item) => {
@@ -197,10 +200,21 @@ export function Navbar() {
                     onMouseEnter={() => submenu && openSubmenu(item.id as "services" | "tools")}
                     onMouseLeave={submenu ? closeSubmenuSoon : undefined}
                     onFocus={() => submenu && openSubmenu(item.id as "services" | "tools")}
+                    onBlur={(event) => {
+                      if (submenu && !event.currentTarget.contains(event.relatedTarget as Node | null)) closeSubmenuSoon()
+                    }}
+                    onKeyDown={(event) => {
+                      if (submenu && event.key === "Escape" && activeSubmenu === item.id) {
+                        event.currentTarget.querySelector("a")?.focus()
+                        setActiveSubmenu(null)
+                      }
+                    }}
                   >
                     <Link
                       href={item.path}
                       aria-current={active ? "page" : undefined}
+                      aria-haspopup={submenu ? "true" : undefined}
+                      aria-expanded={submenu ? activeSubmenu === item.id : undefined}
                       className={cn("abh-link-underline whitespace-nowrap py-3 text-[0.9rem] font-semibold text-muted-foreground", active && "text-foreground")}
                     >
                       {item.label}
@@ -222,8 +236,7 @@ export function Navbar() {
                                     <Link
                                       href={hubRouteFor(hubId)}
                                       aria-current={pathname === hubRouteFor(hubId) || pathname.startsWith(`${hubRouteFor(hubId)}/`) ? "page" : undefined}
-                                      className="abh-link-underline mb-3 inline-flex items-center gap-2 text-sm font-semibold text-foreground"
-                                    >
+                                      className="abh-link-underline block w-fit py-1 text-sm text-muted-foreground hover:text-foreground"                                    >
                                       <HubIcon id={hubId} size={20} weight="regular" />
                                       {HUB_NAMES[hubId]}
                                     </Link>
@@ -245,8 +258,8 @@ export function Navbar() {
                             </div>
                             <div className="mt-5 flex justify-end border-t border-border/60 pt-4">
                               <Link
-                                href="/services"
-                                className="abh-link-underline inline-flex items-center gap-1.5 text-sm font-semibold text-foreground"
+                            href="/services"
+                            className={cn("abh-link-underline flex w-fit items-center gap-2 py-1 text-sm text-muted-foreground hover:text-foreground", selected && "font-bold text-foreground")}
                               >
                                 View all services
                                 <ArrowRight size={14} weight="bold" aria-hidden="true" />
