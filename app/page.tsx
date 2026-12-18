@@ -1,4 +1,4 @@
-// app/page.tsx
+// app/page.tsx — full file
 import "./homepage.css"
 import "./homepage-windows-cards.css"
 
@@ -8,8 +8,8 @@ import { CoreHubGrid } from "@/components/core-hub-grid"
 import { HomeServicePathways } from "@/components/home-service-pathways"
 import { HowItWorks } from "@/components/how-it-works"
 import { StatsBar } from "@/components/stats-bar"
-import { TestimonialsSection } from "@/components/testimonials-section"
 import { GoogleReviewsStrip } from "@/components/google-reviews-strip"
+import { StripSection, CtaBar } from "@/components/strip-section"
 import { Footer } from "@/components/footer"
 import { BIZ, waChatLink } from "@/lib/brand"
 import { PageNoticeBell } from "@/components/page-notice-bell"
@@ -26,8 +26,8 @@ export default function HomeRoute() {
           <HomeServicePathways />
           <HowItWorks />
           <StatsBar />
-          <TestimonialsSection />
           <GoogleReviewsStrip />
+          <StripSection />
           <CtaBar
             title="Ready to get started?"
             description={`WhatsApp us or visit us in ${BIZ.location} — we're always happy to help.`}
