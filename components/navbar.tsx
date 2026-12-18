@@ -258,8 +258,9 @@ export function Navbar() {
                             </div>
                             <div className="mt-5 flex justify-end border-t border-border/60 pt-4">
                               <Link
-                            href="/services"
-                            className={cn("abh-link-underline flex w-fit items-center gap-2 py-1 text-sm text-muted-foreground hover:text-foreground", selected && "font-bold text-foreground")}
+                                href="/services"
+                                aria-current={pathname === "/services" ? "page" : undefined}
+                                className={cn("abh-link-underline flex w-fit items-center gap-2 py-1 text-sm text-muted-foreground hover:text-foreground", pathname === "/services" && "font-bold text-foreground")}
                               >
                                 View all services
                                 <ArrowRight size={14} weight="bold" aria-hidden="true" />
@@ -359,5 +360,4 @@ export function Navbar() {
       <MobileMenu menuOpen={menuOpen} setMenuOpen={setMenuOpen} pathname={pathname} neutralColor={neutralColor} />
     </>
   )
-     } 
- 
+}
