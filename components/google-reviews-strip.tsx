@@ -1,0 +1,66 @@
+// components/google-reviews-strip.tsx
+"use client"
+
+import { Quotes, Star } from "@phosphor-icons/react"
+import { BIZ } from "@/lib/brand"
+import { ScrollBounce } from "@/components/scroll-bounce"
+
+// Update these two values whenever your Google profile changes.
+const RATING = "5.0"
+const REVIEW_COUNT = 4
+
+// Verbatim from Google. Do not edit the wording.
+const FEATURED_REVIEW = { quote: "Their service was best 👌", name: "Moses Setlhako" }
+
+export function GoogleReviewsStrip() {
+  return (
+    <section aria-labelledby="google-reviews-title" className="px-4 py-10 text-center md:px-8 md:py-14">
+      <ScrollBounce>
+        <div className="mx-auto max-w-2xl">
+          <p className="abh-eyebrow mb-2 justify-center">Google reviews</p>
+          <h2 id="google-reviews-title" className="abh-section-heading mb-4 mt-0 text-center">
+            Rated {RATING} on Google
+          </h2>
+          <div
+            className="mb-1 flex items-center justify-center gap-1"
+            role="img"
+            aria-label={`Rated ${RATING} out of 5 on Google, based on ${REVIEW_COUNT} reviews`}
+          >
+            {Array.from({ length: 5 }).map((_, i) => (
+              <Star key={i} size={20} weight="fill" className="text-muted-foreground" aria-hidden="true" />
+            ))}
+          </div>
+          <p className="text-sm text-muted-foreground">Based on {REVIEW_COUNT} Google reviews</p>
+
+          <figure className="abh-card mx-auto mt-8 max-w-md p-5 md:p-6">
+            <Quotes size={18} className="mx-auto mb-2 text-muted-foreground" aria-hidden="true" />
+            <blockquote className="text-base leading-relaxed text-foreground">{FEATURED_REVIEW.quote}</blockquote>
+            <figcaption className="mt-3 text-sm text-muted-foreground">
+              {FEATURED_REVIEW.name} · Google review
+            </figcaption>
+          </figure>
+
+          <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
+            <a
+              href={BIZ.mapsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="abh-site-cta-secondary inline-flex min-h-11 items-center justify-center rounded-full px-5 py-2.5 text-sm font-semibold"
+            >
+              See all reviews on Google<span className="sr-only"> (opens in a new tab)</span>
+            </a>
+            <a
+              href={BIZ.googleReviewUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="abh-site-cta-secondary inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold"
+            >
+              <Star size={16} weight="fill" aria-hidden="true" />
+              Leave a review<span className="sr-only"> (opens in a new tab)</span>
+            </a>
+          </div>
+        </div>
+      </ScrollBounce>
+    </section>
+  )
+}
