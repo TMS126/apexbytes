@@ -1,6 +1,4 @@
 // app/page.tsx
-"use client"
-
 import "./homepage.css"
 import "./homepage-windows-cards.css"
 
