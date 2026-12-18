@@ -52,7 +52,7 @@ export function HeroSection() {
                   event.currentTarget.style.setProperty("--hero-text-pointer-y", `${event.clientY - bounds.top}px`)
                 }}
               >
-                <span className="sr-only">Design. Print. Upgrade.</span>
+                <span className="sr-only">Design. Print. Upgrade. Print, design and tech services in Bothaville.</span>
                 <span aria-hidden="true" className="abh-home-title__visual">
                   <span className="abh-home-title__line">Design.</span>
                   <span className="abh-home-title__line">Print.</span>
