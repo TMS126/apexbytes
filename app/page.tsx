@@ -27,7 +27,7 @@ export default function HomeRoute() {
           <HowItWorks />
           <StatsBar />
           <TestimonialsSection />
-          <StripSection />
+          <GoogleReviewsStrip />
           <CtaBar
             title="Ready to get started?"
             description={`WhatsApp us or visit us in ${BIZ.location} — we're always happy to help.`}
