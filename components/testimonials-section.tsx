@@ -95,7 +95,7 @@ export function TestimonialsSection({
             <p className="abh-eyebrow mb-2">
               Testimonials
             </p>
-            <h2 className="mb-3 font-sans text-[1.8rem] font-medium text-foreground dark:text-foreground md:text-[2.25rem]">{title}</h2>
+                       <h2 className="abh-section-heading mb-3 text-center">{title}</h2>
             <p className="mx-auto mb-5 max-w-xl text-[1.05rem] font-medium text-muted-foreground dark:text-muted-foreground md:text-[1.2rem]">{subtitle}</p>
           </div>
         </ScrollBounce>
