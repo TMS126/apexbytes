@@ -75,7 +75,7 @@ function FooterContent() {
                         <Link
                           href={page.path}
                           aria-current={isActive ? "page" : undefined}
-                          className={`inline-block text-base hover:font-bold ${isActive ? "font-bold text-foreground dark:text-white" : "font-medium text-muted-foreground dark:text-muted-foreground"}`}
+                                                   className={`inline-block text-base hover:text-foreground ${isActive ? "font-bold text-foreground dark:text-white" : "font-medium text-muted-foreground dark:text-muted-foreground"}`}
                         >
                           {page.label}
                         </Link>
@@ -86,11 +86,11 @@ function FooterContent() {
               </nav>
 
               <div className="flex w-full flex-col items-center justify-start text-center md:col-start-3 md:row-start-1 md:items-end md:text-right">
-                <h3 className="mb-5 text-[0.84rem] font-medium uppercase tracking-widest text-muted-foreground">Connect With us:</h3>
+                <h3 className="mb-5 text-[0.84rem] font-medium uppercase tracking-widest text-muted-foreground">Connect with us</h3>
                 <div className="flex items-center gap-5">
                   <a href={WA.general} target="_blank" rel="noopener noreferrer" aria-label={`Contact ${BIZ.name} on WhatsApp`} title="WhatsApp" className="abh-footer-icon-link"><WhatsappLogo weight="regular" size={25} /></a>
                   <a href={`mailto:${BIZ.email}`} aria-label={`Email ${BIZ.name}`} title="Email" className="abh-footer-icon-link"><EnvelopeSimple weight="regular" size={25} /></a>
-                  <a href={BIZ.facebookUrl} target="_blank" rel="noopener noreferrer" aria-label="Visit ApexbytesHub on Facebook" title="Facebook" className="abh-footer-icon-link"><FacebookLogo weight="regular" size={25} /></a>
+                  <a href={BIZ.facebookUrl} target="_blank" rel="noopener noreferrer" aria-label={`Visit ${BIZ.name} on Facebook`} title="Facebook" className="abh-footer-icon-link"><FacebookLogo weight="regular" size={25} /></a>
                   <a href={`tel:${BIZ.callPhoneE164}`} aria-label={`Call ${BIZ.name}`} title="Phone" className="abh-footer-icon-link"><Phone weight="regular" size={25} /></a>
                 </div>
               </div>
