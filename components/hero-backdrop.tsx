@@ -1,3 +1,4 @@
+// components/hero-backdrop.tsx — full file
 "use client"
 
 import { useEffect, useState } from "react"
@@ -49,6 +50,7 @@ export function HeroBackdrop() {
 
   const activeScene = SCENES[position.current]
   const activeColor = HUB_COLORS[activeScene.hub].primary
+  const nextIndex = (position.current + 1) % SCENES.length
 
   return (
     <div
@@ -58,8 +60,12 @@ export function HeroBackdrop() {
     >
       <div className="abh-home-hero__photo-stack absolute inset-0">
         {SCENES.map((scene, index) => {
-          const visible = index === position.current || index === position.previous
           const isCurrent = index === position.current
+          const isPrevious = index === position.previous
+          // Only the scene on screen, the one fading out, and the next one
+          // (preloaded at opacity 0) are mounted. The rest cost nothing.
+          if (!isCurrent && !isPrevious && index !== nextIndex) return null
+          const visible = isCurrent || isPrevious
           return (
             <div
               key={scene.hub}
@@ -80,7 +86,6 @@ export function HeroBackdrop() {
                 src={src(scene.dark)}
                 alt=""
                 fill
-                priority={index === 0}
                 sizes="(max-width: 760px) 100vw, 50vw"
                 className="abh-home-hero__photo-dark object-cover"
                 style={{ objectPosition: "center" }}
