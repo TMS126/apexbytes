@@ -16,7 +16,7 @@ export function CoreHubGrid() {
         <ScrollBounce>
           <div className="mb-8 max-w-2xl text-left md:mb-10">
             <p className="abh-eyebrow mb-3">A clear place to start</p>
-           // components/core-hub-grid.tsx — REPLACE line 19
+        
             <h2 id="core-hubs-title" className="abh-section-heading mt-0 scroll-mt-[calc(var(--nav-h)+16px)] text-left">
               What we can help with
             </h2>
