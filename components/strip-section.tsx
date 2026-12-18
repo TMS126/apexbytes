@@ -15,7 +15,7 @@ export function StripSection() {
             <p className="abh-eyebrow mb-2">
               Why ApexBytesHub
             </p>
-            <h2 className="font-sans font-medium text-2xl md:text-3xl text-foreground">
+                        <h2 className="abh-section-heading mt-0 text-center">
               Fast, Friendly &amp; Local
             </h2>
           </div>
@@ -34,7 +34,7 @@ export function StripSection() {
 
 function StripCard({ item }: { item: (typeof STRIP_ITEMS)[number] }) {
   return (
-    <div className="abh-card relative h-full py-3 pl-2 pr-4">
+        <div className="abh-card relative h-full p-5 md:p-6">
       <div className="relative z-10">
         <div className="mb-5 flex h-9 w-9 items-center justify-center rounded-xl bg-transparent text-foreground">
           {item.iconName === "Rocket" && <Rocket weight="regular" className="w-6 h-6" aria-hidden="true" />}
