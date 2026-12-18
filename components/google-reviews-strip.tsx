@@ -9,6 +9,15 @@ import { ScrollBounce } from "@/components/scroll-bounce"
 const RATING = "5.0"
 const REVIEW_COUNT = 4
 
+// Google "Place ID" for the business (looks like ChIJ...). Paste it here and the
+// "See all reviews" button opens the reviews list directly.
+// Find it: Google "Place ID Finder", search the business, copy the ID.
+// Until it is filled in, the button falls back to a Google search for the business.
+const GOOGLE_PLACE_ID: string = ""
+const ALL_REVIEWS_URL = GOOGLE_PLACE_ID
+  ? `https://search.google.com/local/reviews?placeid=${ChIJX8us_c3Nlh4RVWzf-mG9iMk}`
+  : "https://www.google.com/search?q=ApexBytesHub+Bothaville+Google+reviews"
+
 // Verbatim from Google. Do not edit the wording.
 const FEATURED_REVIEW = { quote: "Their service was best 👌", name: "Moses Setlhako" }
 
@@ -42,7 +51,7 @@ export function GoogleReviewsStrip() {
 
           <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
             <a
-              href={BIZ.mapsUrl}
+              href={ALL_REVIEWS_URL}
               target="_blank"
               rel="noopener noreferrer"
               className="abh-site-cta-secondary inline-flex min-h-11 items-center justify-center rounded-full px-5 py-2.5 text-sm font-semibold"
