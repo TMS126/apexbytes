@@ -8,7 +8,7 @@ import { ServiceDetailPage } from "@/components/services-page/service-detail-pag
 import { ServiceHubRoutePage } from "@/components/services-page/hub-route-page"
 import { CtaBar } from "@/components/strip-section"
 import { Navbar } from "@/components/navbar"
-import { TestimonialsSection } from "@/components/testimonials-section"
+import { GoogleReviewsStrip } from "@/components/google-reviews-strip"
 import { Footer } from "@/components/footer"
 import { HUBS } from "@/lib/data"
 import { BIZ, waChatLink, type HubKey } from "@/lib/brand"
@@ -167,7 +167,7 @@ export default async function ServicesRoute({
           </main>
         )}
         {selectedService && <ServiceDetailPage service={selectedService} />}
-        {!selectedService && <TestimonialsSection />}
+        {!selectedService && <GoogleReviewsStrip />}
         <CtaBar
           title="Not sure what you need?"
           description="Just WhatsApp us and we'll guide you in the right direction."

@@ -9,7 +9,7 @@ import { AboutHeader } from "@/components/about/about-header"
 import { AboutStory } from "@/components/about/about-story"
 import { AboutTeam } from "@/components/about/about-team"
 import { AboutStandards } from "@/components/about/about-standards"
-import { AboutTestimonials } from "@/components/about/about-testimonials"
+import { GoogleReviewsStrip } from "@/components/google-reviews-strip"
 import { AboutMission } from "@/components/about/about-mission"
 
 export function AboutPage() {
@@ -31,7 +31,7 @@ export function AboutPage() {
         <AboutStory blueColor={blueColor} blueOnCard={blueOnCard} orangeOnCard={orangeOnCard} cardBg={cardBg} />
         <AboutTeam blueColor={blueColor} />
         <AboutStandards />
-        <AboutTestimonials />
+        <GoogleReviewsStrip />
         <AboutMission />
       </main>
     </div>
