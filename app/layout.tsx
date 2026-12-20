@@ -43,7 +43,7 @@ const SITE_DESCRIPTION = 'ApexBytesHub (ABH) by Theji is based in Kgotsong, Both
 const GOOGLE_VERIFICATION = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION
 const BING_VERIFICATION = process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION
 
-export const metadata: Metadata = {
+const baseMetadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: SITE_TITLE,
   description: SITE_DESCRIPTION,
@@ -83,6 +83,25 @@ export const metadata: Metadata = {
     apple: [{ url: '/apple-icon.png', type: 'image/png' }],
     shortcut: [{ url: '/logo.png', type: 'image/png' }],
   },
+}
+
+export function generateMetadata(): Metadata {
+  if (!isChristmasHatSeason()) return baseMetadata
+
+  return {
+    ...baseMetadata,
+    icons: {
+      icon: [
+        { url: '/favicon-light-32-christmas.png', sizes: '32x32', type: 'image/png', media: '(prefers-color-scheme: light)' },
+        { url: '/favicon-light-16-christmas.png', sizes: '16x16', type: 'image/png', media: '(prefers-color-scheme: light)' },
+        { url: '/favicon-dark-32-christmas.png', sizes: '32x32', type: 'image/png', media: '(prefers-color-scheme: dark)' },
+        { url: '/favicon-dark-16-christmas.png', sizes: '16x16', type: 'image/png', media: '(prefers-color-scheme: dark)' },
+        { url: '/favicon-1-christmas.ico', type: 'image/x-icon' },
+      ],
+      apple: [{ url: '/apple-icon-christmas.png', type: 'image/png' }],
+      shortcut: [{ url: '/favicon-1-christmas.ico', type: 'image/x-icon' }],
+    },
+  }
 }
 
 // themeColor is a <meta> tag: it needs real hex values, not var(--x) strings.
