@@ -14,7 +14,7 @@ function CompactTestimonials() {
         return (
             <motion.li
               key={r.name + i}
-              className="abh-card abh-card-rule abh-interactive-card flex h-full min-w-0 flex-col items-center p-5 text-center"
+              className="abh-card abh-card-rule flex h-full min-w-0 flex-col items-center p-5 text-center"
               style={{ willChange: "transform, opacity" }}
               initial={false}
               whileInView={{ opacity: 1, y: 0, scale: 1 }}
@@ -27,9 +27,10 @@ function CompactTestimonials() {
                 <UserCircle size={30} weight="regular" />
               </div>
               <p className="abh-card-heading text-[0.9rem] truncate max-w-full">{r.name}</p>
-              <div className="flex items-center gap-0.5 mt-1">
+              <p className="mt-1 text-xs text-muted-foreground">Service: {r.serviceUsed}</p>
+              <div className="mt-1 flex items-center gap-0.5" role="img" aria-label={`${r.rating} out of 5 stars`}>
                 {Array.from({ length: 5 }).map((_, si) => (
-                  <Star key={si} size={11} weight="regular" className={si < r.rating ? "text-muted-foreground" : "text-border"} />
+                  <Star key={si} size={11} weight="regular" className={si < r.rating ? "text-muted-foreground" : "text-border"} aria-hidden="true" />
                 ))}
               </div>
             </motion.li>

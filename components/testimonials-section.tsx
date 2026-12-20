@@ -114,6 +114,7 @@ export function TestimonialsSection({
                       {review.initials}
                     </div>
                     <p className="text-[1.05rem] font-medium text-foreground dark:text-foreground">{review.name}</p>
+                    <p className="mt-1 text-xs text-muted-foreground">Service: {review.serviceUsed}</p>
                     <span className="mt-2 rounded-full px-3.5 py-1.5 text-[0.76rem] font-medium" style={{ backgroundColor: solid, color: "var(--text-on-hub-tag)" }}>
                       {HUB_NAMES[review.hubId as HubKey]}
                     </span>

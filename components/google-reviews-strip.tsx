@@ -13,9 +13,9 @@ const REVIEW_COUNT = 4
 // "See all reviews" button opens the reviews list directly.
 // Find it: Google "Place ID Finder", search the business, copy the ID.
 // Until it is filled in, the button falls back to a Google search for the business.
-const GOOGLE_PLACE_ID: string = ""
+const GOOGLE_PLACE_ID = "ChIJX8us_c3Nlh4RVWzf-mG9iMk"
 const ALL_REVIEWS_URL = GOOGLE_PLACE_ID
-  ? `https://search.google.com/local/reviews?placeid=${ChIJX8us_c3Nlh4RVWzf-mG9iMk}`
+  ? `https://search.google.com/local/reviews?placeid=${encodeURIComponent(GOOGLE_PLACE_ID)}`
   : "https://www.google.com/search?q=ApexBytesHub+Bothaville+Google+reviews"
 
 // Verbatim from Google. Do not edit the wording.
