@@ -3,6 +3,7 @@
 
 import { useState, useEffect, useRef, useCallback, useMemo } from "react"
 import { useTheme } from "next-themes"
+import { useReducedMotion } from "framer-motion"
 import { useRouter, usePathname } from "next/navigation"
 import Image from "next/image"
 import Link from "next/link"
@@ -34,6 +35,7 @@ export function Navbar() {
   const pathname = usePathname()
   const { theme, setTheme } = useTheme()
   const calculatorOpen = useCalculatorOpen()
+  const reduceMotion = useReducedMotion()
 
   // Keep theme-dependent markup deterministic during SSR and the first client
   // render. next-themes resolves the stored theme only after hydration.
@@ -90,9 +92,9 @@ export function Navbar() {
     (path: string) => {
       router.push(path)
       setMenuOpen(false)
-      window.scrollTo({ top: 0, behavior: "smooth" })
+      window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" })
     },
-    [router, setMenuOpen]
+    [router, setMenuOpen, reduceMotion]
   )
 
   const handleThemeToggle = () => setTheme(theme === "dark" ? "light" : "dark")
@@ -128,8 +130,10 @@ export function Navbar() {
       <header
         data-nav-scrolled={hasScrolled ? "true" : "false"}
         data-nav-visible={navVisible && !menuOpen ? "true" : "false"}
+        aria-hidden={!navVisible && !menuOpen}
+        inert={!navVisible && !menuOpen}
         className={cn(
-          "abh-site-header fixed left-0 right-0 top-[var(--banner-h,0px)] z-[9999] flex flex-col border-b border-transparent bg-transparent pointer-events-none transition-[top,transform,opacity,background-color,backdrop-filter] duration-300 ease-out",
+          "abh-site-header fixed left-0 right-0 top-[var(--banner-h,0px)] z-[9999] flex flex-col border-b border-transparent bg-transparent pointer-events-none transition-[top,transform,opacity,background-color,backdrop-filter] duration-300 ease-out motion-reduce:transition-none",
           !navVisible && !menuOpen ? "-translate-y-full opacity-0" : "translate-y-0 opacity-100",
         )}
       >
@@ -146,6 +150,9 @@ export function Navbar() {
                 <Link
               href="/"
               aria-label="ApexBytesHub — go to homepage"
+              aria-hidden={menuOpen || !navVisible}
+              inert={menuOpen || !navVisible}
+              tabIndex={menuOpen || !navVisible ? -1 : 0}
               className={cn(
                 glassPillClass,
                 "flex items-center gap-2 cursor-pointer select-none pointer-events-auto group bg-transparent hover:bg-transparent active:bg-transparent focus-visible:bg-transparent shadow-none hover:shadow-none transition-all duration-300 px-1",
@@ -153,10 +160,10 @@ export function Navbar() {
                   ? "opacity-0 -translate-y-20 pointer-events-none"
                   : "opacity-100 translate-y-0 pointer-events-auto"
               )}
-              style={{ transition: "opacity 300ms, transform 300ms" }}
+              style={{ transition: reduceMotion ? "none" : "opacity 300ms, transform 300ms" }}
               onClick={() => {
                 setMenuOpen(false)
-                window.scrollTo({ top: 0, behavior: "smooth" })
+                window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" })
               }}
             >
               <span className="relative inline-flex shrink-0">
@@ -296,7 +303,9 @@ export function Navbar() {
                 "relative col-start-3 ml-auto flex items-center gap-3 pointer-events-auto transition-all duration-300",
                 !navVisible && !menuOpen ? "-translate-y-20 opacity-0" : "translate-y-0 opacity-100"
               )}
-              style={{ transition: "opacity 300ms, transform 300ms" }}
+              aria-hidden={!navVisible && !menuOpen}
+              inert={!navVisible && !menuOpen}
+              style={{ transition: reduceMotion ? "none" : "opacity 300ms, transform 300ms" }}
             >
               <button
                 ref={menuToggleRef}

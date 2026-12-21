@@ -61,6 +61,7 @@ export function CtaBar({
   buttonText,
   buttonHref,
   onButtonClick,
+  secondaryAction,
   badgeText = "Get In Touch",
   fullBleed = false,
 }: {
@@ -71,6 +72,7 @@ export function CtaBar({
   buttonText: string
   buttonHref?: string
   onButtonClick?: () => void
+  secondaryAction?: { label: string; href: string }
   /** Defaults to "Get In Touch"; pages can supply their own framing. */
   badgeText?: string
 }) {
@@ -81,13 +83,21 @@ export function CtaBar({
       title={title}
       description={description}
       fullBleed={fullBleed}
-      actions={[{
-        label: buttonText,
-        href: buttonHref || WA.general,
-        variant: "whatsapp",
-        icon: <WhatsappLogo weight="fill" className="h-6 w-6 shrink-0" aria-hidden="true" />,
-        onClick: onButtonClick,
-      }]}
+      actions={[
+        {
+          label: buttonText,
+          href: buttonHref || WA.general,
+          variant: "whatsapp",
+          icon: <WhatsappLogo weight="fill" className="h-6 w-6 shrink-0" aria-hidden="true" />,
+          onClick: onButtonClick,
+        },
+        ...(secondaryAction ? [{
+          label: secondaryAction.label,
+          href: secondaryAction.href,
+          variant: "secondary" as const,
+          icon: <MapPin className="h-5 w-5 shrink-0" aria-hidden="true" />,
+        }] : []),
+      ]}
     />
   )
 }

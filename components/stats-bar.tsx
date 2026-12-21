@@ -1,7 +1,7 @@
 // components/stats-bar.tsx
 "use client"
 
-import { PlusCircle, Gear, Wrench, CalendarCheck } from "@phosphor-icons/react"
+import { PlusCircle, Gear, Globe, CalendarCheck } from "@phosphor-icons/react"
 import { BIZ } from "@/lib/brand"
 import { ScrollBounce } from "@/components/scroll-bounce"
 
@@ -9,17 +9,17 @@ export function StatsBar() {
   const stats = [
     { icon: PlusCircle, value: BIZ.hubCount, label: "Service Hubs" },
     { icon: Gear, value: BIZ.serviceCount, label: "Services" },
-    { icon: Wrench, value: "Fast", label: "Turnaround" },
-    { icon: CalendarCheck, value: `${new Date().getFullYear() - parseInt(BIZ.yearFounded)}+ yrs`, label: "Experience" },
+    { icon: Globe, value: "Nationwide", label: "Remote CV & job-application help" },
+    { icon: CalendarCheck, value: `Since ${BIZ.yearFounded}`, label: "Serving Bothaville" },
   ]
 
   return (
-    <section aria-label="Key stats" className="px-4 md:px-8 py-10 md:py-14 text-center transition-colors duration-300">
+    <section aria-label="Key facts" className="px-4 md:px-8 py-10 md:py-14 text-center transition-colors duration-300">
       <ScrollBounce>
-        <p className="abh-eyebrow mb-2 justify-center">By the Numbers</p>
+        <p className="abh-eyebrow mb-2 justify-center">At a glance</p>
                 <h2 className="abh-section-heading mb-8 mt-0 text-center">What We Bring to the Table</h2>
       </ScrollBounce>
-      <div className="abh-layout-grid abh-layout-grid--stats abh-frame" role="list" aria-label="Key stats">
+      <div className="abh-layout-grid abh-layout-grid--stats abh-frame" role="list" aria-label="Key facts">
       {stats.map((stat, i) => {
           const Icon = stat.icon
           return (

@@ -19,7 +19,7 @@ export default function HomeRoute() {
     <div className="abh-homepage-layout min-h-screen bg-background">
       <Navbar />
       <PageNoticeBell page="home" />
-      <main id="main-content">
+      <main id="main-content" tabIndex={-1}>
         <div className="animate-fade-up">
           <HeroSection />
           <CoreHubGrid />
@@ -33,6 +33,7 @@ export default function HomeRoute() {
             description={`WhatsApp us or visit us in ${BIZ.location} — we're always happy to help.`}
             buttonText="WhatsApp Us Now"
             buttonHref={waChatLink()}
+            secondaryAction={{ label: "Get directions", href: BIZ.mapCoordinatesUrl }}
           />
         </div>
       </main>

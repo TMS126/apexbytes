@@ -27,6 +27,7 @@ export interface HomeNotice {
   sourceUrl?: string
   date?: string
   closingDate?: string
+  expiresAt?: string
 }
 
 type EserviceBellUpdatePayload = {
@@ -68,6 +69,13 @@ const PAGE_LABEL: Record<NoticePage, string> = {
 // away and back, yet a refresh starts the page clean. Dismissing never
 // navigates anywhere.
 const dismissedByPage = new Map<NoticePage, Set<string>>()
+
+function focusMainContent() {
+  const main = document.getElementById("main-content")
+  if (!main) return
+  if (!main.hasAttribute("tabindex")) main.setAttribute("tabindex", "-1")
+  main.focus({ preventScroll: true })
+}
 
 // ─── PER-PAGE NOTICE CONTENT ───────────────────────────────────────────────
 const PAGE_NOTICES: Record<Exclude<NoticePage, "home">, HomeNotice[]> = {
@@ -161,6 +169,7 @@ function NoticeCard({ notice, onDismiss }: { notice: HomeNotice; onDismiss: (id:
           )}
           <button
             type="button"
+            data-notice-dismiss=""
             onClick={() => onDismiss(notice.id)}
             className="abh-notice-dismiss mt-2 w-fit text-sm font-medium text-foreground underline underline-offset-4"
           >
@@ -176,6 +185,7 @@ function NoticeCard({ notice, onDismiss }: { notice: HomeNotice; onDismiss: (id:
 export function PageNoticeBell({ page, className }: { page: NoticePage; className?: string }) {
   // ── State & refs ──
   const [dailyEserviceNotices, setDailyEserviceNotices] = useState<HomeNotice[]>([])
+  const [clockNow, setClockNow] = useState(0)
   const notices = page === "home"
     ? [...HOME_NOTICES, ...dailyEserviceNotices]
     : page === "services"
@@ -187,12 +197,24 @@ export function PageNoticeBell({ page, className }: { page: NoticePage; classNam
   const [dismissedIds, setDismissedIds] = useState<Set<string>>(() => new Set(dismissedByPage.get(page) ?? []))
   const buttonRef = useRef<HTMLButtonElement>(null)
   const panelRef = useRef<HTMLDivElement>(null)
+  const pendingDismissFocus = useRef<"remaining" | "main" | null>(null)
   const titleId = useId()
   const panelId = useId()
   const reduceMotion = useReducedMotion()
 
   // ── Derived data ──
-  const visibleNotices = notices.filter((notice) => !dismissedIds.has(notice.id))
+  const visibleNotices = notices.filter((notice) => {
+    if (dismissedIds.has(notice.id)) return false
+    if (!notice.expiresAt) return true
+    const expiresAt = Date.parse(notice.expiresAt)
+    return !Number.isFinite(expiresAt) || expiresAt > clockNow
+  })
+  const nextNoticeExpiry = notices.reduce<number | null>((nearest, notice) => {
+    if (!notice.expiresAt) return nearest
+    const expiresAt = Date.parse(notice.expiresAt)
+    if (!Number.isFinite(expiresAt) || expiresAt <= clockNow) return nearest
+    return nearest === null ? expiresAt : Math.min(nearest, expiresAt)
+  }, null)
   const groups = visibleNotices.reduce<Array<{ label: string; notices: HomeNotice[] }>>((result, notice) => {
     const label = notice.category ?? VARIANT_LABEL[notice.variant]
     const group = result.find((item) => item.label === label)
@@ -208,6 +230,42 @@ export function PageNoticeBell({ page, className }: { page: NoticePage; classNam
   }
 
   // ── Effects (all hooks stay above the early return below) ──
+  useEffect(() => {
+    const frame = requestAnimationFrame(() => setClockNow(Date.now()))
+    return () => cancelAnimationFrame(frame)
+  }, [])
+
+  useEffect(() => {
+    if (!clockNow || nextNoticeExpiry === null) return
+    const delay = Math.max(0, nextNoticeExpiry - Date.now() + 1)
+    const timer = window.setTimeout(() => setClockNow(Date.now()), Math.min(delay, 2_147_483_647))
+    return () => window.clearTimeout(timer)
+  }, [clockNow, nextNoticeExpiry])
+
+  useEffect(() => {
+    const destination = pendingDismissFocus.current
+    if (!destination) return
+    pendingDismissFocus.current = null
+    const frame = requestAnimationFrame(() => {
+      if (destination === "main") {
+        focusMainContent()
+        return
+      }
+      const nextDismiss = panelRef.current?.querySelector<HTMLButtonElement>("[data-notice-dismiss]")
+      ;(nextDismiss ?? buttonRef.current)?.focus({ preventScroll: true })
+    })
+    return () => cancelAnimationFrame(frame)
+  }, [visibleNotices.length])
+
+  useEffect(() => {
+    if (!open || visibleNotices.length > 0) return
+    const frame = requestAnimationFrame(() => {
+      setOpen(false)
+      focusMainContent()
+    })
+    return () => cancelAnimationFrame(frame)
+  }, [open, visibleNotices.length])
+
   // Daily official-source changes are published into the existing Home and
   // Services bells. Static notices remain available if the feed is down.
   useEffect(() => {
@@ -299,9 +357,12 @@ export function PageNoticeBell({ page, className }: { page: NoticePage; classNam
     next.add(id)
     setDismissedIds(next)
     dismissedByPage.set(page, next)
-    if (next.size >= notices.length) {
+    if (visibleNotices.length <= 1) {
+      pendingDismissFocus.current = "main"
       setOpen(false)
       setUnread(false)
+    } else {
+      pendingDismissFocus.current = "remaining"
     }
   }
 
@@ -309,6 +370,7 @@ export function PageNoticeBell({ page, className }: { page: NoticePage; classNam
     const next = new Set(notices.map((notice) => notice.id))
     setDismissedIds(next)
     dismissedByPage.set(page, next)
+    pendingDismissFocus.current = "main"
     setOpen(false)
     setUnread(false)
   }

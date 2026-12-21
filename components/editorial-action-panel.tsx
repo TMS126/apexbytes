@@ -8,7 +8,7 @@ import { cn } from "@/lib/utils"
 export type EditorialPanelAction = {
   label: string
   href: string
-  variant?: "primary" | "whatsapp"
+  variant?: "primary" | "secondary" | "whatsapp"
   icon?: ReactNode
   className?: string
   onClick?: () => void
@@ -31,7 +31,9 @@ function PanelAction({ action }: { action: EditorialPanelAction }) {
     "inline-flex min-h-12 items-center justify-center gap-3 text-base font-medium focus-visible:outline-none",
     action.variant === "whatsapp"
       ? "abh-wa-btn px-8 py-4 active:scale-95"
-      : "abh-site-cta rounded-full px-7",
+      : action.variant === "secondary"
+        ? "abh-site-cta-secondary rounded-full px-7"
+        : "abh-site-cta rounded-full px-7",
     action.className,
   )
   const content = <>{action.icon}{action.label}</>

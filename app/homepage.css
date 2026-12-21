@@ -143,7 +143,7 @@
 .abh-homepage-layout main > .animate-fade-up > section[aria-labelledby="core-hubs-title"],
 .abh-homepage-layout main > .animate-fade-up > section[aria-labelledby="how-it-works-title"],
 .abh-homepage-layout main > .animate-fade-up > section[aria-label="Why choose us"],
-.abh-homepage-layout main > .animate-fade-up > section[aria-label="Key stats"],
+.abh-homepage-layout main > .animate-fade-up > section[aria-label="Key facts"],
 
 .abh-homepage-layout main > .animate-fade-up > section[aria-label="Call to action"] {
   padding-block: clamp(4.5rem, 9vw, 7.5rem);
@@ -197,10 +197,10 @@
 .abh-homepage-layout [aria-labelledby="core-hubs-title"] ul > li {
   padding: 0 clamp(.25rem, 1vw, 1rem);
 }
-.abh-homepage-layout [aria-label="Key stats"] [role="list"] > * + * {
+.abh-homepage-layout [aria-label="Key facts"] [role="list"] > * + * {
   border-left: 1px solid var(--home-rule);
 }
-.abh-homepage-layout [aria-label="Key stats"] [role="list"] > * {
+.abh-homepage-layout [aria-label="Key facts"] [role="list"] > * {
   border-bottom: 1px solid var(--home-rule);
 }
 .abh-homepage-layout [aria-label="Why choose us"] .h-full {
@@ -239,8 +239,8 @@
   .abh-homepage-layout .abh-home-hero > div.relative.z-10 { width: 100%; }
   .abh-homepage-layout .abh-home-title { font-size: clamp(3.25rem, 13vw, 5.25rem); }
   .abh-homepage-layout .abh-home-hero > div.relative.z-10 > div > p:nth-of-type(2) { max-width: 32ch; }
-  .abh-homepage-layout [aria-label="Key stats"] [role="list"] > * + * { border-left: 0; }
-  .abh-homepage-layout [aria-label="Key stats"] [role="list"] > *:nth-child(even) { border-left: 1px solid var(--home-rule); }
+  .abh-homepage-layout [aria-label="Key facts"] [role="list"] > * + * { border-left: 0; }
+  .abh-homepage-layout [aria-label="Key facts"] [role="list"] > *:nth-child(even) { border-left: 1px solid var(--home-rule); }
 }
 @media (prefers-reduced-motion: reduce) {
   .abh-homepage-layout .abh-home-hero::after { opacity: 0; }

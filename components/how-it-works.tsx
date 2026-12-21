@@ -43,11 +43,12 @@ export function HowItWorks() {
           </div>
         </ScrollBounce>
 
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
+        <ol aria-label="Three steps to get help" className="m-0 grid list-none grid-cols-1 gap-6 p-0 sm:grid-cols-3">
           {STEPS.map((step, index) => {
             const StepIcon = step.icon
             return (
-              <ScrollBounce key={step.title} delay={index * 0.1}>
+              <li key={step.title} className="min-w-0">
+              <ScrollBounce className="h-full" delay={index * 0.1}>
                 <div className="abh-card relative isolate h-full overflow-hidden p-6 md:p-7 flex flex-col items-center text-center">
                   <div className="relative mb-4">
                     <div className="flex size-14 items-center justify-center text-muted-foreground">
@@ -55,7 +56,7 @@ export function HowItWorks() {
                     </div>
                     <span
                       className="absolute -top-2 -right-2 w-6 h-6 rounded-full flex items-center justify-center text-[0.72rem] font-medium border-2 border-background"
-                      style={{ backgroundColor: `${TOKEN.orangeText}18`, color: TOKEN.orangeText }}
+                      style={{ backgroundColor: `color-mix(in srgb, ${TOKEN.orangeText} 9%, transparent)`, color: TOKEN.orangeText }}
                       aria-hidden="true"
                     >
                       {String(index + 1).padStart(2, "0")}
@@ -68,9 +69,10 @@ export function HowItWorks() {
                   <p className="abh-body text-[0.92rem]">{step.desc}</p>
                 </div>
               </ScrollBounce>
+              </li>
             )
           })}
-        </div>
+        </ol>
       </div>
     </section>
   )

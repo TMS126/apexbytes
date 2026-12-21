@@ -7,13 +7,15 @@ const PATHWAYS = [
   {
     id: "cv-and-applications",
     category: "CV and job applications",
-    title: "CVs & job applications",
+    title: "CVs & online job applications",
     icon: ReadCvLogo,
-    description: "Get help creating or refreshing a CV, or preparing an online job application.",
-    checklist: "Bring your ID, education and work-history details, any current CV, and the job advert or post number.",
-    process: "We check what the task needs, confirm the service and price, then review the CV or application with you before delivery or submission.",
+    description: "Get help creating or refreshing a CV, or follow the separate link for online job-application help.",
+    checklist: "For CV work, bring your ID, education and work-history details, and any current CV. For an online application, bring the job advert or post number and its supporting documents.",
+    process: "We confirm which service fits your task and its price, then review your CV details or work through the online application with you before submission.",
     href: "/services/doc",
-    action: "See document services",
+    action: "See CV services",
+    secondaryHref: "/services/eservice",
+    secondaryAction: "Online application help",
     message: `Hi ${BIZ.name}, I'd like help with a CV or job application. What information and documents should I bring?`,
   },
   {
@@ -22,11 +24,11 @@ const PATHWAYS = [
     title: "PC & software support",
     icon: Desktop,
     description: "Get help with software installation, troubleshooting, updates, and common computer issues.",
-    checklist: "Tell us the device model and what is going wrong. Bring the device and charger; back up important files first if you can.",
-    process: "We inspect the issue, agree the work and price before starting, then test the result with you at handover.",
+    checklist: "Message us first with the device model and issue. If an in-person assessment is needed, bring the device and charger; back up important files first if you can.",
+    process: "We first check whether the issue can be handled remotely or needs an in-person assessment, agree the work and price before starting, then test the result with you.",
     href: "/services/tech",
     action: "See tech services",
-    message: `Hi ${BIZ.name}, I need help with a computer or software issue. What should I bring in for an assessment?`,
+    message: `Hi ${BIZ.name}, I need help with a computer or software issue. Can it be handled remotely, or should I bring the device in for an assessment?`,
   },
   {
     id: "government-eservices",
@@ -90,6 +92,12 @@ export function HomeServicePathways() {
                     {pathway.action}
                     <ArrowUpRight size={15} aria-hidden="true" />
                   </Link>
+                  {"secondaryHref" in pathway && pathway.secondaryHref && pathway.secondaryAction && (
+                    <Link href={pathway.secondaryHref} className="abh-flat-control inline-flex min-h-10 items-center gap-2 text-sm font-semibold">
+                      {pathway.secondaryAction}
+                      <ArrowUpRight size={15} aria-hidden="true" />
+                    </Link>
+                  )}
                   <a href={waLink(pathway.message)} target="_blank" rel="noopener noreferrer" className="abh-flat-control inline-flex min-h-10 items-center gap-2 text-sm font-semibold">
                     <WhatsappLogo size={16} weight="fill" aria-hidden="true" />
                     Ask on WhatsApp

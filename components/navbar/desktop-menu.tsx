@@ -81,12 +81,10 @@ export function DesktopMenu({
   return (
     <div
       ref={containerRef}
-      role="menu"
-      aria-label="Main navigation"
       aria-hidden={!menuOpen}
       inert={!menuOpen}
       className={cn(
-        "hidden md:block absolute right-0 top-full mt-4 min-w-[230px] rounded-lg border border-border/60 bg-background p-3 shadow-[var(--shadow-card-lift)] transition-all duration-200 ease-out origin-top-right",
+        "hidden md:block absolute right-0 top-full mt-4 min-w-[230px] rounded-lg border border-border/60 bg-background p-3 shadow-[var(--shadow-card-lift)] transition-all duration-200 ease-out origin-top-right motion-reduce:transition-none",
         menuOpen ? "opacity-100 scale-100 pointer-events-auto" : "opacity-0 scale-95 pointer-events-none"
       )}
     >
@@ -111,7 +109,6 @@ export function DesktopMenu({
               <div key={item.id} className="pt-1 pb-1">
                 <button
                   type="button"
-                  role="menuitem"
                   tabIndex={menuOpen ? 0 : -1}
                   onClick={() => navigate(item.path)}
                   onMouseEnter={() => setContactHovered(true)}
@@ -138,7 +135,6 @@ export function DesktopMenu({
             >
               <button
                 type="button"
-                role="menuitem"
                 tabIndex={menuOpen ? 0 : -1}
                 onClick={() => navigate(item.path)}
                 onFocus={() => isServices && setServicesOpen(true)}
@@ -156,11 +152,9 @@ export function DesktopMenu({
 
               {isServices && (
                 <div
-                  role="menu"
-                    aria-label="Featured services"
                     aria-hidden={!servicesOpen}
                     className={cn(
-                    "absolute right-full top-0 mr-3 grid w-[min(360px,calc(100vw-2rem))] max-h-[min(70vh,620px)] overflow-y-auto grid-cols-2 gap-1.5 rounded-lg border border-border/60 bg-background p-3 shadow-[var(--shadow-card-lift)] transition-all duration-150 ease-out origin-top-right",
+                    "absolute right-full top-0 mr-3 grid w-[min(360px,calc(100vw-2rem))] max-h-[min(70vh,620px)] overflow-y-auto grid-cols-2 gap-1.5 rounded-lg border border-border/60 bg-background p-3 shadow-[var(--shadow-card-lift)] transition-all duration-150 ease-out origin-top-right motion-reduce:transition-none",
                     servicesOpen ? "opacity-100 translate-x-0 pointer-events-auto" : "opacity-0 translate-x-1 pointer-events-none"
                   )}
                 >
@@ -171,7 +165,6 @@ export function DesktopMenu({
                       <button
                         key={servicePath}
                         type="button"
-                        role="menuitem"
                         tabIndex={menuOpen && servicesOpen ? 0 : -1}
                         onClick={() => navigate(servicePath)}
                         aria-current={isServiceActive ? "page" : undefined}

@@ -9,6 +9,7 @@ export type OfficialNoticeRecord = {
   sourceUrl?: string
   date?: string
   closingDate?: string
+  expiresAt?: string
 }
 
 // Plain content only: safe to import from server jobs without loading UI components.
@@ -40,8 +41,9 @@ export const OFFICIAL_NOTICE_RECORDS: OfficialNoticeRecord[] = [
     icon: "info",
     category: "DPSA",
     header: "DPSA vacancy circular: closing dates vary by post",
-    body: "Circular 44 was issued on 4 December. Open examples include Agriculture (21 December at 16:00), Civilian Secretariat for Police Service (23 December), and an ORBIT TVET College extension (28 December). The circular also extends the IPID Director: Strategic Management post, Ref. Q9/2026/68, to 21 December; check the individual advert for its deadline.",
+    body: "Circular 44 was issued on 4 December and lists post-specific deadlines, including Agriculture (21 December at 16:00), Civilian Secretariat for Police Service (23 December), and an ORBIT TVET College extension (28 December). The IPID Director: Strategic Management post, Ref. Q9/2026/68, was extended to 21 December. Check the linked advert for each post's deadline.",
     date: "Issued 4 Dec 2026",
+    expiresAt: "2026-12-29T00:00:00+02:00",
     sourceLabel: "Official DPSA Public Service Vacancy Circular 44 of 2026",
     sourceUrl: "https://www.dpsa.gov.za/dpsa2g/documents/vacancies/2026/PSV%20CIRCULAR%2044%20of%202026.pdf",
   },

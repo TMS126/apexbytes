@@ -6,15 +6,15 @@ import { BIZ } from "@/lib/brand"
 import { FOOTER_QR_OPTIONS } from "@/lib/site-qr"
 
 export function FooterQr() {
-  const qrTriggerRef = useRef<HTMLButtonElement>(null)
+  const qrTriggerRef = useRef<HTMLAnchorElement>(null)
   const lastPointerWasTouch = useRef(false)
   const qrTooltipRef = useRef<HTMLSpanElement>(null)
   const [qrTooltipHovered, setQrTooltipHovered] = useState(false)
   const [qrTooltipFocused, setQrTooltipFocused] = useState(false)
-  const [qrTooltipPinned, setQrTooltipPinned] = useState(false)
   const [qrTooltipPosition, setQrTooltipPosition] = useState<{ left: number; top: number } | null>(null)
   const [qrAsset, setQrAsset] = useState<(typeof FOOTER_QR_OPTIONS)[number]>(FOOTER_QR_OPTIONS[0])
-  const qrTooltipOpen = qrTooltipHovered || qrTooltipFocused || qrTooltipPinned
+  const qrTooltipOpen = qrTooltipHovered || qrTooltipFocused
+  const qrIsExternal = qrAsset.href.startsWith("https://")
   const tooltipPortal = qrTooltipOpen && typeof document !== "undefined" ? document.body : null
 
   useEffect(() => {
@@ -55,37 +55,30 @@ export function FooterQr() {
 
   useEffect(() => {
     if (!qrTooltipOpen) return
-    const dismissOutside = (event: PointerEvent) => {
-      const target = event.target
-      if (target instanceof Node && qrTriggerRef.current?.contains(target)) return
-      setQrTooltipPinned(false)
-      qrTriggerRef.current?.blur()
-    }
     const dismissOnEscape = (event: KeyboardEvent) => {
       if (event.key !== "Escape") return
       setQrTooltipHovered(false)
       setQrTooltipFocused(false)
-      setQrTooltipPinned(false)
+      qrTriggerRef.current?.blur()
     }
-    document.addEventListener("pointerdown", dismissOutside)
     document.addEventListener("keydown", dismissOnEscape)
     return () => {
-      document.removeEventListener("pointerdown", dismissOutside)
       document.removeEventListener("keydown", dismissOnEscape)
     }
   }, [qrTooltipOpen])
 
   return (
     <>
-      <div className="abh-qr-panel abh-footer-qr-panel col-span-4 size-[220px]">
-                  <button
+      <div className="abh-qr-panel abh-footer-qr-panel col-span-4 flex w-[220px] flex-col items-center gap-1">
+                  <a
                     ref={qrTriggerRef}
-                    type="button"
-                    aria-label={`QR code to ${qrAsset.platform} for ${BIZ.name}`}
+                    href={qrAsset.href}
+                    target={qrIsExternal ? "_blank" : undefined}
+                    rel={qrIsExternal ? "noopener noreferrer" : undefined}
+                    aria-label={`${qrAsset.reason} for ${BIZ.name}${qrIsExternal ? " (opens in a new tab)" : ""}`}
                     aria-describedby={qrTooltipOpen ? "footer-qr-tooltip" : undefined}
                     data-open={qrTooltipOpen ? "true" : undefined}
-                    className="abh-qr-tooltip-trigger relative inline-flex size-[210px] cursor-help touch-manipulation border-0 bg-transparent p-0 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue"
-                    onClick={() => setQrTooltipPinned((current) => !current)}
+                    className="abh-qr-tooltip-trigger relative inline-flex size-[190px] cursor-pointer touch-manipulation border-0 bg-transparent p-0 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue"
                     onPointerDown={(event) => { lastPointerWasTouch.current = event.pointerType === "touch" }}
                     onFocus={() => { if (!lastPointerWasTouch.current) setQrTooltipFocused(true) }}
                     onBlur={() => setQrTooltipFocused(false)}
@@ -93,8 +86,11 @@ export function FooterQr() {
                     onPointerLeave={(event) => { if (event.pointerType !== "touch") setQrTooltipHovered(false) }}
                     onKeyDown={() => { lastPointerWasTouch.current = false }}
                   >
-                    <Image src={qrAsset.src} alt={`QR code to ${qrAsset.platform} for ${BIZ.name}`} width={210} height={210} className="size-[210px] object-contain" priority={false} />
-                  </button>
+                    <Image src={qrAsset.src} alt="" width={190} height={190} className="size-[190px] object-contain" priority={false} />
+                  </a>
+                  <a href={qrAsset.href} target={qrIsExternal ? "_blank" : undefined} rel={qrIsExternal ? "noopener noreferrer" : undefined} className="text-xs font-medium text-muted-foreground underline decoration-dotted underline-offset-2 hover:text-foreground">
+                    Open {qrAsset.platform}{qrIsExternal ? " (new tab)" : ""}
+                  </a>
                 </div>
       {tooltipPortal && createPortal(
         <span
