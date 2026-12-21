@@ -1,7 +1,7 @@
 // components/site-scroll-down-cue.tsx
 "use client"
 
-import { useEffect, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import { usePathname } from "next/navigation"
 import { ArrowDown } from "@phosphor-icons/react"
 import { cn } from "@/lib/utils"
@@ -12,13 +12,24 @@ import { cn } from "@/lib/utils"
 export function SiteScrollDownCue() {
   const pathname = usePathname()
   const [visible, setVisible] = useState(false)
+  const buttonRef = useRef<HTMLButtonElement>(null)
   const [bannerActive, setBannerActive] = useState(false)
 
   useEffect(() => {
     const update = () => {
       const distanceToBottom =
         document.documentElement.scrollHeight - window.innerHeight - window.scrollY
-      setVisible(distanceToBottom > 600)
+      const homeCue = pathname === "/"
+        ? document.querySelector<HTMLElement>(".abh-home-hero__scroll")
+        : null
+      const homeCueBounds = homeCue?.getBoundingClientRect()
+      const homeCueVisible = Boolean(
+        homeCueBounds && homeCueBounds.bottom > 0 && homeCueBounds.top < window.innerHeight
+      )
+      const nextVisible = distanceToBottom > 600 && !homeCueVisible
+      const button = buttonRef.current
+      if (!nextVisible && button && document.activeElement === button) button.blur()
+      setVisible(nextVisible)
     }
 
     update()
@@ -64,10 +75,13 @@ export function SiteScrollDownCue() {
 
   return (
     <button
+      ref={buttonRef}
       type="button"
       data-no-lift="true"
       aria-label="Scroll to bottom"
       title="Scroll to bottom"
+      aria-hidden={!visible}
+      tabIndex={visible ? 0 : -1}
       onClick={() => {
         const behavior = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"
         window.scrollTo({ top: document.documentElement.scrollHeight, behavior })
