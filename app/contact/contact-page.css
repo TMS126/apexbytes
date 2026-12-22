@@ -15,6 +15,33 @@
   min-width: 0;
 }
 
+/* Touch users cannot hover these icon cards, so show their contact details
+   in the card itself instead of leaving the label hidden in a tooltip. */
+@media (hover: none), (pointer: coarse) {
+  .abh-contact-method-grid .abh-contact-icon-details-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+  .abh-contact-method-grid .abh-contact-link .abh-contact-tip {
+    position: static !important;
+    width: auto;
+    max-width: 100%;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+    opacity: 1;
+    transform: none;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .abh-contact-method-grid .abh-contact-tip > span {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}
+
 /* Reveal copy controls on hover/focus for hover-capable devices; keep them
    available at rest on touch screens, which have no reliable hover state. */
 .abh-contact-copy { opacity: 1; }

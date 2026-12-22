@@ -374,7 +374,7 @@ export function IntakeTool() {
         ))}
 
         {submitted && selected && (
-          <section id="intake-review" className="abh-card mt-8 overflow-hidden rounded-lg border border-border p-0 text-left shadow-[var(--shadow-card-lift)]" aria-live="polite">
+          <section id="intake-review" className="abh-card mt-8 overflow-hidden rounded-lg border border-border p-0 text-left shadow-[var(--shadow-card-lift)]" style={{ scrollMarginTop: "calc(var(--nav-h, 74px) + 1rem)" }} aria-live="polite">
             <div className="flex items-start gap-4 border-b border-border/70 bg-secondary/45 p-5 md:p-7" style={{ borderTopColor: theme.accent }}>
               <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-background text-foreground" style={{ color: theme.accent }} aria-hidden="true">
                 <CheckCircle size={22} weight="fill" />

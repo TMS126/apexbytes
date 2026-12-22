@@ -9,6 +9,7 @@ import { HUB_COLORS, HubKey } from "@/lib/brand"
 import { HUBS } from "@/lib/data"
 import { HubIcon } from "./shared"
 import { buildSearchIndex, SearchableService, SelectedService } from "./lib"
+import { getMobileSearchResultsPlacement } from "./search-bar-viewport"
 
 export function InlineSearchBar({ onSelect }: { onSelect: (svc: SelectedService) => void }) {
   const { resolvedTheme } = useTheme()
@@ -32,12 +33,20 @@ export function InlineSearchBar({ onSelect }: { onSelect: (svc: SelectedService)
   // absolutely-positioned results box could ever paint above the hub
   // cards grid that follows it in the DOM. Portaling to document.body
   // (same fix already used by components/ui/simple-dropdown.tsx for the
-  // same class of bug) sidesteps the trap entirely. We anchor with
-  // `bottom` instead of `top` so the panel grows upward from the input
-  // regardless of how many results it ends up holding.
+  // same class of bug) sidesteps the trap entirely. Desktop results grow
+  // upward; phone results prefer opening below and flip above when the
+  // keyboard or a short viewport leaves too little usable space.
   const containerRef = useRef<HTMLDivElement>(null)
   const panelRef = useRef<HTMLDivElement>(null)
-  const [rect, setRect] = useState<{ bottom: number; left: number; width: number } | null>(null)
+  const [rect, setRect] = useState<{
+    top: number
+    bottom: number
+    left: number
+    width: number
+    opensDown: boolean
+    isMobile: boolean
+    maxHeight: number
+  } | null>(null)
   const mounted = useSyncExternalStore(() => () => {}, () => true, () => false)
 
   useLayoutEffect(() => {
@@ -45,14 +54,37 @@ export function InlineSearchBar({ onSelect }: { onSelect: (svc: SelectedService)
     const update = () => {
       if (!containerRef.current) return
       const r = containerRef.current.getBoundingClientRect()
-      setRect({ bottom: window.innerHeight - r.top + 8, left: r.left, width: r.width })
+      const isMobile = window.matchMedia("(max-width: 767px)").matches
+      const visualViewport = window.visualViewport
+      const placement = isMobile
+        ? getMobileSearchResultsPlacement(
+            r.top,
+            r.bottom,
+            visualViewport?.height ?? window.innerHeight,
+            visualViewport?.offsetTop ?? 0,
+          )
+        : { opensDown: false, maxHeight: 320 }
+      setRect({
+        top: r.bottom,
+        bottom: window.innerHeight - r.top + 8,
+        left: r.left,
+        width: r.width,
+        opensDown: placement.opensDown,
+        isMobile,
+        maxHeight: placement.maxHeight,
+      })
     }
     update()
+    const visualViewport = window.visualViewport
     window.addEventListener("resize", update)
     window.addEventListener("scroll", update, true)
+    visualViewport?.addEventListener("resize", update)
+    visualViewport?.addEventListener("scroll", update)
     return () => {
       window.removeEventListener("resize", update)
       window.removeEventListener("scroll", update, true)
+      visualViewport?.removeEventListener("resize", update)
+      visualViewport?.removeEventListener("scroll", update)
     }
   }, [isResultsOpen])
 
@@ -102,12 +134,20 @@ export function InlineSearchBar({ onSelect }: { onSelect: (svc: SelectedService)
       {isResultsOpen && rect && mounted && createPortal(
         <div
           ref={panelRef}
-          style={{ position: "fixed", bottom: rect.bottom, left: rect.left, width: rect.width }}
+          style={{
+            position: "fixed",
+            ...(rect.opensDown ? { top: rect.top, bottom: "auto" } : { bottom: rect.bottom }),
+            left: rect.left,
+            width: rect.width,
+          }}
           className="abh-reference-search-results z-[9990] animate-in fade-in zoom-in-95 duration-150"
         >
           <p role="status" aria-live="polite" className="sr-only">{results.length ? `${results.length} matching services.` : "No matching services found."}</p>
           {results.length > 0 ? (
-            <div className="max-h-[320px] overflow-y-auto p-2">
+            <div
+              className="max-h-[320px] overflow-y-auto p-2"
+              style={rect.isMobile ? { maxHeight: rect.maxHeight } : undefined}
+            >
               {results.map((s, idx) => {
                 const colors = HUB_COLORS[s.hubId as HubKey]
                 const accent = isDark ? colors.accentDark : colors.accentLight
@@ -126,7 +166,10 @@ export function InlineSearchBar({ onSelect }: { onSelect: (svc: SelectedService)
               })}
             </div>
           ) : (
-            <div className="p-5 text-center">
+            <div
+              className="max-h-[320px] overflow-y-auto p-5 text-center"
+              style={rect.isMobile ? { maxHeight: rect.maxHeight } : undefined}
+            >
               <p className="text-base font-medium text-muted-foreground dark:text-muted-foreground">No services found</p>
               <p className="text-sm font-medium text-muted-foreground dark:text-muted-foreground mt-1">Try a different word, or WhatsApp us directly.</p>
             </div>

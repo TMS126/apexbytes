@@ -30,6 +30,8 @@
    -------------------------------------------------------------------------- */
 
 .gallery-case-hero {
+  position: relative;
+  isolation: isolate;
   padding: 0.5rem 0 2rem;
 }
 

@@ -20,6 +20,7 @@ import { HubSelect } from "@/components/contact/hub-select"
 import { FieldErrorTooltip } from "@/components/contact/field-error-tooltip"
 import { ReviewModal } from "@/components/review-modal"
 import { withStatusPrefix } from "@/lib/sa-time"
+import { BusinessHoursStatus } from "@/components/contact/business-hours-status"
 
 const CONTACT_ICONS: Record<string, React.ElementType> = {
   "WhatsApp Us": WhatsappLogo,
@@ -62,6 +63,7 @@ function ContactPageInner() {
   const [prefilled, setPrefilled] = useState(false)
   const [copiedTitle, setCopiedTitle] = useState<string | null>(null)
   const [cardPreviewPinned, setCardPreviewPinned] = useState(false)
+  const [contactTextEntryFocused, setContactTextEntryFocused] = useState(false)
   const formCardRef = useRef<HTMLDivElement>(null)
   const cardPreviewOpen = cardPreviewPinned
 
@@ -90,6 +92,25 @@ function ContactPageInner() {
       cancelAnimationFrame(id)
     }
   }, [prefilled, mounted])
+
+  useEffect(() => {
+    const isContactEditor = (target: EventTarget | null) => {
+      if (!(target instanceof HTMLElement)) return false
+      return Boolean(target.closest("#contact-form")) && target.matches("input, textarea, select, [contenteditable='true']")
+    }
+    const syncFocus = (target: EventTarget | null = document.activeElement) => {
+      setContactTextEntryFocused(isContactEditor(target))
+    }
+    const onFocusIn = (event: FocusEvent) => syncFocus(event.target)
+    const onFocusOut = () => window.requestAnimationFrame(() => syncFocus())
+
+    document.addEventListener("focusin", onFocusIn)
+    document.addEventListener("focusout", onFocusOut)
+    return () => {
+      document.removeEventListener("focusin", onFocusIn)
+      document.removeEventListener("focusout", onFocusOut)
+    }
+  }, [])
 
   const isNameValid = (val: string) => val.trim().length >= 2
   const isPhoneValid = (val: string) => {
@@ -216,16 +237,13 @@ function ContactPageInner() {
                             href={c.href}
                             target={c.href.startsWith("http") ? "_blank" : undefined}
                             rel={c.href.startsWith("http") ? "noopener noreferrer" : undefined}
-                            aria-label={c.title}
-                            aria-describedby={`contact-tooltip-${index}`}
+                            aria-label={`${c.title}: ${c.value}`}
                             data-card
                             className="abh-contact-link abh-interactive-card group flex min-h-[112px] h-full flex-col items-center justify-center gap-2 rounded-lg p-3 text-center text-muted-foreground transition-all duration-200 hover:text-foreground active:scale-[0.97] sm:p-4"
                           >
-                            <span className="relative inline-flex items-center justify-center">
+                            <span className="abh-contact-icon-details-wrap relative inline-flex items-center justify-center">
                               <Icon size={34} weight="regular" aria-hidden="true" className="text-current transition-colors duration-200" />
                               <span
-                                id={`contact-tooltip-${index}`}
-                                role="tooltip"
                                 data-hover-border
                                 className="abh-contact-tip abh-tooltip-surface pointer-events-none absolute left-1/2 top-[calc(100%+0.45rem)] z-20 w-max px-2.5 py-1.5 text-center text-[0.68rem] leading-snug"
                               >
@@ -360,6 +378,7 @@ function ContactPageInner() {
                         <p className="mt-2 border-t border-border/60 pt-2 text-sm leading-6 text-muted-foreground">{HOURS.techDesignEservice.note}</p>
                       </div>
                     </div>
+                    <BusinessHoursStatus />
                   </div>
                 </div>
               </section>
@@ -480,12 +499,14 @@ function ContactPageInner() {
         </div>
       </section>
 
-      <div className="md:hidden fixed bottom-0 inset-x-0 z-[9985] px-4 pb-4 pt-2 bg-gradient-to-t from-background via-background to-transparent">
-        <a href={waChatLink()} target="_blank" rel="noopener noreferrer" className="abh-wa-btn w-full py-3.5 shadow-lg">
-          <WhatsappLogo size={20} weight="fill" aria-hidden="true" />
-          Chat on WhatsApp
-        </a>
-      </div>
+      {!contactTextEntryFocused && (
+        <div className="abh-contact-mobile-whatsapp-bar md:hidden fixed bottom-0 inset-x-0 z-[9985] px-4 pt-2 bg-gradient-to-t from-background via-background to-transparent" style={{ paddingBottom: "calc(env(safe-area-inset-bottom, 0px) + 1rem)" }}>
+          <a href={waChatLink()} target="_blank" rel="noopener noreferrer" className="abh-wa-btn w-full py-3.5 shadow-lg">
+            <WhatsappLogo size={20} weight="fill" aria-hidden="true" />
+            Chat on WhatsApp
+          </a>
+        </div>
+      )}
 
     </div>
   )

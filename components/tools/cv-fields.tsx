@@ -112,8 +112,8 @@ export function ChipField({ id, label, hint, placeholder, chips, required = fals
   return (
     <div className="sm:col-span-2 text-left text-sm font-medium text-foreground">
       <label htmlFor={`cv-${id}`} className="mb-2 block">{label}{required ? " *" : ""}</label>
-      <div className="flex gap-2">
-        <div className="cv-editor-field min-w-0 flex-1">
+      <div className={levels ? "grid grid-cols-2 gap-2 sm:flex" : "flex gap-2"}>
+        <div className={`cv-editor-field min-w-0 ${levels ? "col-span-2 sm:flex-1" : "flex-1"}`}>
           <input
             id={`cv-${id}`}
             list={suggestions ? `cv-${id}-suggestions` : undefined}
@@ -136,13 +136,13 @@ export function ChipField({ id, label, hint, placeholder, chips, required = fals
           ) : null}
         </div>
         {levels && (
-          <div className="cv-editor-field w-36 shrink-0">
+          <div className="cv-editor-field w-full min-w-0 sm:w-36 sm:shrink-0">
             <select aria-label={`${label} level`} value={level} onChange={(event) => setLevel(event.target.value)}>
               {levels.map((item) => <option key={item} value={item}>{item}</option>)}
             </select>
           </div>
         )}
-        <button type="button" onClick={add} className="cv-secondary-button shrink-0 px-4 text-sm font-semibold"><span>Add</span></button>
+        <button type="button" onClick={add} className={`cv-secondary-button shrink-0 px-4 text-sm font-semibold ${levels ? "w-full sm:w-auto" : ""}`}><span>Add</span></button>
       </div>
       {hint && <span className="mt-1.5 block text-xs font-normal text-muted-foreground">{hint}</span>}
       <ErrorText error={error} />

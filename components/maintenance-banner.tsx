@@ -1,7 +1,7 @@
 // components/maintenance-banner.tsx
 "use client"
 
-import { useEffect, useState } from "react"
+import { useEffect, useLayoutEffect, useRef, useState } from "react"
 import { Wrench, X } from "@phosphor-icons/react"
 import { MAINTENANCE_BANNER } from "@/lib/brand"
 
@@ -12,6 +12,7 @@ export function MaintenanceBanner() {
   // dismissal state is loaded after hydration in the effect below.
   const [mounted, setMounted] = useState(false)
   const [dismissed, setDismissed] = useState(false)
+  const bannerRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
     const frame = requestAnimationFrame(() => {
@@ -33,6 +34,35 @@ export function MaintenanceBanner() {
     return () => { document.documentElement.classList.remove("banner-active") }
   }, [visible])
 
+  useLayoutEffect(() => {
+    const banner = bannerRef.current
+    const root = document.documentElement
+    const updateHeight = () => {
+      if (banner) root.style.setProperty("--maintenance-banner-height", `${banner.offsetHeight}px`)
+    }
+
+    if (!visible || !banner) {
+      root.style.removeProperty("--maintenance-banner-height")
+      return
+    }
+
+    updateHeight()
+    if (typeof ResizeObserver !== "undefined") {
+      const observer = new ResizeObserver(updateHeight)
+      observer.observe(banner)
+      return () => {
+        observer.disconnect()
+        root.style.removeProperty("--maintenance-banner-height")
+      }
+    }
+
+    window.addEventListener("resize", updateHeight)
+    return () => {
+      window.removeEventListener("resize", updateHeight)
+      root.style.removeProperty("--maintenance-banner-height")
+    }
+  }, [visible])
+
   if (!visible) return null
 
   const handleDismiss = () => {
@@ -46,6 +76,7 @@ export function MaintenanceBanner() {
 
   return (
     <div
+      ref={bannerRef}
       role="region"
       aria-label="Site notice"
       data-maintenance-banner="true"

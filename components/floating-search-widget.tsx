@@ -11,6 +11,7 @@ import { useExclusiveWidget } from "@/hooks/use-exclusive-widget"
 import { useCalculatorOpen } from "@/hooks/use-calculator-open"
 import { buildSearchIndex, type SearchableService, type SelectedService } from "@/components/services-page/lib"
 import { useFocusTrap } from "@/components/services-page/shared"
+import { getFloatingSearchViewportLayout } from "./floating-search-widget-viewport"
 
 const FLY_DURATION = 340
 const FADE_DURATION = 200
@@ -64,6 +65,7 @@ export function FloatingSearchWidget() {
   const calculatorOpen = useCalculatorOpen()
   const [query, setQuery]         = useState("")
   const [inlineSearchVisible, setInlineSearchVisible] = useState(true)
+  const [searchViewport, setSearchViewport] = useState<{ height: number; offsetTop: number } | null>(null)
 
   const inputRef     = useRef<HTMLInputElement>(null)
   const pushedRef    = useRef(false)
@@ -77,8 +79,37 @@ export function FloatingSearchWidget() {
 
   const hasQuery = query.trim().length > 0
   const isServicesPage = pathname === "/services"
+  const viewportLayout = useMemo(
+    () => searchViewport ? getFloatingSearchViewportLayout(searchViewport.height, searchViewport.offsetTop) : null,
+    [searchViewport],
+  )
 
   useFocusTrap(isOpen, modalRef)
+
+  useEffect(() => {
+    if (!isOpen) return
+
+    const visualViewport = window.visualViewport
+    const update = () => {
+      const next = {
+        height: visualViewport?.height ?? window.innerHeight,
+        offsetTop: visualViewport?.offsetTop ?? 0,
+      }
+      setSearchViewport((current) => current?.height === next.height && current.offsetTop === next.offsetTop ? current : next)
+    }
+
+    update()
+    window.addEventListener("resize", update)
+    window.addEventListener("scroll", update, { passive: true })
+    visualViewport?.addEventListener("resize", update)
+    visualViewport?.addEventListener("scroll", update)
+    return () => {
+      window.removeEventListener("resize", update)
+      window.removeEventListener("scroll", update)
+      visualViewport?.removeEventListener("resize", update)
+      visualViewport?.removeEventListener("scroll", update)
+    }
+  }, [isOpen])
 
   useEffect(() => {
     if (!isServicesPage && isOpen) {
@@ -181,6 +212,7 @@ export function FloatingSearchWidget() {
   const handleOpen = useCallback(() => {
     if (isOpen) return
     pendingFabRect.current = fabRef.current?.getBoundingClientRect() ?? null
+    setSearchViewport(null)
     setIsOpen(true)
   }, [isOpen, setIsOpen])
 
@@ -265,13 +297,14 @@ onClick={isOpen ? handleClose : handleOpen}
       </div>
 
       {isOpen && (
-        <div className="pointer-events-none fixed inset-x-0 top-[12vh] z-[9995] flex justify-center px-4">
+        <div className="pointer-events-none fixed inset-x-0 top-[12vh] z-[9995] flex justify-center px-4" style={viewportLayout ? { top: `${viewportLayout.top}px` } : undefined}>
           <div
             ref={modalRef}
             role="dialog"
             aria-modal="true"
             aria-label="Search services"
             className="w-full max-w-[300px] pointer-events-auto"
+            style={viewportLayout ? { maxHeight: `${viewportLayout.dialogMaxHeight}px`, overflowY: "auto" } : undefined}
           >
             <div
               data-hover-border=""
@@ -309,7 +342,7 @@ onClick={isOpen ? handleClose : handleOpen}
 
             {hasQuery && (
               <div className="abh-reference-search-results animate-in fade-in slide-in-from-top-1 duration-150 ease-out motion-reduce:animate-none">
-                <div className="max-h-[55vh] overflow-y-auto p-2">
+                <div className="max-h-[55vh] overflow-y-auto p-2" style={viewportLayout ? { maxHeight: `${viewportLayout.resultsMaxHeight}px` } : undefined}>
                   <p role="status" aria-live="polite" className="sr-only">{results.length ? `${results.length} matching services.` : "No matching services found."}</p>
                   {results.length > 0 ? (
                     <div>

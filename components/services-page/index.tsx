@@ -9,6 +9,7 @@ import { useTheme } from "next-themes"
 import { HUB_COLORS, HUB_ON_COLOR, HubKey } from "@/lib/brand"
 import { HUBS, HubId, sortItemsByPrice } from "@/lib/data"
 import { ScrollBounce } from "@/components/scroll-bounce"
+import { EditorialScrollCue } from "@/components/editorial-scroll-cue"
 import { HubIcon } from "./shared"
 import { InlineSearchBar } from "./search-bar"
 import { HubModal } from "./hub-modal"
@@ -187,6 +188,7 @@ export function ServicesPage({ showServiceDetail = true }: { showServiceDetail?:
             <div id="abh-inline-search" className="mt-6 w-full max-w-[300px] px-1">
               <InlineSearchBar onSelect={handleSelectService} />
             </div>
+            <EditorialScrollCue className="mt-5" />
           </div>
         </ScrollBounce>
           <ScrollBounce delay={0.12} className="abh-frame relative z-0 mb-7">

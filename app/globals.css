@@ -1295,6 +1295,7 @@ body:has([role="dialog"]:not([aria-hidden="true"])) .abh-page-notice-bell {
 
   .abh-editorial-hero {
     position: relative;
+    isolation: isolate;
     min-height: var(--abh-page-hero-min-height);
     padding: var(--abh-page-hero-padding-top) 1.5rem var(--abh-page-hero-padding-bottom);
     display: flex;
@@ -1302,6 +1303,29 @@ body:has([role="dialog"]:not([aria-hidden="true"])) .abh-page-notice-bell {
     align-items: center;
     justify-content: center;
     text-align: center;
+  }
+
+  .abh-tool-page-header,
+  .abh-page-title-screen {
+    position: relative;
+    isolation: isolate;
+  }
+
+  .abh-editorial-hero::before,
+  .abh-tool-page-header::before,
+  .gallery-case-hero::before,
+  .abh-page-title-screen::before {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 50%;
+    z-index: -1;
+    width: 100vw;
+    transform: translateX(-50%);
+    pointer-events: none;
+    background:
+      radial-gradient(ellipse 42% 58% at 14% 82%, color-mix(in srgb, var(--brand-blue) 7%, transparent), transparent 72%),
+      radial-gradient(ellipse 38% 52% at 86% 18%, color-mix(in srgb, var(--brand-orange) 5%, transparent), transparent 72%),
+      linear-gradient(125deg, color-mix(in srgb, var(--background) 97%, var(--brand-blue) 3%) 0%, var(--background) 54%, color-mix(in srgb, var(--background) 98%, var(--brand-green) 2%) 100%);
   }
 
   /* Tool titles share the page viewport on desktop and collapse naturally on mobile. */
@@ -1369,8 +1393,7 @@ body:has([role="dialog"]:not([aria-hidden="true"])) .abh-page-notice-bell {
     .abh-tool-page-header { min-height: auto; }
     .abh-home-hero__scroll,
     .abh-scroll-cue,
-    .abh-editorial-scroll-cue,
-    .abh-fixed-scroll-cue {
+    .abh-editorial-scroll-cue {
       display: none !important;
     }
   }
@@ -2364,6 +2387,39 @@ textarea:focus, textarea:focus-visible, select:focus, select:focus-visible {
   .abh-contact-tip { transition: none; }
 }
 
+/* Keep every Services modal control reachable on short screens. The category
+   list scrolls inside its own region; the overlay itself can reach the hub
+   switcher below the dialog without shrinking either control group. */
+.abh-hub-category-list {
+  min-height: 0;
+  max-height: min(34vh, 24rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.abh-hub-modal-dialog { max-height: 76vh; }
+@supports (height: 100dvh) {
+  .abh-hub-category-list { max-height: min(34dvh, 24rem); }
+  .abh-hub-modal-dialog { max-height: min(76dvh, calc(100dvh - 1.5rem)); }
+}
+@media (max-height: 600px) {
+  .abh-hub-modal-overlay {
+    align-items: center;
+    justify-content: flex-start;
+    gap: .75rem;
+    padding-top: max(.75rem, env(safe-area-inset-top));
+    padding-bottom: max(.75rem, env(safe-area-inset-bottom));
+  }
+  .abh-hub-modal-dialog,
+  .abh-hub-modal-switcher { flex-shrink: 0; }
+  .abh-hub-modal-dialog { max-height: calc(100vh - 1.5rem); }
+  .abh-hub-category-list { max-height: 26vh; }
+}
+@supports (height: 100dvh) {
+  @media (max-height: 600px) {
+    .abh-hub-modal-dialog { max-height: calc(100dvh - 1.5rem); }
+    .abh-hub-category-list { max-height: 26dvh; }
+  }
+}
 
 button:not(:disabled):not([data-no-lift]):not(.abh-underline-button):not(.abh-close-chip):not(.gallery-case-frame):not([aria-label^="Close"]).abh-hub-card:hover {
   transform: translateY(-2px) !important;

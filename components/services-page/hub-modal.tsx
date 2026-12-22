@@ -86,7 +86,7 @@ export function HubModal({ hubId, onClose, onSelectService, onSwitchHub }: {
   const otherHubs = HUB_ORDER.filter((id) => id !== hubId)
 
   return (
-    <div className="fixed inset-0 z-[10100] flex flex-col items-center justify-center gap-4 p-3 md:p-4 overflow-y-auto">
+    <div className="abh-hub-modal-overlay fixed inset-0 z-[10100] flex flex-col items-center justify-center gap-4 p-3 md:p-4 overflow-y-auto">
       <motion.div
         className="absolute inset-0 bg-black/60"
         onClick={onClose}
@@ -100,6 +100,7 @@ export function HubModal({ hubId, onClose, onSelectService, onSwitchHub }: {
         ref={containerRef}
         tabIndex={-1}
         data-hub={hubId}
+        data-hub-modal-dialog="true"
         role="dialog"
         aria-modal="true"
         aria-label={hub.title}
@@ -107,7 +108,7 @@ export function HubModal({ hubId, onClose, onSelectService, onSwitchHub }: {
         animate={{ scale: 1, opacity: 1 }}
         exit={{ scale: 0.96, opacity: 0 }}
         transition={{ type: "tween", duration: 0.28, ease: [0.32, 0.72, 0, 1] }}
-        className="relative z-10 w-full max-w-2xl rounded-lg bg-[var(--surface-modal)] shadow-2xl border border-border max-h-[76vh] flex flex-col outline-none overflow-hidden"
+        className="abh-hub-modal-dialog relative z-10 w-full max-w-2xl rounded-lg bg-[var(--surface-modal)] shadow-2xl border border-border max-h-[76vh] flex flex-col outline-none overflow-hidden"
         style={{ boxShadow: "0 45px 100px -20px rgba(0,0,0,0.55), 0 20px 48px -14px rgba(0,0,0,0.4)" }}
       >
         <div
@@ -142,7 +143,7 @@ export function HubModal({ hubId, onClose, onSelectService, onSwitchHub }: {
           </div>
 
           {/* ── Service sections as a compact accordion ── */}
-          <div aria-label="Service categories" className="space-y-1 border-b border-border/70 px-5 pb-3 dark:border-border/70 md:px-8">
+          <div role="region" aria-label="Service categories" className="abh-hub-category-list space-y-1 border-b border-border/70 px-5 pb-3 dark:border-border/70 md:px-8">
             {hub.sections.map((section, sIdx) => {
               const isOpen = openSectionIdx === sIdx
               const hasBulk = sectionHasBulk(hubId, section.title, section.items)
@@ -184,7 +185,7 @@ export function HubModal({ hubId, onClose, onSelectService, onSwitchHub }: {
           onScroll={handleBodyScroll}
           onTouchStart={handleTouchStart}
           onTouchEnd={handleTouchEnd}
-          className="flex-1 overflow-y-auto overscroll-contain p-5 md:p-8"
+          className="min-h-0 flex-1 overflow-y-auto overscroll-contain p-5 md:p-8"
         >
           {activeSection && (
             <div key={`items-${openSectionIdx}`} className="abh-shadow-nested-group rounded-lg bg-muted/45 p-3 md:p-4 grid grid-cols-1 gap-2">
@@ -310,7 +311,7 @@ export function HubModal({ hubId, onClose, onSelectService, onSwitchHub }: {
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: 8 }}
           transition={{ duration: 0.2, delay: 0.1 }}
-          className="relative z-10 w-full max-w-2xl mt-5 flex flex-col items-center"
+          className="abh-hub-modal-switcher relative z-10 w-full max-w-2xl mt-5 flex flex-col items-center"
         >
           <p className="text-[0.72rem] font-medium uppercase tracking-widest text-muted-foreground dark:text-muted-foreground mb-2.5">
             More Hubs

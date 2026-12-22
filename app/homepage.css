@@ -818,3 +818,9 @@
     margin-top: 1.5rem;
   }
 }
+
+/* The fixed site notice sits below the navbar. Reserve its measured height
+   only while it is visible so the hero copy never begins underneath it. */
+html.banner-active body:has(.abh-home-marquee) .abh-homepage-layout .abh-home-hero {
+  padding-top: calc(var(--nav-h, 74px) + var(--maintenance-banner-height, 0px) + 2.5rem) !important;
+}

@@ -335,23 +335,19 @@ export const MAINTENANCE_BANNER = {
 
 // ============================================================
 // HOURS
-// NOTE (not fixed — needs your call): `open` on both entries below
-// is a static boolean, not derived from the current day/time. If
-// nothing elsewhere computes live open/closed state, these can show
-// the wrong status outside whenever they were last hand-set.
+// Published schedules stay descriptive. Compute current open/closed state
+// with getBusinessStatus() from lib/sa-time rather than storing a stale flag.
 // ============================================================
 export const HOURS = {
   printAndDoc: {
     label: "Print Hub · Document Hub",
     hours: "Mon – Sun · 07:00 – 20:00",
     note: "Open on Public Holidays",
-    open: true,
   },
   techDesignEservice: {
     label: "Tech Hub · Design Hub · E-Service Hub",
     lines: ["Mon – Fri · 09:00 – 17:00", "Sat · 09:00 – 12:00"],
     note: "Sun & Public Holidays · Closed",
-    open: false,
   },
   responseTime: "We typically reply within 15 minutes during business hours.",
 } as const
