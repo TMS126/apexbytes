@@ -16,7 +16,7 @@
   --abh-container-wide: 82rem;
   --abh-module-gap: calc(var(--abh-unit) * 4);
   --abh-section-gap: calc(var(--abh-unit) * 16);
-  --abh-page-hero-min-height: clamp(20rem, 42svh, 30rem);
+  --abh-page-hero-min-height: 100svh;
   --abh-page-hero-padding-top: calc(var(--nav-h, 74px) + 2rem);
   --abh-page-hero-padding-bottom: 3rem;
 }
@@ -106,8 +106,8 @@
   .abh-services-desktop-hub-grid { display: grid; }
 }
 
-@media (max-width: 39.999rem) {
-  :root { --abh-page-hero-min-height: clamp(18rem, 50svh, 23rem); }
+@media (max-width: 47.999rem) {
+  :root { --abh-page-hero-min-height: auto; }
 }
 
 @media (min-width: 64rem) {

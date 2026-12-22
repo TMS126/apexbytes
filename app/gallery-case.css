@@ -33,6 +33,14 @@
   padding: 0.5rem 0 2rem;
 }
 
+@media (min-width: 48rem) {
+  .gallery-case-hero {
+    display: flex;
+    min-height: calc(100svh - var(--nav-h, 74px) - 1.25rem);
+    align-items: center;
+  }
+}
+
 .gallery-case-topbar {
   display: flex;
   min-height: 2.25rem;
@@ -438,6 +446,7 @@
 
   .gallery-case-hero {
     padding-bottom: 2.5rem;
+    min-height: calc(100svh - var(--nav-h, 74px) - 2rem);
   }
 
   .gallery-case-grid {

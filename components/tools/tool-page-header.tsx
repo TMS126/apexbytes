@@ -15,7 +15,7 @@ export function ToolPageHeader({
   children,
 }: ToolPageHeaderProps) {
   return (
-    <header className="mx-auto mb-8 flex max-w-3xl flex-col items-center text-center">
+    <header className="abh-tool-page-header mx-auto mb-8 flex w-full flex-col items-center text-center">
       {showBackLink && <ToolBackLink />}
       <h1 className="abh-page-title abh-tool-page-title mb-3">{title}</h1>
       {description && (

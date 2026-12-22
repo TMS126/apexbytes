@@ -1232,7 +1232,7 @@ button, a, [role="button"] {
   @media (prefers-reduced-motion: reduce) { .abh-site-cta { transition: none; } }
 
   .abh-editorial-hero.abh-service-detail-hero {
-    min-height: auto;
+    min-height: var(--abh-page-hero-min-height);
     padding-top: calc(var(--nav-h, 74px) + 2rem);
     padding-bottom: 3rem;
   }
@@ -1304,10 +1304,14 @@ body:has([role="dialog"]:not([aria-hidden="true"])) .abh-page-notice-bell {
     text-align: center;
   }
 
-  /* Individual tools use a compact in-tool header, not a page-sized landing hero. */
+  /* Tool titles share the page viewport on desktop and collapse naturally on mobile. */
   .abh-tool-hero {
-    min-height: auto;
+    min-height: var(--abh-page-hero-min-height);
     padding: 1.5rem 1rem 2.25rem;
+  }
+  .abh-tool-page-header {
+    min-height: calc(100svh - var(--nav-h, 74px) - 2rem);
+    justify-content: center;
   }
   .abh-tool-hero .abh-page-title,
   .abh-tool-page-title {
@@ -1318,9 +1322,9 @@ body:has([role="dialog"]:not([aria-hidden="true"])) .abh-page-notice-bell {
     display: none;
   }
 
-  /* Legal documents should reach their heading quickly on every viewport. */
+  /* Legal pages share the desktop title viewport and return to content height on mobile. */
   .abh-editorial-hero.abh-legal-hero {
-    min-height: auto;
+    min-height: var(--abh-page-hero-min-height);
     padding: calc(var(--nav-h, 74px) + 2rem) 0 0;
     align-items: stretch;
     text-align: left;
@@ -1329,10 +1333,9 @@ body:has([role="dialog"]:not([aria-hidden="true"])) .abh-page-notice-bell {
     text-align: left;
   }
 
-  /* Service search is the next clear action, so keep it in the header flow and
-     let its content define a compact height instead of pinning it to the fold. */
+  /* Keep service search within the desktop title viewport; mobile height follows its content. */
   .abh-editorial-hero.abh-editorial-hero--search {
-    min-height: auto;
+    min-height: var(--abh-page-hero-min-height);
     padding-bottom: var(--abh-page-hero-padding-bottom);
   }
 
@@ -1360,6 +1363,16 @@ body:has([role="dialog"]:not([aria-hidden="true"])) .abh-page-notice-bell {
     width: 2rem;
     height: 2rem;
     opacity: 0.62;
+  }
+
+  @media (max-width: 767px) {
+    .abh-tool-page-header { min-height: auto; }
+    .abh-home-hero__scroll,
+    .abh-scroll-cue,
+    .abh-editorial-scroll-cue,
+    .abh-fixed-scroll-cue {
+      display: none !important;
+    }
   }
 
   @media (prefers-reduced-motion: no-preference) {

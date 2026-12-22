@@ -18,7 +18,7 @@ export default function NotFound() {
       <Navbar />
       <main
         id="main-content"
-        className="mx-auto flex min-h-[62vh] w-full max-w-2xl flex-col items-center justify-center px-6 py-24 text-center"
+        className="mx-auto flex min-h-auto md:min-h-[100svh] w-full max-w-2xl flex-col items-center justify-center px-6 py-24 text-center"
       >
         <p className="text-sm font-semibold tracking-[0.28em] text-muted-foreground">404</p>
         <h1 className="mt-4 text-balance text-4xl font-bold tracking-tight text-foreground sm:text-5xl">
