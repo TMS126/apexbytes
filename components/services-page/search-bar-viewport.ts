@@ -1,3 +1,4 @@
+// components/services-page/search-bar-viewport.ts
 const MOBILE_RESULTS_MAX_HEIGHT = 320
 const MOBILE_RESULTS_VIEWPORT_GAP = 18
 const MIN_USABLE_RESULTS_HEIGHT = 96
@@ -33,4 +34,17 @@ export function getMobileSearchResultsPlacement(
     opensDown,
     maxHeight: opensDown ? heightBelow : heightAbove,
   }
+}
+
+// Keeps the anchor edges inside the visible viewport, so a panel measured from
+// an off-screen input still lands on screen.
+export function clampAnchorToViewport(
+  anchorTop: number,
+  anchorBottom: number,
+  viewportHeight: number,
+  viewportOffsetTop = 0,
+): { top: number; bottom: number } {
+  const viewportBottom = viewportOffsetTop + viewportHeight
+  const clamp = (y: number) => Math.max(viewportOffsetTop, Math.min(viewportBottom, y))
+  return { top: clamp(anchorTop), bottom: clamp(anchorBottom) }
 }
