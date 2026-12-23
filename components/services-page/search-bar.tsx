@@ -9,7 +9,7 @@ import { HUB_COLORS, HubKey } from "@/lib/brand"
 import { HUBS } from "@/lib/data"
 import { HubIcon } from "./shared"
 import { buildSearchIndex, SearchableService, SelectedService } from "./lib"
-import { getMobileSearchResultsPlacement } from "./search-bar-viewport"
+import { clampAnchorToViewport, getMobileSearchResultsPlacement } from "./search-bar-viewport"
 
 export function InlineSearchBar({ onSelect }: { onSelect: (svc: SelectedService) => void }) {
   const { resolvedTheme } = useTheme()
@@ -56,17 +56,17 @@ export function InlineSearchBar({ onSelect }: { onSelect: (svc: SelectedService)
       const r = containerRef.current.getBoundingClientRect()
       const isMobile = window.matchMedia("(max-width: 767px)").matches
       const visualViewport = window.visualViewport
+      const viewportHeight = visualViewport?.height ?? window.innerHeight
+      const offsetTop = visualViewport?.offsetTop ?? 0
+      const anchor = isMobile
+        ? clampAnchorToViewport(r.top, r.bottom, viewportHeight, offsetTop)
+        : r
       const placement = isMobile
-        ? getMobileSearchResultsPlacement(
-            r.top,
-            r.bottom,
-            visualViewport?.height ?? window.innerHeight,
-            visualViewport?.offsetTop ?? 0,
-          )
+        ? getMobileSearchResultsPlacement(anchor.top, anchor.bottom, viewportHeight, offsetTop)
         : { opensDown: false, maxHeight: 320 }
       setRect({
-        top: r.bottom,
-        bottom: window.innerHeight - r.top + 8,
+        top: anchor.bottom,
+        bottom: window.innerHeight - anchor.top + 8,
         left: r.left,
         width: r.width,
         opensDown: placement.opensDown,
@@ -139,8 +139,10 @@ export function InlineSearchBar({ onSelect }: { onSelect: (svc: SelectedService)
             ...(rect.opensDown ? { top: rect.top, bottom: "auto" } : { bottom: rect.bottom }),
             left: rect.left,
             width: rect.width,
+            // Too little room for even one row: hide it, but keep the live count.
+            ...(rect.isMobile && rect.maxHeight < 48 ? { opacity: 0, pointerEvents: "none" as const } : undefined),
           }}
-          className="abh-reference-search-results z-[9990] animate-in fade-in zoom-in-95 duration-150"
+          className="abh-reference-search-results z-[10000] animate-in fade-in zoom-in-95 duration-150"
         >
           <p role="status" aria-live="polite" className="sr-only">{results.length ? `${results.length} matching services.` : "No matching services found."}</p>
           {results.length > 0 ? (
@@ -179,4 +181,4 @@ export function InlineSearchBar({ onSelect }: { onSelect: (svc: SelectedService)
       )}
     </div>
   )
-    } 
+}
