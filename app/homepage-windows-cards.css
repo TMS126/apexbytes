@@ -5,17 +5,12 @@
   --abh-card-hover-fill: color-mix(in srgb, var(--home-link) 8%, var(--home-paper));
 }
 
-/* Hub link: unboxed at rest; hub-colour border and soft fill on hover, press,
-   or when the row's "Explore hub" link has keyboard focus. */
+/* The hub row owns its outline; keep the nested hub link unboxed. */
 :root:root:root:root:root:root:root:root .abh-homepage-layout .abh-home-card-link {
-  border: 1px solid transparent !important;
-  border-radius: var(--ui-radius-surface) !important;
+  border: 0 !important;
+  border-radius: 0 !important;
   background: transparent !important;
+  background-image: none !important;
   box-shadow: none !important;
   transform: none !important;
-}
-:root:root:root:root:root:root:root:root .abh-homepage-layout .abh-home-card-link:is(:hover, :active),
-:root:root:root:root:root:root:root:root .abh-homepage-layout div:has(a:focus-visible) > .abh-home-card-link {
-  border-color: var(--hub-primary) !important;
-  background: color-mix(in srgb, var(--hub-primary) 8%, transparent) !important;
 }
