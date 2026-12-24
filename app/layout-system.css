@@ -88,6 +88,7 @@
 .abh-layout-grid--strip {
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
+.abh-layout-grid--stats { grid-auto-rows: 1fr; }
 
 .abh-layout-grid--auto {
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));

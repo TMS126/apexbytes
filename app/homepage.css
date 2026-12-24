@@ -221,11 +221,6 @@
 .abh-homepage-layout main .abh-home-testimonials {
   padding-block: clamp(4.5rem, 9vw, 7.5rem);
 }
-:root:root:root:root:root:root:root:root .abh-homepage-layout main section[aria-labelledby="google-reviews-title"] .abh-google-featured-review.abh-interactive-card:not(:hover):not(:focus-visible):not(:focus-within):not(:active) {
-  border-color: var(--line-rule-soft) !important;
-  background: var(--card) !important;
-  box-shadow: var(--shadow-soft) !important;
-}
 .abh-homepage-layout footer > div:first-child,
 .abh-homepage-layout footer .abh-footer-legal-row {
   border-top-color: var(--home-rule) !important;
