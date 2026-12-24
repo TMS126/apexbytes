@@ -49,26 +49,33 @@ export function GoogleReviewsStrip() {
           <p className="text-sm text-muted-foreground">Based on {REVIEW_COUNT} Google reviews</p>
 
           <figure
-            className="abh-card abh-interactive-card mx-auto mt-8 max-w-lg p-6 text-left md:p-8"
+            className="abh-card abh-interactive-card abh-google-featured-review mx-auto mt-8 max-w-xl p-6 text-left md:p-8"
             style={{ "--card-accent": "var(--brand-orange)" } as CSSProperties}
           >
-            <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">
-              <Quotes size={17} weight="fill" className="text-[var(--brand-orange)]" aria-hidden="true" />
-              <span>Featured Google review</span>
+            <div className="flex items-center justify-between gap-4">
+              <div className="flex min-w-0 items-center gap-3">
+                <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-[color-mix(in_srgb,var(--brand-orange)_12%,transparent)] text-[var(--brand-orange-text)]">
+                  <Quotes size={19} weight="fill" aria-hidden="true" />
+                </span>
+                <span className="text-xs font-semibold uppercase tracking-[0.12em] text-muted-foreground">
+                  Featured review
+                </span>
+              </div>
+              <span className="shrink-0 text-xs font-medium text-muted-foreground">Google</span>
             </div>
-            <blockquote className="mt-5 text-lg font-medium leading-relaxed text-foreground md:text-xl">
+            <blockquote className="mt-6 max-w-[26ch] text-xl font-semibold leading-[1.4] tracking-[-0.02em] text-foreground md:mt-7 md:text-2xl">
               {FEATURED_REVIEW.quote}
             </blockquote>
-            <figcaption className="mt-6 flex items-center gap-3 border-t border-[var(--line-rule)] pt-5">
+            <figcaption className="mt-7 flex items-center gap-3 border-t border-[var(--line-rule-soft)] pt-5">
               <span
-                className="flex size-10 shrink-0 items-center justify-center rounded-full border border-[var(--line-rule)] text-sm font-semibold text-[var(--brand-orange-text)]"
+                className="flex size-11 shrink-0 items-center justify-center rounded-full border border-[var(--line-rule-soft)] bg-[color-mix(in_srgb,var(--brand-orange)_12%,transparent)] text-sm font-bold tracking-wide text-[var(--brand-orange-text)]"
                 aria-hidden="true"
               >
                 {REVIEWER_INITIALS}
               </span>
               <span className="min-w-0">
-                <span className="block font-semibold text-foreground">{FEATURED_REVIEW.name}</span>
-                <span className="block text-sm text-muted-foreground">Google reviewer</span>
+                <span className="block text-base font-semibold text-foreground">{FEATURED_REVIEW.name}</span>
+                <span className="mt-0.5 block text-sm text-muted-foreground">Google reviewer</span>
               </span>
             </figcaption>
           </figure>
