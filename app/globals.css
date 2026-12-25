@@ -1344,6 +1344,21 @@ body:has([role="dialog"]:not([aria-hidden="true"])) .abh-page-notice-bell {
     }
   }
 
+  /* Tool and case-detail mains reserve space before the title for the fixed
+     navbar. Extend their backgrounds through that space to the viewport top. */
+  .abh-tool-page-header::before {
+    inset-block-start: calc(-1 * (var(--nav-h, 74px) + 2rem));
+  }
+  .gallery-case-hero::before {
+    inset-block-start: calc(-1 * (var(--nav-h, 74px) + 2rem));
+  }
+
+  @media (max-width: 767px) {
+    .gallery-case-hero::before {
+      inset-block-start: calc(-1 * (var(--nav-h, 74px) + 1.25rem));
+    }
+  }
+
   /* Tool titles share the page viewport on desktop and collapse naturally on mobile. */
   .abh-tool-hero {
     min-height: var(--abh-page-hero-min-height);
