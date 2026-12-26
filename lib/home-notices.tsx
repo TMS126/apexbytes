@@ -14,9 +14,11 @@ const NOTICE_ICONS: Record<OfficialNoticeRecord["icon"], ElementType> = {
 
 // Official public-service updates. Shared by the home and services bells so
 // both pages stay in step; re-verify every date against the linked source.
-export const OFFICIAL_NOTICES: HomeNotice[] = OFFICIAL_NOTICE_RECORDS.map(({ icon, ...notice }) => ({
-  ...notice,
-  Icon: NOTICE_ICONS[icon],
-}))
+export const OFFICIAL_NOTICES: HomeNotice[] = OFFICIAL_NOTICE_RECORDS
+  .filter((notice) => notice.isPublished !== false)
+  .map(({ icon, ...notice }) => ({
+    ...notice,
+    Icon: NOTICE_ICONS[icon],
+  }))
 
 export const HOME_NOTICES: HomeNotice[] = OFFICIAL_NOTICES

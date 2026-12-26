@@ -25,6 +25,7 @@ export interface HomeNotice {
   category?: string
   sourceLabel?: string
   sourceUrl?: string
+  relatedSources?: { label: string; url: string; date?: string }[]
   date?: string
   closingDate?: string
   expiresAt?: string
@@ -167,6 +168,17 @@ function NoticeCard({ notice, onDismiss }: { notice: HomeNotice; onDismiss: (id:
               Source: {notice.sourceLabel}
             </a>
           )}
+          {notice.relatedSources?.map((source) => (
+            <a
+              key={source.url}
+              href={source.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-1 w-fit text-sm text-muted-foreground underline decoration-dotted underline-offset-2 hover:text-foreground"
+            >
+              Source: {source.label}{source.date ? ` (${source.date})` : ""}
+            </a>
+          ))}
           <button
             type="button"
             data-notice-dismiss=""
