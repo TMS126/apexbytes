@@ -23,6 +23,7 @@ import { AddOnsCard } from "@/components/pricing-page/addons-card"
 import { MobileHubCard } from "./mobile-hub-card"
 import { DesktopHubGrid } from "./desktop-hub-grid"
 import { ClosingTagline, SectionCard, ServiceCard } from "./cards"
+import { isDetFrameworkHub, useDetFrameworkHours } from "./det-hours"
 
 // ============================================================
 // SERVICES PAGE
@@ -30,6 +31,8 @@ import { ClosingTagline, SectionCard, ServiceCard } from "./cards"
 export function ServicesPage({ showServiceDetail = true }: { showServiceDetail?: boolean }) {
   const { resolvedTheme } = useTheme()
   const isDark = resolvedTheme === "dark"
+  const { available: detAvailable, checking: detChecking, nextChange: detNextChange } = useDetFrameworkHours()
+  const detClosedLabel = detChecking ? "Checking hours…" : `Closed · ${detNextChange}`
   const [isMobileViewport, setIsMobileViewport] = useState(false)
 
   useEffect(() => {
@@ -83,17 +86,20 @@ export function ServicesPage({ showServiceDetail = true }: { showServiceDetail?:
   }, [router])
 
   const handleOpenHub = (hubId: HubId, originSide: "left" | "right") => {
+    if (isDetFrameworkHub(hubId) && !detAvailable) return
     trackEvent("view_hub", { hub_id: hubId, hub_name: HUBS[hubId].title })
     setHubOriginSide(originSide)
     router.push(hubRouteFor(hubId))
   }
 
   const handleDesktopSelectHub = (hubId: HubId) => {
+    if (isDetFrameworkHub(hubId) && !detAvailable) return
     trackEvent("view_hub", { hub_id: hubId, hub_name: HUBS[hubId].title })
     router.push(hubRouteFor(hubId))
   }
 
   const handleDesktopSwitchHub = (hubId: HubId) => {
+    if (isDetFrameworkHub(hubId) && !detAvailable) return
     if (hubId === desktopActiveHub) return
     trackEvent("view_hub", { hub_id: hubId, hub_name: HUBS[hubId].title })
     setDesktopActiveHub(hubId)
@@ -222,6 +228,8 @@ export function ServicesPage({ showServiceDetail = true }: { showServiceDetail?:
                   accent={accent}
                   hubHasBulk={hubHasBulk}
                   hubHasNotice={hubHasNotice}
+                  available={!isDetFrameworkHub(hubId) || detAvailable}
+                  closedLabel={detClosedLabel}
                   onClick={() => handleOpenHub(hubId, "right")}
                 />
               </ScrollBounce>
@@ -230,7 +238,7 @@ export function ServicesPage({ showServiceDetail = true }: { showServiceDetail?:
         </div>
 
         {/* DESKTOP — Level 0: 3 × 2 grid (5 hub cards + hub finder) */}
-        {!desktopActiveHub && <DesktopHubGrid onSelectHub={handleDesktopSelectHub} />}
+        {!desktopActiveHub && <DesktopHubGrid onSelectHub={handleDesktopSelectHub} detAvailable={detAvailable} closedLabel={detClosedLabel} />}
 
         {/* DESKTOP — Level 1 & 2: pills + card grids */}
         {desktopActiveHub && desktopHub && (
@@ -249,10 +257,12 @@ export function ServicesPage({ showServiceDetail = true }: { showServiceDetail?:
                   <button
                     key={hubId}
                     type="button"
+                    disabled={isDetFrameworkHub(hubId) && !detAvailable}
                     aria-pressed={isActiveHub}
+                    aria-label={isDetFrameworkHub(hubId) && !detAvailable ? `${HUBS[hubId].title}, ${detClosedLabel}` : HUBS[hubId].title}
                     onClick={() => handleDesktopSwitchHub(hubId)}
                     data-keep-border
-                    className="abh-filter-control shrink-0"
+                    className={`abh-filter-control shrink-0 ${isDetFrameworkHub(hubId) && !detAvailable ? "cursor-not-allowed opacity-55 grayscale" : ""}`}
                     style={{ ["--abh-filter-accent" as string]: accent }}
                   >
                     <HubIcon id={hubId} size={20} color="currentColor" />

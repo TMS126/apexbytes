@@ -14,6 +14,8 @@ interface DesktopHubCardProps {
   hub: (typeof HUBS)[HubId]
   hubHasBulk: boolean
   hubHasNotice: boolean
+  available: boolean
+  closedLabel?: string
   onClick: () => void
 }
 
@@ -22,13 +24,15 @@ interface DesktopHubCardProps {
 // hub's own colour and text flips to that hub's verified --on-hub-* pair.
 // The hub icon is oversized and bleeds off the RIGHT edge (overflow-hidden
 // crops it). Text sits bottom-left, capped so it never runs under the icon.
-export function DesktopHubCard({ hubId, hub, hubHasBulk, hubHasNotice, onClick }: DesktopHubCardProps) {
+export function DesktopHubCard({ hubId, hub, hubHasBulk, hubHasNotice, available, closedLabel, onClick }: DesktopHubCardProps) {
   const Icon = HUB_ICON[hubId]
 
   return (
     <button
       type="button"
       onClick={onClick}
+      disabled={!available}
+      aria-label={available ? `Explore ${hub.title}` : `${hub.title}, closed. ${closedLabel ?? "Unavailable outside business hours"}`}
       data-hub={hubId}
       data-hover-border
       style={{
@@ -38,7 +42,8 @@ export function DesktopHubCard({ hubId, hub, hubHasBulk, hubHasNotice, onClick }
       className={cn(
         "abh-hub-card abh-bordered-card abh-interactive-card group relative flex h-full min-h-[280px] w-full flex-col justify-end overflow-hidden p-6 text-left",
         "bg-card text-foreground",
-        "hover:border-[var(--hub-fill)] focus-visible:border-[var(--hub-fill)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--hub-fill)]"
+        "hover:border-[var(--hub-fill)] focus-visible:border-[var(--hub-fill)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--hub-fill)]",
+        !available && "cursor-not-allowed opacity-55 grayscale"
       )}
     >
       {/* ── Icon, cropped by the right edge ── */}
@@ -85,13 +90,13 @@ export function DesktopHubCard({ hubId, hub, hubHasBulk, hubHasNotice, onClick }
           {hub.desc}
         </p>
         <span className="inline-flex items-center gap-1 text-[0.82rem] font-medium">
-          <span className="abh-card-link">Explore</span>
-          <ArrowUpRight
+          {available ? <span className="abh-card-link">Explore</span> : <span className="text-muted-foreground">{closedLabel ?? "Closed"}</span>}
+          {available && <ArrowUpRight
             size={14}
             weight="bold"
             aria-hidden="true"
             className="transition-transform duration-200 group-hover:translate-x-0.5 motion-reduce:transition-none"
-          />
+          />}
         </span>
       </div>
     </button>

@@ -6,6 +6,7 @@ import { NAV_ITEMS, BRAND, HUB_COLORS } from "@/lib/brand"
 import { HUB_ORDER, hubRouteFor, serviceRouteFor } from "@/components/services-page/lib"
 import { HUBS } from "@/lib/data"
 import { cn } from "@/lib/utils"
+import { isDetFrameworkHub } from "@/components/services-page/det-hours"
 
 // ============================================================
 // TOKENS
@@ -24,6 +25,8 @@ interface DesktopMenuProps {
   theme: string | undefined
   triggerRef: React.RefObject<HTMLButtonElement | null>
   ctaPulse: boolean
+  detAvailable: boolean
+  detClosedLabel: string
 }
 
 // ============================================================
@@ -44,6 +47,8 @@ export function DesktopMenu({
   theme,
   triggerRef,
   ctaPulse,
+  detAvailable,
+  detClosedLabel,
 }: DesktopMenuProps) {
   const containerRef = useRef<HTMLDivElement>(null)
   const [servicesOpen, setServicesOpen] = useState(false)
@@ -161,18 +166,21 @@ export function DesktopMenu({
                   {HUB_ORDER.flatMap((hubId) => HUBS[hubId].sections.flatMap((section) => section.items.slice(0, 1).map((service) => ({ hubId, service, sectionTitle: section.title })))).map(({ hubId, service, sectionTitle }) => {
                     const servicePath = serviceRouteFor(hubId, sectionTitle, service.name)
                     const isServiceActive = pathname === servicePath
+                    const hubAvailable = !isDetFrameworkHub(hubId) || detAvailable
                     return (
                       <button
                         key={servicePath}
                         type="button"
+                        disabled={!hubAvailable}
                         tabIndex={menuOpen && servicesOpen ? 0 : -1}
                         onClick={() => navigate(servicePath)}
                         aria-current={isServiceActive ? "page" : undefined}
-                        style={{ color: neutralColor }}
-                        className={cn("w-full rounded-lg bg-card px-3 py-2.5 text-left text-sm font-medium transition-colors duration-150 hover:bg-muted", isServiceActive && "font-semibold")}
+                        aria-label={hubAvailable ? service.name : `${service.name}, closed. ${detClosedLabel}`}
+                        style={{ color: hubAvailable ? neutralColor : undefined }}
+                        className={cn("w-full rounded-lg bg-card px-3 py-2.5 text-left text-sm font-medium transition-colors duration-150 hover:bg-muted", isServiceActive && "font-semibold", !hubAvailable && "cursor-not-allowed opacity-55 grayscale")}
                       >
                         <span className="block truncate">{service.name}</span>
-                        <span className="mt-0.5 block truncate text-xs text-muted-foreground">{sectionTitle}</span>
+                        <span className="mt-0.5 block truncate text-xs text-muted-foreground">{hubAvailable ? sectionTitle : `Closed · ${detClosedLabel}`}</span>
                       </button>
                     )
                   })}

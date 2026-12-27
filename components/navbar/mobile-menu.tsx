@@ -33,6 +33,7 @@ import { NAV_ITEMS, HUB_NAMES } from "@/lib/brand"
 import { HUBS, type HubId } from "@/lib/data"
 import { HUB_ORDER, hubRouteFor, serviceRouteFor } from "@/components/services-page/lib"
 import { cn } from "@/lib/utils"
+import { isDetFrameworkHub } from "@/components/services-page/det-hours"
 import { useTheme } from "next-themes"
 import { ChristmasHat } from "@/components/christmas-hat"
 
@@ -81,9 +82,11 @@ interface MobileMenuProps {
   setMenuOpen: (open: boolean) => void
   pathname: string
   neutralColor: string
+  detAvailable: boolean
+  detClosedLabel: string
 }
 
-export function MobileMenu({ menuOpen, setMenuOpen, pathname }: MobileMenuProps) {
+export function MobileMenu({ menuOpen, setMenuOpen, pathname, detAvailable, detClosedLabel }: MobileMenuProps) {
   const { resolvedTheme, setTheme } = useTheme()
   const containerRef = useRef<HTMLDivElement>(null)
   const previouslyFocused = useRef<HTMLElement | null>(null)
@@ -156,6 +159,15 @@ export function MobileMenu({ menuOpen, setMenuOpen, pathname }: MobileMenuProps)
           const IconComponent = SERVICE_ICONS[section.title] ?? FileText
           const servicePath = serviceRouteFor(hubId, section.title, service.name)
           const selected = pathname === servicePath
+          if (isDetFrameworkHub(hubId) && !detAvailable) {
+            return (
+              <span key={servicePath} aria-disabled="true" title={detClosedLabel} className="flex min-h-12 cursor-not-allowed items-center gap-3 rounded-xl px-3 py-2 text-[0.98rem] text-muted-foreground opacity-55 grayscale">
+                <IconComponent size={21} weight="regular" className="shrink-0" aria-hidden="true" />
+                <span className="min-w-0 flex-1 truncate">{service.name}</span>
+                <span className="shrink-0 text-xs font-semibold">Closed</span>
+              </span>
+            )
+          }
           return (
             <Link
               key={servicePath}
@@ -254,13 +266,20 @@ export function MobileMenu({ menuOpen, setMenuOpen, pathname }: MobileMenuProps)
                         {HUB_ORDER.map((hubId) => {
                           const hubOpen = expandedHub === hubId
                           const hubSelected = pathname.startsWith(hubRouteFor(hubId))
+                          const hubAvailable = !isDetFrameworkHub(hubId) || detAvailable
                           return (
                             <div key={hubId} className="rounded-xl">
                               <div className="flex items-center gap-2">
-                                <Link href={hubRouteFor(hubId)} onClick={close} aria-current={hubSelected ? "page" : undefined} tabIndex={menuOpen && servicesOpen ? 0 : -1} className={cn("flex-1 px-3 py-3 text-base font-medium hover:font-bold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring active:scale-[0.985] motion-reduce:transition-none", hubSelected && "font-bold text-brand-blue")}>
-                                  {SERVICE_LABELS[hubId] ?? HUB_NAMES[hubId]}
-                                </Link>
-                                <button type="button" onClick={() => setExpandedHub((current) => current === hubId ? null : hubId)} aria-expanded={hubOpen} aria-controls={`hub-${hubId}-services`} aria-label={`${hubOpen ? "Collapse" : "Expand"} ${SERVICE_LABELS[hubId]} services`} tabIndex={menuOpen && servicesOpen ? 0 : -1} className="flex size-10 shrink-0 items-center justify-center rounded-full text-muted-foreground transition-[background-color,transform] duration-160 hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring active:scale-[0.9] motion-reduce:transition-none">
+                                {hubAvailable ? (
+                                  <Link href={hubRouteFor(hubId)} onClick={close} aria-current={hubSelected ? "page" : undefined} tabIndex={menuOpen && servicesOpen ? 0 : -1} className={cn("flex-1 px-3 py-3 text-base font-medium hover:font-bold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring active:scale-[0.985] motion-reduce:transition-none", hubSelected && "font-bold text-brand-blue")}>
+                                    {SERVICE_LABELS[hubId] ?? HUB_NAMES[hubId]}
+                                  </Link>
+                                ) : (
+                                  <span aria-disabled="true" title={detClosedLabel} className="flex-1 cursor-not-allowed px-3 py-3 text-base font-medium text-muted-foreground opacity-55 grayscale">
+                                    {SERVICE_LABELS[hubId] ?? HUB_NAMES[hubId]} · Closed
+                                  </span>
+                                )}
+                                <button type="button" disabled={!hubAvailable} onClick={() => setExpandedHub((current) => current === hubId ? null : hubId)} aria-expanded={hubOpen} aria-controls={`hub-${hubId}-services`} aria-label={hubAvailable ? `${hubOpen ? "Collapse" : "Expand"} ${SERVICE_LABELS[hubId]} services` : `${SERVICE_LABELS[hubId]} services closed. ${detClosedLabel}`} tabIndex={menuOpen && servicesOpen ? 0 : -1} className={cn("flex size-10 shrink-0 items-center justify-center rounded-full text-muted-foreground transition-[background-color,transform] duration-160 hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring active:scale-[0.9] motion-reduce:transition-none", !hubAvailable && "cursor-not-allowed opacity-55 grayscale")}>
                                   {hubOpen ? <CaretUp size={19} aria-hidden="true" /> : <CaretRight size={19} aria-hidden="true" />}
                                 </button>
                               </div>

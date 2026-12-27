@@ -16,6 +16,7 @@ import { PageNoticeBell } from "@/components/page-notice-bell"
 import { hubSlugToId, resolveServiceRoute, serviceRouteFor, hubRouteFor } from "@/components/services-page/lib"
 import { pageMetadata } from "@/lib/seo"
 import { SITE_URL } from "@/lib/site"
+import { DetHubAccessGate, isDetFrameworkHub } from "@/components/services-page/det-hours"
 
 export const dynamic = "force-dynamic"
 
@@ -153,27 +154,36 @@ export default async function ServicesRoute({
     notice: resolvedService.item.notice,
   } : null
 
+  const accessHubId = selectedService?.hubId ?? (slug.length === 1 ? hubSlugToId(slug[0]) : null)
+  const serviceContent = (
+    <>
+      {slug.length === 1 && <ServiceHubRoutePage hubId={hubSlugToId(slug[0])!} />}
+      {slug.length === 0 && (
+        <div>
+          <Suspense fallback={null}>
+            <ServicesPage />
+          </Suspense>
+        </div>
+      )}
+      {selectedService && <ServiceDetailPage service={selectedService} />}
+      {!selectedService && <GoogleReviewsStrip />}
+      <CtaBar
+        title="Not sure what you need?"
+        description="Just WhatsApp us and we'll guide you in the right direction."
+        buttonText="Chat With Us"
+        buttonHref={waChatLink()}
+      />
+    </>
+  )
+
   return (
     <div className="min-h-screen bg-background">
       <Navbar />
       <PageNoticeBell page="services" />
       <main id="main-content">
-        {slug.length === 1 && <ServiceHubRoutePage hubId={hubSlugToId(slug[0])!} />}
-        {slug.length === 0 && (
-          <main id="main-content">
-            <Suspense fallback={null}>
-              <ServicesPage />
-            </Suspense>
-          </main>
-        )}
-        {selectedService && <ServiceDetailPage service={selectedService} />}
-        {!selectedService && <GoogleReviewsStrip />}
-        <CtaBar
-          title="Not sure what you need?"
-          description="Just WhatsApp us and we'll guide you in the right direction."
-          buttonText="Chat With Us"
-          buttonHref={waChatLink()}
-        />
+        {accessHubId && isDetFrameworkHub(accessHubId)
+          ? <DetHubAccessGate hubId={accessHubId}>{serviceContent}</DetHubAccessGate>
+          : serviceContent}
       </main>
       <Footer />
     </div>
