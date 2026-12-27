@@ -101,23 +101,27 @@ export function ServiceHubRoutePage({ hubId }: { hubId: HubId }) {
 
         {/* ── Other hubs ── */}
         <section className="mt-16 border-t border-border/60 pt-10" aria-labelledby="other-hubs-title">
-          <p className="abh-eyebrow mb-3">Keep exploring</p>
-          <h2 id="other-hubs-title" className="font-heading text-2xl font-medium tracking-tight text-foreground md:text-3xl">Other service hubs</h2>
-          <div className="mt-5 flex flex-wrap gap-3">
-            {HUB_ORDER.filter((otherHubId) => otherHubId !== hubId).map((otherHubId) => {
-              const otherHub = HUBS[otherHubId]
-              return (
-                <Link
-                  key={otherHubId}
-                  href={hubRouteFor(otherHubId)}
-                  className="group inline-flex min-h-10 items-center gap-2 rounded-full px-4 py-2 text-sm font-medium transition-opacity hover:opacity-75 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                  style={{ color: HUB_COLORS[otherHubId as HubKey].primary }}
-                >
-                  <span className="text-current" aria-hidden="true"><HubIcon id={otherHubId} size={18} weight="regular" /></span>
-                  {otherHub.title}
-                </Link>
-              )
-            })}
+          <p className="abh-eyebrow mb-2">Keep exploring</p>
+          <div className="mt-2 rounded-xl bg-card/40 p-4 sm:p-5">
+            <h2 id="other-hubs-title" className="font-heading text-2xl font-medium tracking-tight text-foreground md:text-3xl">Other service hubs</h2>
+            <nav className="mt-3" aria-label="Other service hubs">
+              <div className="flex flex-wrap gap-x-5 gap-y-1">
+                {HUB_ORDER.filter((otherHubId) => otherHubId !== hubId).map((otherHubId) => {
+                  const otherHub = HUBS[otherHubId]
+                  return (
+                    <Link
+                      key={otherHubId}
+                      href={hubRouteFor(otherHubId)}
+                      className="group inline-flex min-h-10 items-center gap-2 rounded-sm px-2 py-2 text-sm font-medium transition-colors hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                      style={{ color: HUB_COLORS[otherHubId as HubKey].primary }}
+                    >
+                      <span className="text-current" aria-hidden="true"><HubIcon id={otherHubId} size={18} weight="regular" /></span>
+                      {otherHub.title}
+                    </Link>
+                  )
+                })}
+              </div>
+            </nav>
           </div>
         </section>
       </div>
