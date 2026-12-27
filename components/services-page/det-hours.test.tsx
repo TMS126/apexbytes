@@ -8,7 +8,8 @@ import { HUBS } from "@/lib/data"
 import { HomeHubCard } from "@/components/home-hub-card"
 import { DesktopHubCard } from "./desktop-hub-card"
 import { MobileHubCard } from "./mobile-hub-card"
-import { DetHubAccessGate, isDetFrameworkHub } from "./det-hours"
+import { DetHubAccessGate } from "./det-hours"
+import { isDetFrameworkHub } from "./det-framework"
 
 vi.mock("@/lib/sa-time", () => ({
   getBusinessStatus: vi.fn(),
@@ -86,10 +87,14 @@ describe("DET framework closing hours", () => {
     getBusinessStatusMock.mockReturnValue(closedStatus)
 
     await act(async () => root?.render(
-      <DetHubAccessGate hubId="print"><p>Print content remains available</p></DetHubAccessGate>,
+      <>
+        <DetHubAccessGate hubId="print"><p>Print content remains available</p></DetHubAccessGate>
+        <DetHubAccessGate hubId="doc"><p>Document content remains available</p></DetHubAccessGate>
+      </>,
     ))
 
     expect(container.textContent).toContain("Print content remains available")
+    expect(container.textContent).toContain("Document content remains available")
     expect(container.textContent).not.toContain("unavailable right now")
   })
 

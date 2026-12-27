@@ -16,7 +16,8 @@ import { PageNoticeBell } from "@/components/page-notice-bell"
 import { hubSlugToId, resolveServiceRoute, serviceRouteFor, hubRouteFor } from "@/components/services-page/lib"
 import { pageMetadata } from "@/lib/seo"
 import { SITE_URL } from "@/lib/site"
-import { DetHubAccessGate, isDetFrameworkHub } from "@/components/services-page/det-hours"
+import { DetHubAccessGate } from "@/components/services-page/det-hours"
+import { isDetFrameworkHub } from "@/components/services-page/det-framework"
 
 export const dynamic = "force-dynamic"
 

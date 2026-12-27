@@ -5,12 +5,9 @@ import Link from "next/link"
 import { HOURS } from "@/lib/brand"
 import { HUBS, type HubId } from "@/lib/data"
 import { getBusinessStatus, type BusinessStatus } from "@/lib/sa-time"
+import { isDetFrameworkHub } from "./det-framework"
 
-const DET_HUBS: readonly HubId[] = ["design", "eservice", "tech"]
-
-export function isDetFrameworkHub(hubId: HubId): boolean {
-  return DET_HUBS.includes(hubId)
-}
+export { isDetFrameworkHub }
 
 export function useDetFrameworkHours() {
   const [status, setStatus] = useState<BusinessStatus | null>(null)
