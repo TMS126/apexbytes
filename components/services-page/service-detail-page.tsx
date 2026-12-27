@@ -5,14 +5,12 @@ import Link from "next/link"
 import type { CSSProperties } from "react"
 import { ArrowUpRight, ClipboardText, Clock, ReadCvLogo, Star } from "@phosphor-icons/react"
 import { useTheme } from "next-themes"
-import { HUB_COLORS, HubKey } from "@/lib/brand"
+import { BIZ, HUB_COLORS, HubKey, waLink } from "@/lib/brand"
 import { HUBS, sortItemsByPrice } from "@/lib/data"
-import { usePersistentDialog } from "@/hooks/use-persistent-dialog"
 import { ReviewModal } from "@/components/review-modal"
 import { BackPill } from "@/components/back-pill"
 import { HubIcon } from "./shared"
-import { getTurnaround, serviceRouteFor, hubRouteFor, HUB_ORDER, type SelectedService } from "./lib"
-import { ServiceDetailModal } from "./service-detail-modal"
+import { getTurnaround, naturalServiceLabel, serviceRouteFor, hubRouteFor, HUB_ORDER, trackEvent, type SelectedService } from "./lib"
 
 // Specific "how it works" copy per service category. Each line says what the
 // client sends or brings, what we do, and how it is checked before handover.
@@ -63,12 +61,13 @@ function getHowItWorks(service: SelectedService) {
 }
 
 export function ServiceDetailPage({ service }: { service: SelectedService }) {
-  const [requestOpen, setRequestOpen] = usePersistentDialog(`service-request:${service.hubId}:${service.sectionTitle}:${service.name}`)
   const { resolvedTheme } = useTheme()
   const hub = HUBS[service.hubId]
   const colors = HUB_COLORS[service.hubId as HubKey]
   const accent = resolvedTheme === "dark" ? colors.accentDark : colors.accentLight
   const turnaround = service.turnaround ?? getTurnaround(service.sectionTitle, service.name)
+  const naturalLabel = naturalServiceLabel(service.name, service.sectionTitle)
+  const requestHref = waLink(`Hi ${BIZ.name}, I'd like to request ${naturalLabel} (${hub.title}). Price shown: ${service.price}. Can you assist?`)
   const intakeHref = `/tools/intake-form?service=${encodeURIComponent(`${service.hubId}|${service.sectionTitle}|${service.name}`)}`
   const relatedServices = sortItemsByPrice(
     hub.sections.find((section) => section.title === service.sectionTitle)?.items.filter((item) => item.name !== service.name) ?? [],
@@ -86,15 +85,18 @@ export function ServiceDetailPage({ service }: { service: SelectedService }) {
       <div id="service-actions" className="abh-layout-container flex flex-wrap items-center justify-center gap-x-6 gap-y-3 py-10">
         <span className="font-heading text-3xl font-medium tracking-tight md:text-4xl" style={{ color: accent }}>{service.price}</span>
         <span className="inline-flex items-center gap-2 text-base md:text-lg text-muted-foreground"><Clock size={16} aria-hidden="true" />{turnaround}</span>
-        <button
-          type="button"
-          onClick={() => setRequestOpen(true)}
+        <a
+          href={requestHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`Request ${naturalLabel} from ${hub.title} on WhatsApp`}
+          onClick={() => trackEvent("request_whatsapp", { hub_id: service.hubId, service_name: service.name, section_title: service.sectionTitle, price: service.price, had_file_attached: false })}
           className="abh-service-request-cta inline-flex min-h-11 items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition-[color,background-color,box-shadow] duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
           style={{ "--accent-quote": "var(--brand-orange-text)", "--on-accent-quote": "var(--background)" } as CSSProperties}
         >
-          Request this service
+          Request on WhatsApp
           <ArrowUpRight size={16} aria-hidden="true" />
-        </button>
+        </a>
         <Link
           href={intakeHref}
           className="abh-site-cta-secondary inline-flex min-h-11 items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
@@ -238,7 +240,6 @@ export function ServiceDetailPage({ service }: { service: SelectedService }) {
         </div>
       </section>
 
-      <ServiceDetailModal svc={requestOpen ? service : null} onClose={() => setRequestOpen(false)} />
     </div>
   )
                                                                                                                                              } 
