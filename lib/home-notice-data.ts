@@ -125,11 +125,18 @@ export const OFFICIAL_NOTICE_RECORDS: OfficialNoticeRecord[] = [
     variant: "warning",
     icon: "megaphone",
     category: "SARS",
-    header: "SARS 2FA required for practitioner and organisation profiles",
-    body: "Mandatory two-factor authentication is active for Tax Practitioner and Organisation eFiling profiles. Update Security Contact Details; keep the registered email and mobile number current and accessible, ensure users are linked to the correct portfolio, and complete authentication when accessing the profile.",
-    date: "Implemented 16 Nov 2026",
+    header: "SARS 2FA required for all eFiling profiles",
+    body: "Mandatory two-factor authentication is active for all eFiling profile types. Keep Security Contact Details, registered email and mobile number current and accessible; ensure users are linked to the correct portfolio; and complete authentication when signing in.",
+    date: "Extended to all profile types 16 Nov 2026",
     sourceLabel: "Official SARS mandatory eFiling 2FA announcement",
     sourceUrl: "https://www.sars.gov.za/latest-news/mandatory-2fa-now-active-for-tax-practitioner-and-organisation-efiling-profiles/",
+    relatedSources: [
+      {
+        label: "Official SARS eFiling user-profile guide",
+        date: "Updated 16 Nov 2026",
+        url: "https://www.sars.gov.za/wp-content/uploads/Ops/Guides/GEN-ELEC-18-G01-How-to-Register-for-eFiling-and-Manage-Your-User-Profile-External-Guide.pdf",
+      },
+    ],
   },
   {
     id: "sars-deferral-payment-methods-2026-11",
