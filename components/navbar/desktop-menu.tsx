@@ -6,6 +6,7 @@ import { NAV_ITEMS, BRAND, HUB_COLORS } from "@/lib/brand"
 import { HUB_ORDER, hubRouteFor, serviceRouteFor } from "@/components/services-page/lib"
 import { HUBS } from "@/lib/data"
 import { cn } from "@/lib/utils"
+import { isDetFrameworkHub } from "@/components/services-page/det-hours"
 
 // ============================================================
 // TOKENS
@@ -24,6 +25,8 @@ interface DesktopMenuProps {
   theme: string | undefined
   triggerRef: React.RefObject<HTMLButtonElement | null>
   ctaPulse: boolean
+  detClosed: boolean
+  detClosedLabel: string
 }
 
 // ============================================================
@@ -44,6 +47,8 @@ export function DesktopMenu({
   theme,
   triggerRef,
   ctaPulse,
+  detClosed,
+  detClosedLabel,
 }: DesktopMenuProps) {
   const containerRef = useRef<HTMLDivElement>(null)
   const [servicesOpen, setServicesOpen] = useState(false)
@@ -161,6 +166,7 @@ export function DesktopMenu({
                   {HUB_ORDER.flatMap((hubId) => HUBS[hubId].sections.flatMap((section) => section.items.slice(0, 1).map((service) => ({ hubId, service, sectionTitle: section.title })))).map(({ hubId, service, sectionTitle }) => {
                     const servicePath = serviceRouteFor(hubId, sectionTitle, service.name)
                     const isServiceActive = pathname === servicePath
+                    const hubIsClosed = isDetFrameworkHub(hubId) && detClosed
                     return (
                       <button
                         key={servicePath}
@@ -168,11 +174,13 @@ export function DesktopMenu({
                         tabIndex={menuOpen && servicesOpen ? 0 : -1}
                         onClick={() => navigate(servicePath)}
                         aria-current={isServiceActive ? "page" : undefined}
+                        aria-label={hubIsClosed ? `${service.name}, ${detClosedLabel}` : service.name}
+                        title={hubIsClosed ? detClosedLabel : undefined}
                         style={{ color: neutralColor }}
                         className={cn("w-full rounded-lg bg-card px-3 py-2.5 text-left text-sm font-medium transition-colors duration-150 hover:bg-muted", isServiceActive && "font-semibold")}
                       >
                         <span className="block truncate">{service.name}</span>
-                        <span className="mt-0.5 block truncate text-xs text-muted-foreground">{sectionTitle}</span>
+                        <span className="mt-0.5 block truncate text-xs text-muted-foreground">{hubIsClosed ? detClosedLabel : sectionTitle}</span>
                       </button>
                     )
                   })}

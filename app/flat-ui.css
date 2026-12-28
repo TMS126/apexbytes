@@ -340,6 +340,13 @@
   box-shadow: var(--shadow-card-lift) !important;
   transform: translateY(-2px) !important;
 }
+
+/* Featured reviews stay visibly framed before interaction as well. */
+:root:root:root:root:root:root:root:root .abh-google-featured-review.abh-interactive-card:not(:hover):not(:focus-visible):not(:focus-within):not(:active) {
+  border-color: var(--line-rule-soft) !important;
+  background: var(--card) !important;
+  box-shadow: var(--shadow-soft) !important;
+}
 }
 
 @media (prefers-reduced-motion: reduce) {

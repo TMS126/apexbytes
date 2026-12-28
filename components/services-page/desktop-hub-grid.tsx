@@ -7,12 +7,17 @@ import { sectionHasBulk } from "../quote-calculator/lib"
 import { HUB_ORDER } from "./lib"
 import { DesktopHubCard } from "./desktop-hub-card"
 import { HubFinderCard } from "./hub-finder-card"
+import { isDetFrameworkHub } from "./det-framework"
 
 // ============================================================
 // DESKTOP LEVEL 0 — 3 × 2 GRID
 // Five hub cards + the hub-finder card as the sixth, so both rows are full.
 // ============================================================
-export function DesktopHubGrid({ onSelectHub }: { onSelectHub: (hubId: HubId) => void }) {
+export function DesktopHubGrid({ onSelectHub, detClosed, closedLabel }: {
+  onSelectHub: (hubId: HubId) => void
+  detClosed: boolean
+  closedLabel: string
+}) {
   return (
     <div className="abh-services-desktop-hub-grid abh-layout-grid abh-layout-grid--3 pb-2 w-full">
       {HUB_ORDER.map((hubId, index) => {
@@ -27,6 +32,8 @@ export function DesktopHubGrid({ onSelectHub }: { onSelectHub: (hubId: HubId) =>
               hub={hub}
               hubHasBulk={hubHasBulk}
               hubHasNotice={hubHasNotice}
+              available={isDetFrameworkHub(hubId) ? !detClosed : true}
+              closedLabel={closedLabel}
               onClick={() => onSelectHub(hubId)}
             />
           </ScrollBounce>

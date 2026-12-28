@@ -2,6 +2,7 @@
 "use client"
 
 import { Quotes, Star } from "@phosphor-icons/react"
+import type { CSSProperties } from "react"
 import { BIZ } from "@/lib/brand"
 import { ScrollBounce } from "@/components/scroll-bounce"
 
@@ -20,6 +21,12 @@ const ALL_REVIEWS_URL = GOOGLE_PLACE_ID
 
 // Verbatim from Google. Do not edit the wording.
 const FEATURED_REVIEW = { quote: "Their service was best 👌", name: "Moses Setlhako" }
+const REVIEWER_INITIALS = FEATURED_REVIEW.name
+  .split(/\s+/)
+  .map((part) => part[0] ?? "")
+  .join("")
+  .slice(0, 2)
+  .toUpperCase()
 
 export function GoogleReviewsStrip() {
   return (
@@ -36,16 +43,42 @@ export function GoogleReviewsStrip() {
             aria-label={`Rated ${RATING} out of 5 on Google, based on ${REVIEW_COUNT} reviews`}
           >
             {Array.from({ length: 5 }).map((_, i) => (
-              <Star key={i} size={20} weight="fill" className="text-muted-foreground" aria-hidden="true" />
+              <Star key={i} size={20} weight="fill" className="text-[var(--brand-orange)]" aria-hidden="true" />
             ))}
           </div>
           <p className="text-sm text-muted-foreground">Based on {REVIEW_COUNT} Google reviews</p>
 
-          <figure className="abh-card mx-auto mt-8 max-w-md p-5 md:p-6">
-            <Quotes size={18} className="mx-auto mb-2 text-muted-foreground" aria-hidden="true" />
-            <blockquote className="text-base leading-relaxed text-foreground">{FEATURED_REVIEW.quote}</blockquote>
-            <figcaption className="mt-3 text-sm text-muted-foreground">
-              {FEATURED_REVIEW.name} · Google review
+          <figure
+            className="abh-card abh-interactive-card abh-google-featured-review mx-auto mt-8 max-w-xl p-6 text-center md:p-8"
+            style={{ "--card-accent": "var(--brand-orange)" } as CSSProperties}
+          >
+            <div className="flex flex-col items-center gap-3">
+              <div className="flex min-w-0 items-center justify-center gap-3">
+                <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-[color-mix(in_srgb,var(--brand-orange)_12%,transparent)] text-[var(--brand-orange-text)]">
+                  <Quotes size={19} weight="fill" aria-hidden="true" />
+                </span>
+                <span className="text-xs font-semibold uppercase tracking-[0.12em] text-muted-foreground">
+                  Featured review
+                </span>
+              </div>
+              <span className="shrink-0 text-xs font-medium text-muted-foreground">Google</span>
+            </div>
+            <blockquote className="mx-auto mt-6 max-w-[30ch] text-xl font-semibold leading-[1.4] tracking-[-0.02em] text-foreground md:mt-7 md:text-2xl">
+              <span aria-hidden="true" className="mr-1 text-[1.3em] leading-none text-[var(--brand-orange)]">“</span>
+              {FEATURED_REVIEW.quote}
+              <span aria-hidden="true" className="ml-1 text-[1.3em] leading-none text-[var(--brand-orange)]">”</span>
+            </blockquote>
+            <figcaption className="mt-7 flex flex-col items-center gap-3 border-t border-[var(--line-rule-soft)] pt-5 text-center">
+              <span
+                className="flex size-11 shrink-0 items-center justify-center rounded-full border border-[var(--line-rule-soft)] bg-[color-mix(in_srgb,var(--brand-orange)_12%,transparent)] text-sm font-bold tracking-wide text-[var(--brand-orange-text)]"
+                aria-hidden="true"
+              >
+                {REVIEWER_INITIALS}
+              </span>
+              <span className="min-w-0">
+                <span className="block text-base font-semibold text-foreground">{FEATURED_REVIEW.name}</span>
+                <span className="mt-0.5 block text-sm text-muted-foreground">Google reviewer</span>
+              </span>
             </figcaption>
           </figure>
 

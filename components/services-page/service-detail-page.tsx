@@ -5,14 +5,12 @@ import Link from "next/link"
 import type { CSSProperties } from "react"
 import { ArrowUpRight, ClipboardText, Clock, ReadCvLogo, Star } from "@phosphor-icons/react"
 import { useTheme } from "next-themes"
-import { HUB_COLORS, HubKey } from "@/lib/brand"
+import { BIZ, HUB_COLORS, HubKey, waLink } from "@/lib/brand"
 import { HUBS, sortItemsByPrice } from "@/lib/data"
-import { usePersistentDialog } from "@/hooks/use-persistent-dialog"
 import { ReviewModal } from "@/components/review-modal"
 import { BackPill } from "@/components/back-pill"
 import { HubIcon } from "./shared"
-import { getTurnaround, serviceRouteFor, hubRouteFor, HUB_ORDER, type SelectedService } from "./lib"
-import { ServiceDetailModal } from "./service-detail-modal"
+import { getTurnaround, naturalServiceLabel, serviceRouteFor, hubRouteFor, HUB_ORDER, trackEvent, type SelectedService } from "./lib"
 
 // Specific "how it works" copy per service category. Each line says what the
 // client sends or brings, what we do, and how it is checked before handover.
@@ -63,12 +61,13 @@ function getHowItWorks(service: SelectedService) {
 }
 
 export function ServiceDetailPage({ service }: { service: SelectedService }) {
-  const [requestOpen, setRequestOpen] = usePersistentDialog(`service-request:${service.hubId}:${service.sectionTitle}:${service.name}`)
   const { resolvedTheme } = useTheme()
   const hub = HUBS[service.hubId]
   const colors = HUB_COLORS[service.hubId as HubKey]
   const accent = resolvedTheme === "dark" ? colors.accentDark : colors.accentLight
   const turnaround = service.turnaround ?? getTurnaround(service.sectionTitle, service.name)
+  const naturalLabel = naturalServiceLabel(service.name, service.sectionTitle)
+  const requestHref = waLink(`Hi ${BIZ.name}, I'd like to request ${naturalLabel} (${hub.title}). Price shown: ${service.price}. Can you assist?`)
   const intakeHref = `/tools/intake-form?service=${encodeURIComponent(`${service.hubId}|${service.sectionTitle}|${service.name}`)}`
   const relatedServices = sortItemsByPrice(
     hub.sections.find((section) => section.title === service.sectionTitle)?.items.filter((item) => item.name !== service.name) ?? [],
@@ -78,9 +77,6 @@ export function ServiceDetailPage({ service }: { service: SelectedService }) {
     <div data-hub={service.hubId} data-service-category={hub.title} className="min-h-screen bg-background pb-24">
       <header className="abh-editorial-hero abh-service-detail-hero">
         <BackPill href={`/services/${service.hubId}`} label={`Back to ${hub.title}`} ariaLabel={`Back to ${hub.title}`} className="mb-8" />
-        <span className="abh-eyebrow mb-2">
-          {hub.title}
-        </span>
         <h1 className="abh-page-title mb-5">{service.name}</h1>
         <p className="abh-tagline max-w-2xl text-base md:text-lg">{service.desc || `Professional ${service.name.toLowerCase()} from the ${hub.title}.`}</p>
         <div className="abh-divider" />
@@ -89,15 +85,18 @@ export function ServiceDetailPage({ service }: { service: SelectedService }) {
       <div id="service-actions" className="abh-layout-container flex flex-wrap items-center justify-center gap-x-6 gap-y-3 py-10">
         <span className="font-heading text-3xl font-medium tracking-tight md:text-4xl" style={{ color: accent }}>{service.price}</span>
         <span className="inline-flex items-center gap-2 text-base md:text-lg text-muted-foreground"><Clock size={16} aria-hidden="true" />{turnaround}</span>
-        <button
-          type="button"
-          onClick={() => setRequestOpen(true)}
+        <a
+          href={requestHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`Request ${naturalLabel} from ${hub.title} on WhatsApp`}
+          onClick={() => trackEvent("request_whatsapp", { hub_id: service.hubId, service_name: service.name, section_title: service.sectionTitle, price: service.price, had_file_attached: false })}
           className="abh-service-request-cta inline-flex min-h-11 items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition-[color,background-color,box-shadow] duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
           style={{ "--accent-quote": "var(--brand-orange-text)", "--on-accent-quote": "var(--background)" } as CSSProperties}
         >
-          Request this service
+          Request on WhatsApp
           <ArrowUpRight size={16} aria-hidden="true" />
-        </button>
+        </a>
         <Link
           href={intakeHref}
           className="abh-site-cta-secondary inline-flex min-h-11 items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
@@ -189,52 +188,58 @@ export function ServiceDetailPage({ service }: { service: SelectedService }) {
 
       {relatedServices.length > 0 && (
         <section className="abh-layout-container mt-10 border-t border-[var(--line-rule)] pt-7" aria-labelledby="related-services-heading">
-          <p className="abh-eyebrow">More in this category</p>
-          <h2 id="related-services-heading" className="mt-2 font-heading text-2xl font-medium tracking-tight text-foreground">
-            More {service.sectionTitle}
-          </h2>
-          <div className="mt-5 flex flex-wrap items-center justify-center gap-x-3 gap-y-2 md:justify-start">
-            {relatedServices.map((item) => (
-              <Link
-                key={item.name}
-                href={serviceRouteFor(service.hubId, service.sectionTitle, item.name)}
-                data-pill className="group inline-flex items-center rounded-full px-3.5 py-2 text-sm text-muted-foreground transition-colors duration-150 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--line-rule)]/50"
-              >
-                <span>{item.name}</span>
-                <span className="ml-1.5 text-xs opacity-0 transition-opacity group-hover:opacity-100" style={{ color: accent }}>↗</span>
-              </Link>
-            ))}
+          <p className="abh-eyebrow mb-2">More in this category</p>
+          <div className="mt-2 rounded-xl bg-card/40 p-4 sm:p-5">
+            <h2 id="related-services-heading" className="font-heading text-2xl font-medium tracking-tight text-foreground">
+              More {service.sectionTitle}
+            </h2>
+            <nav className="mt-3" aria-label={`More ${service.sectionTitle} services`}>
+              <div className="flex flex-wrap gap-x-5 gap-y-1">
+                {relatedServices.map((item) => (
+                  <Link
+                    key={item.name}
+                    href={serviceRouteFor(service.hubId, service.sectionTitle, item.name)}
+                    className="group inline-flex min-h-10 items-center gap-1.5 rounded-sm px-2 py-2 text-sm text-muted-foreground transition-colors duration-150 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  >
+                    <span>{item.name}</span>
+                    <span className="shrink-0 text-xs opacity-0 transition-opacity group-hover:opacity-100" style={{ color: accent }}>↗</span>
+                  </Link>
+                ))}
+              </div>
+            </nav>
           </div>
         </section>
       )}
 
       <section className="abh-layout-container mt-10 border-t border-[var(--line-rule)] pt-7" aria-labelledby="all-hubs-heading">
-        <p className="abh-eyebrow">Explore the wider service menu</p>
-        <h2 id="all-hubs-heading" className="mt-2 font-heading text-2xl font-medium tracking-tight text-foreground">
-          Browse by hub
-        </h2>
-        <nav className="mt-5 grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-5" aria-label="Service hubs">
-          {HUB_ORDER.map((hubId) => {
-            const hubSelected = hubId === service.hubId
-            return (
-              <Link
-                key={hubId}
-                href={hubRouteFor(hubId)}
-                data-hover-border
-                aria-current={hubSelected ? "page" : undefined}
-                data-hub={hubId} className="abh-hub-link group flex min-h-10 items-center gap-3 rounded-full px-3 py-2 text-sm font-medium transition-opacity hover:opacity-75 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                style={{ color: (resolvedTheme === "dark" ? HUB_COLORS[hubId as HubKey].accentDark : HUB_COLORS[hubId as HubKey].accentLight) }}
-              >
-                <HubIcon id={hubId} size={20} color="currentColor" />
-                <span>{HUBS[hubId].title}</span>
-                <ArrowUpRight size={14} className="ml-auto opacity-0 transition-opacity group-hover:opacity-100" aria-hidden="true" />
-              </Link>
-            )
-          })}
-        </nav>
+        <p className="abh-eyebrow mb-2">Explore the wider service menu</p>
+        <div className="mt-2 rounded-xl bg-card/40 p-4 sm:p-5">
+          <h2 id="all-hubs-heading" className="font-heading text-2xl font-medium tracking-tight text-foreground">
+            Browse by hub
+          </h2>
+          <nav className="mt-3" aria-label="Service hubs">
+            <div className="flex flex-wrap gap-x-5 gap-y-1">
+              {HUB_ORDER.map((hubId) => {
+                const hubSelected = hubId === service.hubId
+                return (
+                  <Link
+                    key={hubId}
+                    href={hubRouteFor(hubId)}
+                    aria-current={hubSelected ? "page" : undefined}
+                    data-hub={hubId} className="abh-hub-link group inline-flex min-h-10 items-center gap-2 rounded-sm px-2 py-2 text-sm font-medium transition-colors hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                    style={{ color: (resolvedTheme === "dark" ? HUB_COLORS[hubId as HubKey].accentDark : HUB_COLORS[hubId as HubKey].accentLight) }}
+                  >
+                    <HubIcon id={hubId} size={20} color="currentColor" />
+                    <span>{HUBS[hubId].title}</span>
+                    <ArrowUpRight size={14} className="shrink-0 opacity-0 transition-opacity group-hover:opacity-100" aria-hidden="true" />
+                  </Link>
+                )
+              })}
+            </div>
+          </nav>
+        </div>
       </section>
 
-      <ServiceDetailModal svc={requestOpen ? service : null} onClose={() => setRequestOpen(false)} />
     </div>
   )
                                                                                                                                              } 

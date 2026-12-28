@@ -685,6 +685,7 @@
 @media (max-width: 767px) {
   .abh-homepage-layout .abh-home-hero > .abh-home-hero__inner.relative { display: grid; grid-template-columns: minmax(0, 1fr); grid-auto-rows: 1fr; }
   .abh-homepage-layout .abh-home-hero__image { width: 100%; height: auto; min-height: 0; }
+  .abh-homepage-layout .abh-home-hero { min-height: auto; }
 }
 
 .abh-homepage-layout .abh-home-hero {
@@ -816,4 +817,10 @@
     justify-content: center;
     margin-top: 1.5rem;
   }
+}
+
+/* The fixed site notice sits below the navbar. Reserve its measured height
+   only while it is visible so the hero copy never begins underneath it. */
+html.banner-active body:has(.abh-home-marquee) .abh-homepage-layout .abh-home-hero {
+  padding-top: calc(var(--nav-h, 74px) + var(--maintenance-banner-height, 0px) + 2.5rem) !important;
 }

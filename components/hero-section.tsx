@@ -30,7 +30,7 @@ export function HeroSection() {
   return (
     <section
       aria-label="Hero"
-      className="abh-home-hero relative flex min-h-[100svh] w-full flex-col items-center justify-center overflow-hidden px-4 pb-20 pt-[calc(var(--nav-h)+24px)] md:px-8 md:pb-24"
+      className="abh-home-hero relative flex w-full flex-col items-center justify-center overflow-hidden px-4 pb-20 pt-[calc(var(--nav-h)+24px)] md:px-8 md:pb-24"
     >
       <div className="abh-home-hero__inner relative z-10 abh-layout-container flex w-full items-center">
         <div className="abh-home-hero__content flex w-full flex-col items-start text-left">

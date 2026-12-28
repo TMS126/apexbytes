@@ -1,7 +1,7 @@
 /* components/services-page/service-detail-modal/index.tsx — PART 1 OF 2 — paste this, then Part 2, back-to-back into one file */
 "use client"
 
-import { useState, useEffect, useRef, type ChangeEvent, type TouchEvent } from "react"
+import { useState, useEffect, useLayoutEffect, useRef, useCallback, type ChangeEvent, type TouchEvent } from "react"
 import { X, Clock, Lightbulb, WarningCircle } from "@phosphor-icons/react"
 import { useTheme } from "next-themes"
 import { cn } from "@/lib/utils"
@@ -21,6 +21,7 @@ import { TipsModal } from "./TipsModal"
 import { TurnstileWidget } from "./TurnstileWidget"
 import { getServiceTips } from "./fallback-tips"
 import { ServiceSharePanel } from "./ServiceSharePanel"
+import { createUploadRequestLifecycle, isUploadRequestCurrent } from "./upload-request-lifecycle"
 
 // ── Layout constants ──
 const HEADER_GRID = "grid grid-cols-[36px_1fr_36px] gap-2"
@@ -65,6 +66,13 @@ type Tab = "bring" | "about"
 export function ServiceDetailModal({ svc, onClose }: { svc: SelectedService | null; onClose: () => void }) {
   const { resolvedTheme } = useTheme()
   const isDark = resolvedTheme === "dark"
+  const serviceKey = svc ? JSON.stringify([svc.hubId, svc.sectionTitle, svc.name]) : null
+  const activeServiceKeyRef = useRef(serviceKey)
+  const uploadLifecycleRef = useRef(createUploadRequestLifecycle())
+
+  useLayoutEffect(() => {
+    activeServiceKeyRef.current = serviceKey
+  }, [serviceKey])
 
   const [tab, setTab] = useState<Tab>("bring")
   const [tipsOpen, setTipsOpen] = useState(false)
@@ -72,7 +80,7 @@ export function ServiceDetailModal({ svc, onClose }: { svc: SelectedService | nu
   const [file, setFile] = useState<File | null>(null)
   const [uploadPhase, setUploadPhase] = useState<"idle" | "uploading" | "done" | "error">("idle")
   const [uploadProgress, setUploadProgress] = useState(0)
-  const [uploadReference, setUploadReference] = useState<string | null>(null)
+  const [uploadReference, setUploadReference] = useState<{ id: string; serviceKey: string } | null>(null)
   const [turnstileToken, setTurnstileToken] = useState<string | null>(null)
   const [turnstileResetKey, setTurnstileResetKey] = useState(0)
   const [uploadErr, setUploadErr] = useState<string | null>(null)
@@ -86,6 +94,7 @@ export function ServiceDetailModal({ svc, onClose }: { svc: SelectedService | nu
   const touchStartRef = useRef<{ x: number; y: number } | null>(null)
 
   useEffect(() => {
+    const uploadLifecycle = uploadLifecycleRef.current
     const frame = requestAnimationFrame(() => {
       setTab("bring")
       setTipsOpen(false)
@@ -103,7 +112,10 @@ export function ServiceDetailModal({ svc, onClose }: { svc: SelectedService | nu
       if (svc) setQuoteQty(getCartQtyForItem(`${svc.hubId}-${svc.sectionTitle}-${svc.name}`))
     })
     if (fileRef.current) fileRef.current.value = ""
-    return () => cancelAnimationFrame(frame)
+    return () => {
+      cancelAnimationFrame(frame)
+      uploadLifecycle.cancel()
+    }
   }, [svc])
 
   useEffect(() => {
@@ -113,6 +125,11 @@ export function ServiceDetailModal({ svc, onClose }: { svc: SelectedService | nu
   }, [previewUrl])
 
   useFocusTrap(!!svc, containerRef)
+
+  const closeModal = useCallback(() => {
+    uploadLifecycleRef.current.cancel()
+    onClose()
+  }, [onClose])
 
   useEffect(() => {
     if (!svc) return
@@ -130,13 +147,21 @@ export function ServiceDetailModal({ svc, onClose }: { svc: SelectedService | nu
     const onKey = (e: KeyboardEvent) => {
       if (e.key !== "Escape") return
       if (tipsOpen) return
-      onClose()
+      closeModal()
     }
     window.addEventListener("keydown", onKey)
     return () => window.removeEventListener("keydown", onKey)
-  }, [svc, tipsOpen, onClose])
+  }, [svc, tipsOpen, closeModal])
 
   const doUpload = (f: File, verificationToken: string) => {
+    const requestServiceKey = activeServiceKeyRef.current
+    if (!requestServiceKey) return
+    const requestId = uploadLifecycleRef.current.begin()
+    const isCurrentRequest = () => isUploadRequestCurrent(
+      uploadLifecycleRef.current.isCurrent(requestId),
+      requestServiceKey,
+      activeServiceKeyRef.current,
+    )
     setUploadPhase("uploading")
     setUploadProgress(0)
     const fd = new FormData()
@@ -145,14 +170,16 @@ export function ServiceDetailModal({ svc, onClose }: { svc: SelectedService | nu
     const xhr = new XMLHttpRequest()
     xhr.open("POST", "/api/upload")
     xhr.upload.onprogress = (e) => {
-      if (e.lengthComputable) setUploadProgress(Math.round((e.loaded / e.total) * 100))
+      if (isCurrentRequest() && e.lengthComputable) setUploadProgress(Math.round((e.loaded / e.total) * 100))
     }
     xhr.onload = () => {
+      if (!isCurrentRequest()) return
+      uploadLifecycleRef.current.finish(requestId)
       try {
         const data = JSON.parse(xhr.responseText)
         if (xhr.status < 200 || xhr.status >= 300) throw new Error(data?.error || `HTTP ${xhr.status}`)
         if (!data.upload_id) throw new Error("No upload reference returned")
-        setUploadReference(data.upload_id)
+        setUploadReference({ id: data.upload_id, serviceKey: requestServiceKey })
         setTurnstileToken(null)
         setTurnstileResetKey((value) => value + 1)
         setUploadPhase("done")
@@ -162,9 +189,18 @@ export function ServiceDetailModal({ svc, onClose }: { svc: SelectedService | nu
       }
     }
     xhr.onerror = () => {
+      if (!isCurrentRequest()) return
+      uploadLifecycleRef.current.finish(requestId)
       setUploadErr("Upload failed: network error")
       setUploadPhase("error")
     }
+    xhr.onabort = () => {
+      if (!isCurrentRequest()) return
+      uploadLifecycleRef.current.finish(requestId)
+      setUploadErr("Upload canceled. Please try again.")
+      setUploadPhase("error")
+    }
+    if (!uploadLifecycleRef.current.attach(requestId, xhr)) return
     xhr.send(fd)
   }
 
@@ -198,6 +234,7 @@ export function ServiceDetailModal({ svc, onClose }: { svc: SelectedService | nu
   }
 
   const clearFile = () => {
+    uploadLifecycleRef.current.cancel()
     setFile(null)
     setUploadReference(null)
     setTurnstileToken(null)
@@ -292,8 +329,9 @@ export function ServiceDetailModal({ svc, onClose }: { svc: SelectedService | nu
     else if (dx > 0 && idx > 0) setTab(tabs[idx - 1])
   }
 
-  const waMessage = uploadReference
-    ? `Hi ${BIZ.name}, I'd like to request ${naturalLabel} (${hubTitle}). Price shown: ${svc.price}. My secure upload reference: ${uploadReference}`
+  const currentUploadReference = uploadReference?.serviceKey === serviceKey ? uploadReference.id : null
+  const waMessage = currentUploadReference
+    ? `Hi ${BIZ.name}, I'd like to request ${naturalLabel} (${hubTitle}). Price shown: ${svc.price}. My secure upload reference: ${currentUploadReference}`
     : `Hi ${BIZ.name}, I'd like to request ${naturalLabel} (${hubTitle}). Price shown: ${svc.price}. Can you assist?`
   const requestLabel = /printing services?/i.test(naturalLabel)
     ? `Request a Quote for ${naturalLabel.replace(/\s+services?$/i, "")}`
@@ -348,7 +386,7 @@ export function ServiceDetailModal({ svc, onClose }: { svc: SelectedService | nu
 
           <button
             type="button"
-            onClick={onClose}
+            onClick={closeModal}
             aria-label="Close"
             title="Close service details"
             className={cn(
@@ -574,7 +612,7 @@ export function ServiceDetailModal({ svc, onClose }: { svc: SelectedService | nu
             href={waLink(waMessage)}
             target="_blank"
             rel="noopener noreferrer"
-            onClick={() => trackEvent("request_whatsapp", { hub_id: svc.hubId, service_name: svc.name, section_title: svc.sectionTitle, price: svc.price, had_file_attached: uploadPhase === "done" })}
+            onClick={() => trackEvent("request_whatsapp", { hub_id: svc.hubId, service_name: svc.name, section_title: svc.sectionTitle, price: svc.price, had_file_attached: currentUploadReference !== null })}
             className={cn(
               "abh-wa-btn flex items-center justify-center gap-2 w-full px-4 py-2.5 font-medium text-sm text-center",
               ICON_BTN_FOCUS

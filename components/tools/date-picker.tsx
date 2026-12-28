@@ -210,7 +210,7 @@ export function DatePicker({
         aria-modal="true"
         aria-label={ariaLabel ?? (mode === "month" ? "Choose month and year" : "Choose a date")}
         tabIndex={-1}
-        className="w-full max-w-[21rem] rounded-lg bg-card p-4 text-card-foreground shadow-2xl outline-none"
+        className="abh-date-picker-dialog max-h-[calc(100dvh-1.5rem)] w-full max-w-[21rem] overflow-y-auto overscroll-contain rounded-lg bg-card p-4 text-card-foreground shadow-2xl outline-none"
         style={{ border: "1px solid var(--border)" }}
       >
         <div className="mb-3 flex items-center justify-between gap-2">

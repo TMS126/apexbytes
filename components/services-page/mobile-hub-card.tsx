@@ -40,21 +40,25 @@ function BulkPill() {
 // (The desktop variant now lives in desktop-hub-card.tsx.)
 // ============================================================
 export function MobileHubCard({
-  hubId, hub, accent, hubHasBulk, hubHasNotice, onClick,
+  hubId, hub, accent, hubHasBulk, hubHasNotice, available, closedLabel, onClick,
 }: {
   hubId: HubId
   hub: (typeof HUBS)[HubId]
   accent: string
   hubHasBulk: boolean
   hubHasNotice: boolean
+  available: boolean
+  closedLabel?: string
   onClick: () => void
 }) {
   const Icon = HUB_ICON[hubId]
+  const isClosed = !available
 
   return (
     <button
       type="button"
       onClick={onClick}
+      aria-label={isClosed ? `Explore ${hub.title}. Closed. ${closedLabel ?? "Unavailable outside business hours"}` : `Explore ${hub.title}`}
       data-hub={hubId}
       data-hover-border
       style={{ ["--hub-accent" as string]: accent, ["--hub-on" as string]: HUB_ON_COLOR[hubId] } as CSSProperties}
@@ -82,6 +86,7 @@ export function MobileHubCard({
 
       <div className="flex items-center justify-between mt-3">
         {hubHasBulk ? <BulkPill /> : <span aria-hidden="true" />}
+        {isClosed && <span title={closedLabel} className="text-xs font-semibold text-muted-foreground">{closedLabel ?? "Closed"}</span>}
         <ArrowUpRight
           size={16}
           weight="regular"

@@ -14,6 +14,8 @@ interface DesktopHubCardProps {
   hub: (typeof HUBS)[HubId]
   hubHasBulk: boolean
   hubHasNotice: boolean
+  available: boolean
+  closedLabel?: string
   onClick: () => void
 }
 
@@ -22,13 +24,15 @@ interface DesktopHubCardProps {
 // hub's own colour and text flips to that hub's verified --on-hub-* pair.
 // The hub icon is oversized and bleeds off the RIGHT edge (overflow-hidden
 // crops it). Text sits bottom-left, capped so it never runs under the icon.
-export function DesktopHubCard({ hubId, hub, hubHasBulk, hubHasNotice, onClick }: DesktopHubCardProps) {
+export function DesktopHubCard({ hubId, hub, hubHasBulk, hubHasNotice, available, closedLabel, onClick }: DesktopHubCardProps) {
   const Icon = HUB_ICON[hubId]
+  const isClosed = !available
 
   return (
     <button
       type="button"
       onClick={onClick}
+      aria-label={isClosed ? `Explore ${hub.title}. Closed. ${closedLabel ?? "Unavailable outside business hours"}` : `Explore ${hub.title}`}
       data-hub={hubId}
       data-hover-border
       style={{
@@ -38,7 +42,7 @@ export function DesktopHubCard({ hubId, hub, hubHasBulk, hubHasNotice, onClick }
       className={cn(
         "abh-hub-card abh-bordered-card abh-interactive-card group relative flex h-full min-h-[280px] w-full flex-col justify-end overflow-hidden p-6 text-left",
         "bg-card text-foreground",
-        "hover:border-[var(--hub-fill)] focus-visible:border-[var(--hub-fill)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--hub-fill)]"
+        "hover:border-[var(--hub-fill)] focus-visible:border-[var(--hub-fill)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--hub-fill)]",
       )}
     >
       {/* ── Icon, cropped by the right edge ── */}
@@ -85,7 +89,7 @@ export function DesktopHubCard({ hubId, hub, hubHasBulk, hubHasNotice, onClick }
           {hub.desc}
         </p>
         <span className="inline-flex items-center gap-1 text-[0.82rem] font-medium">
-          <span className="abh-card-link">Explore</span>
+          {isClosed ? <span className="text-muted-foreground">{closedLabel ?? "Closed"}</span> : <span className="abh-card-link">Explore</span>}
           <ArrowUpRight
             size={14}
             weight="bold"

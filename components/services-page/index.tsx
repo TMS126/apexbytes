@@ -9,6 +9,7 @@ import { useTheme } from "next-themes"
 import { HUB_COLORS, HUB_ON_COLOR, HubKey } from "@/lib/brand"
 import { HUBS, HubId, sortItemsByPrice } from "@/lib/data"
 import { ScrollBounce } from "@/components/scroll-bounce"
+import { EditorialScrollCue } from "@/components/editorial-scroll-cue"
 import { HubIcon } from "./shared"
 import { InlineSearchBar } from "./search-bar"
 import { HubModal } from "./hub-modal"
@@ -22,6 +23,7 @@ import { AddOnsCard } from "@/components/pricing-page/addons-card"
 import { MobileHubCard } from "./mobile-hub-card"
 import { DesktopHubGrid } from "./desktop-hub-grid"
 import { ClosingTagline, SectionCard, ServiceCard } from "./cards"
+import { isDetFrameworkHub, useDetFrameworkHours } from "./det-hours"
 
 // ============================================================
 // SERVICES PAGE
@@ -29,6 +31,9 @@ import { ClosingTagline, SectionCard, ServiceCard } from "./cards"
 export function ServicesPage({ showServiceDetail = true }: { showServiceDetail?: boolean }) {
   const { resolvedTheme } = useTheme()
   const isDark = resolvedTheme === "dark"
+  const { available: detAvailable, checking: detChecking, nextChange: detNextChange } = useDetFrameworkHours()
+  const detClosed = !detChecking && !detAvailable
+  const detClosedLabel = detChecking ? "Checking hours…" : `Closed · ${detNextChange}`
   const [isMobileViewport, setIsMobileViewport] = useState(false)
 
   useEffect(() => {
@@ -187,6 +192,7 @@ export function ServicesPage({ showServiceDetail = true }: { showServiceDetail?:
             <div id="abh-inline-search" className="mt-6 w-full max-w-[300px] px-1">
               <InlineSearchBar onSelect={handleSelectService} />
             </div>
+            <EditorialScrollCue className="mt-5" />
           </div>
         </ScrollBounce>
           <ScrollBounce delay={0.12} className="abh-frame relative z-0 mb-7">
@@ -220,6 +226,8 @@ export function ServicesPage({ showServiceDetail = true }: { showServiceDetail?:
                   accent={accent}
                   hubHasBulk={hubHasBulk}
                   hubHasNotice={hubHasNotice}
+                  available={!isDetFrameworkHub(hubId) || !detClosed}
+                  closedLabel={detClosedLabel}
                   onClick={() => handleOpenHub(hubId, "right")}
                 />
               </ScrollBounce>
@@ -228,7 +236,7 @@ export function ServicesPage({ showServiceDetail = true }: { showServiceDetail?:
         </div>
 
         {/* DESKTOP — Level 0: 3 × 2 grid (5 hub cards + hub finder) */}
-        {!desktopActiveHub && <DesktopHubGrid onSelectHub={handleDesktopSelectHub} />}
+        {!desktopActiveHub && <DesktopHubGrid onSelectHub={handleDesktopSelectHub} detClosed={detClosed} closedLabel={detClosedLabel} />}
 
         {/* DESKTOP — Level 1 & 2: pills + card grids */}
         {desktopActiveHub && desktopHub && (
@@ -243,11 +251,13 @@ export function ServicesPage({ showServiceDetail = true }: { showServiceDetail?:
                 const colors = HUB_COLORS[hubId as HubKey]
                 const accent = isDark ? colors.accentDark : colors.accentLight
                 const isActiveHub = hubId === desktopActiveHub
+                const isHubClosed = isDetFrameworkHub(hubId) && detClosed
                 return (
                   <button
                     key={hubId}
                     type="button"
                     aria-pressed={isActiveHub}
+                    aria-label={isHubClosed ? `${HUBS[hubId].title}, ${detClosedLabel}` : HUBS[hubId].title}
                     onClick={() => handleDesktopSwitchHub(hubId)}
                     data-keep-border
                     className="abh-filter-control shrink-0"
@@ -255,6 +265,7 @@ export function ServicesPage({ showServiceDetail = true }: { showServiceDetail?:
                   >
                     <HubIcon id={hubId} size={20} color="currentColor" />
                     {HUBS[hubId].title}
+                    {isHubClosed && <span className="text-xs font-semibold text-muted-foreground">Closed</span>}
                   </button>
                 )
               })}

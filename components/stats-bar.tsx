@@ -27,7 +27,7 @@ export function StatsBar() {
               <div
                 role="listitem"
                 aria-label={`${stat.value} ${stat.label}`}
-                className="abh-card relative flex min-h-[150px] flex-col items-center justify-center gap-2 px-3 py-6 text-center"
+                className="abh-card relative flex h-full min-h-[150px] w-full min-w-0 flex-col items-center justify-center gap-2 px-3 py-6 text-center"
               >
                 {/* Blue in light mode, seal orange in dark mode, always. */}
                 <Icon size={24} weight="regular" aria-hidden="true" className="mb-0.5 text-[var(--brand-blue)] dark:text-[var(--brand-orange)]" />

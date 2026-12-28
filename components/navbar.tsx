@@ -19,6 +19,7 @@ import { MobileMenu } from "@/components/navbar/mobile-menu"
 import { NavQuoteCta } from "@/components/navbar/quote-cta"
 import { DesktopMenu } from "@/components/navbar/desktop-menu"
 import { ChristmasHat } from "@/components/christmas-hat"
+import { isDetFrameworkHub, useDetFrameworkHours } from "@/components/services-page/det-hours"
 
 // Shared by both the logo icon's neutral color and the nav-controls'
 // neutral color — previously duplicated as two near-identical ternary
@@ -36,6 +37,9 @@ export function Navbar() {
   const { theme, setTheme } = useTheme()
   const calculatorOpen = useCalculatorOpen()
   const reduceMotion = useReducedMotion()
+  const { available: detAvailable, checking: detChecking, nextChange: detNextChange } = useDetFrameworkHours()
+  const detClosed = !detChecking && !detAvailable
+  const detClosedLabel = detChecking ? "Checking hours…" : `Closed · ${detNextChange}`
 
   // Keep theme-dependent markup deterministic during SSR and the first client
   // render. next-themes resolves the stored theme only after hydration.
@@ -240,23 +244,37 @@ export function Navbar() {
                                 const hub = HUBS[hubId]
                                 return (
                                   <div key={hubId} className="min-w-0">
-                                    <Link
-                                      href={hubRouteFor(hubId)}
-                                      aria-current={pathname === hubRouteFor(hubId) || pathname.startsWith(`${hubRouteFor(hubId)}/`) ? "page" : undefined}
-                                      className="abh-link-underline block w-fit py-1 text-sm text-muted-foreground hover:text-foreground"                                    >
-                                      <HubIcon id={hubId} size={20} weight="regular" />
-                                      {HUB_NAMES[hubId]}
-                                    </Link>
+                                    {isDetFrameworkHub(hubId) && !detAvailable ? (
+                                      <span aria-disabled="true" className="block w-fit py-1 text-sm text-muted-foreground opacity-55 grayscale" title={detClosedLabel}>
+                                        <HubIcon id={hubId} size={20} weight="regular" />
+                                        {HUB_NAMES[hubId]} · Closed
+                                      </span>
+                                    ) : (
+                                      <Link
+                                        href={hubRouteFor(hubId)}
+                                        aria-current={pathname === hubRouteFor(hubId) || pathname.startsWith(`${hubRouteFor(hubId)}/`) ? "page" : undefined}
+                                        className="abh-link-underline block w-fit py-1 text-sm text-muted-foreground hover:text-foreground"
+                                      >
+                                        <HubIcon id={hubId} size={20} weight="regular" />
+                                        {HUB_NAMES[hubId]}
+                                      </Link>
+                                    )}
                                     <div className="space-y-1">
                                       {hub.sections.flatMap((section) => section.items.map((service) => ({ ...service, sectionTitle: section.title }))).slice(0, 5).map((service) => (
-                                        <Link
-                                          key={`${service.sectionTitle}-${service.name}`}
-                                          href={serviceRouteFor(hubId, service.sectionTitle, service.name)}
-                                          aria-current={pathname === serviceRouteFor(hubId, service.sectionTitle, service.name) ? "page" : undefined}
-                                              className="abh-link-underline block w-fit py-1 text-sm text-muted-foreground hover:font-bold"
-                                        >
-                                          {service.name}
-                                        </Link>
+                                        isDetFrameworkHub(hubId) && !detAvailable ? (
+                                          <span key={`${service.sectionTitle}-${service.name}`} aria-disabled="true" title={detClosedLabel} className="block w-fit py-1 text-sm text-muted-foreground opacity-55 grayscale">
+                                            {service.name} · Closed
+                                          </span>
+                                        ) : (
+                                          <Link
+                                            key={`${service.sectionTitle}-${service.name}`}
+                                            href={serviceRouteFor(hubId, service.sectionTitle, service.name)}
+                                            aria-current={pathname === serviceRouteFor(hubId, service.sectionTitle, service.name) ? "page" : undefined}
+                                            className="abh-link-underline block w-fit py-1 text-sm text-muted-foreground hover:font-bold"
+                                          >
+                                            {service.name}
+                                          </Link>
+                                        )
                                       ))}
                                     </div>
                                   </div>
@@ -350,6 +368,8 @@ export function Navbar() {
                 theme={theme}
                 triggerRef={menuToggleRef}
                 ctaPulse={ctaPulse}
+                detClosed={detClosed}
+                detClosedLabel={detClosedLabel}
               />
 
               <button type="button" onClick={handleThemeToggle} className="order-1 flex size-10 items-center justify-center rounded-full text-muted-foreground transition-colors hover:text-foreground sm:hidden" aria-label="Toggle theme">
@@ -366,7 +386,7 @@ export function Navbar() {
         </div>
       </header>
 
-      <MobileMenu menuOpen={menuOpen} setMenuOpen={setMenuOpen} pathname={pathname} neutralColor={neutralColor} />
+      <MobileMenu menuOpen={menuOpen} setMenuOpen={setMenuOpen} pathname={pathname} neutralColor={neutralColor} detClosed={detClosed} detClosedLabel={detClosedLabel} />
     </>
   )
 }
