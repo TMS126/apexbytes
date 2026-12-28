@@ -38,6 +38,7 @@ export function Navbar() {
   const calculatorOpen = useCalculatorOpen()
   const reduceMotion = useReducedMotion()
   const { available: detAvailable, checking: detChecking, nextChange: detNextChange } = useDetFrameworkHours()
+  const detClosed = !detChecking && !detAvailable
   const detClosedLabel = detChecking ? "Checking hours…" : `Closed · ${detNextChange}`
 
   // Keep theme-dependent markup deterministic during SSR and the first client
@@ -367,7 +368,7 @@ export function Navbar() {
                 theme={theme}
                 triggerRef={menuToggleRef}
                 ctaPulse={ctaPulse}
-                detAvailable={detAvailable}
+                detClosed={detClosed}
                 detClosedLabel={detClosedLabel}
               />
 
@@ -385,7 +386,7 @@ export function Navbar() {
         </div>
       </header>
 
-      <MobileMenu menuOpen={menuOpen} setMenuOpen={setMenuOpen} pathname={pathname} neutralColor={neutralColor} detAvailable={detAvailable} detClosedLabel={detClosedLabel} />
+      <MobileMenu menuOpen={menuOpen} setMenuOpen={setMenuOpen} pathname={pathname} neutralColor={neutralColor} detClosed={detClosed} detClosedLabel={detClosedLabel} />
     </>
   )
 }

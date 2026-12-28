@@ -1,9 +1,8 @@
 "use client"
 
 import { useEffect, useState, type ReactNode } from "react"
-import Link from "next/link"
 import { HOURS } from "@/lib/brand"
-import { HUBS, type HubId } from "@/lib/data"
+import type { HubId } from "@/lib/data"
 import { getBusinessStatus, type BusinessStatus } from "@/lib/sa-time"
 import { isDetFrameworkHub } from "./det-framework"
 
@@ -35,33 +34,19 @@ export function useDetFrameworkHours() {
   }
 }
 
-export function DetHubAccessGate({ hubId, children }: { hubId: HubId; children: ReactNode }) {
+export function DetHubAvailabilityNotice({ hubId, children }: { hubId: HubId; children: ReactNode }) {
   const { available, checking, nextChange } = useDetFrameworkHours()
-
-  if (!isDetFrameworkHub(hubId) || available) return children
-
-  const hub = HUBS[hubId]
-  const message = checking ? "Checking current opening status…" : `Closed now · ${nextChange}`
+  const isClosed = isDetFrameworkHub(hubId) && !checking && !available
 
   return (
-    <section
-      aria-labelledby="det-closed-title"
-      className="abh-layout-container flex min-h-[55vh] flex-col items-center justify-center px-5 py-16 text-center"
-    >
-      <span className="mb-3 inline-flex rounded-full bg-muted px-3 py-1 text-sm font-semibold text-muted-foreground">
-        {checking ? "Checking hours" : "Closed"}
-      </span>
-      <h1 id="det-closed-title" className="abh-page-title mb-3">{hub.title} is unavailable right now</h1>
-      <p className="max-w-xl text-base leading-relaxed text-muted-foreground">
-        Design, E-Services and Tech access is disabled outside the framework’s opening hours.
-      </p>
-      <p role="status" aria-live="polite" className="mt-3 font-medium text-foreground">{message}</p>
-      <p className="mt-3 max-w-xl text-sm leading-relaxed text-muted-foreground">
-        Hours: {HOURS.techDesignEservice.lines.join(" · ")} · {HOURS.techDesignEservice.note}.
-      </p>
-      <Link href="/services" className="abh-site-cta-secondary mt-7 inline-flex min-h-11 items-center justify-center rounded-full px-5 py-2.5 text-sm font-semibold">
-        Browse available service hubs
-      </Link>
-    </section>
+    <>
+      {isClosed && (
+        <aside role="status" aria-live="polite" className="abh-layout-container my-5 rounded-lg border border-border/70 bg-muted/35 px-4 py-3 text-sm sm:px-5">
+          <p className="font-semibold text-foreground">{`This ${hubId === "eservice" ? "E-Service" : hubId === "tech" ? "Tech" : "Design"} Hub is currently closed · ${nextChange}`}</p>
+          <p className="mt-1 text-muted-foreground">You can still browse and use this hub normally. Hours: {HOURS.techDesignEservice.lines.join(" · ")} · {HOURS.techDesignEservice.note}.</p>
+        </aside>
+      )}
+      {children}
+    </>
   )
 }

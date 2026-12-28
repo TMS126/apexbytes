@@ -52,17 +52,17 @@ export function MobileHubCard({
   onClick: () => void
 }) {
   const Icon = HUB_ICON[hubId]
+  const isClosed = !available
 
   return (
     <button
       type="button"
       onClick={onClick}
-      disabled={!available}
-      aria-label={available ? `Explore ${hub.title}` : `${hub.title}, closed. ${closedLabel ?? "Unavailable outside business hours"}`}
+      aria-label={isClosed ? `Explore ${hub.title}. Closed. ${closedLabel ?? "Unavailable outside business hours"}` : `Explore ${hub.title}`}
       data-hub={hubId}
       data-hover-border
       style={{ ["--hub-accent" as string]: accent, ["--hub-on" as string]: HUB_ON_COLOR[hubId] } as CSSProperties}
-      className={`abh-hub-card abh-bordered-card abh-interactive-card group relative flex min-h-[170px] w-full flex-col overflow-hidden p-5 text-left text-foreground active:scale-[0.98] transform-gpu hover:border-[var(--hub-accent)] focus-visible:border-[var(--hub-accent)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--hub-accent)] sm:min-h-[184px] sm:p-6 ${available ? "" : "cursor-not-allowed opacity-55 grayscale"}`}
+      className="abh-hub-card abh-bordered-card abh-interactive-card group relative flex min-h-[170px] w-full flex-col overflow-hidden p-5 text-left text-foreground active:scale-[0.98] transform-gpu hover:border-[var(--hub-accent)] focus-visible:border-[var(--hub-accent)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--hub-accent)] sm:min-h-[184px] sm:p-6"
     >
       <div className="flex items-start justify-between mb-5">
         <Icon
@@ -86,16 +86,13 @@ export function MobileHubCard({
 
       <div className="flex items-center justify-between mt-3">
         {hubHasBulk ? <BulkPill /> : <span aria-hidden="true" />}
-        {available ? (
-          <ArrowUpRight
-            size={16}
-            weight="regular"
-            className="text-muted-foreground transition-colors duration-150 group-hover:text-[var(--hub-accent)] group-focus-visible:text-[var(--hub-accent)]"
-            aria-hidden="true"
-          />
-        ) : (
-          <span className="text-xs font-semibold text-muted-foreground">{closedLabel ?? "Closed"}</span>
-        )}
+        {isClosed && <span title={closedLabel} className="text-xs font-semibold text-muted-foreground">{closedLabel ?? "Closed"}</span>}
+        <ArrowUpRight
+          size={16}
+          weight="regular"
+          className="text-muted-foreground transition-colors duration-150 group-hover:text-[var(--hub-accent)] group-focus-visible:text-[var(--hub-accent)]"
+          aria-hidden="true"
+        />
       </div>
     </button>
   )

@@ -8,7 +8,7 @@ import { HUBS } from "@/lib/data"
 import { HomeHubCard } from "@/components/home-hub-card"
 import { DesktopHubCard } from "./desktop-hub-card"
 import { MobileHubCard } from "./mobile-hub-card"
-import { DetHubAccessGate } from "./det-hours"
+import { DetHubAvailabilityNotice } from "./det-hours"
 import { isDetFrameworkHub } from "./det-framework"
 
 vi.mock("@/lib/sa-time", () => ({
@@ -53,52 +53,52 @@ afterEach(async () => {
 })
 
 describe("DET framework closing hours", () => {
-  it("limits the schedule gate to Design, E-Services, and Tech", () => {
+  it("limits the closing-hours information to Design, E-Services, and Tech", () => {
     expect(["design", "eservice", "tech"].every((hubId) => isDetFrameworkHub(hubId as "design" | "eservice" | "tech"))).toBe(true)
     expect(isDetFrameworkHub("print")).toBe(false)
     expect(isDetFrameworkHub("doc")).toBe(false)
   })
 
-  it("replaces a closed DET hub route with an accessible closed-hours notice", async () => {
+  it("keeps a closed DET hub usable and adds an accessible closed-hours notice", async () => {
     getBusinessStatusMock.mockReturnValue(closedStatus)
 
     await act(async () => root?.render(
-      <DetHubAccessGate hubId="design"><p>Design service content</p></DetHubAccessGate>,
+      <DetHubAvailabilityNotice hubId="design"><p>Design service content</p></DetHubAvailabilityNotice>,
     ))
 
-    expect(container.textContent).toContain("Design Hub is unavailable right now")
-    expect(container.textContent).toContain("Closed now · opens tomorrow at 09:00")
-    expect(container.textContent).not.toContain("Design service content")
+    expect(container.textContent).toContain("This Design Hub is currently closed · opens tomorrow at 09:00")
+    expect(container.textContent).toContain("Design service content")
+    expect(container.textContent).toContain("browse and use this hub normally")
     expect(container.querySelector('[role="status"]')).not.toBeNull()
   })
 
-  it("shows DET service content while the group is open", async () => {
+  it("shows DET service content without a closure message while open", async () => {
     getBusinessStatusMock.mockReturnValue(openStatus)
 
     await act(async () => root?.render(
-      <DetHubAccessGate hubId="eservice"><p>E-Service content</p></DetHubAccessGate>,
+      <DetHubAvailabilityNotice hubId="eservice"><p>E-Service content</p></DetHubAvailabilityNotice>,
     ))
 
     expect(container.textContent).toContain("E-Service content")
-    expect(container.textContent).not.toContain("unavailable right now")
+    expect(container.textContent).not.toContain("currently closed")
   })
 
-  it("does not block Print or Document hubs when DET is closed", async () => {
+  it("does not add DET closing information to Print or Document hubs", async () => {
     getBusinessStatusMock.mockReturnValue(closedStatus)
 
     await act(async () => root?.render(
       <>
-        <DetHubAccessGate hubId="print"><p>Print content remains available</p></DetHubAccessGate>
-        <DetHubAccessGate hubId="doc"><p>Document content remains available</p></DetHubAccessGate>
+        <DetHubAvailabilityNotice hubId="print"><p>Print content remains available</p></DetHubAvailabilityNotice>
+        <DetHubAvailabilityNotice hubId="doc"><p>Document content remains available</p></DetHubAvailabilityNotice>
       </>,
     ))
 
     expect(container.textContent).toContain("Print content remains available")
     expect(container.textContent).toContain("Document content remains available")
-    expect(container.textContent).not.toContain("unavailable right now")
+    expect(container.textContent).not.toContain("currently closed")
   })
 
-  it("greys out and disables the DET cards on home and services pages", async () => {
+  it("keeps closed DET cards interactive and visibly labels their status", async () => {
     getBusinessStatusMock.mockReturnValue(closedStatus)
     const onClick = vi.fn()
     const closedLabel = "Closed · opens tomorrow at 09:00"
@@ -111,32 +111,34 @@ describe("DET framework closing hours", () => {
       </div>,
     ))
 
-    const disabledButtons = container.querySelectorAll<HTMLButtonElement>('button[data-hub="design"]')
-    expect(disabledButtons).toHaveLength(2)
-    for (const button of disabledButtons) {
-      expect(button.disabled).toBe(true)
-      expect(button.className).toContain("opacity-55")
+    const hubButtons = container.querySelectorAll<HTMLButtonElement>('button[data-hub="design"]')
+    expect(hubButtons).toHaveLength(2)
+    for (const button of hubButtons) {
+      expect(button.disabled).toBe(false)
+      expect(button.className).not.toContain("opacity-55")
       button.click()
     }
-    expect(onClick).not.toHaveBeenCalled()
+    expect(onClick).toHaveBeenCalledTimes(2)
     expect(container.textContent).toContain(closedLabel)
-    expect(container.querySelector('a[href="/services/design"]')).toBeNull()
+    expect(container.querySelector('a[href="/services/design"]')).not.toBeNull()
   })
 
-  it("rechecks availability every minute and unlocks a hub when hours begin", async () => {
+  it("updates the closed-hours notice when the hub opens", async () => {
     getBusinessStatusMock
       .mockReturnValueOnce(closedStatus)
       .mockReturnValue(openStatus)
 
     await act(async () => root?.render(
-      <DetHubAccessGate hubId="tech"><p>Tech service content</p></DetHubAccessGate>,
+      <DetHubAvailabilityNotice hubId="tech"><p>Tech service content</p></DetHubAvailabilityNotice>,
     ))
-    expect(container.textContent).toContain("Closed now")
+    expect(container.textContent).toContain("currently closed")
+    expect(container.textContent).toContain("Tech service content")
 
     await act(async () => {
       await vi.advanceTimersByTimeAsync(60_000)
     })
 
+    expect(container.textContent).not.toContain("currently closed")
     expect(container.textContent).toContain("Tech service content")
   })
 })

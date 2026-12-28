@@ -7,15 +7,15 @@ import { sectionHasBulk } from "../quote-calculator/lib"
 import { HUB_ORDER } from "./lib"
 import { DesktopHubCard } from "./desktop-hub-card"
 import { HubFinderCard } from "./hub-finder-card"
-import { isDetFrameworkHub } from "./det-hours"
+import { isDetFrameworkHub } from "./det-framework"
 
 // ============================================================
 // DESKTOP LEVEL 0 — 3 × 2 GRID
 // Five hub cards + the hub-finder card as the sixth, so both rows are full.
 // ============================================================
-export function DesktopHubGrid({ onSelectHub, detAvailable, closedLabel }: {
+export function DesktopHubGrid({ onSelectHub, detClosed, closedLabel }: {
   onSelectHub: (hubId: HubId) => void
-  detAvailable: boolean
+  detClosed: boolean
   closedLabel: string
 }) {
   return (
@@ -32,7 +32,7 @@ export function DesktopHubGrid({ onSelectHub, detAvailable, closedLabel }: {
               hub={hub}
               hubHasBulk={hubHasBulk}
               hubHasNotice={hubHasNotice}
-              available={!isDetFrameworkHub(hubId) || detAvailable}
+              available={isDetFrameworkHub(hubId) ? !detClosed : true}
               closedLabel={closedLabel}
               onClick={() => onSelectHub(hubId)}
             />

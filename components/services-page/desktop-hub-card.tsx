@@ -26,13 +26,13 @@ interface DesktopHubCardProps {
 // crops it). Text sits bottom-left, capped so it never runs under the icon.
 export function DesktopHubCard({ hubId, hub, hubHasBulk, hubHasNotice, available, closedLabel, onClick }: DesktopHubCardProps) {
   const Icon = HUB_ICON[hubId]
+  const isClosed = !available
 
   return (
     <button
       type="button"
       onClick={onClick}
-      disabled={!available}
-      aria-label={available ? `Explore ${hub.title}` : `${hub.title}, closed. ${closedLabel ?? "Unavailable outside business hours"}`}
+      aria-label={isClosed ? `Explore ${hub.title}. Closed. ${closedLabel ?? "Unavailable outside business hours"}` : `Explore ${hub.title}`}
       data-hub={hubId}
       data-hover-border
       style={{
@@ -43,7 +43,6 @@ export function DesktopHubCard({ hubId, hub, hubHasBulk, hubHasNotice, available
         "abh-hub-card abh-bordered-card abh-interactive-card group relative flex h-full min-h-[280px] w-full flex-col justify-end overflow-hidden p-6 text-left",
         "bg-card text-foreground",
         "hover:border-[var(--hub-fill)] focus-visible:border-[var(--hub-fill)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--hub-fill)]",
-        !available && "cursor-not-allowed opacity-55 grayscale"
       )}
     >
       {/* ── Icon, cropped by the right edge ── */}
@@ -90,13 +89,13 @@ export function DesktopHubCard({ hubId, hub, hubHasBulk, hubHasNotice, available
           {hub.desc}
         </p>
         <span className="inline-flex items-center gap-1 text-[0.82rem] font-medium">
-          {available ? <span className="abh-card-link">Explore</span> : <span className="text-muted-foreground">{closedLabel ?? "Closed"}</span>}
-          {available && <ArrowUpRight
+          {isClosed ? <span className="text-muted-foreground">{closedLabel ?? "Closed"}</span> : <span className="abh-card-link">Explore</span>}
+          <ArrowUpRight
             size={14}
             weight="bold"
             aria-hidden="true"
             className="transition-transform duration-200 group-hover:translate-x-0.5 motion-reduce:transition-none"
-          />}
+          />
         </span>
       </div>
     </button>
