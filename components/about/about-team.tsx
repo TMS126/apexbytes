@@ -51,7 +51,7 @@ export function AboutTeam({ blueColor }: { blueColor: string }) {
         </ScrollBounce>
 
         {/* Owner: featured, centered on top */}
-        <ScrollBounce delay={0.1} className="mx-auto w-full max-w-md">
+           <ScrollBounce delay={0.1} className="w-full">
           <article
             className="flex flex-col items-center rounded-3xl px-6 py-8 text-center transition-transform duration-200 hover:-translate-y-1 md:py-10"
             style={{ background: tint(blueColor, 7) }}
