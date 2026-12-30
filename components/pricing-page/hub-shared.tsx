@@ -106,7 +106,7 @@ export function ServiceRow({
           ].join(' ')}
           style={{
             backgroundColor: added ? accent : `color-mix(in srgb, ${accent} 10%, transparent)`,
-            color: added ? 'white' : accent,
+            color: added ? 'var(--background)' : accent,
           }}
         >
           {added
