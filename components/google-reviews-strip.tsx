@@ -48,8 +48,7 @@ export function GoogleReviewsStrip() {
           <p className="text-sm text-muted-foreground">Based on {REVIEW_COUNT} Google reviews</p>
 
           <figure
-             className="abh-card abh-interactive-card abh-google-featured-review mt-8 w-full p-5 text-center md:p-8"
-            style={{ "--card-accent": "var(--brand-orange)" } as CSSProperties}
+            className="abh-card abh-interactive-card abh-google-featured-review mx-auto mt-8 max-w-xl p-6 text-center md:p-8"
           >
             <div className="flex flex-col items-center gap-3">
               <div className="flex min-w-0 items-center justify-center gap-3">
