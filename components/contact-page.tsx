@@ -128,7 +128,10 @@ function ContactPageInner() {
       : `I'm interested in your ${formData.service}.`
     const rawMsg = `Hi ${BIZ.name}! My name is ${formData.name.trim()}. ${serviceLine} \n\nMessage: ${formData.message.trim()}`
     const msg = withStatusPrefix(rawMsg)
-    const handoff = window.open(`https://wa.me/${BIZ.whatsappPhoneE164.replace("+", "")}?text=${encodeURIComponent(msg)}`, "_blank", "noopener,noreferrer")
+    // `noopener` makes window.open() return null even when the tab opens.
+    // Open first so popup blocking is detectable, then sever the opener.
+    const handoff = window.open(`https://wa.me/${BIZ.whatsappPhoneE164.replace("+", "")}?text=${encodeURIComponent(msg)}`, "_blank")
+    if (handoff) handoff.opener = null
     setSubmitStatus(handoff ? "WhatsApp opened with your message ready to send." : "Your browser blocked WhatsApp. Please allow pop-ups or contact us directly using the details above.")
   }
 

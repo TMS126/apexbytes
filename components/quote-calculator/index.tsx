@@ -246,7 +246,10 @@ export function QuoteCalculatorWidget({ embedded = false }: { embedded?: boolean
 
   // ── Send / export ──
   const sendQuote = () => {
-    const handoff = window.open(waLink(buildQuoteMessage(cart)), "_blank", "noopener,noreferrer")
+    // `noopener` makes window.open() return null even when the tab opens.
+    // Open first so popup blocking is detectable, then sever the opener.
+    const handoff = window.open(waLink(buildQuoteMessage(cart)), "_blank")
+    if (handoff) handoff.opener = null
     setAnnounce(handoff ? "WhatsApp opened with your quote ready to send." : "WhatsApp was blocked. Allow pop-ups or copy the quote and contact us directly.")
   }
   const exportPdf = async (mode: "download" | "view") => {
