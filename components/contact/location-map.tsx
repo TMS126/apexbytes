@@ -86,7 +86,7 @@ function MapZoomControls() {
 export function LocationMap() {
   return (
     <div
-      className="abh-contact-map relative min-h-[360px] w-full overflow-hidden bg-muted dark:bg-card"
+            className="abh-contact-map relative h-full min-h-[360px] w-full overflow-hidden bg-muted dark:bg-card"
       role="region"
       aria-label={`Interactive map showing ${BIZ.name} at ${BIZ.address}`}
     >
@@ -94,7 +94,7 @@ export function LocationMap() {
         center={center}
         zoom={15}
         minZoom={4}
-        scrollWheelZoom
+        scrollWheelZoom={false}
         zoomControl={false}
         className="absolute inset-0 z-0 h-full w-full"
         aria-label={`Interactive map showing ${BIZ.name} at ${BIZ.address}`}
