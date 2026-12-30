@@ -2016,10 +2016,22 @@ input:focus, textarea:focus, select:focus,
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
   border-radius: var(--ui-radius-control);
   color: var(--foreground);
-  transition: color 150ms ease;
-}
+  transition: background-color 150ms ease, box-shadow 150ms ease, color 150ms ease;
+  }
+
+  .abh-footer-icon-link:is(:hover, :focus-visible) {
+  background: color-mix(in srgb, currentColor 13%, transparent);
+  box-shadow: var(--ui-shadow-popup);
+  }
+
+  .abh-footer-icon-link:focus-visible {
+  outline: 2px solid var(--brand-blue);
+  outline-offset: 2px;
+  }
 
 @media (prefers-reduced-motion: reduce) {
   button:hover:not(:disabled), [role="button"]:hover, .abh-btn-primary:hover, .abh-btn-cta:hover, .abh-line-cta:hover, .abh-wa-btn:hover { transform: none; }

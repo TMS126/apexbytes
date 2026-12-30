@@ -88,10 +88,10 @@ function FooterContent() {
               <div className="flex w-full flex-col items-center justify-start text-center md:col-start-3 md:row-start-1 md:items-end md:text-right">
                 <h3 className="mb-5 text-[0.84rem] font-medium uppercase tracking-widest text-muted-foreground">Connect with us</h3>
                 <div className="flex items-center gap-5">
-                  <a href={WA.general} target="_blank" rel="noopener noreferrer" aria-label={`Contact ${BIZ.name} on WhatsApp`} title="WhatsApp" className="abh-footer-icon-link"><WhatsappLogo weight="regular" size={25} /></a>
-                  <a href={`mailto:${BIZ.email}`} aria-label={`Email ${BIZ.name}`} title="Email" className="abh-footer-icon-link"><EnvelopeSimple weight="regular" size={25} /></a>
-                  <a href={BIZ.facebookUrl} target="_blank" rel="noopener noreferrer" aria-label={`Visit ${BIZ.name} on Facebook`} title="Facebook" className="abh-footer-icon-link"><FacebookLogo weight="regular" size={25} /></a>
-                  <a href={`tel:${BIZ.callPhoneE164}`} aria-label={`Call ${BIZ.name}`} title="Phone" className="abh-footer-icon-link"><Phone weight="regular" size={25} /></a>
+                  <a href={WA.general} target="_blank" rel="noopener noreferrer" aria-label={`Contact ${BIZ.name} on WhatsApp`} title="WhatsApp" className="abh-footer-icon-link"><WhatsappLogo weight="regular" size={25} aria-hidden="true" /></a>
+                  <a href={`mailto:${BIZ.email}`} aria-label={`Email ${BIZ.name}`} title="Email" className="abh-footer-icon-link"><EnvelopeSimple weight="regular" size={25} aria-hidden="true" /></a>
+                  <a href={BIZ.facebookUrl} target="_blank" rel="noopener noreferrer" aria-label={`Visit ${BIZ.name} on Facebook`} title="Facebook" className="abh-footer-icon-link"><FacebookLogo weight="regular" size={25} aria-hidden="true" /></a>
+                  <a href={`tel:${BIZ.callPhoneE164}`} aria-label={`Call ${BIZ.name}`} title="Phone" className="abh-footer-icon-link"><Phone weight="regular" size={25} aria-hidden="true" /></a>
                 </div>
               </div>
 

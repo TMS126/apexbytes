@@ -1,10 +1,10 @@
 // components/navbar.tsx
 "use client"
 
-import { useState, useEffect, useRef, useCallback, useMemo } from "react"
+import { useState, useEffect, useRef, useMemo } from "react"
 import { useTheme } from "next-themes"
 import { useReducedMotion } from "framer-motion"
-import { useRouter, usePathname } from "next/navigation"
+import { usePathname } from "next/navigation"
 import Image from "next/image"
 import Link from "next/link"
 import { Sun, Moon, CaretDown, Calculator, FilePdf, FileText, ClipboardText, ArrowRight } from "@phosphor-icons/react"
@@ -17,7 +17,6 @@ import { useCalculatorOpen } from "@/hooks/use-calculator-open"
 import { useNavVisibility, useMobileMenu, useNavContrast } from "@/hooks/use-navbar"
 import { MobileMenu } from "@/components/navbar/mobile-menu"
 import { NavQuoteCta } from "@/components/navbar/quote-cta"
-import { DesktopMenu } from "@/components/navbar/desktop-menu"
 import { ChristmasHat } from "@/components/christmas-hat"
 import { isDetFrameworkHub, useDetFrameworkHours } from "@/components/services-page/det-hours"
 
@@ -32,7 +31,6 @@ function resolveNeutralColor(mounted: boolean, theme: string | undefined, darkBe
 }
 
 export function Navbar() {
-  const router = useRouter()
   const pathname = usePathname()
   const { theme, setTheme } = useTheme()
   const calculatorOpen = useCalculatorOpen()
@@ -44,7 +42,6 @@ export function Navbar() {
   // Keep theme-dependent markup deterministic during SSR and the first client
   // render. next-themes resolves the stored theme only after hydration.
   const [mounted, setMounted] = useState(false)
-  const [ctaPulse, setCtaPulse] = useState(false)
   const [hasScrolled, setHasScrolled] = useState(false)
   const [activeSubmenu, setActiveSubmenu] = useState<"services" | "tools" | null>(null)
   const submenuTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
@@ -66,40 +63,25 @@ export function Navbar() {
     return () => window.removeEventListener("scroll", update)
   }, [])
 
-  const menuToggleRef = useRef<HTMLButtonElement>(null)
-
-  // Closes whichever menu (mobile overlay or desktop dropdown) is open
-  // whenever the route changes — including via browser back/forward,
-  // which bypasses navigate()'s own setMenuOpen(false).
+  // Close the mobile menu whenever the route changes, including browser
+  // back/forward navigation.
   useEffect(() => {
     const frame = requestAnimationFrame(() => setMenuOpen(false))
     return () => cancelAnimationFrame(frame)
   }, [pathname, setMenuOpen])
 
+  // Do not leave a desktop mega-menu backdrop or hover state attached to the
+  // previous route while the new page is rendering.
   useEffect(() => {
-    const resetFrame = requestAnimationFrame(() => setCtaPulse(false))
-    if (pathname === "/contact") return () => cancelAnimationFrame(resetFrame)
-    const onScroll = () => {
-      if (window.scrollY > window.innerHeight * 2) {
-        setCtaPulse(true)
-        window.removeEventListener("scroll", onScroll)
-      }
-    }
-    window.addEventListener("scroll", onScroll, { passive: true })
-    return () => {
-      cancelAnimationFrame(resetFrame)
-      window.removeEventListener("scroll", onScroll)
-    }
+    const frame = requestAnimationFrame(() => setActiveSubmenu(null))
+    return () => cancelAnimationFrame(frame)
   }, [pathname])
 
-  const navigate = useCallback(
-    (path: string) => {
-      router.push(path)
-      setMenuOpen(false)
-      window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" })
-    },
-    [router, setMenuOpen, reduceMotion]
-  )
+  useEffect(() => {
+    return () => {
+      if (submenuTimer.current) clearTimeout(submenuTimer.current)
+    }
+  }, [])
 
   const handleThemeToggle = () => setTheme(theme === "dark" ? "light" : "dark")
   const openSubmenu = (id: "services" | "tools") => {
@@ -145,7 +127,7 @@ export function Navbar() {
           <button
             type="button"
             aria-label="Close navigation menu"
-            className="abh-close-backdrop fixed inset-0 top-[var(--nav-h)] z-0 bg-black/35 opacity-100 transition-opacity duration-200 pointer-events-auto"
+            className="abh-close-backdrop fixed inset-0 top-[calc(var(--banner-h,0px)+var(--nav-h))] z-0 bg-black/35 opacity-100 transition-opacity duration-200 pointer-events-auto"
             onClick={() => setActiveSubmenu(null)}
           />
         )}
@@ -326,7 +308,6 @@ export function Navbar() {
               style={{ transition: reduceMotion ? "none" : "opacity 300ms, transform 300ms" }}
             >
               <button
-                ref={menuToggleRef}
                 type="button"
                 onClick={() => setMenuOpen(!menuOpen)}
                 aria-label={menuOpen ? "Close menu" : "Open menu"}
@@ -358,19 +339,6 @@ export function Navbar() {
                   />
                 </span>
               </button>
-
-              <DesktopMenu
-                menuOpen={menuOpen}
-                setMenuOpen={setMenuOpen}
-                pathname={pathname}
-                navigate={navigate}
-                neutralColor={neutralColor}
-                theme={theme}
-                triggerRef={menuToggleRef}
-                ctaPulse={ctaPulse}
-                detClosed={detClosed}
-                detClosedLabel={detClosedLabel}
-              />
 
               <button type="button" onClick={handleThemeToggle} className="order-1 flex size-10 items-center justify-center rounded-full text-muted-foreground transition-colors hover:text-foreground sm:hidden" aria-label="Toggle theme">
                 {mounted && (theme === "dark" ? <Moon size={19} weight="regular" /> : <Sun size={19} weight="regular" />)}
