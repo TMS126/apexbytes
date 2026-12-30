@@ -17,7 +17,6 @@ import { HubAccordionCard, HubCompactCard, HubExpandedPanel } from './hub-card'
 import { PdfPillButton } from './shared'
 import { HUB_ORDER, dispatchAddToQuote, dispatchRemoveFromQuote, searchHubs } from './lib'
 import { CtaBar } from '@/components/strip-section'
-import { PageNoticeBell } from '@/components/page-notice-bell'
 import { HubFilterCircles } from '@/components/gallery-page'
 import { AddOnsCard } from './addons-card'
 
@@ -174,7 +173,6 @@ export default function PricingPage({ nonce }: { nonce?: string }) {
 
       <div className="abh-pricing-page min-h-screen bg-background flex flex-col" data-service-category="Pricing enquiry">
         <Navbar />
-        <PageNoticeBell page="pricing" />
 
         <main id="main-content" className="flex-1">
 
@@ -267,7 +265,7 @@ export default function PricingPage({ nonce }: { nonce?: string }) {
 
                 {/* ── Desktop: 5-card selector row + two-card expanded panel ── */}
                 <div
-                  className="abh-pricing-selector hidden md:block"
+                  className="abh-pricing-selector hidden lg:block"
                   onMouseLeave={() => setHoveredHub(null)}
                   onBlurCapture={(event) => {
                     if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setHoveredHub(null)
