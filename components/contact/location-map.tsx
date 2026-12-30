@@ -44,8 +44,11 @@ function DirectionsButton() {
       travelmode: "driving",
     })
     const directionsUrl = `https://www.google.com/maps/dir/?${params.toString()}`
-    const opened = window.open(directionsUrl, "_blank", "noopener,noreferrer")
-    if (!opened) window.location.assign(directionsUrl)
+    // `noopener` makes window.open() return null even when the tab opens, which
+    // would wrongly fall back to navigating this tab away as well.
+    const opened = window.open(directionsUrl, "_blank")
+    if (opened) opened.opener = null
+    else window.location.assign(directionsUrl)
     setMessage(`Opening directions to ${BIZ.name} in Google Maps…`)
   }
 

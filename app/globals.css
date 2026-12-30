@@ -1166,15 +1166,26 @@ button, a, [role="button"] {
     box-shadow: none;
   }
 
-  .abh-qr-panel {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 4px;
-    border-radius: var(--ui-radius-surface);
-    background: #FFFFFF;
-    color: #111827;
-  }
+.abh-qr-panel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+  border-radius: var(--ui-radius-surface);
+  background: #FFFFFF;
+  color: #111827;
+}
+
+/* The QR panel is always white, so its caption needs fixed dark ink in both
+   themes instead of the theme-aware muted foreground. */
+.abh-qr-panel a {
+  color: #374151;
+}
+
+.abh-qr-panel a:hover,
+.abh-qr-panel a:focus-visible {
+  color: #111827;
+}
 
   .abh-footer-qr-panel {
     box-shadow: none;
