@@ -45,7 +45,7 @@ export function AboutTeam({ blueColor }: { blueColor: string }) {
               className="abh-underline-button group text-[0.88rem] font-medium text-muted-foreground transition-colors hover:text-[var(--link-foreground)]"
             >
               <WhatsappLogo size={16} weight="regular" className="text-current" aria-hidden="true" />
-              Chat with the team on WhatsApp
+              Chat with the team on WhatsApp<span className="sr-only"> (opens in a new tab)</span>
             </a>
           </div>
         </ScrollBounce>

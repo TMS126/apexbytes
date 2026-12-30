@@ -2,6 +2,7 @@
 "use client"
 
 import { useState, useEffect, useRef, useCallback } from "react"
+import { createPortal } from "react-dom"
 import Image from "next/image"
 import { X, Sparkle } from "@phosphor-icons/react"
 import { BRAND } from "@/lib/brand"
@@ -35,6 +36,9 @@ export function TheNakedTradersZAReveal({
   const closeModal = useCallback(() => {
     setAnimateIn(false)
     setModalOpen(false)
+    // The preview panel can unmount while the dialog is open, so the focus
+    // trap's own restore target may be gone; hand focus back to the trigger.
+    requestAnimationFrame(() => triggerRef.current?.focus())
   }, [setModalOpen])
 
   useEffect(() => {
@@ -103,7 +107,7 @@ export function TheNakedTradersZAReveal({
           <span className="mt-2 flex items-center justify-between gap-2 px-1 pb-1">
             <span className="min-w-0">
               <span className="block truncate text-xs font-semibold text-foreground">Original logo</span>
-              <span className="block text-[0.68rem] text-muted-foreground">1st ever design</span>
+              <span className="block whitespace-nowrap text-[0.68rem] text-muted-foreground">1st ever design</span>
             </span>
             <span className="flex shrink-0 items-center gap-1">
               <button
@@ -130,8 +134,11 @@ export function TheNakedTradersZAReveal({
         </span>
       )}
 
-      {modalOpen && (
-        <div role="dialog" aria-modal="true" aria-labelledby="nt-modal-title" tabIndex={-1} className="fixed inset-0 z-[10000] flex items-center justify-center p-4">
+      {/* The story card lifts with a CSS transform on hover/focus-within, which
+          would turn this fixed overlay into a card-sized box. Portaling to the
+          body keeps the dialog anchored to the viewport. */}
+      {modalOpen && createPortal(
+        <div role="dialog" aria-modal="true" aria-labelledby="nt-modal-title" tabIndex={-1} className="fixed inset-0 z-[10000] flex overflow-y-auto overscroll-contain p-4">
           <div
             className="absolute inset-0 bg-black/20 transition-opacity duration-500 ease-out"
             style={{ opacity: animateIn ? 1 : 0 }}
@@ -140,7 +147,7 @@ export function TheNakedTradersZAReveal({
           />
           <div
             ref={dialogRef}
-            className="relative w-full max-w-sm rounded-lg bg-[var(--surface-modal)] p-3 shadow-2xl sm:max-w-xl sm:p-5 transition-all duration-500"
+            className="relative m-auto w-full max-w-sm rounded-lg bg-[var(--surface-modal)] p-3 shadow-2xl sm:max-w-xl sm:p-5 transition-all duration-500"
             style={{
               opacity: animateIn ? 1 : 0,
               transform: animateIn ? "translateY(0) scale(1)" : "translateY(8px) scale(0.94)",
@@ -160,7 +167,7 @@ export function TheNakedTradersZAReveal({
               </button>
             </div>
 
-            <div className="relative aspect-square w-full overflow-hidden rounded-lg bg-black p-5 shadow-xl ring-1 ring-white/15 sm:p-8">
+            <div className="relative mx-auto aspect-square w-full max-w-[min(100%,58dvh)] overflow-hidden rounded-lg bg-black p-5 shadow-xl ring-1 ring-white/15 sm:p-8">
               <Image src="/nto.webp" alt="The Naked Traders ZA original logo" fill sizes="(max-width: 768px) 92vw, 560px" className="object-contain p-5 transition-transform duration-700 ease-out sm:p-8" />
             </div>
             <div className="px-1 pb-1 pt-5 sm:px-2 sm:pt-6">
@@ -172,7 +179,8 @@ export function TheNakedTradersZAReveal({
               <p className="mt-2 max-w-md text-sm leading-relaxed text-muted-foreground sm:text-base">The original market trading group identity, built for forex and CFD trading.</p>
             </div>
           </div>
-        </div>
+        </div>,
+        document.body,
       )}
     </span>
   )

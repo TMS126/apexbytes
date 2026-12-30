@@ -104,7 +104,7 @@ export function AboutStory({
             <div className="abh-card flex h-full flex-col items-center justify-center rounded-lg p-5 md:p-6" aria-label="Business overview">
               <div className="flex flex-col items-center gap-2 pb-6 text-center">
                 <div className="group abh-icon-chip flex h-10 w-10 shrink-0 items-center justify-center bg-background text-muted-foreground transition-colors hover:text-[var(--about-accent)]" style={{ ["--about-accent" as string]: blueColor }}>
-                  <UsersThree size={20} weight="regular" className="transition-colors group-hover:text-[var(--about-accent)]" />
+                  <UsersThree size={20} weight="regular" className="transition-colors group-hover:text-[var(--about-accent)]" aria-hidden="true" />
                 </div>
                 <div className="flex flex-col items-center text-center">
                   <p className="abh-card-heading text-base leading-none text-center">{BIZ.name}</p>
