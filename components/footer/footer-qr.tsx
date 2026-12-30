@@ -88,7 +88,7 @@ export function FooterQr() {
                   >
                     <Image src={qrAsset.src} alt="" width={190} height={190} className="size-[190px] object-contain" priority={false} />
                   </a>
-                  <a href={qrAsset.href} target={qrIsExternal ? "_blank" : undefined} rel={qrIsExternal ? "noopener noreferrer" : undefined} className="text-xs font-medium text-muted-foreground underline decoration-dotted underline-offset-2 hover:text-foreground">
+                  <a href={qrAsset.href} target={qrIsExternal ? "_blank" : undefined} rel={qrIsExternal ? "noopener noreferrer" : undefined} className="inline-flex min-h-6 items-center text-xs font-medium underline decoration-dotted underline-offset-2">
                     Open {qrAsset.platform}{qrIsExternal ? " (new tab)" : ""}
                   </a>
                 </div>

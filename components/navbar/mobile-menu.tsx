@@ -93,6 +93,16 @@ export function MobileMenu({ menuOpen, setMenuOpen, pathname, detClosed, detClos
   const [servicesOpen, setServicesOpen] = useState(false)
   const [toolsOpen, setToolsOpen] = useState(false)
   const [expandedHub, setExpandedHub] = useState<HubId | null>(null)
+  // This menu is always in the server HTML, so theme-dependent attributes must
+  // wait for the client to know the stored theme. Otherwise the server's light
+  // defaults stick after hydration in dark mode (black logo, inverted toggle).
+  const [mounted, setMounted] = useState(false)
+  const isDark = mounted && resolvedTheme === "dark"
+
+  useEffect(() => {
+    const frame = requestAnimationFrame(() => setMounted(true))
+    return () => cancelAnimationFrame(frame)
+  }, [])
 
   const close = useCallback(() => {
     setServicesOpen(false)
@@ -203,13 +213,13 @@ export function MobileMenu({ menuOpen, setMenuOpen, pathname, detClosed, detClos
         <header className="flex items-center justify-between border-b border-border/70 pb-5">
           <Link href="/" onClick={close} tabIndex={menuOpen ? 0 : -1} aria-label="ApexBytesHub — go to homepage" className="group flex size-11 items-center justify-center rounded-lg text-foreground transition-transform duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring active:scale-[0.96] motion-reduce:transition-none">
             <span className="relative inline-flex shrink-0">
-              <Image src="/logo.png" alt="ApexBytesHub" width={44} height={44} className="block size-10 shrink-0 object-contain transition-[filter] duration-150" style={{ filter: resolvedTheme === "dark" ? "brightness(0) invert(1)" : "brightness(0)" }} />
+              <Image src="/logo.png" alt="ApexBytesHub" width={44} height={44} className="block size-10 shrink-0 object-contain transition-[filter] duration-150" style={{ filter: isDark ? "brightness(0) invert(1)" : "brightness(0)" }} />
               <ChristmasHat />
             </span>
           </Link>
           <div className="flex items-center gap-1 rounded-lg bg-muted/60 p-1">
-            <button type="button" onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")} tabIndex={menuOpen ? 0 : -1} aria-label={resolvedTheme === "dark" ? "Switch to light mode" : "Switch to dark mode"} className="flex size-10 items-center justify-center rounded-lg text-foreground transition-colors hover:bg-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring active:scale-[0.94] motion-reduce:transition-none">
-              {resolvedTheme === "dark" ? <Sun size={19} weight="regular" aria-hidden="true" /> : <Moon size={19} weight="regular" aria-hidden="true" />}
+            <button type="button" onClick={() => setTheme(isDark ? "light" : "dark")} tabIndex={menuOpen ? 0 : -1} aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"} className="flex size-10 items-center justify-center rounded-lg text-foreground transition-colors hover:bg-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring active:scale-[0.94] motion-reduce:transition-none">
+              {isDark ? <Sun size={19} weight="regular" aria-hidden="true" /> : <Moon size={19} weight="regular" aria-hidden="true" />}
             </button>
               <NavQuoteCta pathname={pathname} />
             <button type="button" onClick={close} tabIndex={menuOpen ? 0 : -1} aria-label="Close menu" className="abh-close-chip flex size-11 items-center justify-center rounded-full text-foreground transition-[background-color,transform] duration-160 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring active:scale-[0.94] motion-reduce:transition-none">
