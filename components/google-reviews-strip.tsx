@@ -29,9 +29,9 @@ const REVIEWER_INITIALS = FEATURED_REVIEW.name
 
 export function GoogleReviewsStrip() {
   return (
-    <section aria-labelledby="google-reviews-title" className="px-4 py-10 text-center md:px-8 md:py-14">
+    <section aria-labelledby="google-reviews-title" className="py-10 text-center md:py-14">
       <ScrollBounce>
-        <div className="mx-auto max-w-2xl">
+          <div className="w-full">
           <p className="abh-eyebrow mb-2 justify-center">Google reviews</p>
           <h2 id="google-reviews-title" className="abh-section-heading mb-4 mt-0 text-center">
             Rated {RATING} on Google
@@ -48,7 +48,7 @@ export function GoogleReviewsStrip() {
           <p className="text-sm text-muted-foreground">Based on {REVIEW_COUNT} Google reviews</p>
 
           <figure
-            className="abh-card abh-interactive-card abh-google-featured-review mx-auto mt-8 max-w-xl p-6 text-center md:p-8"
+             className="abh-card abh-interactive-card abh-google-featured-review mt-8 w-full p-5 text-center md:p-8"
             style={{ "--card-accent": "var(--brand-orange)" } as CSSProperties}
           >
             <div className="flex flex-col items-center gap-3">
