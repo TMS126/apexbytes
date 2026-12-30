@@ -13,7 +13,8 @@ import { FORM_HUB_KEYS, getFormHubColor } from "@/lib/contact-data"
 // replaced direct DOM style mutation on hover (e.currentTarget.style.color)
 // with real React state — mixing manual style writes with re-renders can
 // leave a stale color stuck if a re-render lands mid-hover.
-export function HubSelect({ value, onChange, id = "contact-service" }: { value: string; onChange: (val: string) => void; id?: string }) {
+export function HubSelect({ value, onChange, id = "contact-service", errorId }: { value: string; onChange: (val: string) => void; id?: string; errorId?: string }) {
+
   const [isOpen, setIsOpen] = useState(false)
   const mounted = useMounted()
   const [hoveredOption, setHoveredOption] = useState<string | null>(null)
@@ -70,7 +71,13 @@ export function HubSelect({ value, onChange, id = "contact-service" }: { value: 
   }
 
   return (
-    <div className="relative" ref={ref}>
+    <div
+      className="relative"
+      ref={ref}
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setIsOpen(false)
+      }}
+    >
       <button
         id={id}
         type="button"
@@ -80,7 +87,11 @@ export function HubSelect({ value, onChange, id = "contact-service" }: { value: 
         }}
         onKeyDown={handleKeyDown}
         data-valid={!!value || undefined}
+        role="combobox"
         aria-haspopup="listbox"
+        aria-activedescendant={isOpen ? `${id}-option-${activeIndex}` : undefined}
+        aria-invalid={Boolean(errorId)}
+        aria-describedby={errorId}
         aria-expanded={isOpen}
         aria-controls={`${id}-listbox`}
         className="flex w-full items-center justify-between gap-3 rounded-lg bg-card px-4 py-3 text-[1rem] font-medium text-foreground transition-colors outline-none"
@@ -99,7 +110,7 @@ export function HubSelect({ value, onChange, id = "contact-service" }: { value: 
         />
       </button>
       {isOpen && (
-        <div id={`${id}-listbox`} role="listbox" aria-labelledby={id} className="absolute z-50 mt-1.5 w-full overflow-hidden rounded-lg border border-border bg-card shadow-xl">
+          <div id={`${id}-listbox`} role="listbox" aria-labelledby={id} onMouseDown={(event) => event.preventDefault()} className="absolute z-50 mt-1.5 w-full overflow-hidden rounded-lg border border-border bg-card shadow-xl">
           {options.map((opt) => {
             const color = getFormHubColor(opt, isDark)
             const isHovered = hoveredOption === opt
@@ -109,6 +120,7 @@ export function HubSelect({ value, onChange, id = "contact-service" }: { value: 
                 id={`${id}-option-${options.indexOf(opt)}`}
                 type="button"
                 role="option"
+                tabIndex={-1}
                 aria-selected={value === opt}
                 onClick={() => selectOption(opt)}
                 onMouseEnter={() => setHoveredOption(opt)}
@@ -128,4 +140,4 @@ export function HubSelect({ value, onChange, id = "contact-service" }: { value: 
       )}
     </div>
   )
-                } 
+} 
