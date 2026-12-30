@@ -9,6 +9,7 @@ export default function robots(): MetadataRoute.Robots {
       disallow: ['/maintenance', '/api/'],
     },
     sitemap: `${SITE_URL}/sitemap.xml`,
-    host: SITE_URL,
+    // The Host directive takes a bare hostname, not a full origin.
+    host: new URL(SITE_URL).host,
   }
 }

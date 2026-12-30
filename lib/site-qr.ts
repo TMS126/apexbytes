@@ -24,7 +24,7 @@ export const FOOTER_QR_OPTIONS = [
   },
   {
     src: "/qr4.png",
-    href: "https://apexbytes.co.za",
+    href: "https://www.apexbytes.co.za",
     platform: "website",
     reason: "visit our website",
     detail: "Explore ApexBytesHub online",

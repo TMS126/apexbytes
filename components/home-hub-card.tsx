@@ -59,7 +59,9 @@ export function HomeHubCard({ hubId }: { hubId: HubId }) {
       {card}
       <div className="flex min-h-[120px] flex-col items-start justify-center px-1 py-5 text-left sm:min-h-[148px] sm:px-4 sm:py-6 md:px-8">
         <p className="mt-3 max-w-2xl text-[1.125rem] leading-7 text-muted-foreground sm:mt-4 sm:leading-8">{BLURB[hubId]}</p>
-        <Link href={hubRouteFor(hubId)} aria-label={`Explore hub: ${CLIENT_TITLE[hubId]}`} className="abh-flat-control group/cta relative mt-7 w-fit px-0 py-1.5 text-sm font-medium text-foreground transition-colors duration-200 hover:text-[var(--hub-primary)] focus-visible:text-[var(--hub-primary)] sm:text-base">
+        {/* Same destination as the hub tile above — kept clickable, but out of
+            the tab order so each hub is one keyboard stop. */}
+        <Link href={hubRouteFor(hubId)} tabIndex={-1} aria-hidden="true" className="abh-flat-control group/cta relative mt-7 w-fit px-0 py-1.5 text-sm font-medium text-foreground transition-colors duration-200 hover:text-[var(--hub-primary)] focus-visible:text-[var(--hub-primary)] sm:text-base">
           <span className="abh-card-link">Explore hub</span>
         </Link>
       </div>

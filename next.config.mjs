@@ -11,6 +11,20 @@ const nextConfig = {
     formats: ['image/avif', 'image/webp'], // ── smaller images automatically, no code changes needed ──
   },
 
+  // ── Redirects ──
+  // Both apexbytes.co.za and www.apexbytes.co.za are attached to the project, so
+  // the canonical www host has to be the only one that answers with a page.
+  async redirects() {
+    return [
+      {
+        source: '/:path*',
+        has: [{ type: 'host', value: 'apexbytes.co.za' }],
+        destination: 'https://www.apexbytes.co.za/:path*',
+        permanent: true,
+      },
+    ]
+  },
+
   // ── Headers ──
   async headers() {
     return [

@@ -75,7 +75,7 @@ function FooterContent() {
                         <Link
                           href={page.path}
                           aria-current={isActive ? "page" : undefined}
-                                                   className={`inline-block text-base hover:text-foreground ${isActive ? "font-bold text-foreground dark:text-white" : "font-medium text-muted-foreground dark:text-muted-foreground"}`}
+                                                   className={`inline-block text-base hover:font-bold ${isActive ? "font-bold text-foreground dark:text-white" : "font-medium text-muted-foreground dark:text-muted-foreground"}`}
                         >
                           {page.label}
                         </Link>

@@ -32,7 +32,8 @@ function resolveNeutralColor(mounted: boolean, theme: string | undefined, darkBe
 
 export function Navbar() {
   const pathname = usePathname()
-  const { theme, setTheme } = useTheme()
+  const { theme, resolvedTheme, setTheme } = useTheme()
+  const isDarkTheme = resolvedTheme === "dark"
   const calculatorOpen = useCalculatorOpen()
   const reduceMotion = useReducedMotion()
   const { available: detAvailable, checking: detChecking, nextChange: detNextChange } = useDetFrameworkHours()
@@ -83,7 +84,7 @@ export function Navbar() {
     }
   }, [])
 
-  const handleThemeToggle = () => setTheme(theme === "dark" ? "light" : "dark")
+  const handleThemeToggle = () => setTheme(isDarkTheme ? "light" : "dark")
   const openSubmenu = (id: "services" | "tools") => {
     if (submenuTimer.current) clearTimeout(submenuTimer.current)
     setActiveSubmenu(id)
@@ -340,13 +341,13 @@ export function Navbar() {
                 </span>
               </button>
 
-              <button type="button" onClick={handleThemeToggle} className="order-1 flex size-10 items-center justify-center rounded-full text-muted-foreground transition-colors hover:text-foreground sm:hidden" aria-label="Toggle theme">
-                {mounted && (theme === "dark" ? <Moon size={19} weight="regular" /> : <Sun size={19} weight="regular" />)}
+              <button type="button" onClick={handleThemeToggle} className="order-1 flex size-10 items-center justify-center rounded-full text-muted-foreground transition-colors hover:text-foreground sm:hidden" aria-label={mounted && isDarkTheme ? "Switch to light mode" : "Switch to dark mode"}>
+                {mounted && (isDarkTheme ? <Sun size={19} weight="regular" aria-hidden="true" /> : <Moon size={19} weight="regular" aria-hidden="true" />)}
               </button>
 
               <div className="order-3 hidden items-center gap-5 xl:flex">
-                <button type="button" onClick={handleThemeToggle} className="flex size-9 items-center justify-center text-muted-foreground transition-colors hover:text-foreground" aria-label="Toggle theme">
-                  {mounted && (theme === "dark" ? <Moon size={18} weight="fill" /> : <Sun size={18} weight="fill" />)}
+                <button type="button" onClick={handleThemeToggle} className="flex size-9 items-center justify-center text-muted-foreground transition-colors hover:text-foreground" aria-label={mounted && isDarkTheme ? "Switch to light mode" : "Switch to dark mode"}>
+                  {mounted && (isDarkTheme ? <Sun size={18} weight="fill" aria-hidden="true" /> : <Moon size={18} weight="fill" aria-hidden="true" />)}
                 </button>
                 <NavQuoteCta pathname={pathname} />              </div>
             </div>

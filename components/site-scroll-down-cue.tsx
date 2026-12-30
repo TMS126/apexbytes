@@ -13,7 +13,6 @@ export function SiteScrollDownCue() {
   const pathname = usePathname()
   const [visible, setVisible] = useState(false)
   const buttonRef = useRef<HTMLButtonElement>(null)
-  const [bannerActive, setBannerActive] = useState(false)
 
   useEffect(() => {
     const update = () => {
@@ -49,23 +48,10 @@ export function SiteScrollDownCue() {
     }
   }, [pathname])
 
-  // The maintenance notice is bottom-fixed and spans most of a phone screen.
-  // Track its html class so the fallback control sits above it, not behind it.
-  useEffect(() => {
-    const sync = () => setBannerActive(document.documentElement.classList.contains("banner-active"))
-    sync()
-    const observer = new MutationObserver(sync)
-    observer.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] })
-    return () => observer.disconnect()
-  }, [])
-
   // The contact page has a sticky mobile WhatsApp bar; lift the control above
   // it on small screens and return to the normal corner on desktop.
-  const bottomClass = bannerActive
-    ? pathname === "/contact"
-      ? "bottom-[calc(env(safe-area-inset-bottom,0px)+11rem)] md:bottom-6"
-      : "bottom-[calc(env(safe-area-inset-bottom,0px)+8.5rem)] md:bottom-6"
-    : pathname === "/contact"
+  const bottomClass =
+    pathname === "/contact"
       ? "bottom-[calc(env(safe-area-inset-bottom,0px)+6.5rem)] md:bottom-6"
       : "bottom-6"
 

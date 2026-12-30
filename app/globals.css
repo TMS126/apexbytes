@@ -136,12 +136,18 @@ a:focus-visible .abh-action-underline::after,
   .abh-closing-chip { transition: none; }
 }
 
-/* The maintenance notice is bottom-fixed, so it must never reserve space
-   above the page or push the fixed navbar down. Its dismiss control follows
-   the shared plain-at-rest, red-on-hover close treatment. */
+/* The maintenance notice never pushes the fixed navbar down. Its dismiss
+   control follows the shared plain-at-rest, red-on-hover close treatment. */
 .banner-active {
   --banner-h: 0px;
   --nav-h: 74px;
+  --banner-lane: calc(var(--maintenance-banner-height, 0px) + 1rem);
+}
+
+@media (min-width: 640px) {
+  .banner-active {
+    --banner-lane: calc(var(--maintenance-banner-height, 0px) + 1.5rem);
+  }
 }
 
 /* Keep the site notice in its own lane below the navbar. The notification bell
@@ -161,22 +167,11 @@ body [data-maintenance-banner="true"] {
   }
 }
 
-/* The homepage marquee occupies the lower edge of the opening hero. Keep the
-   maintenance notice below the navbar on that route instead of floating over
-   the marquee and its controls. */
-body:has(.abh-home-marquee) [data-maintenance-banner="true"] {
-  top: calc(var(--nav-h) + 1rem);
-  right: auto;
-  bottom: auto;
-  left: 1rem;
-}
-
-@media (min-width: 640px) {
-  body:has(.abh-home-marquee) [data-maintenance-banner="true"] {
-    top: calc(var(--nav-h) + 1.5rem);
-    right: auto;
-    left: 1.5rem;
-  }
+/* The notice floats, so the page content has to yield that lane: without this
+   every route's hero heading starts underneath the card. The homepage reserves
+   the same lane inside its dark opening hero (see homepage.css). */
+html.banner-active body:not(:has(.abh-home-marquee)) #site-shell {
+  padding-top: var(--banner-lane);
 }
 
 .dark .abh-gallery-viewer[role="dialog"] {
