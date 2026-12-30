@@ -50,13 +50,3 @@ export function downloadBusinessVCard() {
     `NOTE:ApexBytesHub — Print\\, Design\\, Docs\\, Tech & E-Services in Kgotsong\\, Bothaville.`,
   ])
 }
-
-export function buildOsmEmbedSrc(lat: number, lng: number) {
-  const deltaLat = 0.003
-  const deltaLng = 0.004
-  const bbox = [lng - deltaLng, lat - deltaLat, lng + deltaLng, lat + deltaLat].join(",")
-  return `https://www.openstreetmap.org/export/embed.html?bbox=${encodeURIComponent(bbox)}&layer=mapnik&marker=${lat}%2C${lng}`
-}
-
-export const MAP_EMBED_SRC = buildOsmEmbedSrc(BIZ.lat, BIZ.lng)
-export const MAP_LOAD_TIMEOUT_MS = 7000 
