@@ -66,7 +66,17 @@ function ContactPageInner() {
   const [contactTextEntryFocused, setContactTextEntryFocused] = useState(false)
   const formCardRef = useRef<HTMLDivElement>(null)
   const cardPreviewOpen = cardPreviewPinned
-
+  const serviceError = touched.service && !formData.service
+useEffect(() => {
+    if (!vcardDone) return
+    const id = window.setTimeout(() => setVcardDone(false), 3000)
+    return () => window.clearTimeout(id)
+  }, [vcardDone])
+  useEffect(() => {
+    if (!copiedTitle) return
+    const id = window.setTimeout(() => setCopiedTitle(null), 1800)
+    return () => window.clearTimeout(id)
+  }, [copiedTitle])
   useEffect(() => {
     const serviceParam = searchParams.get("service")
     const messageParam = searchParams.get("message")
@@ -121,8 +131,18 @@ function ContactPageInner() {
   const isMessageValid = (val: string) => val.trim().length >= 5
   const isFormValid = isNameValid(formData.name) && isPhoneValid(formData.phone) && isMessageValid(formData.message) && formData.service
 
-  const handleSubmit = () => {
-    if (!isFormValid) return
+const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault()
+    if (!isFormValid) {
+      setTouched({ name: true, phone: true, service: true, message: true })
+      setSubmitStatus(null)
+      const firstInvalid = !isNameValid(formData.name) ? "name"
+        : !isPhoneValid(formData.phone) ? "phone"
+        : !formData.service ? "service"
+        : "message"
+      document.getElementById(`contact-${firstInvalid}`)?.focus()
+      return
+    }
     const serviceLine = formData.service.startsWith("Not Sure")
       ? "I'm not sure which service I need yet — could you help me figure it out?"
       : `I'm interested in your ${formData.service}.`
@@ -138,14 +158,14 @@ function ContactPageInner() {
   const handleVCard = () => {
     downloadBusinessVCard()
     setVcardDone(true)
-    setTimeout(() => setVcardDone(false), 3000)
+    
   }
 
   const handleCopy = async (title: string, value: string) => {
     try {
       await navigator.clipboard.writeText(value)
       setCopiedTitle(title)
-      setTimeout(() => setCopiedTitle(null), 1800)
+      
     } catch {
       // Clipboard API can be denied (permissions/insecure context) — the
       // "copied" state just won't show; nothing else to do here.
@@ -188,7 +208,7 @@ function ContactPageInner() {
 
       <ScrollBounce delay={0.06}>
         <section className="abh-layout-container pb-10" aria-labelledby="contact-quick-start">
-          <div className="abh-card flex flex-col gap-4 p-5 md:flex-row md:items-center md:justify-between">
+            <div className="abh-card flex flex-col gap-4 p-5 md:p-8 md:flex-row md:items-center md:justify-between">
             <div className="flex items-start gap-3">
               <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-muted text-muted-foreground" aria-hidden="true">
                 <ClipboardText size={20} />
@@ -217,15 +237,15 @@ function ContactPageInner() {
 
       <section className="abh-layout-container pb-16">
         <div className="grid grid-cols-1 items-stretch gap-4 lg:grid-cols-2">
-          <div className="grid min-w-0 content-start gap-6">
+          <div className="flex min-w-0 flex-col gap-4">
 
             {/* Card minimization: kept — one of the page's three
                 structural panels forming the layout, not a lone singleton. */}
             <ScrollBounce className="h-full">
-              <div className="abh-card p-6">
-                <div className="text-center mb-5">
-                  <h2 className="abh-card-heading mb-1">Get In Touch</h2>
-                  <p className="abh-body">WhatsApp, call, email or visit us at {BIZ.address}.</p>
+                <div className="abh-card p-5 md:p-8">
+                	<div className="text-center mb-5">
+                 	 <h2 className="abh-card-heading mb-1">Get In Touch</h2>
+                 	 <p className="abh-body">WhatsApp, call, email or visit us at {BIZ.address}.</p>
                 </div>
 
                 <div className="abh-contact-method-grid grid w-full grid-cols-2 items-stretch gap-2 sm:grid-cols-4 sm:gap-3">
@@ -356,9 +376,10 @@ function ContactPageInner() {
               </div>
             </ScrollBounce>
 
-            <ScrollBounce delay={0.06} className="h-full">
-              <section id="contact-hours" className="abh-card p-6" style={SCROLL_MARGIN} aria-labelledby="contact-hours-heading">
-                <div className="flex items-start gap-3">
+             <ScrollBounce delay={0.06} className="flex-1">
+              <section id="contact-hours" className="abh-card h-full p-5 md:p-8" style={SCROLL_MARGIN} aria-labelledby="contact-hours-heading">
+
+			  <div className="flex items-start gap-3">
                   <Clock size={22} weight="regular" className="mt-0.5 shrink-0 text-muted-foreground" aria-hidden="true" />
                   <div className="min-w-0 flex-1">
                     <h2 id="contact-hours-heading" className="abh-card-heading mb-1">Business hours</h2>
@@ -390,16 +411,17 @@ function ContactPageInner() {
           </div>
 
           <ScrollBounce delay={0.2} className="h-full min-w-0">
-            <div className="grid min-w-0 content-start gap-6">
-              <div id="contact-form" ref={formCardRef} className="abh-card flex flex-col rounded-lg p-8" style={SCROLL_MARGIN}>
-              <h2 className="abh-card-heading mb-2">Send a Message</h2>
+             <div className="flex h-full min-w-0 flex-col gap-4">
+              <div id="contact-form" ref={formCardRef} className="abh-card flex flex-col rounded-lg p-5 md:p-8" style={SCROLL_MARGIN}>
+			  <h2 className="abh-card-heading mb-2">Send a Message</h2>
               {prefilled && (
                 <p className="flex items-center gap-1.5 text-[0.84rem] font-medium mb-4" style={{ color: greyColor }}>
                   <Sparkle size={14} weight="regular" aria-hidden="true" />
                   Prefilled from the gallery — feel free to edit before sending
                 </p>
               )}
-              <div className={cn("flex flex-col gap-4", !prefilled && "mt-4")}>
+            <form noValidate onSubmit={handleSubmit} className={cn("flex flex-col gap-4", !prefilled && "mt-4")}>
+
                 {[
                   { label: "Your Name", type: "text", key: "name", validate: isNameValid, error: "Name too short" },
                   { label: "Phone Number", type: "tel", key: "phone", validate: isPhoneValid, error: "Invalid phone number" },
@@ -419,7 +441,7 @@ function ContactPageInner() {
                         aria-describedby={err ? `contact-${f.key}-error` : undefined}
                         maxLength={f.key === "name" ? 80 : 25}
                         className="w-full rounded-lg bg-card px-4 py-3 text-base font-normal text-foreground transition-colors outline-none placeholder:text-muted-foreground"
-                        onBlur={() => setTouched({ ...touched, [f.key]: true })}
+                        onBlur={() => setTouched((prev) => ({ ...prev, [f.key]: true }))}
                         onChange={(e) => setFormData({ ...formData, [f.key]: e.target.value })}
                       />
                       {err && <FieldErrorTooltip id={`contact-${f.key}-error`} message={errMessage} />}
@@ -429,8 +451,14 @@ function ContactPageInner() {
 
                 <div>
                   <label htmlFor="contact-service" className="abh-label block mb-1.5">Service Needed</label>
-                  <HubSelect id="contact-service" value={formData.service} onChange={(val) => setFormData({ ...formData, service: val })} />
-                </div>
+					<HubSelect
+				    id="contact-service"
+				    value={formData.service}
+				    onChange={(val) => setFormData((prev) => ({ ...prev, service: val }))}
+				    errorId={serviceError ? "contact-service-error" : undefined}
+				    />
+				{serviceError && <FieldErrorTooltip id="contact-service-error" message="Please choose a hub." />}
+				</div>
 
                 <div className="flex flex-col">
                   <label htmlFor="contact-message" className="abh-label block mb-1.5">Your Message</label>
@@ -444,7 +472,8 @@ function ContactPageInner() {
                       className="w-full rounded-lg bg-card px-4 py-3 text-base font-normal text-foreground transition-colors outline-none resize-none placeholder:text-muted-foreground"
                       rows={4}
                       value={formData.message}
-                      onBlur={() => setTouched({ ...touched, message: true })}
+                      onBlur={() => setTouched((prev) => ({ ...prev, message: true }))}
+
                       onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                     />
                   </div>
@@ -453,20 +482,21 @@ function ContactPageInner() {
                   )}
                 </div>
 
-                <button onClick={handleSubmit} disabled={!isFormValid} data-lead-method="whatsapp" data-service-category={formData.service || "general"} className="abh-wa-btn mt-2 w-full py-4 disabled:opacity-50 shadow-lg">
+                <button type="submit" data-lead-method={isFormValid ? "whatsapp" : undefined} data-service-category={formData.service || "general"} className="abh-wa-btn mt-2 w-full py-4 shadow-lg">
+
                   <WhatsappLogo size={18} weight="fill" aria-hidden="true" />
                   Send via WhatsApp
                 </button>
                 {submitStatus && <p role="status" className="mt-3 text-center text-sm text-muted-foreground">{submitStatus}</p>}
+             </form>
               </div>
-              </div>
-              <div className="abh-card flex items-center justify-between gap-4 rounded-lg px-5 py-4">
-                <p className="text-sm leading-6 text-muted-foreground">Prefer a quick conversation? Message us directly and we’ll help you choose the right service.</p>
+              <div className="abh-card flex items-center justify-between gap-4 rounded-lg p-5 md:px-8">
+				  <p className="text-sm leading-6 text-muted-foreground">Prefer a quick conversation? Message us directly and we’ll help you choose the right service.</p>
                 <a href={waChatLink()} target="_blank" rel="noopener noreferrer" className="abh-flat-control shrink-0 text-sm font-semibold">WhatsApp us</a>
               </div>
-              <ScrollBounce delay={0.1}>
-                <div className="abh-card overflow-hidden rounded-lg" id="contact-map" style={SCROLL_MARGIN}>
-                  <LocationMap />
+                <ScrollBounce delay={0.1} className="flex-1">
+                <div className="abh-card h-full overflow-hidden rounded-lg" id="contact-map" style={SCROLL_MARGIN}>
+				<LocationMap />
                 </div>
               </ScrollBounce>
             </div>
@@ -479,8 +509,7 @@ function ContactPageInner() {
       </div>
 
       <section className="abh-layout-container pb-16 pt-10" aria-labelledby="contact-review-heading">
-        <div className="abh-card flex flex-col items-center gap-3 rounded-lg p-6 text-center md:p-8">
-          <div className="flex items-center gap-1 text-[var(--brand-orange)]" aria-hidden="true">
+        <div className="abh-card flex flex-col items-center gap-3 rounded-lg p-5 text-center md:p-8">          <div className="flex items-center gap-1 text-[var(--brand-orange)]" aria-hidden="true">
             {Array.from({ length: 5 }).map((_, index) => (
               <Star key={index} size={17} weight="fill" />
             ))}
