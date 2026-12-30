@@ -8,7 +8,7 @@ import { Check, PlusCircle } from '@phosphor-icons/react'
 import { ExpandingSearch } from '@/components/expanding-search'
 import { HubIcon } from '@/components/services-page/shared'
 import { Result } from './lib'
-
+import { TOKEN } from '@/lib/brand'
 export function PricingSearchInput({ query, setQuery }: { query: string; setQuery: (v: string) => void }) {
   const [expanded, setExpanded] = useState(true)
 
@@ -55,7 +55,7 @@ export function PricingSearchResults({
                 onClick={() => onAdd(r.hubId, r.section, r.name, r.price)}
                 aria-label={`Add ${r.name} to quote`}
                 className="group flex size-9 items-center justify-center rounded-full transition-transform duration-150 active:scale-90 hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--card-rule)]/40"
-                style={{ color: justAdded === key ? '#16a34a' : r.accent }}
+                style={{ color: justAdded === key ? TOKEN.greenText : r.accent }}
               >
                 {justAdded === key ? <Check size={20} weight="bold" /> : <PlusCircle size={20} weight="regular" className="transition-all duration-150 group-hover:fill-current group-focus-visible:fill-current" />}
               </button>
