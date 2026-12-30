@@ -6,7 +6,7 @@ import { useEffect, useId, useRef, useState } from "react"
 import { createPortal } from "react-dom"
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion"
 import { useMounted } from "@/hooks/use-mounted"
-import { Buildings, ChatCircleText, Image as ImageIcon, Lightning, Megaphone, SealPercent } from "@phosphor-icons/react"
+import { Buildings, ChatCircleText, Image as ImageIcon, Megaphone, SealPercent } from "@phosphor-icons/react"
 import { TOKEN } from "@/lib/brand"
 import { cn } from "@/lib/utils"
 import { AnnouncementIconChip } from "@/components/announcement-icon-chip"
@@ -122,16 +122,7 @@ const PAGE_NOTICES: Record<Exclude<NoticePage, "home">, HomeNotice[]> = {
     header: "Local, practical support",
     body: "ApexBytesHub brings print, document, design, e-service and tech support together for the Kgotsong community in Bothaville.",
   }],
-  pricing: [
-    {
-      id: "pricing-rush-fee",
-      variant: "warning",
-      Icon: Lightning,
-      category: "Rush Fee",
-      header: "Check turnaround early",
-      body: "If you have a deadline, ask about the Rush 30-Minutes add-on when you request a quote so we can confirm it fits the current queue.",
-    },
-  ],
+  pricing: [],
 }
 
 // ─── NOTICE CARD ───────────────────────────────────────────────────────────
